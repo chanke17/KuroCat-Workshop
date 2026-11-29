@@ -1,0 +1,18 @@
+{
+  "title": "流萤的变身器",
+  "author": "圭土土",
+  "authorUrl": "https://github.com/zyfgg-666",
+  "description": "白金银装甲变身器，金色爪甲搭配上下悬浮的机甲碎片。",
+  "tags": [
+    "流萤",
+    "变身器",
+    "装甲",
+    "机甲"
+  ],
+  "createdAt": "2026-11-29",
+  "anchor": "neck",
+  "offsetX": 0,
+  "offsetY": 10,
+  "scale": 0.7,
+  "rotation": 0
+}
