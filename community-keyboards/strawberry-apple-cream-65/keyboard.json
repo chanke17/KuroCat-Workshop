@@ -1,0 +1,16 @@
+{
+  "formatVersion": 1,
+  "name": "莓果苹果奶油 65%",
+  "author": "冯奕衡",
+  "colors": {
+    "mouseBody": "#FBF6EA",
+    "mouseBorder": "#BE313B",
+    "wheel": "#8DD3ED",
+    "base": "#7CC9E6",
+    "deck": "#FEF9E5",
+    "key": "#FFFCF4",
+    "keyBorder": "#E8DCC8",
+    "accent": "#E42735",
+    "darkText": true
+  }
+}
