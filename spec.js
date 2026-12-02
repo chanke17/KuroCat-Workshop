@@ -573,7 +573,7 @@
       _livePartTextures: livePartTextures,
       _livePartTextureRev: livePartTextureRev,
       headSurface: raw.headSurface === 'plane' ? 'plane' : 'dome',
-      renderStyle: (raw.renderStyle === 'douni' || raw.renderStyle === 'dazed' || raw.renderStyle === 'damiao' || raw.renderStyle === 'naimi' || raw.renderStyle === 'beagle') ? raw.renderStyle : 'standard',
+      renderStyle: (raw.renderStyle === 'douni' || raw.renderStyle === 'dazed' || raw.renderStyle === 'damiao' || raw.renderStyle === 'naimi' || raw.renderStyle === 'chiikawa' || raw.renderStyle === 'beagle') ? raw.renderStyle : 'standard',
       typingStyle: raw.typingStyle === 'douni' ? 'douni' : 'standard',
       // "legs" (default): sitting front legs tinted with palette.legs; "chest": built-in coat look
       idleLegsTinted: raw.idleLegs !== 'chest',
@@ -626,7 +626,7 @@
     }
     clean.shape = shape;
     clean.headSurface = raw.headSurface === 'plane' ? 'plane' : 'dome';
-    if (raw.renderStyle === 'douni' || raw.renderStyle === 'dazed' || raw.renderStyle === 'damiao' || raw.renderStyle === 'naimi' || raw.renderStyle === 'beagle') clean.renderStyle = raw.renderStyle;
+    if (raw.renderStyle === 'douni' || raw.renderStyle === 'dazed' || raw.renderStyle === 'damiao' || raw.renderStyle === 'naimi' || raw.renderStyle === 'chiikawa' || raw.renderStyle === 'beagle') clean.renderStyle = raw.renderStyle;
     if (raw.typingStyle === 'douni') clean.typingStyle = 'douni';
     if (raw.idleLegs === 'chest') clean.idleLegs = 'chest';
 
@@ -1113,7 +1113,7 @@
   const NEXT_APP_VERSION = '1.6.0';
   const MARKS_LIMIT_V1 = 256;             // what 1.5.2 and older accept
   const MAX_MARKS = 1024;
-  const WEB_ONLY_RENDER_STYLES = { damiao: '大喵', naimi: '奶咪' }; // drawn by the web renderer only
+  const WEB_ONLY_RENDER_STYLES = { damiao: '大喵', naimi: '奶咪', chiikawa: '吉伊卡哇' }; // drawn by the web renderer only
 
   function compareVersions(a, b) {
     const x = String(a).split('.').map((n) => parseInt(n, 10) || 0);
@@ -1141,6 +1141,7 @@
     if (raw && raw.typingStyle) need('1.4.1', '打字动作 typingStyle');
     if (raw && raw.renderStyle === 'dazed') need('1.4.4', '呆猫造型');
     if (raw && raw.renderStyle === 'beagle') need('1.5.0', '比格造型');
+    if (raw && raw.renderStyle === 'chiikawa') need('1.5.3', '吉伊卡哇造型');
     for (const k of ['earBaseWidth', 'neckWidth']) if (differs(k)) need('1.4.4', `体型 ${k}`);
     for (const k of ['armLength', 'armRootY', 'armSpacing', 'earSpacing', 'tailRootY']) if (differs(k)) need('1.4.5', `体型 ${k}`);
     for (const k of ['hindLegReach', 'hindLegRootX', 'hindLegRootY', 'hindLegWidth']) if (differs(k)) need('1.4.6', `体型 ${k}`);

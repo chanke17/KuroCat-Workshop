@@ -5985,7 +5985,7 @@
       return chosen;
     }
 
-    if (skin && (skin.renderStyle === 'damiao' || skin.renderStyle === 'naimi')) {
+    if (skin && (skin.renderStyle === 'damiao' || skin.renderStyle === 'naimi' || skin.renderStyle === 'chiikawa')) {
       const su = 1 - (chosen.xUnits + chosen.widthUnits * 0.5);
       const sv = 1 - (chosen.row + 0.5) / 5;
       const kp = alfieKeyboardPoint(su, sv, ALFIE_PROFILES[skin.renderStyle]);
@@ -6028,7 +6028,7 @@
       state.douniSlapTimer = 0;
       state.douniMouseTimer = 1.25;
       spawnBadge(state, label, 82, 150);
-    } else if (skin && (skin.renderStyle === 'damiao' || skin.renderStyle === 'naimi')) {
+    } else if (skin && (skin.renderStyle === 'damiao' || skin.renderStyle === 'naimi' || skin.renderStyle === 'chiikawa')) {
       state.alfieMouseTimer = 0.65;
       state.alfieLeftTimer = 0;
       const f = ALFIE_PROFILES[skin.renderStyle];
@@ -6522,7 +6522,7 @@
       state.douniMouseBlend = 0; state.douniMouseBlendVel = 0;
     }
 
-    if (skin && (skin.renderStyle === 'damiao' || skin.renderStyle === 'naimi')) {
+    if (skin && (skin.renderStyle === 'damiao' || skin.renderStyle === 'naimi' || skin.renderStyle === 'chiikawa')) {
       state.alfieLeftTimer = Math.max(0, (state.alfieLeftTimer || 0) - dt);
       state.alfieRightTimer = Math.max(0, (state.alfieRightTimer || 0) - dt);
       state.alfieMouseTimer = Math.max(0, (state.alfieMouseTimer || 0) - dt);
@@ -6572,6 +6572,19 @@
       tail: { x: 0.87, y: 0.72 },
       ink: 'rgb(89, 74, 26)',
       armFill: 'rgb(252, 195, 89)'
+    },
+    chiikawa: {
+      style: 'chiikawa', hasLegs: false, aspect: 1086 / 1448,
+      head: { x: 0.485, y: 0.26 },
+      leftEye: { x: 0.299, y: 0.191, w: 0.118, h: 0.086 },
+      rightEye: { x: 0.553, y: 0.191, w: 0.118, h: 0.086 },
+      faceSample: { x: 0.46, y: 0.348, w: 0.06, h: 0.028 },
+      mouth: { x: 0.394, y: 0.298, w: 0.187, h: 0.030 },
+      leftWrist: { x: 0.23, y: 0.577 }, rightWrist: { x: 0.735, y: 0.577 },
+      keyboard: { x: 0.195, y: 0.820, w: 0.684, h: 0.135 },
+      mouse: { x: 0.10, y: 0.90 }, tail: { x: 0.87, y: 0.72 },
+      ink: 'rgb(74, 58, 54)',
+      armFill: 'rgb(255, 253, 250)'
     }
   };
 
@@ -6642,7 +6655,7 @@
   }
 
   function preloadSpecialAssets(renderStyle, onLoad) {
-    if (renderStyle === 'damiao' || renderStyle === 'naimi') {
+    if (renderStyle === 'damiao' || renderStyle === 'naimi' || renderStyle === 'chiikawa') {
       ensureAlfieAssets(renderStyle, onLoad);
     } else if (renderStyle === 'beagle') {
       const img = getBeagleAtlas();
@@ -7207,7 +7220,7 @@
       return xforms;
     }
 
-    if (skin.renderStyle === 'damiao' || skin.renderStyle === 'naimi') {
+    if (skin.renderStyle === 'damiao' || skin.renderStyle === 'naimi' || skin.renderStyle === 'chiikawa') {
       const xforms = drawAlfieArtworkScene(ctx, skin, state, skin.renderStyle);
       drawSparkles(ctx, state);
       drawFloatingBadges(ctx, state);

@@ -1,0 +1,30 @@
+{
+  "formatVersion": 1,
+  "name": "吉伊卡哇 · 圆白团子",
+  "author": "一路向北",
+  "renderStyle": "chiikawa",
+  "palette": {
+    "body": "#FFFDFA",
+    "bodyShade": "#F3E9E2",
+    "belly": "#FFFFFF",
+    "legs": "#FFFDFA",
+    "paws": "#FFFDFA",
+    "earOuter": "#FFFDFA",
+    "earInner": "#FFA8B8",
+    "nose": "#4A3A36",
+    "mouth": "#4A3A36",
+    "iris": "#2E2422",
+    "tail": "#FFFDFA",
+    "outline": "#4A3A36",
+    "whiskers": "#4A3A36",
+    "points": "#FFA8B8"
+  },
+  "shape": {
+    "build": "standard",
+    "bodyWidth": 1.25,
+    "pawStagger": 0
+  },
+  "headSurface": "dome",
+  "idleLegs": "chest",
+  "marks": []
+}
