@@ -1,0 +1,496 @@
+{
+ "formatVersion": 2,
+ "name": "Linen · 亞麻貓",
+ "author": "KuroCat Skin",
+ "minAppVersion": "1.6.0",
+ "palette": {
+  "body": "#F9E9CD",
+  "headBody": "#F9E9CD",
+  "bodyShade": "#E8D4B2",
+  "belly": "#F9E9CD",
+  "legs": "#F9E9CD",
+  "paws": "#E8D4B2",
+  "pawPads": "#CFC8A3",
+  "hindLeg": "#F9E9CD",
+  "hindPaw": "#CFC8A3",
+  "earOuter": "#F9E9CD",
+  "earInner": "#E8D4B2",
+  "nose": "#A5B3AC",
+  "mouth": "#6E6459",
+  "iris": "#CB523E",
+  "irisLeft": "#D99B52",
+  "pupil": "#2B231E",
+  "tail": "#F9E9CD",
+  "tailTip": "#B4C2BB",
+  "stripes": "#CFC8A3",
+  "whiskers": "#00000000",
+  "crease": "#857A6D99"
+ },
+ "regions": [
+  {
+   "space": "head",
+   "fill": "#A5B3AC",
+   "anchors": [
+    { "x": 3, "y": -54 },
+    { "x": 54, "y": -54 },
+    { "x": 54, "y": 24 },
+    { "x": 24, "y": 28 },
+    { "x": 11, "y": 14 },
+    { "x": 8, "y": -6 },
+    { "x": 12, "y": -28 }
+   ]
+  },
+  {
+   "space": "rightEar",
+   "fill": "#B4C2BB",
+   "anchors": [
+    { "x": -60, "y": -160 },
+    { "x": 60, "y": -160 },
+    { "x": 60, "y": 35 },
+    { "x": -60, "y": 35 }
+   ]
+  },
+  {
+   "space": "rightEar",
+   "fill": "#AAB8B1",
+   "anchors": [
+    { "x": -60, "y": -160 },
+    { "x": 60, "y": -160 },
+    { "x": 60, "y": -76 },
+    { "x": -60, "y": -73 }
+   ]
+  },
+  {
+   "space": "head",
+   "fill": "#CFC8A3",
+   "anchors": [
+    { "x": -48, "y": 4 },
+    { "x": -28, "y": 2 },
+    { "x": -25, "y": 20 },
+    { "x": -46, "y": 24 }
+   ]
+  },
+  {
+   "space": "body",
+   "fill": "#A5B3AC",
+   "anchors": [
+    { "x": -46, "y": -92 },
+    { "x": -18, "y": -94 },
+    { "x": -14, "y": -62 },
+    { "x": -48, "y": -60 }
+   ]
+  },
+  {
+   "space": "body",
+   "fill": "#CFC8A3",
+   "anchors": [
+    { "x": 16, "y": -98 },
+    { "x": 46, "y": -95 },
+    { "x": 48, "y": -70 },
+    { "x": 20, "y": -72 }
+   ]
+  },
+  {
+   "space": "body",
+   "fill": "#CFC8A3",
+   "anchors": [
+    { "x": 12, "y": -44 },
+    { "x": 42, "y": -46 },
+    { "x": 44, "y": -18 },
+    { "x": 10, "y": -16 }
+   ]
+  },
+  {
+   "space": "body",
+   "fill": "#A5B3AC",
+   "anchors": [
+    { "x": -44, "y": -28 },
+    { "x": -22, "y": -26 },
+    { "x": -20, "y": -6 },
+    { "x": -46, "y": -6 }
+   ]
+  },
+  {
+   "space": "rightArm",
+   "fill": "#CFC8A3",
+   "anchors": [
+    { "x": -25, "y": -10 },
+    { "x": 25, "y": -10 },
+    { "x": 25, "y": 75 },
+    { "x": -25, "y": 75 }
+   ]
+  },
+  {
+   "space": "tail",
+   "fill": "#A5B3AC",
+   "anchors": [
+    { "x": 24, "y": -12 },
+    { "x": 54, "y": -12 },
+    { "x": 54, "y": 12 },
+    { "x": 24, "y": 12 }
+   ]
+  },
+  {
+   "space": "tail",
+   "fill": "#CFC8A3",
+   "anchors": [
+    { "x": 54, "y": -12 },
+    { "x": 74, "y": -12 },
+    { "x": 74, "y": 12 },
+    { "x": 54, "y": 12 }
+   ]
+  }
+ ],
+ "marks": [
+  {
+   "space": "rightEar",
+   "kind": "stroke",
+   "color": "#ede7d5",
+   "width": 2.2,
+   "alpha": 1.0,
+   "points": [
+    [-16, -78.5],
+    [-8, -69]
+   ]
+  },
+  {
+   "space": "rightEar",
+   "kind": "stroke",
+   "color": "#CFC8A3",
+   "width": 2.0,
+   "alpha": 1.0,
+   "points": [
+    [-7.5, -79],
+    [-15, -70]
+   ]
+  },
+  {
+   "space": "rightEar",
+   "kind": "stroke",
+   "color": "#ede7d5",
+   "width": 2.1,
+   "alpha": 1.0,
+   "points": [
+    [-4, -77.5],
+    [-1.5, -70]
+   ]
+  },
+  {
+   "space": "rightEar",
+   "kind": "stroke",
+   "color": "#ede7d5",
+   "width": 2.2,
+   "alpha": 1.0,
+   "points": [
+    [1.5, -80],
+    [8.5, -70.5]
+   ]
+  },
+  {
+   "space": "rightEar",
+   "kind": "stroke",
+   "color": "#CFC8A3",
+   "width": 2.0,
+   "alpha": 1.0,
+   "points": [
+    [8, -79.5],
+    [2, -71]
+   ]
+  },
+  {
+   "space": "rightEar",
+   "kind": "stroke",
+   "color": "#ede7d5",
+   "width": 2.1,
+   "alpha": 1.0,
+   "points": [
+    [11, -79],
+    [15.5, -71.5]
+   ]
+  },
+  {
+   "space": "rightEar",
+   "kind": "stroke",
+   "color": "#CFC8A3",
+   "width": 1.9,
+   "alpha": 1.0,
+   "points": [
+    [15, -80.5],
+    [17, -73]
+   ]
+  },
+  {
+   "space": "head",
+   "kind": "stroke",
+   "color": "#CFC8A3",
+   "width": 1.8,
+   "alpha": 1.0,
+   "points": [
+    [3, -52],
+    [12, -28],
+    [8, -6],
+    [11, 14],
+    [24, 28]
+   ]
+  },
+  {
+   "space": "head",
+   "kind": "stroke",
+   "color": "#CFC8A3",
+   "width": 1.6,
+   "alpha": 1.0,
+   "points": [
+    [3, -44],
+    [10, -42]
+   ]
+  },
+  {
+   "space": "head",
+   "kind": "stroke",
+   "color": "#CFC8A3",
+   "width": 1.6,
+   "alpha": 1.0,
+   "points": [
+    [8, -34],
+    [15, -32]
+   ]
+  },
+  {
+   "space": "head",
+   "kind": "stroke",
+   "color": "#CFC8A3",
+   "width": 1.6,
+   "alpha": 1.0,
+   "points": [
+    [5, -20],
+    [13, -20]
+   ]
+  },
+  {
+   "space": "head",
+   "kind": "stroke",
+   "color": "#CFC8A3",
+   "width": 1.6,
+   "alpha": 1.0,
+   "points": [
+    [6, 4],
+    [13, 2]
+   ]
+  },
+  {
+   "space": "head",
+   "kind": "stroke",
+   "color": "#CFC8A3",
+   "width": 1.6,
+   "alpha": 1.0,
+   "points": [
+    [12, 19],
+    [18, 14]
+   ]
+  },
+  {
+   "space": "head",
+   "kind": "stroke",
+   "color": "#CFC8A3",
+   "width": 1.6,
+   "alpha": 1.0,
+   "points": [
+    [20, 29],
+    [25, 23]
+   ]
+  },
+  {
+   "space": "head",
+   "kind": "stroke",
+   "color": "#8A7F70",
+   "width": 1.0,
+   "alpha": 0.82,
+   "points": [
+    [-28, 2],
+    [-25, 20],
+    [-44, 23]
+   ]
+  },
+  {
+   "space": "head",
+   "kind": "stroke",
+   "color": "#8A7F70",
+   "width": 1.0,
+   "alpha": 0.82,
+   "points": [
+    [-31, 10],
+    [-24, 10]
+   ]
+  },
+  {
+   "space": "head",
+   "kind": "stroke",
+   "color": "#8A7F70",
+   "width": 1.0,
+   "alpha": 0.82,
+   "points": [
+    [-35, 18],
+    [-34, 24]
+   ]
+  },
+  {
+   "space": "body",
+   "kind": "stroke",
+   "color": "#CFC8A3",
+   "width": 1.6,
+   "alpha": 1.0,
+   "points": [
+    [-44, -92],
+    [-18, -94],
+    [-14, -62],
+    [-46, -60]
+   ]
+  },
+  {
+   "space": "body",
+   "kind": "stroke",
+   "color": "#CFC8A3",
+   "width": 1.5,
+   "alpha": 1.0,
+   "points": [
+    [-21, -84],
+    [-13, -84]
+   ]
+  },
+  {
+   "space": "body",
+   "kind": "stroke",
+   "color": "#CFC8A3",
+   "width": 1.5,
+   "alpha": 1.0,
+   "points": [
+    [-19, -71],
+    [-11, -72]
+   ]
+  },
+  {
+   "space": "body",
+   "kind": "stroke",
+   "color": "#CFC8A3",
+   "width": 1.5,
+   "alpha": 1.0,
+   "points": [
+    [-32, -64],
+    [-32, -57]
+   ]
+  },
+  {
+   "space": "body",
+   "kind": "stroke",
+   "color": "#8A7F70",
+   "width": 0.85,
+   "alpha": 0.78,
+   "points": [
+    [12, -44],
+    [42, -46],
+    [44, -18],
+    [10, -16],
+    [12, -44]
+   ]
+  },
+  {
+   "space": "body",
+   "kind": "stroke",
+   "color": "#8A7F70",
+   "width": 0.8,
+   "alpha": 0.78,
+   "points": [
+    [24, -48],
+    [24, -42]
+   ]
+  },
+  {
+   "space": "body",
+   "kind": "stroke",
+   "color": "#8A7F70",
+   "width": 0.8,
+   "alpha": 0.78,
+   "points": [
+    [39, -33],
+    [47, -33]
+   ]
+  },
+  {
+   "space": "body",
+   "kind": "stroke",
+   "color": "#8A7F70",
+   "width": 0.8,
+   "alpha": 0.78,
+   "points": [
+    [28, -21],
+    [28, -14]
+   ]
+  },
+  {
+   "space": "body",
+   "kind": "stroke",
+   "color": "#8A7F70",
+   "width": 0.8,
+   "alpha": 0.78,
+   "points": [
+    [7, -30],
+    [15, -30]
+   ]
+  },
+  {
+   "space": "tail",
+   "kind": "stroke",
+   "color": "#CFC8A3",
+   "width": 1.6,
+   "alpha": 1.0,
+   "points": [
+    [24, -10],
+    [24, 10]
+   ]
+  },
+  {
+   "space": "tail",
+   "kind": "stroke",
+   "color": "#CFC8A3",
+   "width": 1.6,
+   "alpha": 1.0,
+   "points": [
+    [21, -4],
+    [27, -4]
+   ]
+  },
+  {
+   "space": "tail",
+   "kind": "stroke",
+   "color": "#CFC8A3",
+   "width": 1.6,
+   "alpha": 1.0,
+   "points": [
+    [21, 4],
+    [27, 4]
+   ]
+  }
+ ],
+ "shape": {
+  "build": "standard",
+  "bodyWidth": 0.78,
+  "headScale": 0.96,
+  "cheekFullness": 0.88,
+  "neckWidth": 1.08,
+  "earSize": 0.92,
+  "earBaseWidth": 1.02,
+  "earPointiness": 0.62,
+  "tailLength": 1.12,
+  "tailThickness": 0.92,
+  "armSpacing": 0.86,
+  "armLength": 1.02,
+  "pawStagger": 0.5
+ },
+ "headSurface": "dome",
+ "partTextureOptions": {
+  "hideDefaultPupil": false,
+  "hideDefaultMouth": false
+ },
+ "partTextures": {},
+ "decorations": []
+}
