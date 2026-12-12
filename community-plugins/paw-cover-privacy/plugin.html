@@ -23,16 +23,12 @@
     .stage.top-right { align-items: flex-start; justify-content: flex-end; }
     .stage.bottom-center { align-items: flex-end; justify-content: center; }
 
-    @media (max-width: 520px) {
+    /* De-collide from top-left combo badge and top-right pomodoro widget across desktop 560px & narrow stages (R7-C) */
+    @media (max-width: 640px) {
       .stage.top-center {
-        padding-top: 40px;
-        padding-left: 10px;
+        padding-top: 28px;
+        padding-left: 0;
         justify-content: flex-start;
-      }
-      .badge {
-        padding: 4px 10px;
-        font-size: 11px;
-        gap: 6px;
       }
     }
 
@@ -52,6 +48,13 @@
       transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
       opacity: 1;
       transform: scale(1);
+    }
+    @media (max-width: 520px) {
+      .badge {
+        padding: 4px 10px;
+        font-size: 11px;
+        gap: 6px;
+      }
     }
     .badge.hidden {
       opacity: 0;

@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "generatedAt": "2026-12-12T09:19:33.066Z",
+  "generatedAt": "2026-12-12T09:43:52.939Z",
   "count": 7,
   "plugins": [
     {
@@ -380,7 +380,7 @@
       "manifestPath": "./community-plugins/paw-cover-privacy/manifest.json",
       "entryPath": "./community-plugins/paw-cover-privacy/plugin.html",
       "previewPath": null,
-      "sizeBytes": 8862
+      "sizeBytes": 9018
     },
     {
       "slug": "pomodoro-timer",

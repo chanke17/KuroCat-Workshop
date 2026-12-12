@@ -215,8 +215,6 @@
 
   function setCatalogBackdropInert(inert) {
     const els = [
-      document.querySelector('.studio-sidebar'),
-      document.querySelector('.studio-topbar'),
       document.getElementById('pstage-workspace'),
       document.getElementById('plugins-dock')
     ];

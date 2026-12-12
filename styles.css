@@ -6449,7 +6449,7 @@ body.modal-open {
   align-items: center;
   justify-items: center;
   gap: 16px;
-  padding: 20px 24px 12px;
+  padding: 60px 24px 12px;
   transition: filter 0.26s ease, opacity 0.26s ease;
 }
 
@@ -6900,7 +6900,7 @@ body.modal-open {
 .pstage-side-rail {
   width: 100%;
   max-width: 186px;
-  max-height: calc(100% - 28px);
+  max-height: 100%;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -6913,6 +6913,7 @@ body.modal-open {
 .pstage-side-rail.is-right { grid-column: 3; justify-self: end; }
 
 .pside-card {
+  flex-shrink: 0;
   background: rgba(255, 253, 249, 0.92);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -8049,7 +8050,7 @@ body.modal-open {
 @media (max-width: 1120px) {
   .pstage-workspace {
     grid-template-columns: minmax(0, 158px) minmax(0, 1fr) minmax(0, 158px);
-    padding: 16px 14px 10px;
+    padding: 58px 14px 10px;
     gap: 10px;
   }
   .pstage-side-rail { max-width: 158px; }
