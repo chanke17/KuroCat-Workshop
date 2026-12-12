@@ -104,7 +104,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261212d" />
+  <link rel="stylesheet" href="styles.css?v=20261212e" />
 </head>
 <body>
   <div class="studio-shell">
@@ -1150,24 +1150,25 @@
           <section class="agent-prompt-section">
             <div class="guide-lead">
               <h2>有 AI Agent？复制下面这段话发给它就能自动投稿</h2>
-              <p>
-                如果你正在使用 <strong>豆包工作、Workbuddy、Codex、Claude Code、Antigravity、Cursor、OpenClaw</strong> 等具备文件操作或 Git 能力的 AI Agent，不需要手动研究目录结构，把下方提示词和你的文件（皮肤 <code>.kurocat</code>、饰品透明 PNG 或键盘配色想法）一起发给它，Agent 会自动完成 Fork、Star、Clone、打包、规范校验并提交 Pull Request。
+              <p id="guide-agent-desc" data-no-i18n>
+                如果你正在使用 <strong>豆包工作、Workbuddy、Codex、Claude Code、Antigravity、Cursor、OpenClaw</strong> 等具备文件操作或 Git 能力的 AI Agent，不需要手动研究目录结构，把下方提示词和你的文件（皮肤 <code>.kurocat</code>、饰品透明 PNG、键盘配色想法或插件 <code>manifest.json</code> / <code>plugin.html</code>）一起发给它，Agent 会自动完成 Fork、Star、Clone、打包、规范校验并提交 Pull Request。
               </p>
             </div>
 
             <div class="prompt-toolbar">
               <div class="prompt-mode-tabs" id="agent-prompt-tabs" role="tablist" aria-label="选择投稿类型提示词">
-                <button type="button" class="pill active" data-prompt-kind="all">全能通用版</button>
-                <button type="button" class="pill" data-prompt-kind="skin">投稿皮肤</button>
-                <button type="button" class="pill" data-prompt-kind="accessory">投稿饰品</button>
-                <button type="button" class="pill" data-prompt-kind="keyboard">投稿键盘</button>
+                <button type="button" class="pill active" role="tab" aria-selected="true" data-prompt-kind="all">全能通用版</button>
+                <button type="button" class="pill" role="tab" aria-selected="false" data-prompt-kind="skin">投稿皮肤</button>
+                <button type="button" class="pill" role="tab" aria-selected="false" data-prompt-kind="accessory">投稿饰品</button>
+                <button type="button" class="pill" role="tab" aria-selected="false" data-prompt-kind="keyboard">投稿键盘</button>
+                <button type="button" class="pill" role="tab" aria-selected="false" data-prompt-kind="plugin">投稿插件</button>
               </div>
               <button type="button" class="btn btn-primary btn-sm" id="btn-copy-agent-prompt">
                 <svg viewBox="0 0 18 18" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="6" y="6" width="9" height="9" rx="1.5"/>
                   <path d="M4.5 12H4a1.5 1.5 0 0 1-1.5-1.5v-7A1.5 1.5 0 0 1 4 2h7a1.5 1.5 0 0 1 1.5 1.5V4"/>
                 </svg>
-                <span id="copy-prompt-label">复制发给 Agent</span>
+                <span id="copy-prompt-label" data-no-i18n>复制发给 Agent</span>
               </button>
             </div>
 
@@ -1179,22 +1180,25 @@
           <!-- Full Technical Spec for Agents & Contributors -->
           <section class="guide-section">
             <h2>给 Agent 与开发者的投稿规范</h2>
-            <p class="guide-prose">
-              KuroCat 广场采用 <strong>每件作品独立目录</strong> 的零冲突架构：所有投稿只需新增自己的子目录，<strong>严禁手动修改 <code>index.json</code></strong>。提交 PR 后，GitHub Actions 会自动运行 <code>node scripts/validate-community.mjs</code> 校验格式与体积；合并进 <code>main</code> 后自动重建索引并部署到 GitHub Pages。
+            <p class="guide-prose" id="guide-spec-prose" data-no-i18n>
+              KuroCat 广场与插件市场采用 <strong>每件作品独立目录</strong> 架构：<strong>皮肤 / 饰品 / 键盘</strong>只需新增子目录，<strong>无需修改或提交 <code>index.json</code></strong>（合并到 <code>main</code> 后自动重建）；<strong>社区插件（<code>community-plugins/</code>）</strong>请勿手工编辑 JSON 字段，提 PR 前运行 <code>node scripts/build-plugin-index.mjs</code> 自动同步 <code>community-plugins/index.json</code> 并用 <code>--check</code> 确认零差异。GitHub Actions（<code>Validate Community Plaza PR</code>）会自动校验格式、安全规则与插件索引一致性。
             </p>
 
             <div class="spec-grid">
               <div class="spec-block">
                 <div class="spec-block-head">
                   <h3>1. 投稿皮肤</h3>
-                  <code>community/&lt;slug&gt;/</code>
+                  <button type="button" class="guide-path-copy" data-copy-text="community/<slug>/" title="复制目录路径">
+                    <code>community/&lt;slug&gt;/</code>
+                    <span class="guide-copy-tag">复制</span>
+                  </button>
                 </div>
-                <ul class="spec-list">
+                <ul class="spec-list" id="guide-spec-skin-list" data-no-i18n>
                   <li><strong>skin.kurocat</strong>（必填）：符合 v1 规范的皮肤 JSON，体积 ≤ 2 MB。</li>
                   <li><strong>meta.json</strong>（必填）：包含 <code>title</code>、<code>author</code>、<code>authorUrl</code>（可选）、<code>description</code>（≤ 180 字）、<code>tags</code>（1–6 个）、<code>createdAt</code>（<code>YYYY-MM-DD</code>）。</li>
                   <li><strong>preview.gif / .webp / .png</strong>（可选，≤ 5 MB）：展示在皮肤广场卡片上；不上传则自动使用实时 2.5D 互动渲染。</li>
                 </ul>
-                <pre class="guide-code">{
+                <pre class="guide-code" id="guide-code-skin">{
   "title": "草莓奶油三花猫",
   "author": "你的昵称",
   "authorUrl": "https://github.com/your-id",
@@ -1207,14 +1211,17 @@
               <div class="spec-block">
                 <div class="spec-block-head">
                   <h3>2. 投稿饰品</h3>
-                  <code>community-accessories/&lt;slug&gt;/</code>
+                  <button type="button" class="guide-path-copy" data-copy-text="community-accessories/<slug>/" title="复制目录路径">
+                    <code>community-accessories/&lt;slug&gt;/</code>
+                    <span class="guide-copy-tag">复制</span>
+                  </button>
                 </div>
-                <ul class="spec-list">
+                <ul class="spec-list" id="guide-spec-acc-list" data-no-i18n>
                   <li><strong>accessory.png</strong>（必填）：透明底 PNG，体积 ≤ 1 MB，尺寸 ≤ 1024×1024（推荐 2× 透明贴纸）。</li>
                   <li><strong>meta.json</strong>（必填）：除通用字段外，必须声明 <code>anchor</code>（<code>headTop</code> / <code>face</code> / <code>neck</code> / <code>tailTip</code>）及默认位置参数 <code>offsetX</code>、<code>offsetY</code>、<code>scale</code>、<code>rotation</code>。</li>
                   <li><strong>preview.gif / .png</strong>（可选）：若不提供则直接展示 <code>accessory.png</code>。</li>
                 </ul>
-                <pre class="guide-code">{
+                <pre class="guide-code" id="guide-code-acc">{
   "title": "招财小鱼发卡",
   "author": "你的昵称",
   "authorUrl": "https://github.com/your-id",
@@ -1232,14 +1239,17 @@
               <div class="spec-block">
                 <div class="spec-block-head">
                   <h3>3. 投稿键盘</h3>
-                  <code>community-keyboards/&lt;slug&gt;/</code>
+                  <button type="button" class="guide-path-copy" data-copy-text="community-keyboards/<slug>/" title="复制目录路径">
+                    <code>community-keyboards/&lt;slug&gt;/</code>
+                    <span class="guide-copy-tag">复制</span>
+                  </button>
                 </div>
-                <ul class="spec-list">
+                <ul class="spec-list" id="guide-spec-kb-list" data-no-i18n>
                   <li><strong>keyboard.json</strong>（必填，≤ 128 KB）：<code>formatVersion: 1</code>，含 <code>colors</code> 对象（<code>mouseBody</code>、<code>mouseBorder</code>、<code>wheel</code>、<code>base</code>、<code>deck</code>、<code>key</code>、<code>keyBorder</code>、<code>accent</code> 均为 <code>#RRGGBB</code>，外加布尔值 <code>darkText</code>）。</li>
                   <li><strong>meta.json</strong>（必填）：包含 <code>title</code>、<code>author</code>、<code>description</code>、<code>tags</code>、<code>createdAt</code>。</li>
                   <li><strong>preview.png / .gif</strong>（可选）：不提供则自动实时渲染 2.5D 键盘与鼠标预览。</li>
                 </ul>
-                <pre class="guide-code">{
+                <pre class="guide-code" id="guide-code-kb">{
   "formatVersion": 1,
   "name": "樱花奶盖 65%",
   "author": "你的昵称",
@@ -1256,12 +1266,74 @@
   }
 }</pre>
               </div>
+
+              <div class="spec-block spec-block-plugin" id="guide-plugin-spec">
+                <div class="spec-block-head">
+                  <h3>4. 投稿插件（.kuroplugin）</h3>
+                  <button type="button" class="guide-path-copy" data-copy-text="community-plugins/<plugin-slug>/" title="复制目录路径">
+                    <code>community-plugins/&lt;plugin-slug&gt;/</code>
+                    <span class="guide-copy-tag">复制</span>
+                  </button>
+                </div>
+                <ol class="spec-steps" id="guide-spec-plugin-steps" data-no-i18n>
+                  <li><strong>准备工作：</strong>进入「插件市场 → 展开全部插件 → 制作插件包」，填写插件信息、声明所需权限（支持网页预览须包含 <code>overlay:render</code>；交互浮窗另需 <code>interactiveOverlay: true</code>）、编写或上传 <code>plugin.html</code>，导出 <code>.kuroplugin</code> 或下载 <code>manifest.json</code> + <code>plugin.html</code>。</li>
+                  <li><strong>目录放置规范：</strong>在 Fork 后的仓库中创建 <code>community-plugins/&lt;plugin-slug&gt;/</code>（2–49 位小写字母、数字和连字符，须与 <code>manifest.id</code> 一致），放入 <code>manifest.json</code>（≤ 32 KB）与 <code>plugin.html</code>（支持网页预览时必填，≤ 256 KB），可选附带 1 个 <code>preview.png/.gif/.webp/.jpg</code>（≤ 5 MB）或 <code>README.md</code>（≤ 64 KB）。严禁放未允许的额外文件，且 <code>plugin.html</code> 不得包含外链脚本/样式、<code>fetch</code>/<code>WebSocket</code>、<code>eval</code>/<code>new Function</code>、<code>&lt;iframe&gt;</code> 或页面跳转脚本。</li>
+                  <li><strong>同步索引与本地校验：</strong>先运行 <code>node scripts/build-plugin-index.mjs</code> 自动同步生成 <code>community-plugins/index.json</code>（勿手工编辑 JSON 字段），再运行 <code>node scripts/validate-plugins.mjs &amp;&amp; node scripts/build-plugin-index.mjs --check</code> 确认清单、入口安全规则与索引零差异。</li>
+                  <li><strong>提交 PR 与自动上线：</strong>提交新增插件目录与同步后的 <code>community-plugins/index.json</code>，向 <code>chanke17/KuroCat-Workshop</code> 发起 Pull Request，CI（<code>Validate Community Plaza PR</code>）自动校验通过并在合并到 <code>main</code> 后自动部署上线至插件市场。</li>
+                </ol>
+                <pre class="guide-code" id="guide-code-plugin">{
+  "formatVersion": 1,
+  "id": "focus-rhythm-pill",
+  "name": "专注节拍小胶囊",
+  "nameEn": "Focus Rhythm Pill",
+  "version": "1.0.0",
+  "author": "你的昵称",
+  "authorUrl": "https://github.com/your-id",
+  "category": "productivity",
+  "description": "随打字节拍在小猫旁显示柔和状态胶囊，仅接收节奏信号。",
+  "descriptionEn": "Shows a gentle status pill beside KuroCat synced to your typing rhythm.",
+  "tags": ["效率", "极简"],
+  "tagsEn": ["Focus", "Minimal"],
+  "permissions": ["overlay:render", "events:typing-rhythm"],
+  "defaultConfig": { "accentColor": "#C4704E" },
+  "settingsSchema": [
+    {
+      "key": "accentColor",
+      "type": "color",
+      "label": "主题色",
+      "labelEn": "Accent Color",
+      "group": "appearance"
+    }
+  ],
+  "webPreview": { "supported": true },
+  "entry": "plugin.html",
+  "createdAt": "2026-12-12"
+}</pre>
+                <div class="spec-block-actions">
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-guide-open-plugin-submit">去制作插件包</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-guide-open-plugins">打开插件市场</button>
+                  <a class="btn btn-secondary btn-sm" href="./community-plugins/README.md" target="_blank" rel="noopener">查看插件开发文档</a>
+                </div>
+              </div>
             </div>
 
             <div class="verify-cmd-box">
               <div class="verify-cmd-title">提交 PR 前的本地校验命令（Node.js 18+，零依赖）</div>
-              <pre class="guide-code">node scripts/validate-community.mjs &amp;&amp; node scripts/build-plaza-index.mjs</pre>
-              <p class="muted-note">注意：<code>slug</code> 目录名仅允许小写英文字母、数字和连字符（2–49 字符），且只提交你新增的子目录文件，不要把本地生成的 <code>index.json</code> 变动混进 PR（或按 CI 提示保持干净）。</p>
+              <div class="verify-cmd-group">
+                <div class="verify-cmd-label">皮肤 / 饰品 / 键盘：</div>
+                <div class="verify-cmd-row">
+                  <pre class="guide-code">node scripts/validate-community.mjs &amp;&amp; node scripts/build-plaza-index.mjs</pre>
+                  <button type="button" class="mini-btn guide-cmd-copy" data-copy-text="node scripts/validate-community.mjs && node scripts/build-plaza-index.mjs">复制命令</button>
+                </div>
+              </div>
+              <div class="verify-cmd-group">
+                <div class="verify-cmd-label">社区插件（.kuroplugin）：</div>
+                <div class="verify-cmd-row">
+                  <pre class="guide-code">node scripts/build-plugin-index.mjs &amp;&amp; node scripts/validate-plugins.mjs &amp;&amp; node scripts/build-plugin-index.mjs --check</pre>
+                  <button type="button" class="mini-btn guide-cmd-copy" data-copy-text="node scripts/build-plugin-index.mjs && node scripts/validate-plugins.mjs && node scripts/build-plugin-index.mjs --check">复制命令</button>
+                </div>
+              </div>
+              <p class="muted-note" id="guide-verify-note" data-no-i18n>注意：<code>slug</code> 目录名仅允许小写英文字母、数字和连字符（2–49 字符）。<strong>皮肤 / 饰品 / 键盘</strong>请勿修改或提交 <code>index.json</code>（合并后自动重建）；<strong>社区插件</strong>须先运行 <code>node scripts/build-plugin-index.mjs</code> 自动同步 <code>community-plugins/index.json</code>（勿手工编辑），并确保 <code>--check</code> 零差异后再提交 PR。</p>
             </div>
           </section>
 
@@ -1271,13 +1343,15 @@
           <section class="guide-fallback">
             <div class="fallback-copy">
               <h2>没有 AI Agent，也不会用 Git 提 PR？</h2>
-              <p>没关系！你可以直接点击下面的 GitHub Issue 表单，把文件拖进网页文本框并填写作者与简介，维护者审核后会帮你打包上架到广场。</p>
+              <p id="guide-fallback-desc" data-no-i18n>没关系！皮肤、饰品和键盘可直接点击下方 GitHub Issue 表单，把文件拖进文本框并填写作者与简介，维护者审核后会帮你打包上架；插件可先在浏览器用「制作插件包」一键生成并校验文件。</p>
             </div>
             <div class="fallback-actions">
               <a class="btn btn-primary" href="https://github.com/chanke17/KuroCat-Workshop/issues/new?template=submit-skin.yml" target="_blank" rel="noopener">提 Issue 投稿皮肤</a>
               <a class="btn btn-secondary" href="https://github.com/chanke17/KuroCat-Workshop/issues/new?template=submit-accessory.yml" target="_blank" rel="noopener">提 Issue 投稿饰品</a>
               <a class="btn btn-secondary" href="https://github.com/chanke17/KuroCat-Workshop/issues/new?template=submit-keyboard.yml" target="_blank" rel="noopener">提 Issue 投稿键盘</a>
               <button type="button" class="btn btn-secondary" id="btn-fallback-packager">用网页打包助手生成文件</button>
+              <button type="button" class="btn btn-secondary" id="btn-fallback-plugin-packager">去制作插件包</button>
+              <button type="button" class="btn btn-secondary" id="btn-fallback-open-plugins">打开插件市场</button>
             </div>
           </section>
         </article>
@@ -1687,6 +1761,7 @@
           </details>
 
           <div class="submit-footer-links">
+            <button type="button" class="mini-btn" id="btn-psub-goto-guide">查看插件投稿指南</button>
             <a class="mini-btn" href="./community-plugins/README.md" target="_blank" rel="noopener">查看完整开发文档</a>
             <a class="mini-btn" href="https://github.com/chanke17/KuroCat-Workshop/pulls" target="_blank" rel="noopener">去 GitHub 发起 PR 投稿</a>
           </div>
@@ -1763,7 +1838,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="i18n.js?v=20261212c"></script>
+  <script src="i18n.js?v=20261212d"></script>
   <script src="spec.js?v=20261128b"></script>
   <script src="renderer.js?v=20261212c"></script>
   <script src="pixel-layers.js?v=20261128l"></script>
@@ -1775,6 +1850,6 @@
   <script src="plugin-schema.js?v=20261212c"></script>
   <script src="plugin-viewer.js?v=20261212c"></script>
   <script src="plugins.js?v=20261212d"></script>
-  <script src="plaza.js?v=20261212b"></script>
+  <script src="plaza.js?v=20261212d"></script>
 </body>
 </html>

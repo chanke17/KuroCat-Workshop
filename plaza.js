@@ -21,24 +21,27 @@
     guide: '投稿指南'
   };
 
-  // --- Agent One-Click Prompts ---
-  const AGENT_PROMPTS = {
-    all: `请帮我把作品投稿到开源项目 KuroCat-Workshop（https://github.com/chanke17/KuroCat-Workshop）的社区广场。
+  // --- Agent One-Click Prompts (Bilingual ZH / EN) ---
+  const AGENT_PROMPTS_ZH = {
+    all: `请帮我把作品投稿到开源项目 KuroCat-Workshop（https://github.com/chanke17/KuroCat-Workshop）的社区广场或插件市场。
 
 请按仓库规范自动完成以下全部步骤：
 1. Fork 并 Star 并 clone https://github.com/chanke17/KuroCat-Workshop（若本地已有目录则同步最新 main）；
-2. 根据我提供的素材自动判断投稿类型并放入对应独立目录（slug 仅用小写字母/数字/连字符，绝不手动修改 index.json）：
-   - 皮肤：community/<slug>/ 放 skin.kurocat + meta.json（可选 preview.gif 或 preview.png）
-   - 饰品：community-accessories/<slug>/ 放透明底 accessory.png（≤1MB, ≤1024×1024）+ meta.json（含 anchor/offsetX/offsetY/scale/rotation）
-   - 键盘：community-keyboards/<slug>/ 放 keyboard.json（formatVersion:1 + colors 8色值 + darkText）+ meta.json
-3. 运行 node scripts/validate-community.mjs 确认 0 报错（如运行了 build-plaza-index.mjs，提 PR 前请不要提交被改动的 index.json，CI 合并后会自动重建）；
-4. 提交清晰的 commit 并向 chanke17/KuroCat-Workshop 发起 Pull Request，把 PR 链接发给我。
+2. 根据我提供的素材自动判断投稿类型并放入对应独立目录（slug 仅用小写字母/数字/连字符，2–49 字符）：
+   - 皮肤：community/<slug>/ 放 skin.kurocat + meta.json（可选 preview.gif 或 preview.png；勿修改或提交 index.json）
+   - 饰品：community-accessories/<slug>/ 放透明底 accessory.png（≤1MB, ≤1024×1024）+ meta.json（含 anchor/offsetX/offsetY/scale/rotation；勿修改或提交 index.json）
+   - 键盘：community-keyboards/<slug>/ 放 keyboard.json（formatVersion:1 + colors 8色值 + darkText）+ meta.json（勿修改或提交 index.json）
+   - 插件：community-plugins/<slug>/ 放 manifest.json（≤32KB，id 与目录名一致，网页可预览须含 overlay:render）+ plugin.html（≤256KB，无外链/动态执行/跳转，详见 community-plugins/README.md）
+3. 运行本地校验确认 0 报错：
+   - 皮肤/饰品/键盘：运行 node scripts/validate-community.mjs（如运行了 build-plaza-index.mjs，提 PR 前不要提交 index.json 变动）
+   - 插件：先运行 node scripts/build-plugin-index.mjs 自动同步生成 community-plugins/index.json（勿手工编辑 JSON 字段），再运行 node scripts/validate-plugins.mjs && node scripts/build-plugin-index.mjs --check 确认零差异
+4. 提交清晰的 commit（插件 PR 须包含同步后的 community-plugins/index.json）并向 chanke17/KuroCat-Workshop 发起 Pull Request，把 PR 链接发给我。
 
 我的作品信息与素材如下：
 - 作品名称：（请填写）
 - 制作人昵称与主页链接（可选）：（请填写）
 - 一句话简介：（请填写）
-- 文件或配色需求：（把 .kurocat / PNG 拖进来，或直接描述你想要的键盘配色）`,
+- 文件或功能需求：（把 .kurocat / PNG / .kuroplugin / manifest.json + plugin.html 拖进来，或描述键盘配色 / 插件想法）`,
 
     skin: `请帮我把一款猫咪皮肤投稿到 https://github.com/chanke17/KuroCat-Workshop 的「皮肤广场」：
 1. Fork 并 Star 并 clone 仓库，新建目录 community/<英文slug>/；
@@ -71,7 +74,90 @@
 
 我想要的键盘风格与信息：
 - 键盘名称与配色灵感（例如：海盐蓝白 / 黑金极客 / 草莓牛奶）：
-- 制作人与简介：`
+- 制作人与简介：`,
+
+    plugin: `请帮我制作或打包并投稿一款插件到 https://github.com/chanke17/KuroCat-Workshop 的「插件市场（#plugins）」：
+1. Fork 并 Star 并 clone 仓库，先阅读 community-plugins/README.md 与 plugin-schema.js 规范；
+2. 新建目录 community-plugins/<英文slug>/（2–49 位小写字母、数字和连字符，须与 manifest.id 一致），放入：
+   - manifest.json（必填，≤32KB，formatVersion: 1，含中英文 name/nameEn、description/descriptionEn、category、permissions、defaultConfig、settingsSchema、webPreview、entry、createdAt；支持网页预览须声明 overlay:render）；
+   - plugin.html（支持网页预览时必填，≤256KB，使用 KuroPlugin SDK v1.1，严禁外链脚本/样式、fetch/WebSocket、eval/new Function、<iframe> 或跳转脚本）；
+   - 可选：1 个 preview.png/.gif/.webp/.jpg（≤5MB）与 README.md（≤64KB），不要放其他未允许的额外文件；
+3. 先运行 node scripts/build-plugin-index.mjs 自动同步生成 community-plugins/index.json（勿手工编辑 JSON 字段），再运行 node scripts/validate-plugins.mjs && node scripts/build-plugin-index.mjs --check 验证清单、安全规则与索引零差异；
+4. 提交新增插件目录与同步后的 community-plugins/index.json，向 chanke17/KuroCat-Workshop 的 main 分支发起 Pull Request，把 PR 链接发给我。
+
+我的插件文件或功能想法：
+- 插件名称与分类（productivity / fx / visual / privacy / stream）：
+- 制作人昵称与主页链接（可选）：
+- 插件功能说明（或附上已导出的 .kuroplugin / manifest.json + plugin.html）：`
+  };
+
+  const AGENT_PROMPTS_EN = {
+    all: `Please help me submit my creation to KuroCat-Workshop (https://github.com/chanke17/KuroCat-Workshop) Community Plaza or Plugin Market.
+
+Please follow the repository rules automatically:
+1. Fork, Star, and clone https://github.com/chanke17/KuroCat-Workshop (or sync the latest main branch if already cloned);
+2. Place my submission in its own isolated folder (slug: 2–49 lowercase letters, digits, hyphens):
+   - Skin: community/<slug>/ with skin.kurocat + meta.json (optional preview.gif or preview.png; do not edit or commit index.json)
+   - Accessory: community-accessories/<slug>/ with transparent accessory.png (<=1MB, <=1024x1024) + meta.json (including anchor/offsetX/offsetY/scale/rotation; do not edit or commit index.json)
+   - Keyboard: community-keyboards/<slug>/ with keyboard.json (formatVersion:1 + 8 hex colors + darkText) + meta.json (do not edit or commit index.json)
+   - Plugin: community-plugins/<slug>/ with manifest.json (<=32KB, id matching folder slug; web-previewable plugins must declare overlay:render) + plugin.html (<=256KB, no external scripts/CSS, fetch/WebSocket, eval, iframes, or navigation; see community-plugins/README.md)
+3. Run local validation with 0 errors:
+   - Skins / Accessories / Keyboards: run node scripts/validate-community.mjs (do not commit plaza index.json changes; CI rebuilds on merge)
+   - Plugins: run node scripts/build-plugin-index.mjs to auto-sync community-plugins/index.json (never hand-edit JSON fields), then run node scripts/validate-plugins.mjs && node scripts/build-plugin-index.mjs --check to confirm zero drift
+4. Commit cleanly (including the synced community-plugins/index.json for plugin PRs) and open a Pull Request to chanke17/KuroCat-Workshop main, then share the PR URL with me.
+
+My creation details & assets:
+- Title: (fill in)
+- Author name & URL (optional): (fill in)
+- Short description: (fill in)
+- Files or idea: (attach .kurocat / PNG / .kuroplugin / manifest.json + plugin.html, or describe your keyboard theme / plugin idea)`,
+
+    skin: `Please submit a cat skin to the Skin Plaza in https://github.com/chanke17/KuroCat-Workshop:
+1. Fork, Star, and clone the repo, then create community/<slug>/;
+2. Add skin.kurocat (v1 spec, <=2MB), meta.json (title / author / authorUrl / description / tags / createdAt), and optional preview.gif or preview.png (<=5MB);
+3. Do NOT edit community/index.json; run node scripts/validate-community.mjs and verify 0 errors;
+4. Open a Pull Request to chanke17/KuroCat-Workshop main.
+
+My skin file & info:
+- Skin name:
+- Author:
+- Description:
+- Tags:`,
+
+    accessory: `Please submit a custom accessory to the Accessory Plaza in https://github.com/chanke17/KuroCat-Workshop:
+1. Fork, Star, and clone the repo, then create community-accessories/<slug>/;
+2. Add a transparent accessory.png (<=1MB, <=1024x1024; remove solid background and trim transparent margins if needed);
+3. Create meta.json with title / author / authorUrl / description / anchor (headTop|face|neck|tailTip) / offsetX / offsetY / scale / rotation / tags / createdAt;
+4. Do NOT edit community-accessories/index.json; run node scripts/validate-community.mjs and submit a PR.
+
+My accessory image & placement:
+- Accessory name:
+- Anchor (headTop / face / neck / tailTip):
+- Author & description:`,
+
+    keyboard: `Please create and submit a 65% mechanical keyboard theme to the Keyboard Plaza in https://github.com/chanke17/KuroCat-Workshop:
+1. Fork, Star, and clone the repo, then create community-keyboards/<slug>/;
+2. Create keyboard.json (formatVersion: 1, name, author, and colors: mouseBody / mouseBorder / wheel / base / deck / key / keyBorder / accent as #RRGGBB plus boolean darkText);
+3. Create meta.json (title / author / authorUrl / description / tags / createdAt);
+4. Do NOT edit community-keyboards/index.json; run node scripts/validate-community.mjs and submit a PR.
+
+My keyboard theme idea & info:
+- Theme name & color inspiration (e.g. Sea Salt Blue / Matte Black & Gold / Strawberry Milk):
+- Author & description:`,
+
+    plugin: `Please build or package and submit a community plugin to the Plugin Market (#plugins) in https://github.com/chanke17/KuroCat-Workshop:
+1. Fork, Star, and clone the repo, and review community-plugins/README.md and plugin-schema.js;
+2. Create community-plugins/<plugin-slug>/ (2–49 lowercase letters, digits, hyphens; must match manifest.id) containing:
+   - manifest.json (required, <=32KB, formatVersion: 1, name/nameEn, description/descriptionEn, category, permissions, defaultConfig, settingsSchema, webPreview, entry, createdAt; web-previewable plugins must include overlay:render);
+   - plugin.html (required for web preview, <=256KB, using KuroPlugin SDK v1.1; no external scripts/CSS, fetch/WebSocket, eval/new Function, <iframe>, or navigation scripts);
+   - Optional: one preview.png/.gif/.webp/.jpg (<=5MB) and README.md (<=64KB); no other extra files allowed;
+3. Run node scripts/build-plugin-index.mjs to auto-sync community-plugins/index.json (do not hand-edit JSON fields), then run node scripts/validate-plugins.mjs && node scripts/build-plugin-index.mjs --check to verify 0 errors and zero index drift;
+4. Commit the new plugin folder together with the synced community-plugins/index.json and open a Pull Request to chanke17/KuroCat-Workshop main, then send me the PR link.
+
+My plugin files or idea:
+- Plugin name & category (productivity / fx / visual / privacy / stream):
+- Author name & URL (optional):
+- Feature description (or attach exported .kuroplugin / manifest.json + plugin.html):`
   };
 
   let activeRoute = 'workshop'; // 'workshop' | 'plaza-skins' | 'plaza-accessories' | 'plaza-keyboards' | 'guide'
@@ -1035,20 +1121,260 @@
     return card;
   }
 
-  // --- Submission Guide: Agent Prompt Switcher & One-Click Copy ---
+  // --- Submission Guide: Bilingual Content, Agent Prompt Switcher & Copy Helpers ---
   const promptTextEl = document.getElementById('agent-prompt-text');
   const copyPromptBtn = document.getElementById('btn-copy-agent-prompt');
   const copyPromptLabel = document.getElementById('copy-prompt-label');
+  let copyPromptTimer = null;
+
+  function isEnglishLocale() {
+    return Boolean(window.KuroI18n && window.KuroI18n.lang === 'en');
+  }
+
+  function getActiveAgentPrompt() {
+    const table = isEnglishLocale() ? AGENT_PROMPTS_EN : AGENT_PROMPTS_ZH;
+    return table[activePromptKind] || table.all;
+  }
 
   function renderAgentPrompt() {
-    promptTextEl.textContent = AGENT_PROMPTS[activePromptKind] || AGENT_PROMPTS.all;
+    if (!promptTextEl) return;
+    promptTextEl.textContent = getActiveAgentPrompt();
+  }
+
+  function selectPromptKind(kind) {
+    activePromptKind = kind || 'all';
+    document.querySelectorAll('#agent-prompt-tabs .pill').forEach((b) => {
+      const isActive = (b.dataset.promptKind || 'all') === activePromptKind;
+      b.classList.toggle('active', isActive);
+      b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
+    renderAgentPrompt();
+  }
+
+  const GUIDE_COPY = {
+    zh: {
+      agentDesc: '如果你正在使用 <strong>豆包工作、Workbuddy、Codex、Claude Code、Antigravity、Cursor、OpenClaw</strong> 等具备文件操作或 Git 能力的 AI Agent，不需要手动研究目录结构，把下方提示词和你的文件（皮肤 <code>.kurocat</code>、饰品透明 PNG、键盘配色想法或插件 <code>manifest.json</code> / <code>plugin.html</code>）一起发给它，Agent 会自动完成 Fork、Star、Clone、打包、规范校验并提交 Pull Request。',
+      specProse: 'KuroCat 广场与插件市场采用 <strong>每件作品独立目录</strong> 架构：<strong>皮肤 / 饰品 / 键盘</strong>只需新增子目录，<strong>无需修改或提交 <code>index.json</code></strong>（合并到 <code>main</code> 后自动重建）；<strong>社区插件（<code>community-plugins/</code>）</strong>请勿手工编辑 JSON 字段，提 PR 前运行 <code>node scripts/build-plugin-index.mjs</code> 自动同步 <code>community-plugins/index.json</code> 并用 <code>--check</code> 确认零差异。GitHub Actions（<code>Validate Community Plaza PR</code>）会自动校验格式、安全规则与插件索引一致性。',
+      skinList: `
+        <li><strong>skin.kurocat</strong>（必填）：符合 v1 规范的皮肤 JSON，体积 ≤ 2 MB。</li>
+        <li><strong>meta.json</strong>（必填）：包含 <code>title</code>、<code>author</code>、<code>authorUrl</code>（可选）、<code>description</code>（≤ 180 字）、<code>tags</code>（1–6 个）、<code>createdAt</code>（<code>YYYY-MM-DD</code>）。</li>
+        <li><strong>preview.gif / .webp / .png</strong>（可选，≤ 5 MB）：展示在皮肤广场卡片上；不上传则自动使用实时 2.5D 互动渲染。</li>
+      `,
+      accList: `
+        <li><strong>accessory.png</strong>（必填）：透明底 PNG，体积 ≤ 1 MB，尺寸 ≤ 1024×1024（推荐 2× 透明贴纸）。</li>
+        <li><strong>meta.json</strong>（必填）：除通用字段外，必须声明 <code>anchor</code>（<code>headTop</code> / <code>face</code> / <code>neck</code> / <code>tailTip</code>）及默认位置参数 <code>offsetX</code>、<code>offsetY</code>、<code>scale</code>、<code>rotation</code>。</li>
+        <li><strong>preview.gif / .png</strong>（可选）：若不提供则直接展示 <code>accessory.png</code>。</li>
+      `,
+      kbList: `
+        <li><strong>keyboard.json</strong>（必填，≤ 128 KB）：<code>formatVersion: 1</code>，含 <code>colors</code> 对象（<code>mouseBody</code>、<code>mouseBorder</code>、<code>wheel</code>、<code>base</code>、<code>deck</code>、<code>key</code>、<code>keyBorder</code>、<code>accent</code> 均为 <code>#RRGGBB</code>，外加布尔值 <code>darkText</code>）。</li>
+        <li><strong>meta.json</strong>（必填）：包含 <code>title</code>、<code>author</code>、<code>description</code>、<code>tags</code>、<code>createdAt</code>。</li>
+        <li><strong>preview.png / .gif</strong>（可选）：不提供则自动实时渲染 2.5D 键盘与鼠标预览。</li>
+      `,
+      pluginSteps: `
+        <li><strong>准备工作：</strong>进入「插件市场 → 展开全部插件 → 制作插件包」，填写插件信息、声明所需权限（支持网页预览须包含 <code>overlay:render</code>；交互浮窗另需 <code>interactiveOverlay: true</code>）、编写或上传 <code>plugin.html</code>，导出 <code>.kuroplugin</code> 或下载 <code>manifest.json</code> + <code>plugin.html</code>。</li>
+        <li><strong>目录放置规范：</strong>在 Fork 后的仓库中创建 <code>community-plugins/&lt;plugin-slug&gt;/</code>（2–49 位小写字母、数字和连字符，须与 <code>manifest.id</code> 一致），放入 <code>manifest.json</code>（≤ 32 KB）与 <code>plugin.html</code>（支持网页预览时必填，≤ 256 KB），可选附带 1 个 <code>preview.png/.gif/.webp/.jpg</code>（≤ 5 MB）或 <code>README.md</code>（≤ 64 KB）。严禁放未允许的额外文件，且 <code>plugin.html</code> 不得包含外链脚本/样式、<code>fetch</code>/<code>WebSocket</code>、<code>eval</code>/<code>new Function</code>、<code>&lt;iframe&gt;</code> 或页面跳转脚本。</li>
+        <li><strong>同步索引与本地校验：</strong>先运行 <code>node scripts/build-plugin-index.mjs</code> 自动同步生成 <code>community-plugins/index.json</code>（勿手工编辑 JSON 字段），再运行 <code>node scripts/validate-plugins.mjs &amp;&amp; node scripts/build-plugin-index.mjs --check</code> 确认清单、入口安全规则与索引零差异。</li>
+        <li><strong>提交 PR 与自动上线：</strong>提交新增插件目录与同步后的 <code>community-plugins/index.json</code>，向 <code>chanke17/KuroCat-Workshop</code> 发起 Pull Request，CI（<code>Validate Community Plaza PR</code>）自动校验通过并在合并到 <code>main</code> 后自动部署上线至插件市场。</li>
+      `,
+      verifyNote: '注意：<code>slug</code> 目录名仅允许小写英文字母、数字和连字符（2–49 字符）。<strong>皮肤 / 饰品 / 键盘</strong>请勿修改或提交 <code>index.json</code>（合并后自动重建）；<strong>社区插件</strong>须先运行 <code>node scripts/build-plugin-index.mjs</code> 自动同步 <code>community-plugins/index.json</code>（勿手工编辑），并确保 <code>--check</code> 零差异后再提交 PR。',
+      fallbackDesc: '没关系！皮肤、饰品和键盘可直接点击下方 GitHub Issue 表单，把文件拖进文本框并填写作者与简介，维护者审核后会帮你打包上架；插件可先在浏览器用「制作插件包」一键生成并校验文件。',
+      codeSkin: `{
+  "title": "草莓奶油三花猫",
+  "author": "你的昵称",
+  "authorUrl": "https://github.com/your-id",
+  "description": "粉白软萌三花配浅蓝瞳，支持直接二创改花斑。",
+  "tags": ["三花猫", "原创配色", "软萌"],
+  "createdAt": "2026-11-24"
+}`,
+      codeAcc: `{
+  "title": "招财小鱼发卡",
+  "author": "你的昵称",
+  "authorUrl": "https://github.com/your-id",
+  "description": "卡在耳边的元气小鱼干发卡。",
+  "anchor": "headTop",
+  "offsetX": 22,
+  "offsetY": -4,
+  "scale": 0.82,
+  "rotation": 14,
+  "tags": ["头饰", "可爱"],
+  "createdAt": "2026-11-24"
+}`,
+      codeKb: `{
+  "formatVersion": 1,
+  "name": "樱花奶盖 65%",
+  "author": "你的昵称",
+  "colors": {
+    "mouseBody": "#FFF6F8",
+    "mouseBorder": "#6B4252",
+    "wheel": "#F28BA8",
+    "base": "#5C3A48",
+    "deck": "#7D5264",
+    "key": "#FFF9FA",
+    "keyBorder": "#EBC8D4",
+    "accent": "#F28BA8",
+    "darkText": true
+  }
+}`,
+      codePlugin: `{
+  "formatVersion": 1,
+  "id": "focus-rhythm-pill",
+  "name": "专注节拍小胶囊",
+  "nameEn": "Focus Rhythm Pill",
+  "version": "1.0.0",
+  "author": "你的昵称",
+  "authorUrl": "https://github.com/your-id",
+  "category": "productivity",
+  "description": "随打字节拍在小猫旁显示柔和状态胶囊，仅接收节奏信号。",
+  "descriptionEn": "Shows a gentle status pill beside KuroCat synced to your typing rhythm.",
+  "tags": ["效率", "极简"],
+  "tagsEn": ["Focus", "Minimal"],
+  "permissions": ["overlay:render", "events:typing-rhythm"],
+  "defaultConfig": { "accentColor": "#C4704E" },
+  "settingsSchema": [
+    {
+      "key": "accentColor",
+      "type": "color",
+      "label": "主题色",
+      "labelEn": "Accent Color",
+      "group": "appearance"
+    }
+  ],
+  "webPreview": { "supported": true },
+  "entry": "plugin.html",
+  "createdAt": "2026-12-12"
+}`
+    },
+    en: {
+      agentDesc: 'If you use an AI Agent with file or Git access — such as <strong>Codex, Claude Code, Antigravity, Cursor, Workbuddy, or OpenClaw</strong> — you do not need to set up folders manually. Paste the prompt below with your assets (<code>.kurocat</code> skin, transparent accessory PNG, keyboard color idea, or plugin <code>manifest.json</code> / <code>plugin.html</code>), and your Agent will fork, star, clone, package, validate, and open a Pull Request automatically.',
+      specProse: 'KuroCat Plaza and Plugin Market use an <strong>isolated folder per entry</strong> architecture: for <strong>Skins / Accessories / Keyboards</strong>, just add your own subdirectory and <strong>do not edit or commit <code>index.json</code></strong> (rebuilt automatically on merge to <code>main</code>); for <strong>Community Plugins (<code>community-plugins/</code>)</strong>, never hand-edit JSON fields — run <code>node scripts/build-plugin-index.mjs</code> before your PR to auto-sync <code>community-plugins/index.json</code> and confirm zero drift with <code>--check</code>. GitHub Actions (<code>Validate Community Plaza PR</code>) automatically checks schema, security rules, and plugin index sync.',
+      skinList: `
+        <li><strong>skin.kurocat</strong> (required): Valid v1 skin JSON, file size ≤ 2 MB.</li>
+        <li><strong>meta.json</strong> (required): Includes <code>title</code>, <code>author</code>, <code>authorUrl</code> (optional), <code>description</code> (≤ 180 chars), <code>tags</code> (1–6 items), and <code>createdAt</code> (<code>YYYY-MM-DD</code>).</li>
+        <li><strong>preview.gif / .webp / .png</strong> (optional, ≤ 5 MB): Displayed on Skin Plaza cards; omit to use live 2.5D interactive rendering automatically.</li>
+      `,
+      accList: `
+        <li><strong>accessory.png</strong> (required): Transparent PNG, ≤ 1 MB, ≤ 1024×1024 (2× sticker recommended).</li>
+        <li><strong>meta.json</strong> (required): In addition to common fields, must declare <code>anchor</code> (<code>headTop</code> / <code>face</code> / <code>neck</code> / <code>tailTip</code>) and default transform values <code>offsetX</code>, <code>offsetY</code>, <code>scale</code>, <code>rotation</code>.</li>
+        <li><strong>preview.gif / .png</strong> (optional): Falls back to <code>accessory.png</code> if omitted.</li>
+      `,
+      kbList: `
+        <li><strong>keyboard.json</strong> (required, ≤ 128 KB): <code>formatVersion: 1</code> with a <code>colors</code> object (<code>mouseBody</code>, <code>mouseBorder</code>, <code>wheel</code>, <code>base</code>, <code>deck</code>, <code>key</code>, <code>keyBorder</code>, <code>accent</code> as <code>#RRGGBB</code>, plus boolean <code>darkText</code>).</li>
+        <li><strong>meta.json</strong> (required): Includes <code>title</code>, <code>author</code>, <code>description</code>, <code>tags</code>, and <code>createdAt</code>.</li>
+        <li><strong>preview.png / .gif</strong> (optional): Live 2.5D keyboard &amp; mouse preview renders automatically when omitted.</li>
+      `,
+      pluginSteps: `
+        <li><strong>Prepare your package:</strong> Open <em>Plugin Market → All Plugins → Create Package</em>, fill in plugin details, declare minimal permissions (web-previewable plugins must include <code>overlay:render</code>; clickable overlays also need <code>interactiveOverlay: true</code>), write or upload <code>plugin.html</code>, and export <code>.kuroplugin</code> or download <code>manifest.json</code> + <code>plugin.html</code>.</li>
+        <li><strong>Directory layout &amp; limits:</strong> In your forked repo, create <code>community-plugins/&lt;plugin-slug&gt;/</code> (2–49 lowercase letters, digits, or hyphens; must match <code>manifest.id</code>) and place <code>manifest.json</code> (≤ 32 KB) and <code>plugin.html</code> (required for web preview, ≤ 256 KB), plus an optional <code>preview.png/.gif/.webp/.jpg</code> (≤ 5 MB) or <code>README.md</code> (≤ 64 KB). No extra unlisted files are allowed, and <code>plugin.html</code> must not use external scripts/CSS, <code>fetch</code>/<code>WebSocket</code>, <code>eval</code>/<code>new Function</code>, <code>&lt;iframe&gt;</code>, or navigation scripts.</li>
+        <li><strong>Sync index &amp; validate locally:</strong> Run <code>node scripts/build-plugin-index.mjs</code> to auto-sync <code>community-plugins/index.json</code> (never hand-edit JSON fields), then run <code>node scripts/validate-plugins.mjs &amp;&amp; node scripts/build-plugin-index.mjs --check</code> to verify manifest schema, entry security checks, and zero index drift.</li>
+        <li><strong>Open PR &amp; auto-publish:</strong> Commit your new plugin folder together with the synced <code>community-plugins/index.json</code> and open a Pull Request against <code>chanke17/KuroCat-Workshop</code>. CI (<code>Validate Community Plaza PR</code>) validates automatically, and merging into <code>main</code> deploys your plugin to the Plugin Market.</li>
+      `,
+      verifyNote: 'Note: Folder <code>slug</code> names allow only lowercase letters, digits, and hyphens (2–49 chars). For <strong>Skins / Accessories / Keyboards</strong>, do not edit or commit <code>index.json</code> (rebuilt on merge). For <strong>Community Plugins</strong>, run <code>node scripts/build-plugin-index.mjs</code> to auto-sync <code>community-plugins/index.json</code> (never hand-edit) and confirm zero drift with <code>--check</code> before opening your PR.',
+      fallbackDesc: 'No problem! For skins, accessories, and keyboards, click a GitHub Issue form below and drop your files in for maintainers to publish. For plugins, use the built-in "Create Package" tool right in your browser to generate and validate your files.',
+      codeSkin: `{
+  "title": "Strawberry Cream Calico",
+  "author": "your-nickname",
+  "authorUrl": "https://github.com/your-id",
+  "description": "Soft pink-and-cream calico with sky-blue eyes, ready to remix.",
+  "tags": ["calico", "original", "pastel"],
+  "createdAt": "2026-11-24"
+}`,
+      codeAcc: `{
+  "title": "Lucky Fish Hairpin",
+  "author": "your-nickname",
+  "authorUrl": "https://github.com/your-id",
+  "description": "Playful dried-fish clip tucked neatly beside the ear.",
+  "anchor": "headTop",
+  "offsetX": 22,
+  "offsetY": -4,
+  "scale": 0.82,
+  "rotation": 14,
+  "tags": ["headwear", "cute"],
+  "createdAt": "2026-11-24"
+}`,
+      codeKb: `{
+  "formatVersion": 1,
+  "name": "Sakura Milk 65%",
+  "author": "your-nickname",
+  "colors": {
+    "mouseBody": "#FFF6F8",
+    "mouseBorder": "#6B4252",
+    "wheel": "#F28BA8",
+    "base": "#5C3A48",
+    "deck": "#7D5264",
+    "key": "#FFF9FA",
+    "keyBorder": "#EBC8D4",
+    "accent": "#F28BA8",
+    "darkText": true
+  }
+}`,
+      codePlugin: `{
+  "formatVersion": 1,
+  "id": "focus-rhythm-pill",
+  "name": "Focus Rhythm Pill",
+  "nameEn": "Focus Rhythm Pill",
+  "version": "1.0.0",
+  "author": "your-nickname",
+  "authorUrl": "https://github.com/your-id",
+  "category": "productivity",
+  "description": "Gentle status pill synced to your typing rhythm.",
+  "descriptionEn": "Shows a gentle status pill beside KuroCat synced to your typing rhythm.",
+  "tags": ["Focus", "Minimal"],
+  "tagsEn": ["Focus", "Minimal"],
+  "permissions": ["overlay:render", "events:typing-rhythm"],
+  "defaultConfig": { "accentColor": "#C4704E" },
+  "settingsSchema": [
+    {
+      "key": "accentColor",
+      "type": "color",
+      "label": "Accent Color",
+      "labelEn": "Accent Color",
+      "group": "appearance"
+    }
+  ],
+  "webPreview": { "supported": true },
+  "entry": "plugin.html",
+  "createdAt": "2026-12-12"
+}`
+    }
+  };
+
+  function renderGuideLocale() {
+    const c = isEnglishLocale() ? GUIDE_COPY.en : GUIDE_COPY.zh;
+    const htmlMap = {
+      'guide-agent-desc': c.agentDesc,
+      'guide-spec-prose': c.specProse,
+      'guide-spec-skin-list': c.skinList,
+      'guide-spec-acc-list': c.accList,
+      'guide-spec-kb-list': c.kbList,
+      'guide-spec-plugin-steps': c.pluginSteps,
+      'guide-verify-note': c.verifyNote,
+      'guide-fallback-desc': c.fallbackDesc
+    };
+    for (const [id, html] of Object.entries(htmlMap)) {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = html;
+    }
+    const textMap = {
+      'guide-code-skin': c.codeSkin,
+      'guide-code-acc': c.codeAcc,
+      'guide-code-kb': c.codeKb,
+      'guide-code-plugin': c.codePlugin
+    };
+    for (const [id, txt] of Object.entries(textMap)) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = txt;
+    }
+    if (copyPromptLabel) {
+      copyPromptLabel.textContent = copyPromptTimer
+        ? (isEnglishLocale() ? 'Copied! Paste to your Agent' : '已复制，直接发给 Agent 吧')
+        : (isEnglishLocale() ? 'Copy for Agent' : '复制发给 Agent');
+    }
+    renderAgentPrompt();
   }
 
   document.querySelectorAll('#agent-prompt-tabs .pill').forEach((btn) => {
     btn.addEventListener('click', () => {
-      activePromptKind = btn.dataset.promptKind || 'all';
-      document.querySelectorAll('#agent-prompt-tabs .pill').forEach((b) => b.classList.toggle('active', b === btn));
-      renderAgentPrompt();
+      selectPromptKind(btn.dataset.promptKind || 'all');
     });
   });
 
@@ -1072,14 +1398,71 @@
   }
 
   copyPromptBtn.addEventListener('click', async () => {
-    const ok = await copyText(AGENT_PROMPTS[activePromptKind] || AGENT_PROMPTS.all);
+    const ok = await copyText(getActiveAgentPrompt());
     if (ok) {
-      copyPromptLabel.textContent = '已复制，直接发给 Agent 吧';
-      toast('提示词已复制到剪贴板');
-      setTimeout(() => { copyPromptLabel.textContent = '复制发给 Agent'; }, 2200);
+      if (copyPromptTimer) clearTimeout(copyPromptTimer);
+      copyPromptLabel.textContent = isEnglishLocale() ? 'Copied! Paste to your Agent' : '已复制，直接发给 Agent 吧';
+      toast(isEnglishLocale() ? 'Prompt copied to clipboard' : '提示词已复制到剪贴板');
+      copyPromptTimer = setTimeout(() => {
+        copyPromptTimer = null;
+        copyPromptLabel.textContent = isEnglishLocale() ? 'Copy for Agent' : '复制发给 Agent';
+      }, 2200);
     } else {
-      toast('复制失败，请手动选中复制');
+      toast(isEnglishLocale() ? 'Copy failed, please copy manually' : '复制失败，请手动选中复制');
     }
+  });
+
+  document.querySelectorAll('#guide-view [data-copy-text]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copyText || '';
+      if (!text) return;
+      const ok = await copyText(text);
+      if (ok) {
+        const isCmd = btn.classList.contains('guide-cmd-copy');
+        toast(isCmd
+          ? (isEnglishLocale() ? 'Validation command copied' : '校验命令已复制到剪贴板')
+          : (isEnglishLocale() ? 'Directory path copied' : '目录路径已复制到剪贴板'));
+      } else {
+        toast(isEnglishLocale() ? 'Copy failed, please copy manually' : '复制失败，请手动选中复制');
+      }
+    });
+  });
+
+  ['btn-guide-open-plugin-submit', 'btn-fallback-plugin-packager'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('click', () => {
+        if (window.KuroPlugins && typeof window.KuroPlugins.openSubmitModal === 'function') {
+          window.KuroPlugins.openSubmitModal(el);
+        }
+      });
+    }
+  });
+
+  ['btn-guide-open-plugins', 'btn-fallback-open-plugins'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('click', () => navigate('plugins'));
+    }
+  });
+
+  const psubGotoGuideBtn = document.getElementById('btn-psub-goto-guide');
+  if (psubGotoGuideBtn) {
+    psubGotoGuideBtn.addEventListener('click', () => {
+      if (window.KuroPlugins && typeof window.KuroPlugins.handleEscape === 'function') {
+        window.KuroPlugins.handleEscape();
+      }
+      navigate('guide');
+      selectPromptKind('plugin');
+      const pluginSpecEl = document.getElementById('guide-plugin-spec');
+      if (pluginSpecEl && typeof pluginSpecEl.scrollIntoView === 'function') {
+        requestAnimationFrame(() => pluginSpecEl.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+      }
+    });
+  }
+
+  window.addEventListener('kurocat:langchange', () => {
+    renderGuideLocale();
   });
 
   // --- Interactive Live Skin Play Modal ---
@@ -1901,8 +2284,8 @@
     }
   });
 
-  // Boot: render default Agent prompt, preload Plaza counts, honor URL hash
-  renderAgentPrompt();
+  // Boot: render localized guide & default Agent prompt, preload Plaza counts, honor URL hash
+  renderGuideLocale();
   loadPlazaData();
   navigate(hashToRoute(window.location.hash), true);
 })();
