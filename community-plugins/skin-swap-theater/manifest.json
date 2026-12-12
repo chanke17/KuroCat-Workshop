@@ -1,0 +1,74 @@
+{
+  "formatVersion": 1,
+  "id": "skin-swap-theater",
+  "name": "换肤交班小剧场",
+  "nameEn": "Skin-Swap Shift Theater",
+  "version": "1.1.0",
+  "author": "KuroCat 社区",
+  "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+  "category": "stream",
+  "description": "切换不同猫咪皮肤时演绎星光闪变、剧场帷幕或弹跳登场转场，并弹出俏皮的漫画交班台词气泡。",
+  "descriptionEn": "Plays a sparkle flash, stage curtain, or pop bounce transition with a playful comic shift-handover speech bubble whenever you swap cat skins.",
+  "tags": ["换肤剧场", "转场动画", "台词气泡"],
+  "tagsEn": ["Theater", "Transitions", "Speech Bubble"],
+  "permissions": [
+    "events:skin-swap",
+    "overlay:render",
+    "cat:visual-state"
+  ],
+  "defaultConfig": {
+    "transitionStyle": "curtain",
+    "bubbleTheme": "warm",
+    "durationSec": 4.0,
+    "showOpeningCue": true
+  },
+  "settingsSchema": [
+    {
+      "key": "transitionStyle",
+      "type": "select",
+      "label": "交班转场风格",
+      "labelEn": "Handover Transition",
+      "group": "main",
+      "options": [
+        { "value": "curtain", "label": "剧场帷幕", "labelEn": "Stage Curtain" },
+        { "value": "sparkle", "label": "星光闪变", "labelEn": "Sparkle Flash" },
+        { "value": "pop", "label": "弹跳登场", "labelEn": "Pop Bounce" }
+      ]
+    },
+    {
+      "key": "bubbleTheme",
+      "type": "select",
+      "label": "台词气泡风格",
+      "labelEn": "Bubble Style",
+      "group": "appearance",
+      "options": [
+        { "value": "warm", "label": "暖纸漫画", "labelEn": "Warm Comic" },
+        { "value": "dark", "label": "剧场暗夜", "labelEn": "Theater Dark" },
+        { "value": "candy", "label": "蜜桃糖果", "labelEn": "Peach Candy" }
+      ]
+    },
+    {
+      "key": "durationSec",
+      "type": "number",
+      "label": "气泡停留时长",
+      "labelEn": "Bubble Duration",
+      "group": "main",
+      "min": 2.0,
+      "max": 8.0,
+      "step": 0.5,
+      "unit": "s"
+    },
+    {
+      "key": "showOpeningCue",
+      "type": "boolean",
+      "label": "显示开场欢迎台词",
+      "labelEn": "Show Opening Cue",
+      "group": "appearance"
+    }
+  ],
+  "webPreview": {
+    "supported": true
+  },
+  "entry": "plugin.html",
+  "createdAt": "2026-12-12"
+}

@@ -993,7 +993,7 @@
   document.addEventListener('keydown', (e) => {
     const typingInField = isEditableElement(e.target);
     if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 'z' || e.key === 'Z' || e.key === 'y' || e.key === 'Y')) {
-      if (typingInField) return;
+      if (typingInField || !isWorkshopVisible() || document.querySelector('.modal-backdrop:not([hidden])')) return;
       e.preventDefault();
       if (e.key === 'y' || e.key === 'Y' || e.shiftKey) redo(); else undo();
       return;
@@ -2987,8 +2987,18 @@
     });
 
     try {
-      if (localStorage.getItem(CHANGELOG_SEEN_KEY) !== CHANGELOG_VERSION) {
-        setTimeout(openChangelog, 120);
+      const isPluginHash = (hash) => {
+        const h = (hash || '').toLowerCase();
+        return h === '#plugins' || h.startsWith('#plugins/') || h === '#plugin-market';
+      };
+      if (!isPluginHash(window.location.hash) && localStorage.getItem(CHANGELOG_SEEN_KEY) !== CHANGELOG_VERSION) {
+        setTimeout(() => {
+          if (isPluginHash(window.location.hash)) return;
+          if (document.querySelector('.modal-backdrop:not([hidden])')) return;
+          const pv = document.getElementById('plugins-view');
+          if (pv && !pv.hidden) return;
+          openChangelog();
+        }, 120);
       }
     } catch (_) {}
   })();

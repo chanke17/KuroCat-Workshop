@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    :root {
+      --accent: #B45309;
+      --ink: #17191E;
+      --muted: #596070;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+      user-select: none;
+    }
+    .wrap {
+      width: 100%;
+      height: 100%;
+      padding: 6px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+    }
+    .wrap.top-right { align-items: flex-start; justify-content: flex-end; }
+    .wrap.top-left { align-items: flex-start; justify-content: flex-start; }
+    .wrap.bottom-right { align-items: flex-end; justify-content: flex-end; }
+    .wrap.bottom-left { align-items: flex-end; justify-content: flex-start; }
+
+    .card {
+      width: 224px;
+      background: rgba(255, 253, 249, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(23, 25, 30, 0.12);
+      border-radius: 15px;
+      padding: 11px 12px;
+      box-shadow: 0 10px 28px rgba(23, 25, 30, 0.12);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      transition: box-shadow 0.2s ease, width 0.18s ease;
+    }
+    .card.beat {
+      box-shadow: 0 10px 28px rgba(23, 25, 30, 0.13), 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+    .card.compact {
+      width: 176px;
+      padding: 8px 10px;
+      gap: 6px;
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      padding: 2px;
+      border-radius: 9px;
+      background: rgba(23, 25, 30, 0.06);
+    }
+    .card.compact .mode-tabs { display: none; }
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 2px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .mode-tab:focus-visible,
+    .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .mode-tab.active {
+      background: #FFFFFF;
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(23, 25, 30, 0.09);
+    }
+
+    .dial-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ring-wrap {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+    .card.compact .ring-wrap { width: 34px; height: 34px; }
+    .ring-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .ring-bg { fill: none; stroke: rgba(23, 25, 30, 0.09); stroke-width: 4; }
+    .ring-fg {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 4;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.25s linear;
+    }
+    .ring-icon {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+    }
+    .card.compact .ring-icon { font-size: 13px; }
+
+    .readout {
+      flex: 1;
+      min-width: 0;
+    }
+    .phase-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.35;
+      flex-shrink: 0;
+    }
+    .live-dot.running { opacity: 1; animation: pulse 1.4s ease-in-out infinite; }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.32); opacity: 0.6; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .live-dot.running { animation: none; }
+    }
+    .time-text {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      min-width: 8ch;
+      white-space: nowrap;
+    }
+    .time-text.long { font-size: 17.5px; }
+    .card.compact .time-text { font-size: 16px; }
+    .card.compact .time-text.long { font-size: 14px; }
+
+    .sub-hint {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card.compact .sub-hint { display: none; }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn {
+      border: 1px solid rgba(23, 25, 30, 0.12);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 600;
+      height: 27px;
+      padding: 0 7px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .btn:hover { border-color: rgba(23, 25, 30, 0.26); background: #F7F6F2; }
+    .btn-primary {
+      flex: 1;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { filter: brightness(0.92); background: var(--accent); border-color: var(--accent); }
+    .btn[hidden] { display: none; }
+
+    .laps-box {
+      border-top: 1px solid rgba(23, 25, 30, 0.08);
+      padding-top: 6px;
+      max-height: 76px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .laps-box[hidden], .card.compact .laps-box { display: none; }
+    .lap-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .lap-row strong { color: var(--ink); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="wrap top-right" id="wrap">
+    <div class="card" id="card">
+      <div class="mode-tabs" id="mode-tabs" role="tablist">
+        <button type="button" class="mode-tab active" data-mode="pomodoro" role="tab" aria-selected="true">番茄钟</button>
+        <button type="button" class="mode-tab" data-mode="countdown" role="tab" aria-selected="false">倒计时</button>
+        <button type="button" class="mode-tab" data-mode="stopwatch" role="tab" aria-selected="false">秒表</button>
+      </div>
+      <div class="dial-row">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 44 44" aria-hidden="true">
+            <circle class="ring-bg" cx="22" cy="22" r="18"></circle>
+            <circle class="ring-fg" id="ring-fg" cx="22" cy="22" r="18" stroke-dasharray="113.1" stroke-dashoffset="0"></circle>
+          </svg>
+          <span class="ring-icon" id="ring-icon" aria-hidden="true">🍅</span>
+        </div>
+        <div class="readout">
+          <div class="phase-label">
+            <span class="live-dot" id="live-dot"></span>
+            <span id="phase-text">准备开始</span>
+          </div>
+          <div class="time-text" id="time-text">25:00</div>
+          <div class="sub-hint" id="sub-hint">敲击键盘同步专注脉动</div>
+        </div>
+      </div>
+      <div class="controls">
+        <button type="button" class="btn btn-primary" id="btn-toggle">开始</button>
+        <button type="button" class="btn" id="btn-reset">重置</button>
+        <button type="button" class="btn" id="btn-add">+1m</button>
+        <button type="button" class="btn" id="btn-skip" hidden>跳过</button>
+        <button type="button" class="btn" id="btn-lap" hidden>计次</button>
+      </div>
+      <div class="laps-box" id="laps-box" hidden></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const api = window.KuroPlugin;
+      const CIRC = 2 * Math.PI * 18;
+      let locale = 'zh';
+      let cfg = {
+        mode: 'pomodoro',
+        focusMinutes: 25,
+        breakMinutes: 5,
+        countdownMinutes: 25,
+        showLaps: true,
+        position: 'top-right',
+        accentColor: '#B45309',
+        compact: false
+      };
+      let rt = {
+        mode: 'pomodoro',
+        phase: 'focus',
+        status: 'idle',
+        durationMs: 25 * 60 * 1000,
+        deadlineMs: null,
+        remainingMs: 25 * 60 * 1000,
+        accumulatedMs: 0,
+        startedAtMs: null,
+        cycleId: 0,
+        laps: []
+      };
+      let beatCount = 0;
+      let beatTimer = 0;
+      let lastReportedH = 0;
+      let lastReportedW = 0;
+
+      const wrap = document.getElementById('wrap');
+      const card = document.getElementById('card');
+      const ringFg = document.getElementById('ring-fg');
+      const ringIcon = document.getElementById('ring-icon');
+      const liveDot = document.getElementById('live-dot');
+      const phaseText = document.getElementById('phase-text');
+      const timeText = document.getElementById('time-text');
+      const subHint = document.getElementById('sub-hint');
+      const btnToggle = document.getElementById('btn-toggle');
+      const btnReset = document.getElementById('btn-reset');
+      const btnAdd = document.getElementById('btn-add');
+      const btnSkip = document.getElementById('btn-skip');
+      const btnLap = document.getElementById('btn-lap');
+      const lapsBox = document.getElementById('laps-box');
+      const modeTabs = document.querySelectorAll('.mode-tab');
+
+      function isEn() { return locale === 'en'; }
+
+      function fmtSeconds(totalSec) {
+        const s = Math.max(0, Math.floor(totalSec));
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const r = s % 60;
+        if (h > 0) {
+          return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+        }
+        return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+      }
+
+      function computeDisplayMs() {
+        const now = Date.now();
+        if (cfg.mode === 'stopwatch') {
+          const base = Number(rt.accumulatedMs) || 0;
+          if (rt.status === 'running' && Number.isFinite(rt.startedAtMs)) {
+            return Math.max(0, base + Math.max(0, now - rt.startedAtMs));
+          }
+          return Math.max(0, base);
+        }
+        if (rt.status === 'running' && Number.isFinite(rt.deadlineMs)) {
+          return Math.max(0, rt.deadlineMs - now);
+        }
+        return Math.max(0, Number(rt.remainingMs) || 0);
+      }
+
+      function reportBounds() {
+        const rect = card.getBoundingClientRect();
+        const w = Math.ceil(rect.width + 14);
+        const h = Math.ceil(rect.height + 14);
+        if (Math.abs(w - lastReportedW) >= 2 || Math.abs(h - lastReportedH) >= 2) {
+          lastReportedW = w;
+          lastReportedH = h;
+          api.requestResize({ width: w, height: h });
+        }
+      }
+
+      function renderLaps() {
+        const laps = Array.isArray(rt.laps) ? rt.laps : [];
+        const show = cfg.mode === 'stopwatch' && Boolean(cfg.showLaps) && !cfg.compact && laps.length > 0;
+        lapsBox.hidden = !show;
+        if (!show) return;
+        lapsBox.innerHTML = '';
+        for (let i = laps.length - 1; i >= 0; i--) {
+          const row = document.createElement('div');
+          row.className = 'lap-row';
+          const lbl = document.createElement('span');
+          lbl.textContent = (isEn() ? 'Lap ' : '第 ') + (i + 1) + (isEn() ? '' : ' 圈');
+          const val = document.createElement('strong');
+          val.textContent = fmtSeconds(Math.floor(laps[i] / 1000));
+          row.appendChild(lbl);
+          row.appendChild(val);
+          lapsBox.appendChild(row);
+        }
+      }
+
+      function render() {
+        document.documentElement.style.setProperty('--accent', cfg.accentColor || '#B45309');
+        wrap.className = 'wrap ' + (cfg.position || 'top-right');
+        card.classList.toggle('compact', Boolean(cfg.compact));
+
+        modeTabs.forEach((btn) => {
+          const m = btn.dataset.mode;
+          const active = m === cfg.mode;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          if (m === 'pomodoro') btn.textContent = isEn() ? 'Focus' : '番茄钟';
+          else if (m === 'countdown') btn.textContent = isEn() ? 'Timer' : '倒计时';
+          else btn.textContent = isEn() ? 'Watch' : '秒表';
+        });
+
+        const ms = computeDisplayMs();
+        const sec = cfg.mode === 'stopwatch' ? Math.floor(ms / 1000) : Math.ceil(ms / 1000);
+        const formatted = fmtSeconds(sec);
+        timeText.textContent = formatted;
+        timeText.classList.toggle('long', formatted.length > 5);
+
+        let ratio = 1;
+        if (cfg.mode === 'stopwatch') {
+          ratio = (sec % 60) / 60;
+          ringIcon.textContent = '⏱';
+          phaseText.textContent = rt.status === 'running'
+            ? (isEn() ? 'Stopwatch' : '正计时中')
+            : (rt.status === 'paused' ? (isEn() ? 'Paused' : '已暂停') : (isEn() ? 'Stopwatch' : '正向秒表'));
+        } else if (cfg.mode === 'countdown') {
+          const dur = Math.max(1000, Number(rt.durationMs) || 60000);
+          ratio = ms / dur;
+          ringIcon.textContent = rt.status === 'completed' ? '🎉' : '⏳';
+          if (rt.status === 'completed') phaseText.textContent = isEn() ? 'Completed' : '倒计时完成';
+          else if (rt.status === 'paused') phaseText.textContent = isEn() ? 'Paused' : '已暂停';
+          else if (rt.status === 'running') phaseText.textContent = isEn() ? 'Counting down' : '倒计时中';
+          else phaseText.textContent = isEn() ? 'Ready' : '待开始';
+        } else {
+          const dur = Math.max(1000, Number(rt.durationMs) || 60000);
+          ratio = ms / dur;
+          ringIcon.textContent = rt.phase === 'break' ? '☕' : '🍅';
+          if (rt.status === 'idle') {
+            phaseText.textContent = rt.phase === 'break'
+              ? (isEn() ? 'Break · Ready' : '休息 · 待开始')
+              : (isEn() ? 'Focus · Ready' : '专注 · 待开始');
+          } else if (rt.status === 'paused') {
+            phaseText.textContent = isEn() ? 'Paused' : '已暂停';
+          } else {
+            phaseText.textContent = rt.phase === 'break'
+              ? (isEn() ? 'Short Break' : '小憩休息')
+              : (isEn() ? 'Focus Session' : '专注中');
+          }
+        }
+
+        ringFg.style.strokeDashoffset = String(CIRC * (1 - Math.max(0, Math.min(1, ratio))));
+        liveDot.classList.toggle('running', rt.status === 'running');
+
+        if (rt.status === 'running') {
+          btnToggle.textContent = isEn() ? 'Pause' : '暂停';
+        } else if (rt.status === 'completed') {
+          btnToggle.textContent = isEn() ? 'Restart' : '再来一次';
+        } else if (rt.status === 'paused') {
+          btnToggle.textContent = isEn() ? 'Resume' : '继续';
+        } else {
+          btnToggle.textContent = isEn() ? 'Start' : '开始';
+        }
+        btnReset.textContent = isEn() ? 'Reset' : '重置';
+        btnAdd.hidden = cfg.mode === 'stopwatch';
+        btnSkip.hidden = cfg.mode !== 'pomodoro' || Boolean(cfg.compact);
+        btnSkip.textContent = isEn() ? 'Skip' : '跳过';
+        btnLap.hidden = cfg.mode !== 'stopwatch';
+        btnLap.textContent = isEn() ? 'Lap' : '计次';
+
+        if (beatCount > 0) {
+          subHint.textContent = isEn()
+            ? 'Typing rhythm · ' + beatCount
+            : '专注节奏同步 · ' + beatCount + ' 拍';
+        } else {
+          subHint.textContent = isEn()
+            ? 'Pulses gently as you type'
+            : '敲击键盘同步专注脉动';
+        }
+
+        renderLaps();
+        requestAnimationFrame(reportBounds);
+      }
+
+      // Refresh visual clock at 250ms purely from canonical host timestamps (never mutating time!)
+      setInterval(() => {
+        if (rt.status === 'running') render();
+      }, 250);
+
+      modeTabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextMode = btn.dataset.mode;
+          if (nextMode && nextMode !== cfg.mode) {
+            api.patchConfig({ mode: nextMode });
+          }
+        });
+      });
+
+      btnToggle.addEventListener('click', () => {
+        if (rt.status === 'running') api.sendCommand('pause');
+        else if (rt.status === 'completed') api.sendCommand('restart');
+        else api.sendCommand('start');
+      });
+
+      btnReset.addEventListener('click', () => api.sendCommand('reset'));
+      btnAdd.addEventListener('click', () => api.sendCommand('addTime', { deltaMinutes: 1 }));
+      btnSkip.addEventListener('click', () => api.sendCommand('skipPhase'));
+      btnLap.addEventListener('click', () => api.sendCommand('lap'));
+
+      api.onInit((ctx) => {
+        locale = ctx.locale || 'zh';
+        if (ctx.config) cfg = Object.assign({}, cfg, ctx.config);
+        if (ctx.runtime) rt = Object.assign({}, rt, ctx.runtime);
+        render();
+      });
+
+      api.onStateSync((pkt) => {
+        if (pkt.config) cfg = Object.assign({}, cfg, pkt.config);
+        if (pkt.runtime) rt = Object.assign({}, rt, pkt.runtime);
+        render();
+      });
+
+      api.onLocaleChange((nextLocale) => {
+        locale = nextLocale === 'en' ? 'en' : 'zh';
+        render();
+      });
+
+      api.onEvent('typingBeat', () => {
+        beatCount += 1;
+        card.classList.add('beat');
+        clearTimeout(beatTimer);
+        beatTimer = setTimeout(() => card.classList.remove('beat'), 220);
+        render();
+      });
+    })();
+  </script>
+</body>
+</html>

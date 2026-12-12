@@ -1,0 +1,126 @@
+{
+  "formatVersion": 1,
+  "id": "pomodoro-timer",
+  "name": "番茄专注钟 · 倒计时",
+  "nameEn": "Pomodoro & Focus Timer",
+  "version": "1.1.0",
+  "author": "KuroCat 社区",
+  "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+  "category": "productivity",
+  "description": "悬停在小猫角落的番茄钟、最长 12 小时倒计时与计次秒表，随打字节拍呼吸脉动，专注完成时小猫开心庆祝。",
+  "descriptionEn": "Compact floating Pomodoro, up-to-12-hour countdown, and lap stopwatch widget that gently pulses with your typing rhythm and celebrates completed focus sessions.",
+  "tags": ["番茄钟", "倒计时", "秒表", "效率"],
+  "tagsEn": ["Pomodoro", "Countdown", "Stopwatch", "Focus"],
+  "permissions": [
+    "overlay:render",
+    "events:typing-rhythm",
+    "cat:visual-state"
+  ],
+  "interactiveOverlay": true,
+  "defaultConfig": {
+    "mode": "pomodoro",
+    "focusMinutes": 25,
+    "breakMinutes": 5,
+    "countdownMinutes": 25,
+    "showLaps": true,
+    "position": "top-right",
+    "accentColor": "#B45309",
+    "compact": false
+  },
+  "settingsSchema": [
+    {
+      "key": "mode",
+      "type": "select",
+      "label": "计时模式",
+      "labelEn": "Timer Mode",
+      "group": "main",
+      "options": [
+        { "value": "pomodoro", "label": "番茄钟", "labelEn": "Pomodoro" },
+        { "value": "countdown", "label": "倒计时", "labelEn": "Countdown" },
+        { "value": "stopwatch", "label": "秒表", "labelEn": "Stopwatch" }
+      ]
+    },
+    {
+      "key": "focusMinutes",
+      "type": "number",
+      "widget": "duration",
+      "label": "专注时长",
+      "labelEn": "Focus Duration",
+      "group": "main",
+      "min": 1,
+      "max": 720,
+      "step": 1,
+      "unit": "min",
+      "presets": [25, 45, 60, 90, 120, 180],
+      "visibleWhen": { "key": "mode", "equals": "pomodoro" }
+    },
+    {
+      "key": "breakMinutes",
+      "type": "number",
+      "widget": "duration",
+      "label": "休息时长",
+      "labelEn": "Break Duration",
+      "group": "main",
+      "min": 1,
+      "max": 120,
+      "step": 1,
+      "unit": "min",
+      "presets": [5, 10, 15, 20, 30],
+      "visibleWhen": { "key": "mode", "equals": "pomodoro" }
+    },
+    {
+      "key": "countdownMinutes",
+      "type": "number",
+      "widget": "duration",
+      "label": "倒计时目标",
+      "labelEn": "Countdown Target",
+      "group": "main",
+      "min": 1,
+      "max": 720,
+      "step": 1,
+      "unit": "min",
+      "presets": [10, 25, 45, 60, 90, 120, 180],
+      "visibleWhen": { "key": "mode", "equals": "countdown" }
+    },
+    {
+      "key": "showLaps",
+      "type": "boolean",
+      "label": "显示计次列表",
+      "labelEn": "Show Lap List",
+      "group": "main",
+      "visibleWhen": { "key": "mode", "equals": "stopwatch" }
+    },
+    {
+      "key": "position",
+      "type": "select",
+      "label": "停靠角落",
+      "labelEn": "Corner Position",
+      "group": "main",
+      "options": [
+        { "value": "top-right", "label": "右上角", "labelEn": "Top Right" },
+        { "value": "top-left", "label": "左上角", "labelEn": "Top Left" },
+        { "value": "bottom-right", "label": "右下角", "labelEn": "Bottom Right" },
+        { "value": "bottom-left", "label": "左下角", "labelEn": "Bottom Left" }
+      ]
+    },
+    {
+      "key": "accentColor",
+      "type": "color",
+      "label": "主题强调色",
+      "labelEn": "Accent Color",
+      "group": "appearance"
+    },
+    {
+      "key": "compact",
+      "type": "boolean",
+      "label": "紧凑迷你模式",
+      "labelEn": "Compact Mode",
+      "group": "appearance"
+    }
+  ],
+  "webPreview": {
+    "supported": true
+  },
+  "entry": "plugin.html",
+  "createdAt": "2026-12-12"
+}

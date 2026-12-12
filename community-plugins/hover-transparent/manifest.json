@@ -1,0 +1,79 @@
+{
+  "formatVersion": 1,
+  "id": "hover-transparent",
+  "name": "悬停半透明躲避",
+  "nameEn": "Hover Ghost Transparency",
+  "version": "1.1.0",
+  "author": "KuroCat 社区",
+  "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+  "category": "visual",
+  "description": "当鼠标移到小猫身上时自动柔和淡出为半透明，不挡视线与下方窗口；移开后平滑恢复。",
+  "descriptionEn": "Gently fades the desktop cat semi-transparent when your pointer hovers over the cat body, and smoothly restores when you move away.",
+  "tags": ["半透明", "防遮挡", "视觉"],
+  "tagsEn": ["Ghost Mode", "Transparent", "Visual"],
+  "permissions": [
+    "events:hover",
+    "cat:visual-state",
+    "overlay:render"
+  ],
+  "defaultConfig": {
+    "hoverOpacity": 0.30,
+    "transitionMs": 220,
+    "restoreDelayMs": 150,
+    "includeKeyboard": false,
+    "showIndicator": true
+  },
+  "settingsSchema": [
+    {
+      "key": "hoverOpacity",
+      "type": "number",
+      "label": "悬停透明度",
+      "labelEn": "Hover Opacity",
+      "group": "main",
+      "min": 0.15,
+      "max": 0.85,
+      "step": 0.01
+    },
+    {
+      "key": "transitionMs",
+      "type": "number",
+      "label": "淡入淡出时长",
+      "labelEn": "Transition Duration",
+      "group": "main",
+      "min": 60,
+      "max": 800,
+      "step": 20,
+      "unit": "ms"
+    },
+    {
+      "key": "restoreDelayMs",
+      "type": "number",
+      "label": "移开恢复延迟",
+      "labelEn": "Restore Delay",
+      "group": "main",
+      "min": 0,
+      "max": 800,
+      "step": 50,
+      "unit": "ms"
+    },
+    {
+      "key": "includeKeyboard",
+      "type": "boolean",
+      "label": "包含键盘与鼠标区域",
+      "labelEn": "Include Keyboard & Mouse Area",
+      "group": "main"
+    },
+    {
+      "key": "showIndicator",
+      "type": "boolean",
+      "label": "显示半透明状态胶囊",
+      "labelEn": "Show Status Pill",
+      "group": "appearance"
+    }
+  ],
+  "webPreview": {
+    "supported": true
+  },
+  "entry": "plugin.html",
+  "createdAt": "2026-12-12"
+}

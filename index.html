@@ -104,7 +104,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261202a" />
+  <link rel="stylesheet" href="styles.css?v=20261212d" />
 </head>
 <body>
   <div class="studio-shell">
@@ -167,6 +167,13 @@
             </svg>
             <span class="nav-label">键盘广场</span>
             <span class="nav-count" id="nav-count-keyboards">0</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="plugins">
+            <svg class="nav-icon" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11.5 3.5a1.8 1.8 0 0 1 1.8 1.8V6h2.2a1 1 0 0 1 1 1v2.2h-.7a1.8 1.8 0 1 0 0 3.6h.7V15a1 1 0 0 1-1 1h-2.4v-.7a1.8 1.8 0 1 0-3.6 0v.7H5a1 1 0 0 1-1-1v-2.4h.7a1.8 1.8 0 1 0 0-3.6H4V7a1 1 0 0 1 1-1h2.2v-.7a1.8 1.8 0 0 1 1.8-1.8h2.5Z"/>
+            </svg>
+            <span class="nav-label">插件市场</span>
+            <span class="nav-count" id="nav-count-plugins">0</span>
           </button>
         </div>
 
@@ -274,6 +281,7 @@
               <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M12.5 5l4 4-4 4M16 9H8.5a4.5 4.5 0 0 0 0 9H11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
           </div>
+          <button type="button" class="btn btn-ghost topbar-plugins-entry" data-nav="plugins" title="打开 KuroCat 插件市场">🧩 插件市场</button>
           <button type="button" class="btn btn-ghost" id="btn-open-more-drawer" title="传猫照生成 / 模板库 / 高级设置">更多</button>
           <button type="button" class="btn btn-changelog" id="btn-open-changelog" title="查看 v1.6.0 更新日志">v1.6.0 更新日志</button>
           <div class="help-anchor">
@@ -308,6 +316,9 @@
           <button type="button" class="btn btn-secondary" id="btn-topbar-guide">投稿指南</button>
           <button type="button" class="btn btn-primary" id="btn-plaza-submit">打包投稿</button>
         </div>
+
+        <!-- Plugin Market Right Actions (kept minimal so the cat stage stays uncluttered) -->
+        <div class="topbar-right" id="topbar-plugins-right" hidden></div>
 
         <!-- Guide Mode Right Actions -->
         <div class="topbar-right" id="topbar-guide-right" hidden>
@@ -965,6 +976,9 @@
             <button type="button" class="plaza-tab-pill" data-plaza-tab="keyboards" role="tab">
               键盘广场 <span class="tabular" id="plaza-keyboards-count">0</span>
             </button>
+            <button type="button" class="plaza-tab-pill" data-plaza-tab="plugins" role="tab">
+              🧩 插件市场 <span class="tabular" id="plaza-plugins-count">0</span>
+            </button>
           </div>
           <div class="plaza-filter-row" id="plaza-filter-row"></div>
         </div>
@@ -989,6 +1003,144 @@
             没有找到匹配的键盘配色。你可以切换筛选标签，或投稿一套你喜欢的 65% 机械键盘配色。
           </div>
         </section>
+      </main>
+
+      <!-- VIEW 2.5: Minimal 4-Layer Plugin Market -->
+      <main class="plugins-stage-shell" id="plugins-view" hidden>
+        <!-- Layer 1 & Layer 3: Serene Original Black Cat Stage + Symmetrical Floating Side Cards -->
+        <div class="pstage-workspace" id="pstage-workspace">
+          <!-- Subtle Top-Right Expand All Plugins Trigger -->
+          <button
+            type="button"
+            class="pstage-expand-btn"
+            id="btn-expand-all-plugins"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-controls="plugins-catalog-overlay"
+          >
+            <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3.2" y="3.2" width="5.4" height="5.4" rx="1.4"/>
+              <rect x="11.4" y="3.2" width="5.4" height="5.4" rx="1.4"/>
+              <rect x="3.2" y="11.4" width="5.4" height="5.4" rx="1.4"/>
+              <rect x="11.4" y="11.4" width="5.4" height="5.4" rx="1.4"/>
+            </svg>
+            <span id="btn-expand-all-plugins-label">展开全部插件</span>
+          </button>
+
+          <!-- Contextual Skin Switcher (ONLY visible when skin-swap-theater is mounted) -->
+          <div class="pstage-context-bar pstage-skin-bar" id="pstage-skin-bar" hidden role="group" aria-label="切换猫咪皮肤">
+            <button type="button" class="pstage-skin-pill active" data-stage-skin="black" aria-pressed="true">经典小黑猫</button>
+            <button type="button" class="pstage-skin-pill" data-stage-skin="siamese" aria-pressed="false">挖煤暹罗猫</button>
+            <button type="button" class="pstage-skin-pill" data-stage-skin="shorthair" aria-pressed="false">美短银虎斑</button>
+            <button type="button" class="pstage-skin-pill" data-stage-skin="orangeWhite" aria-pressed="false">橘白猫</button>
+            <button type="button" class="pstage-skin-replay" id="btn-pstage-replay-swap" title="重播换肤演出" aria-label="重播换肤演出">↻</button>
+          </div>
+
+          <!-- Left Floating Plugin Cards Rail (Desktop Layer 3) -->
+          <aside class="pstage-side-rail is-left" id="plugins-side-left" aria-label="已选插件（左侧）" hidden></aside>
+
+          <!-- Central Original Black Cat Stage (Layer 1) -->
+          <div class="pstage-center">
+            <div class="pstage-cat-slot" id="plugins-cat-slot">
+              <div class="pstage-cat-box" id="plugins-stage-box">
+                <canvas id="plugins-stage-canvas" width="720" height="640" tabindex="0" aria-label="KuroCat 实时互动小黑猫画布"></canvas>
+                <div class="pstage-overlay-stack" id="plugins-overlay-stack"></div>
+                <div class="pstage-drop-halo" id="pstage-drop-halo" hidden aria-live="polite">
+                  <span class="pstage-drop-pill" id="pstage-drop-pill">松手为小猫装上插件</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contextual Natural Interaction Bars (ONLY visible when corresponding plugin is active) -->
+            <div class="pstage-natural-bars" id="pstage-natural-bars">
+              <!-- Trusted Host-Native Password Input for paw-cover-privacy -->
+              <div class="pstage-context-bar pstage-password-bar" id="pstage-password-bar" hidden>
+                <label class="pstage-pw-label" for="pstage-password-input" id="pstage-pw-label">试着输入一段示例，不要使用真实密码</label>
+                <div class="pstage-pw-row">
+                  <input
+                    type="password"
+                    id="pstage-password-input"
+                    class="pstage-pw-input"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="点击或输入示例密码…"
+                  />
+                  <button type="button" class="pstage-pw-clear" id="btn-pstage-pw-clear" aria-label="清空示例输入">清空</button>
+                </div>
+              </div>
+
+              <!-- Inline CapsLock Keycap Fallback for caps-lock-indicator -->
+              <div class="pstage-context-bar pstage-caps-bar" id="pstage-caps-bar" hidden>
+                <button type="button" class="pstage-caps-keycap" id="btn-pstage-caps-toggle" aria-pressed="false">
+                  <span class="pstage-caps-dot" aria-hidden="true"></span>
+                  <span>⇪ Caps Lock</span>
+                  <span class="pstage-caps-hint" id="pstage-caps-hint">点击体验</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Single Compact Horizontal Card Strip for Narrow Viewports (<= 920px, R7) -->
+            <aside class="pstage-mobile-rail" id="plugins-mobile-rail" aria-label="已选插件卡片" hidden></aside>
+          </div>
+
+          <!-- Right Floating Plugin Cards Rail (Desktop Layer 3) -->
+          <aside class="pstage-side-rail is-right" id="plugins-side-right" aria-label="已选插件（右侧）" hidden></aside>
+
+          <!-- Non-Modal Reason / Error / Not-Found Floating Card -->
+          <div class="pstage-notice-slot" id="pstage-notice-slot" hidden aria-live="polite"></div>
+        </div>
+
+        <!-- Layer 4: Bottom Installed Plugins Dock + Settings Popover -->
+        <footer class="pstage-dock" id="plugins-dock" aria-label="已安装插件管理栏">
+          <div class="pstage-dock-summary">
+            <span class="pstage-dock-dot" id="plugins-dock-dot" aria-hidden="true"></span>
+            <span class="pstage-dock-count tabular" id="plugins-installed-count">已安装 0 个插件</span>
+            <span class="pstage-dock-extra" id="plugins-dock-extra" hidden></span>
+          </div>
+          <div class="pstage-dock-list" id="plugins-dock-list"></div>
+          <div class="pstage-settings-popover" id="plugins-settings-popover" hidden role="dialog" aria-label="插件体验设置"></div>
+        </footer>
+
+        <!-- Layer 2: Blurred-Backdrop All-Plugins Multi-Select Overlay -->
+        <div class="pcatalog-overlay" id="plugins-catalog-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="pcatalog-title">
+          <div class="pcatalog-panel">
+            <header class="pcatalog-head">
+              <div class="pcatalog-head-left">
+                <h2 id="pcatalog-title">全部插件</h2>
+                <div class="pcatalog-filters" id="plugins-filter-row" role="tablist" aria-label="插件分类筛选"></div>
+              </div>
+              <div class="pcatalog-head-right">
+                <div class="pcatalog-search">
+                  <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                    <circle cx="9" cy="9" r="5.5"/><path d="m13.5 13.5 3 3"/>
+                  </svg>
+                  <input type="search" id="plugins-search-input" placeholder="搜索插件…" aria-label="搜索插件" />
+                </div>
+                <button type="button" class="pcatalog-link-btn" id="btn-open-plugin-spec">插件说明</button>
+                <button type="button" class="pcatalog-link-btn" id="btn-plugins-submit">制作插件包</button>
+                <button type="button" class="icon-btn" id="btn-close-catalog-overlay" aria-label="关闭">
+                  <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M5 5l10 10M15 5 5 15"/></svg>
+                </button>
+              </div>
+            </header>
+
+            <div class="pcatalog-scroll">
+              <div class="pcatalog-grid" id="plugins-grid"></div>
+              <div class="pcatalog-state" id="plugins-catalog-state" hidden></div>
+            </div>
+
+            <footer class="pcatalog-foot">
+              <div class="pcatalog-foot-left">
+                <span class="pcatalog-selected-count tabular" id="pcatalog-selected-count">已选择 0 个插件</span>
+                <button type="button" class="pcatalog-clear-btn" id="btn-catalog-clear" hidden>清空选择</button>
+              </div>
+              <div class="pcatalog-foot-right">
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-catalog-cancel">取消</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-catalog-confirm">确认</button>
+              </div>
+            </footer>
+          </div>
+        </div>
       </main>
 
       <!-- VIEW 3: Submission Guide (Agent One-Click Prompt + Full Spec + Issue Fallback) -->
@@ -1219,6 +1371,54 @@
     </div>
   </div>
 
+  <!-- Plugin Guide Modal (Player Overview + Developer Docs) -->
+  <div class="modal-backdrop" id="plugin-spec-modal" hidden>
+    <div class="modal-card modal-plugin-spec" role="dialog" aria-modal="true" aria-labelledby="pspec-modal-title">
+      <div class="modal-head">
+        <div>
+          <h3 id="pspec-modal-title">插件说明</h3>
+          <span class="muted-note" id="pspec-modal-sub">了解如何体验插件、隐私边界与开发者接入方式</span>
+        </div>
+        <button type="button" class="icon-btn" id="btn-close-plugin-spec" aria-label="关闭">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M5 5l10 10M15 5 5 15"/></svg>
+        </button>
+      </div>
+      <div class="pspec-tabs" role="tablist" aria-label="插件说明标签页">
+        <button type="button" class="pspec-tab active" data-spec-tab="player" role="tab" aria-selected="true">玩家指南</button>
+        <button type="button" class="pspec-tab" data-spec-tab="developer" role="tab" aria-selected="false">开发者文档</button>
+      </div>
+      <div class="pspec-body">
+        <div class="pspec-pane" id="pspec-pane-player">
+          <h4>三步体验插件</h4>
+          <ol class="pspec-list">
+            <li><strong>挑选插件：</strong>点击小猫舞台右上角「展开全部插件」，从卡片中多选你喜欢的插件并确认。</li>
+            <li><strong>拖到小猫身上：</strong>选好的插件卡片会悬浮在小猫两侧，直接拖拽任意卡片到小猫身上（或轻点卡片）即可实时生效，多个插件可同时叠加。</li>
+            <li><strong>随时保留或取消：</strong>底部栏记录当前已装上的插件数量，取消勾选即可立刻卸下，点设置图标可调整参数，点下载图标可保存插件包。</li>
+          </ol>
+          <h4>隐私与网页端限制</h4>
+          <ul class="pspec-list">
+            <li>宿主仅向插件发送打字节奏、鼠标悬停位置、密码框是否正在使用等必要信号，<strong>不发送你的具体输入内容</strong>。</li>
+            <li>网页预览在隔离环境中运行；需要识别你电脑当前正在使用的桌面应用等能力的插件（例如「前台应用自动换装」），网页浏览器无法获取相关信息，因此会在舞台旁清楚提示「仅桌面端」。</li>
+          </ul>
+        </div>
+        <div class="pspec-pane" id="pspec-pane-developer" hidden>
+          <h4>.kuroplugin v1 目录与协议</h4>
+          <p>每款社区插件位于 <code>community-plugins/&lt;slug&gt;/</code>，包含 <code>manifest.json</code>、<code>plugin.html</code>（支持网页预览时必填）以及可选的 <code>preview.png</code> / <code>README.md</code>。</p>
+          <h4>运行隔离与权限白名单</h4>
+          <ul class="pspec-list">
+            <li>网页预览采用 <code>&lt;iframe sandbox="allow-scripts"&gt;</code>（不授予 <code>allow-same-origin</code>），宿主壳最先注入严格 CSP（<code>default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'</code>）并剥离 <code>meta refresh</code> / <code>base</code>。</li>
+            <li>允许声明的最小权限：<code>events:typing-rhythm</code>、<code>events:hover</code>、<code>events:password-state</code>、<code>events:capslock</code>、<code>events:skin-swap</code>、<code>overlay:render</code>、<code>cat:visual-state</code>。</li>
+            <li>SDK v1.1 提供 <code>onInit</code>、<code>onConfigChange</code>、<code>onStateSync</code>、<code>onLocaleChange</code>、<code>onEvent</code>、<code>patchConfig</code>、<code>sendCommand</code>、<code>setCatState</code>、<code>requestResize</code> 与 <code>toast</code>。</li>
+          </ul>
+          <div class="pspec-dev-links">
+            <a class="btn btn-secondary btn-sm" href="./community-plugins/README.md" target="_blank" rel="noopener">查看完整开发文档 (README.md)</a>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-spec-open-submit">打开制作插件包</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Community Submission Packager Modal (Skins / Accessories / Keyboards) -->
   <div class="modal-backdrop" id="submit-modal" hidden>
     <div class="modal-card modal-submit">
@@ -1341,6 +1541,160 @@
     </div>
   </div>
 
+  <!-- Plugin Submission Packager Modal -->
+  <div class="modal-backdrop" id="plugin-submit-modal" hidden>
+    <div class="modal-card modal-submit modal-plugin-submit" role="dialog" aria-modal="true" aria-labelledby="psub-modal-title">
+      <div class="modal-head">
+        <div>
+          <h3 id="psub-modal-title">制作插件包</h3>
+          <span class="muted-note">填写基本信息并检查清单格式，生成可提交社区的插件文件</span>
+        </div>
+        <button type="button" class="icon-btn" id="btn-close-plugin-submit" aria-label="关闭">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M5 5l10 10M15 5 5 15"/></svg>
+        </button>
+      </div>
+      <div class="submit-modal-body">
+        <div class="psub-errors" id="psub-errors" hidden role="alert"></div>
+
+        <fieldset class="psub-group">
+          <legend>1. 基本信息</legend>
+          <div class="submit-form-grid">
+            <label class="submit-field" for="psub-slug">
+              <span>插件标识（2–49 位小写字母/数字/连字符）</span>
+              <input type="text" id="psub-slug" placeholder="例如：focus-rhythm-badge" maxlength="49" />
+            </label>
+            <label class="submit-field" for="psub-category">
+              <span>分类</span>
+              <select id="psub-category">
+                <option value="productivity">效率</option>
+                <option value="fx">特效</option>
+                <option value="visual">视觉</option>
+                <option value="privacy">隐私</option>
+                <option value="stream">直播</option>
+              </select>
+            </label>
+            <label class="submit-field" for="psub-name">
+              <span>中文名称</span>
+              <input type="text" id="psub-name" placeholder="例如：专注节拍小胶囊" maxlength="40" />
+            </label>
+            <label class="submit-field" for="psub-name-en">
+              <span>英文名称</span>
+              <input type="text" id="psub-name-en" placeholder="e.g. Focus Rhythm Pill" maxlength="60" />
+            </label>
+            <label class="submit-field" for="psub-author">
+              <span>作者昵称</span>
+              <input type="text" id="psub-author" placeholder="你的昵称或 GitHub ID" maxlength="40" />
+            </label>
+            <label class="submit-field" for="psub-author-url">
+              <span>作者主页（可选）</span>
+              <input type="url" id="psub-author-url" placeholder="https://github.com/your-id" maxlength="200" />
+            </label>
+          </div>
+
+          <div class="submit-form-grid">
+            <label class="submit-field" for="psub-desc">
+              <span>中文简介</span>
+              <textarea id="psub-desc" rows="2" maxlength="180" placeholder="一句话说明这个插件在小猫上新增了什么功能…"></textarea>
+            </label>
+            <label class="submit-field" for="psub-desc-en">
+              <span>英文简介</span>
+              <textarea id="psub-desc-en" rows="2" maxlength="220" placeholder="Concise English summary…"></textarea>
+            </label>
+          </div>
+
+          <div class="submit-form-grid">
+            <label class="submit-field" for="psub-tags">
+              <span>中文标签（1–6 个，空格或逗号分隔）</span>
+              <input type="text" id="psub-tags" placeholder="例如：效率 极简" />
+            </label>
+            <label class="submit-field" for="psub-tags-en">
+              <span>英文标签（可选，1–6 个）</span>
+              <input type="text" id="psub-tags-en" placeholder="e.g. Focus, Minimal" />
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="psub-group">
+          <legend>2. 功能与源码</legend>
+          <div class="submit-extra-box">
+            <div class="psub-box-head">
+              <strong>插件使用的功能</strong>
+              <span class="muted-note">至少勾选 1 项</span>
+            </div>
+            <div class="psub-perms-grid" id="psub-perms-grid">
+              <label><input type="checkbox" value="overlay:render" checked /> 在小猫旁显示组件</label>
+              <label><input type="checkbox" value="events:typing-rhythm" checked /> 打字节奏（不发送输入内容）</label>
+              <label><input type="checkbox" value="events:hover" /> 鼠标靠近小猫</label>
+              <label><input type="checkbox" value="events:password-state" /> 密码框是否正在使用</label>
+              <label><input type="checkbox" value="events:capslock" /> 大写锁定状态</label>
+              <label><input type="checkbox" value="events:skin-swap" /> 皮肤切换</label>
+              <label><input type="checkbox" value="cat:visual-state" /> 改变小猫动作与表情</label>
+            </div>
+          </div>
+
+          <div class="submit-extra-box">
+            <label class="deco-bg-check">
+              <input type="checkbox" id="psub-interactive-overlay" />
+              <span>包含可点击浮窗组件（勾选后浮窗支持按钮点击，需同时勾选「在小猫旁显示组件」）</span>
+            </label>
+            <label class="deco-bg-check">
+              <input type="checkbox" id="psub-web-supported" checked />
+              <span>支持网页端在线体验（若依赖桌面系统能力请取消勾选并说明原因）</span>
+            </label>
+            <div id="psub-unavail-extra" class="psub-unavail-extra" hidden>
+              <label class="submit-field" for="psub-unavail-reason">
+                <span>无法网页体验的原因（中文）</span>
+                <input type="text" id="psub-unavail-reason" placeholder="例如：需要识别当前正在使用的桌面应用，网页浏览器无法读取" />
+              </label>
+              <label class="submit-field" for="psub-unavail-reason-en">
+                <span>无法网页体验的原因（英文）</span>
+                <input type="text" id="psub-unavail-reason-en" placeholder="e.g. Needs to recognize the active desktop app, which browsers cannot access" />
+              </label>
+              <label class="submit-field" for="psub-native-caps">
+                <span>所需桌面端能力（从已知能力中逗号分隔）</span>
+                <input type="text" id="psub-native-caps" placeholder="os:active-window-process, desktop:auto-skin-switcher" />
+              </label>
+            </div>
+          </div>
+
+          <div class="submit-extra-box">
+            <div class="psub-box-head">
+              <strong>插件入口页面 (plugin.html)</strong>
+              <label class="mini-btn" for="psub-html-file">上传本地 HTML</label>
+              <input type="file" id="psub-html-file" accept=".html,text/html" hidden />
+            </div>
+            <textarea id="psub-html-code" class="psub-code-textarea" rows="5" spellcheck="false" aria-label="插件入口 HTML 源码"></textarea>
+            <span class="muted-note">提示：此工具校验清单格式与常见静态规范，社区投稿仍需人工代码审查。</span>
+          </div>
+        </fieldset>
+
+        <fieldset class="psub-group">
+          <legend>3. 导出与投稿</legend>
+          <div class="submit-path-banner">
+            <span>下载后，按投稿指南提交到目录：</span>
+            <code id="psub-target-path">community-plugins/my-kuro-plugin/</code>
+          </div>
+
+          <div class="submit-download-row">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-psub-dl-manifest">下载 manifest.json</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-psub-dl-html">下载 plugin.html</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-psub-dl-bundle">打包 .kuroplugin</button>
+          </div>
+
+          <details class="submit-json-details">
+            <summary>查看生成的清单文件 (manifest.json)</summary>
+            <pre id="psub-manifest-preview" class="json-code"></pre>
+          </details>
+
+          <div class="submit-footer-links">
+            <a class="mini-btn" href="./community-plugins/README.md" target="_blank" rel="noopener">查看完整开发文档</a>
+            <a class="mini-btn" href="https://github.com/chanke17/KuroCat-Workshop/pulls" target="_blank" rel="noopener">去 GitHub 发起 PR 投稿</a>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+  </div>
+
   <!-- v1.6.0 Changelog Modal -->
   <div class="modal-backdrop" id="changelog-modal" hidden>
     <div class="modal-card modal-changelog" role="dialog" aria-modal="true" aria-labelledby="changelog-modal-title">
@@ -1409,15 +1763,18 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="i18n.js?v=20261202a"></script>
+  <script src="i18n.js?v=20261212c"></script>
   <script src="spec.js?v=20261128b"></script>
-  <script src="renderer.js?v=20261128l"></script>
+  <script src="renderer.js?v=20261212c"></script>
   <script src="pixel-layers.js?v=20261128l"></script>
   <script src="decorations.js?v=20261125b"></script>
   <script src="photo-analyzer.js?v=20261125b"></script>
-  <script src="app.js?v=20261129a"></script>
+  <script src="app.js?v=20261212b"></script>
   <script src="exploded-studio.js?v=20261128l"></script>
   <script src="comments.js?v=20261202a"></script>
-  <script src="plaza.js?v=20261202a"></script>
+  <script src="plugin-schema.js?v=20261212c"></script>
+  <script src="plugin-viewer.js?v=20261212c"></script>
+  <script src="plugins.js?v=20261212d"></script>
+  <script src="plaza.js?v=20261212b"></script>
 </body>
 </html>

@@ -1853,6 +1853,19 @@
       return;
     }
 
+    const fullPawCover = state.frontPawPose === 'cover' && (state.frontPawCoverProgress || 0) >= 0.72;
+    if (fullPawCover || state.eyePose === 'closed' || (state.eyePose === 'peek' && isLeft)) {
+      ctx.strokeStyle = closedLidCss;
+      ctx.lineWidth = 2.4;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-10.5, 0.8);
+      ctx.quadraticCurveTo(0, 4.8, 10.5, 0.8);
+      ctx.stroke();
+      ctx.restore();
+      return;
+    }
+
     if (state.petBody > 0.35) {
       ctx.fillStyle = eyeColorCss;
       ctx.beginPath();
@@ -2551,7 +2564,76 @@
     ctx.restore();
   }
 
-  function drawFrontPaws(ctx, seatX, seatY, breath, state, skin, outlineOnly = false) {
+  // Pose-aware structural contour pass for raised privacy-cover / shy-peek forearms.
+  // Inherits sitting drawIdleFrontLeg crease color & lineWidth so light-chest skins
+  // (Silver Tabby, Orange Tabby) keep crisp forearm & paw separation without harsh black lines.
+  function drawRaisedForearmOutline(ctx, start, control, end, startW, endW, isLeft, skin, coverT, headScale) {
+    const pal = skin.palette;
+    const steps = 16;
+    const leftEdge = [];
+    const rightEdge = [];
+    for (let i = 0; i <= steps; i++) {
+      const u = i / steps;
+      const p = quadPoint(start, control, end, u);
+      const tan = quadTangent(start, control, end, u);
+      const len = Math.max(0.001, Math.hypot(tan.x, tan.y));
+      const nx = -tan.y / len;
+      const ny = tan.x / len;
+      const hw = (startW + (endW - startW) * u) * 0.5;
+      leftEdge.push({ x: p.x + nx * hw, y: p.y + ny * hw });
+      rightEdge.push({ x: p.x - nx * hw, y: p.y - ny * hw });
+    }
+
+    const pawRx = endW * 0.56;
+    const pawRy = pawRx * 0.86;
+    const hs = headScale || 1;
+    const blackRim = isClassicBlackRim(skin);
+    const edgeColor = blackRim
+      ? 'rgba(255,255,255,0.72)'
+      : (skin.colorpoint && pal.points
+        ? rgbaToCss(pal.crease || pal.outline || pal.points, 0.86)
+        : rgbaToCss(pal.crease, 0.94));
+
+    ctx.save();
+    ctx.strokeStyle = edgeColor;
+    ctx.lineWidth = 1.45;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    // Outer & inner forearm contours starting past shoulder clearance (never cutting across torso)
+    ctx.beginPath();
+    ctx.moveTo(leftEdge[2].x, leftEdge[2].y);
+    for (let i = 3; i < leftEdge.length; i++) ctx.lineTo(leftEdge[i].x, leftEdge[i].y);
+    ctx.moveTo(rightEdge[3].x, rightEdge[3].y);
+    for (let i = 4; i < rightEdge.length; i++) ctx.lineTo(rightEdge[i].x, rightEdge[i].y);
+    ctx.stroke();
+
+    // Paw-tip rounded upper & inner-seam contour arc (clearly separates left/right paws on light fur!)
+    const startAng = isLeft ? -Math.PI * 0.92 : -Math.PI * 0.78;
+    const endAng = isLeft ? Math.PI * 0.22 : Math.PI * 0.08;
+    ctx.beginPath();
+    ctx.ellipse(end.x, end.y, pawRx, pawRy, 0, startAng, endAng);
+    ctx.stroke();
+
+    // Subtle skin-matched toe crease ticks at paw tip
+    if (coverT > 0.45) {
+      const toeAlpha = clamp((coverT - 0.45) / 0.55, 0, 1);
+      ctx.strokeStyle = blackRim
+        ? `rgba(255,255,255,${(0.56 * toeAlpha).toFixed(3)})`
+        : rgbaToCss(pal.crease, 0.76 * toeAlpha);
+      ctx.lineWidth = 1.25;
+      const sgn = isLeft ? -1 : 1;
+      ctx.beginPath();
+      ctx.moveTo(end.x - 3.6 * hs, end.y - 6.8 * hs);
+      ctx.lineTo(end.x - 2.8 * hs - sgn * 0.6, end.y - 2.0 * hs);
+      ctx.moveTo(end.x + 3.4 * hs, end.y - 6.6 * hs);
+      ctx.lineTo(end.x + 2.6 * hs - sgn * 0.6, end.y - 1.8 * hs);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawFrontPaws(ctx, seatX, seatY, breath, state, skin, outlineOnly = false, headCenter = null, layerMode = 'normal') {
     const bd = getBuild(skin);
     const bw = skin.shape.bodyWidth;
     const hs = skin.shape.headScale || 1;
@@ -2582,12 +2664,80 @@
     const rIdleTop = { x: rs.x - lieS * 5.0, y: rs.y + lieS * 16.0 };
     const idleBotX = bd.idleBotX * bw * armSp - lieS * 4.5;
     const idleBotY = Math.max(Math.max(lIdleTop.y, rIdleTop.y) + 14.0, (seatY + 12.0 + (armLen - 1.0) * 16.0) + lieS * 12.0);
+    const elbowFlare = (armLen - 1.0) * 18.0;
+
+    // Unified 2-forepaw solver: when covering/peeking (coverP > 0), these SAME two limbs
+    // smoothly arc from the shoulders up to cover the eyes in the overlay pass — NEVER 4 paws!
+    const coverP = clamp(state.frontPawCoverProgress || 0, 0, 1);
+    if (coverP > 0.001) {
+      if (!outlineOnly && layerMode !== 'overlay') return;
+      const t = coverP * coverP * (3.0 - 2.0 * coverP);
+      const hc = headCenter || {
+        x: seatX + state.bodyTilt * 36 + (state.headYaw || 0) * RIG.headShiftPerYaw - lieS * 4.0,
+        y: headBottom
+      };
+      const yawRad = (state.headYaw || 0) * RIG.yawPerUnit;
+      const pitchRad = (state.headPitch || 0) * RIG.pitchPerUnit;
+      const headCos = Math.cos(state.headTilt || 0);
+      const headSin = Math.sin(state.headTilt || 0);
+      const toHeadWorld = (hx, hy, hz) => {
+        const p = projectHead3D(hx, hy, hz, yawRad, pitchRad);
+        const sxH = p.x * hs;
+        const syH = p.y * hs;
+        return {
+          x: hc.x + sxH * headCos - syH * headSin,
+          y: hc.y + sxH * headSin + syH * headCos
+        };
+      };
+
+      const isPeek = state.frontPawPose === 'peek';
+      // Track exact 3D eye projection depth (z=27.5) so yaw/pitch stay 1:1 with zero parallax leak!
+      const lEyeGoal = toHeadWorld(-16.8, -1.8, 27.5);
+      const rEyeGoal = isPeek
+        ? toHeadWorld(21.5, 16.5, 27.5)
+        : toHeadWorld(16.8, -1.8, 27.5);
+
+      const lStart = { x: seatX - idleBotX, y: idleBotY };
+      const rStart = { x: seatX + idleBotX, y: idleBotY };
+      const arc = Math.sin(t * Math.PI) * 13.5;
+
+      const lCur = {
+        x: lStart.x + (lEyeGoal.x - lStart.x) * t - arc,
+        y: lStart.y + (lEyeGoal.y - lStart.y) * t
+      };
+      const rCur = {
+        x: rStart.x + (rEyeGoal.x - rStart.x) * t + arc,
+        y: rStart.y + (rEyeGoal.y - rStart.y) * t
+      };
+
+      const lMid = {
+        x: (ls.x + lCur.x) * 0.5 - (11 + 7 * t) - elbowFlare * 0.45,
+        y: (ls.y + lCur.y) * 0.5 + 8 * t
+      };
+      const rMid = {
+        x: (rs.x + rCur.x) * 0.5 + (11 + 7 * t) + elbowFlare * 0.45,
+        y: (rs.y + rCur.y) * 0.5 + 8 * t
+      };
+
+      const targetCoverW = Math.max(bd.limbEndW * 1.76, 25.2 * hs);
+      const endW = bd.limbEndW + (targetCoverW - bd.limbEndW) * t;
+      // Draw both limb fills first, then visible structural outlines so neither fill erases contours
+      drawLimb(ctx, ls, lMid, lCur, bd.limbStartW, endW, false, 0.86, skin, true, outlineOnly);
+      drawLimb(ctx, rs, rMid, rCur, bd.limbStartW, endW, true, 0.86, skin, true, outlineOnly);
+
+      if (!outlineOnly) {
+        drawRaisedForearmOutline(ctx, ls, lMid, lCur, bd.limbStartW, endW, true, skin, t, hs);
+        drawRaisedForearmOutline(ctx, rs, rMid, rCur, bd.limbStartW, endW, false, skin, t, hs);
+      }
+      return;
+    }
+
+    if (layerMode === 'overlay') return;
 
     const lPos = state.leftPaw, rPos = state.rightPaw;
     const lDist = Math.hypot(lPos.x - LEFT_PAW_REST.x, lPos.y - LEFT_PAW_REST.y);
     const rDist = Math.hypot(rPos.x - RIGHT_PAW_REST.x, rPos.y - RIGHT_PAW_REST.y);
 
-    const elbowFlare = (armLen - 1.0) * 18.0;
     if (lDist < 6.0 && !state.leftPawActive) {
       if (lieS < 0.78) drawIdleFrontLeg(ctx, lIdleTop, { x: seatX - idleBotX, y: idleBotY }, true, skin, outlineOnly);
     } else {
@@ -5924,7 +6074,8 @@
     return [nVal, nVel];
   }
 
-  function triggerKeyTap(state, skin, cap) {
+  function triggerKeyTap(state, skin, cap, opts) {
+    const suppressBadge = Boolean(opts && opts.suppressBadge);
     const chosen = cap || KEYCAPS[Math.floor(Math.random() * KEYCAPS.length)];
     state.keyGlow[chosen.id] = 1.0;
 
@@ -5981,7 +6132,7 @@
       state.kbSparkTimer = 0.14;
       state.kbSparkKey = chosen.id;
       state.earTwitch = (useLeft ? -1.8 : 1.8);
-      spawnBadge(state, badgeLabel, 14.0 + info.center.x * 0.405, 22.0 + info.center.y * 0.405 - 12);
+      if (!suppressBadge) spawnBadge(state, badgeLabel, 14.0 + info.center.x * 0.405, 22.0 + info.center.y * 0.405 - 12);
       return chosen;
     }
 
@@ -6000,13 +6151,18 @@
       }
       state.earTwitch = (useLeft ? -1.1 : 1.1);
       const stg = alfieStageRect(skin.renderStyle);
-      spawnBadge(state, badgeLabel, stg.x + kp.x * stg.w, stg.y + kp.y * stg.h - 10);
+      if (!suppressBadge) spawnBadge(state, badgeLabel, stg.x + kp.x * stg.w, stg.y + kp.y * stg.h - 10);
       return chosen;
     }
 
     const su = 1 - (chosen.xUnits + chosen.widthUnits * 0.5);
     const sv = 1 - (chosen.row + 0.5) / 5;
     const pt = screenQuadPoint(su, sv);
+    const privacyActive = (state.frontPawCoverProgress || 0) > 0.01 || (state.frontPawPose && state.frontPawPose !== 'keyboard');
+    if (privacyActive) {
+      state.earTwitch = (pt.x < 188 ? -0.45 : 0.45);
+      return chosen;
+    }
     if (pt.x < 188) {
       state.leftPaw = { x: pt.x, y: pt.y };
       state.leftPawActive = true;
@@ -6015,7 +6171,7 @@
       state.rightPawActive = true;
     }
     state.earTwitch = (pt.x < 188 ? -0.9 : 0.9);
-    spawnBadge(state, badgeLabel, pt.x, pt.y - 10);
+    if (!suppressBadge) spawnBadge(state, badgeLabel, pt.x, pt.y - 10);
     return chosen;
   }
 
@@ -7304,7 +7460,7 @@
       drawEarsLayer(true);
       drawUnifiedSilhouette(ctx, seatX, seatY, headCenter, breath, state, skin, true);
       drawHindFootLayer(true);
-      drawFrontPaws(ctx, seatX, seatY, breath, state, skin, true);
+      drawFrontPaws(ctx, seatX, seatY, breath, state, skin, true, headCenter, 'normal');
     }
 
     if (isDazedSkin(skin)) {
@@ -7329,7 +7485,7 @@
     drawHindFootLayer(false);
 
     // Front arms/paws emerge from shoulders underneath neck accessories (collar/scarf/bowtie)
-    drawFrontPaws(ctx, seatX, seatY, breath, state, skin);
+    drawFrontPaws(ctx, seatX, seatY, breath, state, skin, false, headCenter, 'normal');
     if (holdingStylus) {
       drawHeldStylus(ctx, state, kbTheme);
     }
@@ -7340,6 +7496,8 @@
     }
 
     drawHeadFeatures(ctx, headCenter, state, eyeTheme, skin);
+    // Raised privacy-cover front paws draw above face features using the SAME 2-forepaw skeleton
+    drawFrontPaws(ctx, seatX, seatY, breath, state, skin, false, headCenter, 'overlay');
     // Face & head-top decorations cleanly above head, ears & features
     if (hasDecos) {
       drawDecorations(ctx, seatX, seatY, headCenter, state, skin, { anchors: ['face', 'headTop'] });
@@ -8457,6 +8615,9 @@
       rightPaw: { ...RIGHT_PAW_REST },
       leftPawActive: false,
       rightPawActive: false,
+      frontPawPose: 'keyboard',
+      frontPawCoverProgress: 0,
+      eyePose: 'normal',
       hindFoot: { ...HIND_FOOT_REST },
       hindFootActive: 0,
       keyGlow: {},

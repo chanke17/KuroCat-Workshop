@@ -1,0 +1,81 @@
+{
+  "formatVersion": 1,
+  "id": "typing-combo-fx",
+  "name": "连击计数与星光粒子",
+  "nameEn": "Typing Combo & Spark FX",
+  "version": "1.1.0",
+  "author": "KuroCat 社区",
+  "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+  "category": "fx",
+  "description": "敲键盘时在键帽上方绽放星光、霓虹、樱花或余烬粒子，并统计连击数与实时打字速度，只接收打字节奏，不发送输入内容。",
+  "descriptionEn": "Bursts starlight, neon, sakura, or ember particles above the keyboard on each typing beat with combo count and live typing speed — rhythm only, no text sent.",
+  "tags": ["粒子特效", "连击", "打字速度", "星光"],
+  "tagsEn": ["Particles", "Combo", "Speed", "Starlight"],
+  "permissions": [
+    "events:typing-rhythm",
+    "overlay:render",
+    "cat:visual-state"
+  ],
+  "defaultConfig": {
+    "theme": "starlight",
+    "particleCount": 12,
+    "showComboCounter": true,
+    "showKpm": true,
+    "comboTimeoutSec": 3.0
+  },
+  "settingsSchema": [
+    {
+      "key": "theme",
+      "type": "select",
+      "label": "粒子主题",
+      "labelEn": "Particle Theme",
+      "group": "main",
+      "options": [
+        { "value": "starlight", "label": "星光流金", "labelEn": "Starlight Gold" },
+        { "value": "neon", "label": "赛博霓虹", "labelEn": "Cyber Neon" },
+        { "value": "sakura", "label": "樱花飘落", "labelEn": "Sakura Petals" },
+        { "value": "ember", "label": "炽热余烬", "labelEn": "Ember Sparks" }
+      ]
+    },
+    {
+      "key": "particleCount",
+      "type": "number",
+      "label": "单次击键粒子数",
+      "labelEn": "Particles per Beat",
+      "group": "main",
+      "min": 4,
+      "max": 24,
+      "step": 2
+    },
+    {
+      "key": "comboTimeoutSec",
+      "type": "number",
+      "label": "连击保持时长",
+      "labelEn": "Combo Hold Timeout",
+      "group": "main",
+      "min": 1.5,
+      "max": 6.0,
+      "step": 0.5,
+      "unit": "s"
+    },
+    {
+      "key": "showComboCounter",
+      "type": "boolean",
+      "label": "显示连击数",
+      "labelEn": "Show Combo Counter",
+      "group": "appearance"
+    },
+    {
+      "key": "showKpm",
+      "type": "boolean",
+      "label": "显示打字速度 (KPM)",
+      "labelEn": "Show Typing Speed (KPM)",
+      "group": "appearance"
+    }
+  ],
+  "webPreview": {
+    "supported": true
+  },
+  "entry": "plugin.html",
+  "createdAt": "2026-12-12"
+}

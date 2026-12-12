@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+      pointer-events: none;
+    }
+    .pill {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(23, 25, 30, 0.84);
+      color: #FFFCF8;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .pill.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="pill" id="pill">Desktop App Mood</div>
+  <script>
+    (function () {
+      const api = window.KuroPlugin;
+      const pill = document.getElementById('pill');
+      let hideTimer = 0;
+      api.onEvent('appFocus', (ev) => {
+        if (!ev || !ev.appName) return;
+        const mood = ev.category === 'design' ? 'happy' : 'focused';
+        api.setCatState({ mood });
+        pill.textContent = String(ev.appName).slice(0, 32);
+        pill.classList.add('show');
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => pill.classList.remove('show'), 2200);
+      });
+    })();
+  </script>
+</body>
+</html>
