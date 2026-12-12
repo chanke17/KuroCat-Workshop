@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+      pointer-events: none;
+    }
+    .curtain-left, .curtain-right {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 52%;
+      background: linear-gradient(135deg, #2B1F19 0%, #4A2B1D 100%);
+      opacity: 0;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      z-index: 20;
+    }
+    .curtain-left { left: 0; transform: translateX(-105%); border-right: 2px solid #F59E0B; }
+    .curtain-right { right: 0; transform: translateX(105%); border-left: 2px solid #F59E0B; }
+    .curtain-open .curtain-left { transform: translateX(0); opacity: 0.92; }
+    .curtain-open .curtain-right { transform: translateX(0); opacity: 0.92; }
+
+    .sparkle-flash {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(254, 240, 138, 0.52), transparent 64%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      z-index: 15;
+    }
+    .sparkle-flash.active { opacity: 1; }
+
+    .bubble-wrap {
+      position: fixed;
+      top: 14px;
+      left: 16px;
+      max-width: 280px;
+      opacity: 0;
+      transform: translateY(8px) scale(0.94);
+      transition: opacity 0.24s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 10;
+    }
+    .bubble-wrap.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .bubble {
+      position: relative;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1.5px solid #D9C4A7;
+      background: rgba(255, 252, 246, 0.95);
+      color: #2A211B;
+      box-shadow: 0 10px 26px rgba(23, 25, 30, 0.14);
+    }
+    .bubble.theme-dark {
+      background: rgba(20, 22, 28, 0.9);
+      border-color: rgba(251, 191, 36, 0.45);
+      color: #F8FAFC;
+    }
+    .bubble.theme-candy {
+      background: linear-gradient(135deg, rgba(255, 241, 242, 0.96), rgba(254, 243, 199, 0.96));
+      border-color: #FDA4AF;
+      color: #4C1D24;
+    }
+    .bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -7px;
+      left: 34px;
+      width: 12px;
+      height: 12px;
+      background: inherit;
+      border-right: inherit;
+      border-bottom: inherit;
+      transform: rotate(45deg);
+    }
+    .bubble-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #B45309;
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .bubble.theme-dark .bubble-kicker { color: #FBBF24; }
+    .bubble.theme-candy .bubble-kicker { color: #E11D48; }
+    .bubble-line {
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .voice-dock {
+      position: fixed;
+      bottom: 14px;
+      right: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(23, 25, 30, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #F8FAFC;
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .voice-dock.visible { opacity: 1; transform: translateY(0); }
+    .bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 14px;
+    }
+    .bar {
+      width: 3px;
+      height: 4px;
+      border-radius: 2px;
+      background: #F59E0B;
+      transition: height 0.08s ease;
+    }
+  </style>
+</head>
+<body>
+  <div class="curtain-left"></div>
+  <div class="curtain-right"></div>
+  <div class="sparkle-flash" id="sparkle-flash"></div>
+
+  <div class="bubble-wrap" id="bubble-wrap">
+    <div class="bubble theme-warm" id="bubble">
+      <div class="bubble-kicker" id="bubble-kicker">🎭 小剧场交班</div>
+      <div class="bubble-line" id="bubble-line">准备就绪！点击「模拟换肤演出」或切换顶部皮肤看看吧～</div>
+    </div>
+  </div>
+
+  <div class="voice-dock" id="voice-dock">
+    <span id="voice-label">🎙 ON AIR</span>
+    <div class="bars" id="bars">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const api = window.KuroPlugin;
+      const LINES_ZH = {
+        black: '「暗夜打字特工」接班上线！今晚代码交给我守着。',
+        siamese: '挖煤小猫打卡上岗～炭烤手速准备就绪！',
+        shorthair: '美短巡逻队长来交班啦，记得坐直喝口水。',
+        orangeWhite: '大橘前来顶班！打字够快就奖励小鱼干。'
+      };
+      const LINES_EN = {
+        black: 'Midnight Tuxedo Agent on duty! Ready to code all night.',
+        siamese: 'Siamese shift started — toasted paws warmed up!',
+        shorthair: 'Silver Tabby Captain taking over the keyboard watch.',
+        orangeWhite: 'Orange Tabby clocking in! Fast typing earns treats.'
+      };
+
+      let locale = 'zh';
+      let cfg = {
+        transitionStyle: 'sparkle',
+        bubbleTheme: 'warm',
+        durationSec: 4.0,
+        showVoiceMeter: true,
+        autoCueOnIdle: true
+      };
+      let hideTimer = 0;
+
+      const bubbleWrap = document.getElementById('bubble-wrap');
+      const bubble = document.getElementById('bubble');
+      const kicker = document.getElementById('bubble-kicker');
+      const line = document.getElementById('bubble-line');
+      const flash = document.getElementById('sparkle-flash');
+      const voiceDock = document.getElementById('voice-dock');
+      const barEls = document.querySelectorAll('#bars .bar');
+
+      function isEn() { return locale === 'en'; }
+
+      function applyStyle() {
+        bubble.className = 'bubble theme-' + (cfg.bubbleTheme || 'warm');
+        voiceDock.classList.toggle('visible', Boolean(cfg.showVoiceMeter));
+      }
+
+      function showCue(kickerText, bodyText) {
+        kicker.textContent = kickerText;
+        line.textContent = bodyText;
+        bubbleWrap.classList.add('visible');
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => {
+          bubbleWrap.classList.remove('visible');
+        }, Math.max(2000, (Number(cfg.durationSec) || 4.0) * 1000));
+      }
+
+      function playTransition(style) {
+        if (style === 'curtain') {
+          document.body.classList.add('curtain-open');
+          setTimeout(() => document.body.classList.remove('curtain-open'), 420);
+        } else if (style === 'sparkle') {
+          flash.classList.add('active');
+          setTimeout(() => flash.classList.remove('active'), 360);
+        }
+        api.setCatState({
+          skinSwapAnim: style || 'sparkle',
+          mood: 'happy',
+          bounce: true
+        });
+      }
+
+      api.onInit((ctx) => {
+        locale = ctx.locale || 'zh';
+        cfg = Object.assign({}, cfg, ctx.config || {});
+        applyStyle();
+        if (cfg.autoCueOnIdle) {
+          showCue(
+            isEn() ? '🎭 Shift Theater Ready' : '🎭 换肤小剧场就绪',
+            isEn()
+              ? 'Switch a skin above or click "Skin Swap Show" to see the shift handover!'
+              : '切换上方内置皮肤或点「模拟换肤演出」，看小猫们交班演戏吧～'
+          );
+        }
+      });
+
+      api.onConfigChange((next) => {
+        cfg = Object.assign({}, cfg, next);
+        applyStyle();
+      });
+
+      api.onEvent('skinSwap', (ev) => {
+        const toId = (ev && ev.toSkinId) || 'black';
+        const fromName = (ev && ev.fromSkinName) || '';
+        const toName = (ev && ev.toSkinName) || toId;
+        playTransition(cfg.transitionStyle || 'sparkle');
+        const map = isEn() ? LINES_EN : LINES_ZH;
+        const customLine = map[toId] || (isEn() ? toName + ' has joined the desk!' : '「' + toName + '」闪亮登场接班！');
+        const header = fromName
+          ? (isEn() ? '🎭 ' + fromName + ' → ' + toName : '🎭 ' + fromName + ' 交班 → ' + toName)
+          : (isEn() ? '🎭 Now On Shift: ' + toName : '🎭 当前值班：' + toName);
+        showCue(header, customLine);
+      });
+
+      api.onEvent('audioLevel', (ev) => {
+        if (!cfg.showVoiceMeter) return;
+        const level = Math.max(0, Math.min(1, Number(ev && ev.level) || 0));
+        voiceDock.classList.add('visible');
+        barEls.forEach((b, idx) => {
+          const weight = idx === 2 ? 1.0 : (idx === 1 || idx === 3 ? 0.78 : 0.52);
+          const jitter = 0.75 + Math.sin(performance.now() * 0.02 + idx * 1.4) * 0.25;
+          const h = Math.max(3, Math.round(3 + level * 11 * weight * jitter));
+          b.style.height = h + 'px';
+        });
+        if (level > 0.55) {
+          api.setCatState({ mood: 'happy' });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

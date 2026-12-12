@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+      pointer-events: none;
+    }
+    .hud {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-4px);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 253, 249, 0.9);
+      border: 1px solid rgba(23, 25, 30, 0.12);
+      box-shadow: 0 6px 18px rgba(23, 25, 30, 0.09);
+      color: #434956;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+    .hud.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .hud.ghosting {
+      background: rgba(23, 25, 30, 0.84);
+      border-color: rgba(255, 255, 255, 0.18);
+      color: #FFFCF8;
+    }
+    .meter {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(180, 83, 9, 0.14);
+      color: #92400E;
+    }
+    .hud.ghosting .meter {
+      background: rgba(254, 243, 199, 0.2);
+      color: #FDE68A;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #9CA3AF;
+    }
+    .hud.ghosting .dot {
+      background: #F59E0B;
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.8);
+    }
+  </style>
+</head>
+<body>
+  <div class="hud visible" id="hud">
+    <span class="dot"></span>
+    <span id="label">悬停小猫或点击右侧触发器测试半透明</span>
+    <span class="meter" id="meter">100%</span>
+  </div>
+
+  <script>
+    (function () {
+      const api = window.KuroPlugin;
+      let locale = 'zh';
+      let cfg = {
+        hoverOpacity: 0.28,
+        transitionMs: 220,
+        restoreDelayMs: 150,
+        onlyCatBody: false,
+        showIndicator: true
+      };
+      let isHovering = false;
+      let currentZone = 'none';
+      let restoreTimer = 0;
+      let activeGhost = false;
+
+      const hud = document.getElementById('hud');
+      const label = document.getElementById('label');
+      const meter = document.getElementById('meter');
+
+      function isEn() { return locale === 'en'; }
+
+      function applyState(ghost) {
+        activeGhost = ghost;
+        const opacity = ghost ? Number(cfg.hoverOpacity) : 1.0;
+        const transitionMs = Number(cfg.transitionMs) || 220;
+        api.setCatState({
+          opacity,
+          transitionMs
+        });
+
+        hud.classList.toggle('visible', Boolean(cfg.showIndicator));
+        hud.classList.toggle('ghosting', ghost);
+        meter.textContent = Math.round(opacity * 100) + '%';
+
+        if (ghost) {
+          label.textContent = isEn()
+            ? 'Ghost dodge active (' + transitionMs + 'ms)'
+            : '半透明躲避中（' + transitionMs + 'ms）';
+        } else {
+          label.textContent = isEn()
+            ? 'Hover the cat or trigger Ghost Hover'
+            : '移到猫身或点右侧「鼠标悬停猫身」';
+        }
+      }
+
+      function evaluateHover() {
+        const zoneMatched = !cfg.onlyCatBody || currentZone === 'head' || currentZone === 'body';
+        const shouldGhost = isHovering && zoneMatched;
+        clearTimeout(restoreTimer);
+        if (shouldGhost) {
+          applyState(true);
+        } else {
+          const delay = Math.max(0, Number(cfg.restoreDelayMs) || 0);
+          if (delay > 0 && activeGhost) {
+            restoreTimer = setTimeout(() => applyState(false), delay);
+          } else {
+            applyState(false);
+          }
+        }
+      }
+
+      api.onInit((ctx) => {
+        locale = ctx.locale || 'zh';
+        cfg = Object.assign({}, cfg, ctx.config || {});
+        applyState(false);
+      });
+
+      api.onConfigChange((next) => {
+        cfg = Object.assign({}, cfg, next);
+        evaluateHover();
+      });
+
+      api.onEvent('mouseHover', (ev) => {
+        isHovering = Boolean(ev && ev.hovering);
+        currentZone = (ev && ev.zone) || (isHovering ? 'body' : 'none');
+        evaluateHover();
+      });
+    })();
+  </script>
+</body>
+</html>

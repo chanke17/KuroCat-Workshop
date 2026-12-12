@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+      pointer-events: none;
+    }
+    .pill {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(23, 25, 30, 0.84);
+      color: #FFFCF8;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .pill.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="pill" id="pill">Desktop App Watcher</div>
+  <script>
+    (function () {
+      const api = window.KuroPlugin;
+      const pill = document.getElementById('pill');
+      let cfg = { codingMood: 'focused', showAppToast: true };
+      api.onInit((ctx) => {
+        cfg = Object.assign({}, cfg, ctx.config || {});
+      });
+      api.onConfigChange((next) => {
+        cfg = Object.assign({}, cfg, next);
+      });
+      api.onEvent('appFocus', (ev) => {
+        if (!ev || !ev.appName) return;
+        api.setCatState({ mood: cfg.codingMood || 'focused' });
+        if (cfg.showAppToast) {
+          pill.textContent = ev.appName;
+          pill.classList.add('show');
+          setTimeout(() => pill.classList.remove('show'), 2200);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

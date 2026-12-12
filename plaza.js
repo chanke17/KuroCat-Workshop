@@ -17,6 +17,7 @@
     'plaza-skins': '皮肤广场',
     'plaza-accessories': '饰品广场',
     'plaza-keyboards': '键盘广场',
+    plugins: '🧩 插件市场',
     guide: '投稿指南'
   };
 
@@ -89,6 +90,7 @@
   let keyboardsData = [];
   let dataLoaded = false;
   let pendingSkinSlug = '';
+  let pendingPluginSlug = '';
   let playModalSeq = 0;
 
   const skinSpecCache = new Map();
@@ -193,6 +195,7 @@
 
   const workshopView = document.getElementById('workshop-view');
   const plazaView = document.getElementById('plaza-view');
+  const pluginsView = document.getElementById('plugins-view');
   const guideView = document.getElementById('guide-view');
 
   const topbarWorkshopLeft = document.getElementById('topbar-workshop-left');
@@ -201,6 +204,7 @@
   const topbarPageMeta = document.getElementById('topbar-page-meta');
   const topbarWorkshopRight = document.getElementById('topbar-workshop-right');
   const topbarPlazaRight = document.getElementById('topbar-plaza-right');
+  const topbarPluginsRight = document.getElementById('topbar-plugins-right');
   const topbarGuideRight = document.getElementById('topbar-guide-right');
 
   const skinsPanel = document.getElementById('plaza-skins-panel');
@@ -321,6 +325,7 @@
     if (route === 'plaza-skins') return '#plaza';
     if (route === 'plaza-accessories') return '#accessories';
     if (route === 'plaza-keyboards') return '#keyboards';
+    if (route === 'plugins') return '#plugins';
     if (route === 'guide') return '#guide';
     return '';
   }
@@ -331,12 +336,21 @@
     const skinMatch = raw.match(/^#plaza\/([a-z0-9][a-z0-9_-]*)$/i);
     if (skinMatch) {
       pendingSkinSlug = skinMatch[1];
+      pendingPluginSlug = '';
       return 'plaza-skins';
     }
+    const pluginMatch = raw.match(/^#plugins\/([a-z0-9][a-z0-9_-]*)$/i);
+    if (pluginMatch) {
+      pendingPluginSlug = pluginMatch[1];
+      pendingSkinSlug = '';
+      return 'plugins';
+    }
     pendingSkinSlug = '';
+    pendingPluginSlug = '';
     if (h === '#plaza' || h === '#skins') return 'plaza-skins';
     if (h === '#accessories') return 'plaza-accessories';
     if (h === '#keyboards') return 'plaza-keyboards';
+    if (h === '#plugins' || h === '#plugin-market') return 'plugins';
     if (h === '#guide' || h === '#submit') return 'guide';
     return 'workshop';
   }
@@ -352,6 +366,10 @@
     else if (activeRoute === 'plaza-skins') topbarPageMeta.textContent = `${skinsData.length} 款作品`;
     else if (activeRoute === 'plaza-accessories') topbarPageMeta.textContent = `${accessoriesData.length} 款作品`;
     else if (activeRoute === 'plaza-keyboards') topbarPageMeta.textContent = `${keyboardsData.length} 款配色`;
+    else if (activeRoute === 'plugins') {
+      const cnt = window.KuroPlugins && typeof window.KuroPlugins.getCount === 'function' ? window.KuroPlugins.getCount() : 0;
+      topbarPageMeta.textContent = `${cnt} 款插件 · WebViewer 沙箱实时预览`;
+    }
     else if (activeRoute === 'guide') topbarPageMeta.textContent = 'AI Agent 一键投稿 · Fork PR 规范 · 无代码 Issue';
     else topbarPageMeta.textContent = '';
   }
@@ -361,6 +379,7 @@
     const isWorkshop = route === 'workshop';
     const isPaint = route === 'paint';
     const isPlaza = route.startsWith('plaza-');
+    const isPlugins = route === 'plugins';
     const isGuide = route === 'guide';
     const paintView = document.getElementById('paint-view');
 
@@ -373,12 +392,14 @@
     workshopView.hidden = !isWorkshop;
     if (paintView) paintView.hidden = !isPaint;
     plazaView.hidden = !isPlaza;
+    if (pluginsView) pluginsView.hidden = !isPlugins;
     guideView.hidden = !isGuide;
 
     topbarWorkshopLeft.hidden = !isWorkshop;
     topbarWorkshopRight.hidden = !isWorkshop && !isPaint;
     topbarPageHeading.hidden = isWorkshop;
     topbarPlazaRight.hidden = !isPlaza;
+    if (topbarPluginsRight) topbarPluginsRight.hidden = !isPlugins;
     topbarGuideRight.hidden = !isGuide;
 
     if (!isWorkshop) {
@@ -389,6 +410,16 @@
     if (window.KuroPaintStudio) {
       if (isPaint) window.KuroPaintStudio.onEnter();
       else window.KuroPaintStudio.onLeave();
+    }
+
+    if (window.KuroPlugins) {
+      if (isPlugins) {
+        const slugToOpen = pendingPluginSlug;
+        pendingPluginSlug = '';
+        window.KuroPlugins.onEnter(slugToOpen);
+      } else {
+        window.KuroPlugins.onLeave();
+      }
     }
 
     if (isPlaza) {
@@ -433,12 +464,18 @@
       if (tab === 'skins') navigate('plaza-skins');
       else if (tab === 'accessories') navigate('plaza-accessories');
       else if (tab === 'keyboards') navigate('plaza-keyboards');
+      else if (tab === 'plugins') navigate('plugins');
     });
   });
 
   window.addEventListener('hashchange', () => {
     const nextRoute = hashToRoute(window.location.hash);
+    const pluginSlug = pendingPluginSlug;
     navigate(nextRoute, true);
+    if (nextRoute === 'plugins' && window.KuroPlugins) {
+      window.KuroPlugins.openBySlug(pluginSlug);
+      return;
+    }
     if (pendingSkinSlug && dataLoaded && skinsData.length) {
       const targetSlug = pendingSkinSlug.toLowerCase();
       pendingSkinSlug = '';
@@ -479,6 +516,12 @@
     document.getElementById('plaza-skins-count').textContent = String(skinsData.length);
     document.getElementById('plaza-accessories-count').textContent = String(accessoriesData.length);
     document.getElementById('plaza-keyboards-count').textContent = String(keyboardsData.length);
+    const pts = document.getElementById('plugins-tab-skins-count');
+    const pta = document.getElementById('plugins-tab-accessories-count');
+    const ptk = document.getElementById('plugins-tab-keyboards-count');
+    if (pts) pts.textContent = String(skinsData.length);
+    if (pta) pta.textContent = String(accessoriesData.length);
+    if (ptk) ptk.textContent = String(keyboardsData.length);
 
     if (activeRoute.startsWith('plaza-')) {
       updatePageHeadingMeta();
@@ -497,7 +540,7 @@
 
   function syncPlazaPanels() {
     const tab = currentPlazaTab();
-    document.querySelectorAll('.plaza-tab-pill').forEach((btn) => {
+    document.querySelectorAll('#plaza-view .plaza-tab-pill').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.plazaTab === tab);
     });
     skinsPanel.hidden = tab !== 'skins';
@@ -1843,6 +1886,9 @@
       const changelogModal = document.getElementById('changelog-modal');
       if (changelogModal && !changelogModal.hidden) return;
       if (rewardModal && !rewardModal.hidden) closeRewardModal();
+      else if (window.KuroPlugins && typeof window.KuroPlugins.handleEscape === 'function' && window.KuroPlugins.handleEscape()) {
+        return;
+      }
       else if (!playModal.hidden) {
         if (window.KuroComments && typeof window.KuroComments.handleEscape === 'function' && window.KuroComments.handleEscape()) {
           return;

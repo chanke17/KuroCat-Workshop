@@ -1,0 +1,73 @@
+{
+  "formatVersion": 1,
+  "id": "paw-cover-privacy",
+  "name": "密码捂眼隐私守护",
+  "nameEn": "Paw-Cover Privacy Shield",
+  "version": "1.0.0",
+  "author": "KuroCat 社区",
+  "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+  "category": "privacy",
+  "description": "当系统聚焦密码框时，小猫立刻双爪捂眼或乖巧闭眼回避，并亮起隐私守护徽章；全程仅接收布尔焦点态，零明文采集。",
+  "descriptionEn": "When a password field is focused, KuroCat immediately covers its eyes with both paws and displays a privacy shield badge using only a boolean focus signal.",
+  "tags": ["隐私守护", "捂眼", "密码安全"],
+  "permissions": [
+    "events:password-state",
+    "cat:visual-state",
+    "overlay:render"
+  ],
+  "defaultConfig": {
+    "coverStyle": "paws",
+    "badgePosition": "top-center",
+    "badgeColor": "#1E5631",
+    "hideWhenIdle": false,
+    "showShieldRipple": true
+  },
+  "settingsSchema": [
+    {
+      "key": "coverStyle",
+      "type": "select",
+      "label": "小猫回避动作",
+      "labelEn": "Cat Cover Pose",
+      "options": [
+        { "value": "paws", "label": "双爪捂眼", "labelEn": "Both Paws Cover" },
+        { "value": "peek", "label": "害羞偷瞄", "labelEn": "Shy Peek" },
+        { "value": "closedEyes", "label": "乖巧闭眼", "labelEn": "Eyes Closed" }
+      ]
+    },
+    {
+      "key": "badgePosition",
+      "type": "select",
+      "label": "徽章位置",
+      "labelEn": "Badge Position",
+      "options": [
+        { "value": "top-center", "label": "顶部居中", "labelEn": "Top Center" },
+        { "value": "top-left", "label": "左上角", "labelEn": "Top Left" },
+        { "value": "top-right", "label": "右上角", "labelEn": "Top Right" },
+        { "value": "bottom-center", "label": "底部居中", "labelEn": "Bottom Center" }
+      ]
+    },
+    {
+      "key": "badgeColor",
+      "type": "color",
+      "label": "守护徽章色",
+      "labelEn": "Shield Color"
+    },
+    {
+      "key": "hideWhenIdle",
+      "type": "boolean",
+      "label": "非密码态自动隐藏徽章",
+      "labelEn": "Hide Badge When Idle"
+    },
+    {
+      "key": "showShieldRipple",
+      "type": "boolean",
+      "label": "保护态光环波纹",
+      "labelEn": "Active Shield Ripple"
+    }
+  ],
+  "webPreview": {
+    "supported": true
+  },
+  "entry": "plugin.html",
+  "createdAt": "2026-12-12"
+}

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    :root { --shield: #1E5631; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+      pointer-events: none;
+    }
+    .stage {
+      position: fixed;
+      inset: 14px;
+      display: flex;
+    }
+    .stage.top-center { align-items: flex-start; justify-content: center; }
+    .stage.top-left { align-items: flex-start; justify-content: flex-start; }
+    .stage.top-right { align-items: flex-start; justify-content: flex-end; }
+    .stage.bottom-center { align-items: flex-end; justify-content: center; }
+
+    .badge {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 253, 249, 0.9);
+      border: 1px solid rgba(23, 25, 30, 0.12);
+      color: #434956;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(23, 25, 30, 0.08);
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 1;
+      transform: scale(1);
+    }
+    .badge.hidden {
+      opacity: 0;
+      transform: scale(0.92) translateY(-4px);
+    }
+    .badge.active {
+      background: var(--shield);
+      border-color: rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+      box-shadow: 0 10px 26px color-mix(in srgb, var(--shield) 38%, transparent);
+    }
+    .badge.active.ripple::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 999px;
+      border: 2px solid var(--shield);
+      opacity: 0;
+      animation: shieldPulse 1.8s ease-out infinite;
+    }
+    @keyframes shieldPulse {
+      0% { transform: scale(0.98); opacity: 0.65; }
+      100% { transform: scale(1.12, 1.32); opacity: 0; }
+    }
+    .icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(23, 25, 30, 0.07);
+      font-size: 11px;
+    }
+    .badge.active .icon {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .sub-pill {
+      font-size: 10.5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      display: none;
+    }
+    .badge.active .sub-pill { display: inline-block; }
+  </style>
+</head>
+<body>
+  <div class="stage top-center" id="stage">
+    <div class="badge" id="badge">
+      <span class="icon" id="icon">🛡️</span>
+      <span id="text">隐私守护待命 · 未在密码框</span>
+      <span class="sub-pill" id="sub-pill">绝不偷看</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const api = window.KuroPlugin;
+      let locale = 'zh';
+      let cfg = {
+        coverStyle: 'paws',
+        badgePosition: 'top-center',
+        badgeColor: '#1E5631',
+        hideWhenIdle: false,
+        showShieldRipple: true
+      };
+      let passwordActive = false;
+
+      const stage = document.getElementById('stage');
+      const badge = document.getElementById('badge');
+      const icon = document.getElementById('icon');
+      const text = document.getElementById('text');
+      const subPill = document.getElementById('sub-pill');
+
+      function isEn() { return locale === 'en'; }
+
+      function render() {
+        document.documentElement.style.setProperty('--shield', cfg.badgeColor || '#1E5631');
+        stage.className = 'stage ' + (cfg.badgePosition || 'top-center');
+        badge.classList.toggle('active', passwordActive);
+        badge.classList.toggle('ripple', passwordActive && Boolean(cfg.showShieldRipple));
+        badge.classList.toggle('hidden', !passwordActive && Boolean(cfg.hideWhenIdle));
+
+        if (passwordActive) {
+          icon.textContent = '🙈';
+          if (cfg.coverStyle === 'peek') {
+            text.textContent = isEn() ? 'Privacy Active · Shy Peek' : '隐私守护中 · 轻轻捂眼';
+            subPill.textContent = isEn() ? 'No Logging' : '零明文';
+          } else if (cfg.coverStyle === 'closedEyes') {
+            text.textContent = isEn() ? 'Privacy Active · Eyes Closed' : '隐私守护中 · 乖巧闭眼';
+            subPill.textContent = isEn() ? 'Protected' : '已回避';
+          } else {
+            text.textContent = isEn() ? 'Privacy Active · Paws Covered' : '隐私守护中 · 双爪捂眼';
+            subPill.textContent = isEn() ? 'No Peeking' : '绝不偷看';
+          }
+          api.setCatState({
+            privacyCover: true,
+            privacyStyle: cfg.coverStyle || 'paws',
+            earFold: 0.42,
+            mood: 'shy'
+          });
+        } else {
+          icon.textContent = '🛡️';
+          text.textContent = isEn()
+            ? 'Privacy Guard Ready · Click "Password Focus"'
+            : '隐私守护待命 · 点击「模拟密码框聚焦」体验';
+          api.setCatState({
+            privacyCover: false,
+            earFold: 0,
+            mood: 'normal'
+          });
+        }
+      }
+
+      api.onInit((ctx) => {
+        locale = ctx.locale || 'zh';
+        cfg = Object.assign({}, cfg, ctx.config || {});
+        render();
+      });
+
+      api.onConfigChange((next) => {
+        cfg = Object.assign({}, cfg, next);
+        render();
+      });
+
+      api.onEvent('passwordFocus', (ev) => {
+        passwordActive = Boolean(ev && ev.active);
+        render();
+      });
+    })();
+  </script>
+</body>
+</html>

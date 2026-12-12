@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    :root {
+      --accent: #B45309;
+      --ink: #17191E;
+      --muted: #596070;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+      user-select: none;
+    }
+    .dock {
+      position: fixed;
+      inset: 14px;
+      pointer-events: none;
+      display: flex;
+    }
+    .dock.top-right { align-items: flex-start; justify-content: flex-end; }
+    .dock.top-left { align-items: flex-start; justify-content: flex-start; }
+    .dock.bottom-right { align-items: flex-end; justify-content: flex-end; }
+    .dock.bottom-left { align-items: flex-end; justify-content: flex-start; }
+
+    .card {
+      pointer-events: auto;
+      width: 196px;
+      background: rgba(255, 253, 249, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(23, 25, 30, 0.11);
+      border-radius: 14px;
+      padding: 11px 12px;
+      box-shadow: 0 8px 24px rgba(23, 25, 30, 0.11);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, width 0.18s ease;
+    }
+    .card.beat {
+      box-shadow: 0 8px 24px rgba(23, 25, 30, 0.12), 0 0 0 2px color-mix(in srgb, var(--accent) 42%, transparent);
+    }
+    .card.compact {
+      width: 158px;
+      padding: 8px 10px;
+      gap: 6px;
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      padding: 2px;
+      border-radius: 8px;
+      background: rgba(23, 25, 30, 0.06);
+    }
+    .card.compact .mode-tabs { display: none; }
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 4px 2px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .mode-tab.active {
+      background: #FFFFFF;
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(23, 25, 30, 0.08);
+    }
+
+    .dial-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ring-wrap {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+    .card.compact .ring-wrap { width: 36px; height: 36px; }
+    .ring-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .ring-bg { fill: none; stroke: rgba(23, 25, 30, 0.09); stroke-width: 4; }
+    .ring-fg {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 4;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.35s linear;
+    }
+    .ring-icon {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+    }
+
+    .readout {
+      flex: 1;
+      min-width: 0;
+    }
+    .phase-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.35;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .live-dot.running { opacity: 1; animation: pulse 1.4s ease-in-out infinite; }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.6; }
+    }
+    .time-text {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    .card.compact .time-text { font-size: 18px; }
+    .sub-hint {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card.compact .sub-hint { display: none; }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn {
+      border: 1px solid rgba(23, 25, 30, 0.12);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 600;
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .btn:hover { border-color: rgba(23, 25, 30, 0.25); background: #F8F8FA; }
+    .btn-primary {
+      flex: 1;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { filter: brightness(0.93); background: var(--accent); border-color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="dock top-right" id="dock">
+    <div class="card" id="card">
+      <div class="mode-tabs" id="mode-tabs">
+        <button type="button" class="mode-tab active" data-mode="pomodoro">番茄钟</button>
+        <button type="button" class="mode-tab" data-mode="countdown">倒计时</button>
+        <button type="button" class="mode-tab" data-mode="stopwatch">秒表</button>
+      </div>
+      <div class="dial-row">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 44 44">
+            <circle class="ring-bg" cx="22" cy="22" r="18"></circle>
+            <circle class="ring-fg" id="ring-fg" cx="22" cy="22" r="18" stroke-dasharray="113.1" stroke-dashoffset="0"></circle>
+          </svg>
+          <span class="ring-icon" id="ring-icon">🍅</span>
+        </div>
+        <div class="readout">
+          <div class="phase-label">
+            <span class="live-dot" id="live-dot"></span>
+            <span id="phase-text">专注阶段</span>
+          </div>
+          <div class="time-text" id="time-text">25:00</div>
+          <div class="sub-hint" id="sub-hint">敲键盘自动同步专注脉动</div>
+        </div>
+      </div>
+      <div class="controls">
+        <button type="button" class="btn btn-primary" id="btn-toggle">开始</button>
+        <button type="button" class="btn" id="btn-reset" title="重置">重置</button>
+        <button type="button" class="btn" id="btn-step" title="切换阶段或加时">+1m</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const api = window.KuroPlugin;
+      const CIRC = 2 * Math.PI * 18;
+      let locale = 'zh';
+      let cfg = {
+        mode: 'pomodoro',
+        focusMinutes: 25,
+        breakMinutes: 5,
+        position: 'top-right',
+        accentColor: '#B45309',
+        compact: false
+      };
+      let phase = 'focus'; // 'focus' | 'break'
+      let running = true;
+      let totalSec = 25 * 60;
+      let remainSec = 25 * 60;
+      let elapsedSec = 0;
+      let beatCount = 0;
+      let beatTimer = 0;
+
+      const dock = document.getElementById('dock');
+      const card = document.getElementById('card');
+      const ringFg = document.getElementById('ring-fg');
+      const ringIcon = document.getElementById('ring-icon');
+      const liveDot = document.getElementById('live-dot');
+      const phaseText = document.getElementById('phase-text');
+      const timeText = document.getElementById('time-text');
+      const subHint = document.getElementById('sub-hint');
+      const btnToggle = document.getElementById('btn-toggle');
+      const btnReset = document.getElementById('btn-reset');
+      const btnStep = document.getElementById('btn-step');
+      const modeTabs = document.querySelectorAll('.mode-tab');
+
+      function isEn() { return locale === 'en'; }
+
+      function fmt(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+      }
+
+      function resetForMode(newMode) {
+        cfg.mode = newMode || cfg.mode;
+        phase = 'focus';
+        if (cfg.mode === 'pomodoro') {
+          totalSec = Math.max(60, (Number(cfg.focusMinutes) || 25) * 60);
+          remainSec = totalSec;
+        } else if (cfg.mode === 'countdown') {
+          totalSec = Math.max(60, (Number(cfg.focusMinutes) || 10) * 60);
+          remainSec = totalSec;
+        } else {
+          elapsedSec = 0;
+        }
+        render();
+      }
+
+      function render() {
+        document.documentElement.style.setProperty('--accent', cfg.accentColor || '#B45309');
+        dock.className = 'dock ' + (cfg.position || 'top-right');
+        card.classList.toggle('compact', Boolean(cfg.compact));
+
+        modeTabs.forEach((btn) => {
+          const m = btn.dataset.mode;
+          btn.classList.toggle('active', m === cfg.mode);
+          if (m === 'pomodoro') btn.textContent = isEn() ? 'Focus' : '番茄钟';
+          else if (m === 'countdown') btn.textContent = isEn() ? 'Timer' : '倒计时';
+          else btn.textContent = isEn() ? 'Watch' : '秒表';
+        });
+
+        let ratio = 1;
+        if (cfg.mode === 'stopwatch') {
+          timeText.textContent = fmt(elapsedSec);
+          ratio = (elapsedSec % 60) / 60;
+          ringIcon.textContent = '⏱';
+          phaseText.textContent = isEn() ? 'Stopwatch' : '正向秒表';
+          btnStep.textContent = isEn() ? 'Lap' : '计次';
+        } else if (cfg.mode === 'countdown') {
+          timeText.textContent = fmt(remainSec);
+          ratio = totalSec > 0 ? remainSec / totalSec : 0;
+          ringIcon.textContent = '⏳';
+          phaseText.textContent = isEn() ? 'Countdown' : '倒计时';
+          btnStep.textContent = '+1m';
+        } else {
+          timeText.textContent = fmt(remainSec);
+          ratio = totalSec > 0 ? remainSec / totalSec : 0;
+          ringIcon.textContent = phase === 'focus' ? '🍅' : '☕';
+          phaseText.textContent = phase === 'focus'
+            ? (isEn() ? 'Focus Session' : '专注阶段')
+            : (isEn() ? 'Short Break' : '小憩休息');
+          btnStep.textContent = isEn() ? 'Next' : '切段';
+        }
+
+        ringFg.style.strokeDashoffset = String(CIRC * (1 - Math.max(0, Math.min(1, ratio))));
+        liveDot.classList.toggle('running', running);
+        btnToggle.textContent = running ? (isEn() ? 'Pause' : '暂停') : (isEn() ? 'Start' : '开始');
+        btnReset.textContent = isEn() ? 'Reset' : '重置';
+
+        if (beatCount > 0) {
+          subHint.textContent = isEn()
+            ? 'Flow pulse · ' + beatCount + ' beats'
+            : '专注节奏同步 · ' + beatCount + ' 拍';
+        } else {
+          subHint.textContent = isEn()
+            ? 'Pulses gently as you type'
+            : '敲键盘自动同步专注脉动';
+        }
+      }
+
+      function completePhase() {
+        api.setCatState({ mood: 'happy', bounce: true });
+        if (cfg.mode === 'pomodoro') {
+          const nextBreak = phase === 'focus';
+          phase = nextBreak ? 'break' : 'focus';
+          totalSec = Math.max(60, (nextBreak ? (Number(cfg.breakMinutes) || 5) : (Number(cfg.focusMinutes) || 25)) * 60);
+          remainSec = totalSec;
+          api.toast(nextBreak
+            ? (isEn() ? 'Focus done! Time for a short break.' : '番茄专注完成！和小猫休息一下吧')
+            : (isEn() ? 'Break over! Back to focus.' : '休息结束，继续专注啦！'));
+        } else {
+          running = false;
+          api.toast(isEn() ? 'Countdown finished!' : '倒计时结束啦！');
+        }
+        render();
+      }
+
+      setInterval(() => {
+        if (!running) return;
+        if (cfg.mode === 'stopwatch') {
+          elapsedSec += 1;
+        } else {
+          remainSec -= 1;
+          if (remainSec <= 0) {
+            remainSec = 0;
+            completePhase();
+            return;
+          }
+        }
+        render();
+      }, 1000);
+
+      modeTabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          resetForMode(btn.dataset.mode);
+        });
+      });
+
+      btnToggle.addEventListener('click', () => {
+        running = !running;
+        api.setCatState({ mood: running ? 'focused' : 'normal' });
+        render();
+      });
+
+      btnReset.addEventListener('click', () => {
+        resetForMode(cfg.mode);
+      });
+
+      btnStep.addEventListener('click', () => {
+        if (cfg.mode === 'pomodoro') {
+          completePhase();
+        } else if (cfg.mode === 'countdown') {
+          totalSec += 60;
+          remainSec += 60;
+          render();
+        } else {
+          api.toast((isEn() ? 'Lap: ' : '秒表计次：') + fmt(elapsedSec));
+        }
+      });
+
+      api.onInit((ctx) => {
+        locale = ctx.locale || 'zh';
+        cfg = Object.assign({}, cfg, ctx.config || {});
+        resetForMode(cfg.mode);
+      });
+
+      api.onConfigChange((next, prev) => {
+        const modeChanged = next.mode !== prev.mode;
+        const durChanged = next.focusMinutes !== prev.focusMinutes || next.breakMinutes !== prev.breakMinutes;
+        cfg = Object.assign({}, cfg, next);
+        if (modeChanged || durChanged) {
+          resetForMode(cfg.mode);
+        } else {
+          render();
+        }
+      });
+
+      api.onEvent('typingBeat', (ev) => {
+        beatCount += 1;
+        card.classList.add('beat');
+        clearTimeout(beatTimer);
+        beatTimer = setTimeout(() => card.classList.remove('beat'), 240);
+        if (ev && ev.kpm >= 90 && running) {
+          api.setCatState({ mood: 'focused' });
+        }
+        render();
+      });
+    })();
+  </script>
+</body>
+</html>

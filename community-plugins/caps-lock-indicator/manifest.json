@@ -1,0 +1,76 @@
+{
+  "formatVersion": 1,
+  "id": "caps-lock-indicator",
+  "name": "大小写锁定极简徽章",
+  "nameEn": "CapsLock Status Indicator",
+  "version": "1.0.0",
+  "author": "KuroCat 社区",
+  "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+  "category": "productivity",
+  "description": "在桌宠角落显示清晰的大小写锁定状态徽章，支持物理 CapsLock 键与模拟切换，提供键帽胶囊、极简红点与霓虹灯三种视觉风格。",
+  "descriptionEn": "Minimalist CapsLock indicator pill positioned beside KuroCat with keycap, minimal dot, and neon styles, reacting to real CapsLock and test triggers.",
+  "tags": ["CapsLock", "效率", "状态徽章"],
+  "permissions": [
+    "events:capslock",
+    "overlay:render"
+  ],
+  "defaultConfig": {
+    "style": "keycap",
+    "position": "top-left",
+    "accentColor": "#D97706",
+    "scale": 1.0,
+    "showWhenOff": true
+  },
+  "settingsSchema": [
+    {
+      "key": "style",
+      "type": "select",
+      "label": "徽章风格",
+      "labelEn": "Badge Style",
+      "options": [
+        { "value": "keycap", "label": "机械键帽", "labelEn": "Keycap" },
+        { "value": "minimal", "label": "极简圆点", "labelEn": "Minimal" },
+        { "value": "neon", "label": "霓虹指示灯", "labelEn": "Neon LED" }
+      ]
+    },
+    {
+      "key": "position",
+      "type": "select",
+      "label": "显示位置",
+      "labelEn": "Position",
+      "options": [
+        { "value": "top-left", "label": "左上角", "labelEn": "Top Left" },
+        { "value": "top-right", "label": "右上角", "labelEn": "Top Right" },
+        { "value": "bottom-left", "label": "左下角", "labelEn": "Bottom Left" },
+        { "value": "bottom-right", "label": "右下角", "labelEn": "Bottom Right" }
+      ]
+    },
+    {
+      "key": "accentColor",
+      "type": "color",
+      "label": "点亮强调色",
+      "labelEn": "Active Color"
+    },
+    {
+      "key": "scale",
+      "type": "number",
+      "label": "缩放比例",
+      "labelEn": "Scale",
+      "min": 0.8,
+      "max": 1.5,
+      "step": 0.05,
+      "unit": "x"
+    },
+    {
+      "key": "showWhenOff",
+      "type": "boolean",
+      "label": "关闭时保留柔和待机态",
+      "labelEn": "Show Dim Pill When Off"
+    }
+  ],
+  "webPreview": {
+    "supported": true
+  },
+  "entry": "plugin.html",
+  "createdAt": "2026-12-12"
+}

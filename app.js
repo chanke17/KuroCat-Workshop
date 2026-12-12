@@ -2987,7 +2987,9 @@
     });
 
     try {
-      if (localStorage.getItem(CHANGELOG_SEEN_KEY) !== CHANGELOG_VERSION) {
+      const h = (window.location.hash || '').toLowerCase();
+      const isPluginDeepLink = h === '#plugins' || h.startsWith('#plugins/') || h === '#plugin-market';
+      if (!isPluginDeepLink && localStorage.getItem(CHANGELOG_SEEN_KEY) !== CHANGELOG_VERSION) {
         setTimeout(openChangelog, 120);
       }
     } catch (_) {}

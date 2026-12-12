@@ -1,0 +1,752 @@
+{
+  "formatVersion": 1,
+  "generatedAt": "2026-12-12T03:35:51.915Z",
+  "count": 7,
+  "plugins": [
+    {
+      "slug": "app-focus-mood",
+      "id": "app-focus-mood",
+      "name": "前台应用自动换装与情绪",
+      "nameEn": "App-Aware Auto Skin & Mood",
+      "version": "1.0.0",
+      "author": "KuroCat 社区",
+      "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+      "category": "productivity",
+      "description": "根据你当前聚焦的桌面应用（如 VS Code、Figma、游戏或音乐播放器）自动切换对应小猫皮肤与专属氛围情绪。",
+      "descriptionEn": "Automatically switches KuroCat skins and moods based on your currently focused desktop application (e.g., VS Code, Figma, Games, or Music).",
+      "tags": [
+        "仅限桌面端",
+        "自动换肤",
+        "进程感知"
+      ],
+      "permissions": [
+        "cat:visual-state",
+        "overlay:render"
+      ],
+      "defaultConfig": {
+        "codingMood": "focused",
+        "designMood": "happy",
+        "pollIntervalMs": 800,
+        "showAppToast": true
+      },
+      "settingsSchema": [
+        {
+          "key": "codingMood",
+          "type": "select",
+          "label": "IDE 编码情绪",
+          "labelEn": "IDE Coding Mood",
+          "options": [
+            {
+              "value": "focused",
+              "label": "专注凝视",
+              "labelEn": "Focused"
+            },
+            {
+              "value": "excited",
+              "label": "高效亢奋",
+              "labelEn": "Excited"
+            },
+            {
+              "value": "normal",
+              "label": "平静陪伴",
+              "labelEn": "Calm"
+            }
+          ]
+        },
+        {
+          "key": "designMood",
+          "type": "select",
+          "label": "设计软件情绪",
+          "labelEn": "Design App Mood",
+          "options": [
+            {
+              "value": "happy",
+              "label": "开心眯眼",
+              "labelEn": "Happy"
+            },
+            {
+              "value": "focused",
+              "label": "专注创作",
+              "labelEn": "Focused"
+            }
+          ]
+        },
+        {
+          "key": "pollIntervalMs",
+          "type": "number",
+          "label": "窗口检测周期",
+          "labelEn": "Active Window Poll",
+          "min": 300,
+          "max": 3000,
+          "step": 100,
+          "unit": "ms"
+        },
+        {
+          "key": "showAppToast",
+          "type": "boolean",
+          "label": "切换应用时弹出提示",
+          "labelEn": "Show Switch Toast"
+        }
+      ],
+      "webPreview": {
+        "supported": false,
+        "reason": "该插件需要读取操作系统的当前前台活跃窗口进程与 Bundle ID，浏览器出于隐私与安全沙箱限制无法获取宿主机其他桌面应用信息，因此仅支持在 KuroCat 桌面端可选插件加载器中运行。",
+        "reasonEn": "This plugin reads the OS frontmost window process and application bundle ID to switch skins automatically. Browser sandboxes cannot inspect other desktop apps for security and privacy reasons, so live preview is available in the KuroCat Desktop loader only.",
+        "requiredNativeCapabilities": [
+          "os:active-window-process",
+          "os:frontmost-app-bundle-id",
+          "desktop:auto-skin-switcher"
+        ]
+      },
+      "interactiveOverlay": false,
+      "entry": "plugin.html",
+      "createdAt": "2026-12-12",
+      "manifestPath": "./community-plugins/app-focus-mood/manifest.json",
+      "entryPath": "./community-plugins/app-focus-mood/plugin.html",
+      "previewPath": null,
+      "sizeBytes": 4271
+    },
+    {
+      "slug": "caps-lock-indicator",
+      "id": "caps-lock-indicator",
+      "name": "大小写锁定极简徽章",
+      "nameEn": "CapsLock Status Indicator",
+      "version": "1.0.0",
+      "author": "KuroCat 社区",
+      "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+      "category": "productivity",
+      "description": "在桌宠角落显示清晰的大小写锁定状态徽章，支持物理 CapsLock 键与模拟切换，提供键帽胶囊、极简红点与霓虹灯三种视觉风格。",
+      "descriptionEn": "Minimalist CapsLock indicator pill positioned beside KuroCat with keycap, minimal dot, and neon styles, reacting to real CapsLock and test triggers.",
+      "tags": [
+        "CapsLock",
+        "效率",
+        "状态徽章"
+      ],
+      "permissions": [
+        "events:capslock",
+        "overlay:render"
+      ],
+      "defaultConfig": {
+        "style": "keycap",
+        "position": "top-left",
+        "accentColor": "#D97706",
+        "scale": 1,
+        "showWhenOff": true
+      },
+      "settingsSchema": [
+        {
+          "key": "style",
+          "type": "select",
+          "label": "徽章风格",
+          "labelEn": "Badge Style",
+          "options": [
+            {
+              "value": "keycap",
+              "label": "机械键帽",
+              "labelEn": "Keycap"
+            },
+            {
+              "value": "minimal",
+              "label": "极简圆点",
+              "labelEn": "Minimal"
+            },
+            {
+              "value": "neon",
+              "label": "霓虹指示灯",
+              "labelEn": "Neon LED"
+            }
+          ]
+        },
+        {
+          "key": "position",
+          "type": "select",
+          "label": "显示位置",
+          "labelEn": "Position",
+          "options": [
+            {
+              "value": "top-left",
+              "label": "左上角",
+              "labelEn": "Top Left"
+            },
+            {
+              "value": "top-right",
+              "label": "右上角",
+              "labelEn": "Top Right"
+            },
+            {
+              "value": "bottom-left",
+              "label": "左下角",
+              "labelEn": "Bottom Left"
+            },
+            {
+              "value": "bottom-right",
+              "label": "右下角",
+              "labelEn": "Bottom Right"
+            }
+          ]
+        },
+        {
+          "key": "accentColor",
+          "type": "color",
+          "label": "点亮强调色",
+          "labelEn": "Active Color"
+        },
+        {
+          "key": "scale",
+          "type": "number",
+          "label": "缩放比例",
+          "labelEn": "Scale",
+          "min": 0.8,
+          "max": 1.5,
+          "step": 0.05,
+          "unit": "x"
+        },
+        {
+          "key": "showWhenOff",
+          "type": "boolean",
+          "label": "关闭时保留柔和待机态",
+          "labelEn": "Show Dim Pill When Off"
+        }
+      ],
+      "webPreview": {
+        "supported": true
+      },
+      "interactiveOverlay": false,
+      "entry": "plugin.html",
+      "createdAt": "2026-12-12",
+      "manifestPath": "./community-plugins/caps-lock-indicator/manifest.json",
+      "entryPath": "./community-plugins/caps-lock-indicator/plugin.html",
+      "previewPath": null,
+      "sizeBytes": 8216
+    },
+    {
+      "slug": "hover-transparent",
+      "id": "hover-transparent",
+      "name": "悬停半透明躲避",
+      "nameEn": "Hover Ghost Transparency",
+      "version": "1.0.0",
+      "author": "KuroCat 社区",
+      "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+      "category": "visual",
+      "description": "当鼠标移到小猫上方时自动变为半透明，不挡代码与窗口按钮；可实时调节透明度、淡出过渡时长与触发区域。",
+      "descriptionEn": "Automatically turns the desktop cat semi-transparent when your cursor hovers over it so it never blocks code or buttons underneath.",
+      "tags": [
+        "透明躲避",
+        "防遮挡",
+        "视觉"
+      ],
+      "permissions": [
+        "events:hover",
+        "cat:visual-state",
+        "overlay:render"
+      ],
+      "defaultConfig": {
+        "hoverOpacity": 0.28,
+        "transitionMs": 220,
+        "restoreDelayMs": 150,
+        "onlyCatBody": false,
+        "showIndicator": true
+      },
+      "settingsSchema": [
+        {
+          "key": "hoverOpacity",
+          "type": "number",
+          "label": "悬停透明度",
+          "labelEn": "Hover Opacity",
+          "min": 0.15,
+          "max": 0.85,
+          "step": 0.05
+        },
+        {
+          "key": "transitionMs",
+          "type": "number",
+          "label": "淡入淡出时长",
+          "labelEn": "Transition Duration",
+          "min": 60,
+          "max": 800,
+          "step": 20,
+          "unit": "ms"
+        },
+        {
+          "key": "restoreDelayMs",
+          "type": "number",
+          "label": "移开恢复延迟",
+          "labelEn": "Restore Delay",
+          "min": 0,
+          "max": 800,
+          "step": 50,
+          "unit": "ms"
+        },
+        {
+          "key": "onlyCatBody",
+          "type": "boolean",
+          "label": "仅在猫头/猫身触发",
+          "labelEn": "Cat Body Zone Only"
+        },
+        {
+          "key": "showIndicator",
+          "type": "boolean",
+          "label": "显示半透明状态提示",
+          "labelEn": "Show Status Pill"
+        }
+      ],
+      "webPreview": {
+        "supported": true
+      },
+      "interactiveOverlay": false,
+      "entry": "plugin.html",
+      "createdAt": "2026-12-12",
+      "manifestPath": "./community-plugins/hover-transparent/manifest.json",
+      "entryPath": "./community-plugins/hover-transparent/plugin.html",
+      "previewPath": null,
+      "sizeBytes": 6446
+    },
+    {
+      "slug": "paw-cover-privacy",
+      "id": "paw-cover-privacy",
+      "name": "密码捂眼隐私守护",
+      "nameEn": "Paw-Cover Privacy Shield",
+      "version": "1.0.0",
+      "author": "KuroCat 社区",
+      "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+      "category": "privacy",
+      "description": "当系统聚焦密码框时，小猫立刻双爪捂眼或乖巧闭眼回避，并亮起隐私守护徽章；全程仅接收布尔焦点态，零明文采集。",
+      "descriptionEn": "When a password field is focused, KuroCat immediately covers its eyes with both paws and displays a privacy shield badge using only a boolean focus signal.",
+      "tags": [
+        "隐私守护",
+        "捂眼",
+        "密码安全"
+      ],
+      "permissions": [
+        "events:password-state",
+        "cat:visual-state",
+        "overlay:render"
+      ],
+      "defaultConfig": {
+        "coverStyle": "paws",
+        "badgePosition": "top-center",
+        "badgeColor": "#1E5631",
+        "hideWhenIdle": false,
+        "showShieldRipple": true
+      },
+      "settingsSchema": [
+        {
+          "key": "coverStyle",
+          "type": "select",
+          "label": "小猫回避动作",
+          "labelEn": "Cat Cover Pose",
+          "options": [
+            {
+              "value": "paws",
+              "label": "双爪捂眼",
+              "labelEn": "Both Paws Cover"
+            },
+            {
+              "value": "peek",
+              "label": "害羞偷瞄",
+              "labelEn": "Shy Peek"
+            },
+            {
+              "value": "closedEyes",
+              "label": "乖巧闭眼",
+              "labelEn": "Eyes Closed"
+            }
+          ]
+        },
+        {
+          "key": "badgePosition",
+          "type": "select",
+          "label": "徽章位置",
+          "labelEn": "Badge Position",
+          "options": [
+            {
+              "value": "top-center",
+              "label": "顶部居中",
+              "labelEn": "Top Center"
+            },
+            {
+              "value": "top-left",
+              "label": "左上角",
+              "labelEn": "Top Left"
+            },
+            {
+              "value": "top-right",
+              "label": "右上角",
+              "labelEn": "Top Right"
+            },
+            {
+              "value": "bottom-center",
+              "label": "底部居中",
+              "labelEn": "Bottom Center"
+            }
+          ]
+        },
+        {
+          "key": "badgeColor",
+          "type": "color",
+          "label": "守护徽章色",
+          "labelEn": "Shield Color"
+        },
+        {
+          "key": "hideWhenIdle",
+          "type": "boolean",
+          "label": "非密码态自动隐藏徽章",
+          "labelEn": "Hide Badge When Idle"
+        },
+        {
+          "key": "showShieldRipple",
+          "type": "boolean",
+          "label": "保护态光环波纹",
+          "labelEn": "Active Shield Ripple"
+        }
+      ],
+      "webPreview": {
+        "supported": true
+      },
+      "interactiveOverlay": false,
+      "entry": "plugin.html",
+      "createdAt": "2026-12-12",
+      "manifestPath": "./community-plugins/paw-cover-privacy/manifest.json",
+      "entryPath": "./community-plugins/paw-cover-privacy/plugin.html",
+      "previewPath": null,
+      "sizeBytes": 8029
+    },
+    {
+      "slug": "pomodoro-timer",
+      "id": "pomodoro-timer",
+      "name": "番茄专注钟 · 倒计时",
+      "nameEn": "Pomodoro & Focus Timer",
+      "version": "1.0.0",
+      "author": "KuroCat 社区",
+      "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+      "category": "productivity",
+      "description": "悬停在桌宠角落的迷你番茄钟、倒计时与秒表浮窗，随打字节拍呼吸脉动，专注完成时小猫开心庆祝。",
+      "descriptionEn": "Compact floating Pomodoro, countdown, and stopwatch widget that pulses gently with your typing rhythm and celebrates completed focus sessions.",
+      "tags": [
+        "番茄钟",
+        "倒计时",
+        "秒表",
+        "效率"
+      ],
+      "permissions": [
+        "overlay:render",
+        "events:typing-rhythm",
+        "cat:visual-state"
+      ],
+      "defaultConfig": {
+        "mode": "pomodoro",
+        "focusMinutes": 25,
+        "breakMinutes": 5,
+        "position": "top-right",
+        "accentColor": "#B45309",
+        "compact": false
+      },
+      "settingsSchema": [
+        {
+          "key": "mode",
+          "type": "select",
+          "label": "计时模式",
+          "labelEn": "Timer Mode",
+          "options": [
+            {
+              "value": "pomodoro",
+              "label": "番茄钟",
+              "labelEn": "Pomodoro"
+            },
+            {
+              "value": "countdown",
+              "label": "倒计时",
+              "labelEn": "Countdown"
+            },
+            {
+              "value": "stopwatch",
+              "label": "秒表",
+              "labelEn": "Stopwatch"
+            }
+          ]
+        },
+        {
+          "key": "focusMinutes",
+          "type": "number",
+          "label": "专注时长",
+          "labelEn": "Focus Duration",
+          "min": 5,
+          "max": 60,
+          "step": 5,
+          "unit": "min"
+        },
+        {
+          "key": "breakMinutes",
+          "type": "number",
+          "label": "休息时长",
+          "labelEn": "Break Duration",
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "unit": "min"
+        },
+        {
+          "key": "position",
+          "type": "select",
+          "label": "停靠角落",
+          "labelEn": "Corner Position",
+          "options": [
+            {
+              "value": "top-right",
+              "label": "右上角",
+              "labelEn": "Top Right"
+            },
+            {
+              "value": "top-left",
+              "label": "左上角",
+              "labelEn": "Top Left"
+            },
+            {
+              "value": "bottom-right",
+              "label": "右下角",
+              "labelEn": "Bottom Right"
+            },
+            {
+              "value": "bottom-left",
+              "label": "左下角",
+              "labelEn": "Bottom Left"
+            }
+          ]
+        },
+        {
+          "key": "accentColor",
+          "type": "color",
+          "label": "强调主题色",
+          "labelEn": "Accent Color"
+        },
+        {
+          "key": "compact",
+          "type": "boolean",
+          "label": "紧凑迷你模式",
+          "labelEn": "Compact Mini Mode"
+        }
+      ],
+      "webPreview": {
+        "supported": true
+      },
+      "interactiveOverlay": true,
+      "entry": "plugin.html",
+      "createdAt": "2026-12-12",
+      "manifestPath": "./community-plugins/pomodoro-timer/manifest.json",
+      "entryPath": "./community-plugins/pomodoro-timer/plugin.html",
+      "previewPath": null,
+      "sizeBytes": 16053
+    },
+    {
+      "slug": "skin-swap-theater",
+      "id": "skin-swap-theater",
+      "name": "换肤交班小剧场",
+      "nameEn": "Skin-Swap Shift Theater",
+      "version": "1.0.0",
+      "author": "KuroCat 社区",
+      "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+      "category": "stream",
+      "description": "每次切换猫咪皮肤时弹出漫画交班台词气泡与转场特效，并附带脱敏语音波形条，适合直播互动与桌面陪伴。",
+      "descriptionEn": "Plays a charming comic speech bubble and shift-handover transition whenever you swap cat skins, paired with an optional live voice wave meter for streaming.",
+      "tags": [
+        "换肤剧场",
+        "直播互动",
+        "台词气泡"
+      ],
+      "permissions": [
+        "events:skin-swap",
+        "events:audio-level",
+        "overlay:render",
+        "cat:visual-state"
+      ],
+      "defaultConfig": {
+        "transitionStyle": "sparkle",
+        "bubbleTheme": "warm",
+        "durationSec": 4,
+        "showVoiceMeter": true,
+        "autoCueOnIdle": true
+      },
+      "settingsSchema": [
+        {
+          "key": "transitionStyle",
+          "type": "select",
+          "label": "交班转场动画",
+          "labelEn": "Handover Transition",
+          "options": [
+            {
+              "value": "sparkle",
+              "label": "星光闪变",
+              "labelEn": "Sparkle Flash"
+            },
+            {
+              "value": "curtain",
+              "label": "剧场帷幕",
+              "labelEn": "Stage Curtain"
+            },
+            {
+              "value": "pop",
+              "label": "弹跳登场",
+              "labelEn": "Pop Bounce"
+            }
+          ]
+        },
+        {
+          "key": "bubbleTheme",
+          "type": "select",
+          "label": "台词气泡风格",
+          "labelEn": "Bubble Style",
+          "options": [
+            {
+              "value": "warm",
+              "label": "暖纸漫画",
+              "labelEn": "Warm Comic"
+            },
+            {
+              "value": "dark",
+              "label": "直播暗夜",
+              "labelEn": "Stream Dark"
+            },
+            {
+              "value": "candy",
+              "label": "蜜桃糖果",
+              "labelEn": "Peach Candy"
+            }
+          ]
+        },
+        {
+          "key": "durationSec",
+          "type": "number",
+          "label": "气泡停留时长",
+          "labelEn": "Bubble Duration",
+          "min": 2,
+          "max": 8,
+          "step": 0.5,
+          "unit": "s"
+        },
+        {
+          "key": "showVoiceMeter",
+          "type": "boolean",
+          "label": "显示直播语音波形",
+          "labelEn": "Show Voice Equalizer"
+        },
+        {
+          "key": "autoCueOnIdle",
+          "type": "boolean",
+          "label": "初次载入自动开场台词",
+          "labelEn": "Show Opening Cue"
+        }
+      ],
+      "webPreview": {
+        "supported": true
+      },
+      "interactiveOverlay": false,
+      "entry": "plugin.html",
+      "createdAt": "2026-12-12",
+      "manifestPath": "./community-plugins/skin-swap-theater/manifest.json",
+      "entryPath": "./community-plugins/skin-swap-theater/plugin.html",
+      "previewPath": null,
+      "sizeBytes": 11514
+    },
+    {
+      "slug": "typing-combo-fx",
+      "id": "typing-combo-fx",
+      "name": "连击计数与星光粒子",
+      "nameEn": "Typing Combo & Spark FX",
+      "version": "1.0.0",
+      "author": "KuroCat 社区",
+      "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+      "category": "fx",
+      "description": "随连续击键节拍在键盘上方绽放霓虹/星光/樱花粒子并累计连击数与实时 KPM，绝不读取任何明文字符。",
+      "descriptionEn": "Bursts neon, starlight, or sakura particles from the keyboard on every typing beat with animated combo counter and live KPM — zero keystroke text ever read.",
+      "tags": [
+        "粒子特效",
+        "连击",
+        "KPM",
+        "霓虹"
+      ],
+      "permissions": [
+        "events:typing-rhythm",
+        "overlay:render",
+        "cat:visual-state"
+      ],
+      "defaultConfig": {
+        "theme": "starlight",
+        "particleCount": 12,
+        "showKpm": true,
+        "showComboCounter": true,
+        "comboTimeoutSec": 3
+      },
+      "settingsSchema": [
+        {
+          "key": "theme",
+          "type": "select",
+          "label": "粒子主题",
+          "labelEn": "Particle Theme",
+          "options": [
+            {
+              "value": "starlight",
+              "label": "星光流金",
+              "labelEn": "Starlight Gold"
+            },
+            {
+              "value": "neon",
+              "label": "赛博霓虹",
+              "labelEn": "Cyber Neon"
+            },
+            {
+              "value": "sakura",
+              "label": "樱花飘落",
+              "labelEn": "Sakura Petals"
+            },
+            {
+              "value": "ember",
+              "label": "炽热余烬",
+              "labelEn": "Ember Sparks"
+            }
+          ]
+        },
+        {
+          "key": "particleCount",
+          "type": "number",
+          "label": "单次击键粒子数",
+          "labelEn": "Particles per Beat",
+          "min": 4,
+          "max": 24,
+          "step": 2
+        },
+        {
+          "key": "showKpm",
+          "type": "boolean",
+          "label": "显示实时击键速度 (KPM)",
+          "labelEn": "Show Live KPM"
+        },
+        {
+          "key": "showComboCounter",
+          "type": "boolean",
+          "label": "显示连击数字 HUD",
+          "labelEn": "Show Combo HUD"
+        },
+        {
+          "key": "comboTimeoutSec",
+          "type": "number",
+          "label": "连击保持时长",
+          "labelEn": "Combo Hold Timeout",
+          "min": 1.5,
+          "max": 6,
+          "step": 0.5,
+          "unit": "s"
+        }
+      ],
+      "webPreview": {
+        "supported": true
+      },
+      "interactiveOverlay": false,
+      "entry": "plugin.html",
+      "createdAt": "2026-12-12",
+      "manifestPath": "./community-plugins/typing-combo-fx/manifest.json",
+      "entryPath": "./community-plugins/typing-combo-fx/plugin.html",
+      "previewPath": null,
+      "sizeBytes": 12654
+    }
+  ]
+}

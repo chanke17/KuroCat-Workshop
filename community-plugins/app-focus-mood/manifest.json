@@ -1,0 +1,74 @@
+{
+  "formatVersion": 1,
+  "id": "app-focus-mood",
+  "name": "前台应用自动换装与情绪",
+  "nameEn": "App-Aware Auto Skin & Mood",
+  "version": "1.0.0",
+  "author": "KuroCat 社区",
+  "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+  "category": "productivity",
+  "description": "根据你当前聚焦的桌面应用（如 VS Code、Figma、游戏或音乐播放器）自动切换对应小猫皮肤与专属氛围情绪。",
+  "descriptionEn": "Automatically switches KuroCat skins and moods based on your currently focused desktop application (e.g., VS Code, Figma, Games, or Music).",
+  "tags": ["仅限桌面端", "自动换肤", "进程感知"],
+  "permissions": [
+    "cat:visual-state",
+    "overlay:render"
+  ],
+  "defaultConfig": {
+    "codingMood": "focused",
+    "designMood": "happy",
+    "pollIntervalMs": 800,
+    "showAppToast": true
+  },
+  "settingsSchema": [
+    {
+      "key": "codingMood",
+      "type": "select",
+      "label": "IDE 编码情绪",
+      "labelEn": "IDE Coding Mood",
+      "options": [
+        { "value": "focused", "label": "专注凝视", "labelEn": "Focused" },
+        { "value": "excited", "label": "高效亢奋", "labelEn": "Excited" },
+        { "value": "normal", "label": "平静陪伴", "labelEn": "Calm" }
+      ]
+    },
+    {
+      "key": "designMood",
+      "type": "select",
+      "label": "设计软件情绪",
+      "labelEn": "Design App Mood",
+      "options": [
+        { "value": "happy", "label": "开心眯眼", "labelEn": "Happy" },
+        { "value": "focused", "label": "专注创作", "labelEn": "Focused" }
+      ]
+    },
+    {
+      "key": "pollIntervalMs",
+      "type": "number",
+      "label": "窗口检测周期",
+      "labelEn": "Active Window Poll",
+      "min": 300,
+      "max": 3000,
+      "step": 100,
+      "unit": "ms"
+    },
+    {
+      "key": "showAppToast",
+      "type": "boolean",
+      "label": "切换应用时弹出提示",
+      "labelEn": "Show Switch Toast"
+    }
+  ],
+  "webPreview": {
+    "supported": false,
+    "reason": "该插件需要读取操作系统的当前前台活跃窗口进程与 Bundle ID，浏览器出于隐私与安全沙箱限制无法获取宿主机其他桌面应用信息，因此仅支持在 KuroCat 桌面端可选插件加载器中运行。",
+    "reasonEn": "This plugin reads the OS frontmost window process and application bundle ID to switch skins automatically. Browser sandboxes cannot inspect other desktop apps for security and privacy reasons, so live preview is available in the KuroCat Desktop loader only.",
+    "requiredNativeCapabilities": [
+      "os:active-window-process",
+      "os:frontmost-app-bundle-id",
+      "desktop:auto-skin-switcher"
+    ]
+  },
+  "entry": "plugin.html",
+  "createdAt": "2026-12-12"
+}

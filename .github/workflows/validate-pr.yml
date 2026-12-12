@@ -6,6 +6,7 @@ on:
       - "community/**"
       - "community-accessories/**"
       - "community-keyboards/**"
+      - "community-plugins/**"
 
 permissions:
   contents: read
@@ -20,7 +21,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Validate skins & accessories
+      - name: Validate skins, accessories & keyboards
         run: node scripts/validate-community.mjs
       - name: Dry-run plaza index build
         run: node scripts/build-plaza-index.mjs
+      - name: Validate community plugins
+        run: node scripts/validate-plugins.mjs
+      - name: Dry-run plugin index build
+        run: node scripts/build-plugin-index.mjs
