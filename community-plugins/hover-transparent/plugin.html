@@ -14,9 +14,9 @@
     }
     .hud {
       position: fixed;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-4px);
+      bottom: 12px;
+      right: 12px;
+      transform: translateY(4px);
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -34,7 +34,7 @@
     }
     .hud.visible {
       opacity: 1;
-      transform: translateX(-50%) translateY(0);
+      transform: translateY(0);
     }
     .hud.ghosting {
       background: rgba(23, 25, 30, 0.86);
@@ -104,7 +104,7 @@
         if (activeGhost) {
           label.textContent = isEn() ? 'Faded out' : '半透明躲避中';
         } else {
-          label.textContent = isEn() ? 'Move pointer over cat' : '移到小猫身上自动淡出';
+          label.textContent = isEn() ? 'Hover Fade' : '悬停淡出';
         }
       }
 

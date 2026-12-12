@@ -6499,14 +6499,22 @@ body.modal-open {
   z-index: 14;
   display: inline-flex;
   align-items: center;
+  flex-wrap: nowrap;
   gap: 4px;
   padding: 4px;
+  max-width: calc(100% - 172px);
+  overflow-x: auto;
+  scrollbar-width: none;
   border-radius: 999px;
   background: rgba(255, 253, 249, 0.86);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(23, 25, 30, 0.10);
   box-shadow: 0 6px 18px rgba(23, 25, 30, 0.07);
+}
+
+.pstage-skin-bar::-webkit-scrollbar {
+  display: none;
 }
 
 .pstage-skin-pill {
@@ -6517,6 +6525,8 @@ body.modal-open {
   font-weight: 600;
   padding: 5px 10px;
   border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   transition: background 0.14s ease, color 0.14s ease;
 }
@@ -6534,6 +6544,7 @@ body.modal-open {
 .pstage-skin-replay {
   width: 26px;
   height: 26px;
+  flex-shrink: 0;
   border-radius: 50%;
   border: 1px solid rgba(23, 25, 30, 0.12);
   background: #FFFFFF;
@@ -6565,12 +6576,26 @@ body.modal-open {
   position: relative;
 }
 
+.pstage-mobile-rail {
+  display: none;
+}
+
+.pstage-cat-slot {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
 .pstage-cat-box {
   position: relative;
   aspect-ratio: 360 / 320;
-  width: min(560px, 100%, calc((100dvh - 200px) * 1.125));
-  max-height: calc(100% - 14px);
+  width: min(560px, 100%);
   border-radius: 22px;
+  flex-shrink: 0;
   transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
@@ -6762,10 +6787,10 @@ body.modal-open {
 /* Non-Modal Reason / Error / Not-Found Card */
 .pstage-notice-slot {
   position: absolute;
-  bottom: 12px;
-  right: 10px;
+  bottom: 14px;
+  right: 20px;
   z-index: 16;
-  width: min(320px, calc(100% - 20px));
+  width: min(312px, calc(100% - 24px));
 }
 
 .pstage-reason-card {
@@ -6912,9 +6937,71 @@ body.modal-open {
   box-shadow: 0 10px 26px rgba(180, 83, 9, 0.16);
 }
 
+.pside-card.is-loading {
+  border-color: rgba(217, 119, 6, 0.42);
+  opacity: 0.92;
+}
+
+.pside-card.is-error {
+  border-color: rgba(153, 27, 27, 0.48);
+  box-shadow: 0 8px 22px rgba(153, 27, 27, 0.12);
+}
+
 .pside-card.is-dragging {
   opacity: 0.42;
   cursor: grabbing;
+}
+
+/* Compact horizontal card for narrow mobile rail (R7) */
+.pside-card.is-compact {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: auto;
+  max-width: 200px;
+  height: 46px;
+  padding: 4px 7px 4px 5px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.pside-card.is-compact .pside-card-media {
+  width: 54px;
+  height: 36px;
+  aspect-ratio: 3 / 2;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.pside-card.is-compact .pside-card-meta {
+  padding: 0;
+  min-width: 0;
+  max-width: 96px;
+  gap: 1px;
+}
+
+.pside-card.is-compact .pside-card-name {
+  font-size: 12px;
+}
+
+.pside-card.is-compact .pside-card-status {
+  font-size: 10.5px;
+}
+
+.pside-card.is-compact .pside-remove-btn {
+  position: static;
+  width: 20px;
+  height: 20px;
+  font-size: 13px;
+  flex-shrink: 0;
+  opacity: 1;
+  background: rgba(23, 25, 30, 0.10);
+  color: var(--ink-secondary);
+}
+
+.pside-card.is-compact .pside-remove-btn:hover {
+  background: rgba(23, 25, 30, 0.24);
+  color: var(--ink);
 }
 
 .pside-card-media {
@@ -7000,6 +7087,16 @@ body.modal-open {
   background: #64748B;
 }
 
+.pside-dot.is-loading {
+  background: #D97706;
+  box-shadow: 0 0 5px rgba(217, 119, 6, 0.5);
+}
+
+.pside-dot.is-error {
+  background: var(--err-ink);
+  box-shadow: 0 0 5px rgba(153, 27, 27, 0.45);
+}
+
 /* Floating Drag Ghost */
 .pdrag-ghost {
   position: fixed;
@@ -7057,6 +7154,16 @@ body.modal-open {
   box-shadow: 0 0 8px rgba(180, 83, 9, 0.55);
 }
 
+.pstage-dock-extra {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--err-ink);
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--err-bg);
+  white-space: nowrap;
+}
+
 .pstage-dock-list {
   flex: 1;
   min-width: 0;
@@ -7098,6 +7205,15 @@ body.modal-open {
   background: var(--surface-soft);
 }
 
+.pdock-chip.is-error {
+  border-color: rgba(153, 27, 27, 0.40);
+  background: #FFF7F7;
+}
+
+.pdock-chip.is-loading {
+  border-color: rgba(217, 119, 6, 0.36);
+}
+
 .pdock-chip.is-settings-open {
   border-color: var(--accent);
   box-shadow: 0 0 0 2px rgba(180, 83, 9, 0.16);
@@ -7128,6 +7244,13 @@ body.modal-open {
   background: var(--err-ink);
 }
 
+.pdock-status-loading {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #D97706;
+}
+
 .pdock-actions {
   display: inline-flex;
   align-items: center;
@@ -7147,6 +7270,12 @@ body.modal-open {
   place-items: center;
   cursor: pointer;
   transition: background 0.14s ease, color 0.14s ease;
+}
+
+.pdock-icon-btn.is-retry {
+  color: var(--err-ink);
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .pdock-icon-btn:hover,
@@ -7941,9 +8070,11 @@ body.modal-open {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    padding: 52px 12px 10px;
+    justify-content: flex-start;
+    padding: 50px 12px 10px;
     gap: 8px;
+    overflow-y: auto;
+    overflow-x: hidden;
   }
   .pstage-expand-btn {
     top: 10px;
@@ -7955,35 +8086,68 @@ body.modal-open {
   .pstage-skin-bar {
     top: 10px;
     left: 12px;
-    max-width: calc(100% - 148px);
-    overflow-x: auto;
+    max-width: calc(100% - 144px);
+    padding: 3px;
+    gap: 2px;
+  }
+  .pstage-skin-pill {
+    padding: 4px 8px;
+    font-size: 11.5px;
+  }
+  .pstage-side-rail {
+    display: none !important;
   }
   .pstage-center {
     flex: 1;
     min-height: 0;
     width: 100%;
+    justify-content: flex-start;
+    gap: 8px;
   }
-  .pstage-cat-box {
-    width: min(420px, 100%, calc((100dvh - 280px) * 1.125));
-  }
-  .pstage-side-rail {
-    max-width: 100%;
-    max-height: none;
+  .pstage-mobile-rail:not([hidden]) {
+    display: flex;
     flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
     overflow-x: auto;
     overflow-y: hidden;
-    padding: 2px;
-    gap: 8px;
+    flex-shrink: 0;
+    padding: 2px 1px 4px;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+  .pstage-cat-slot {
+    flex: 1;
+    min-height: 220px;
+    width: 100%;
+  }
+  .pstage-natural-bars {
+    gap: 6px;
     flex-shrink: 0;
   }
-  .pside-card {
-    width: 132px;
-    flex-shrink: 0;
+  .pstage-password-bar {
+    padding: 7px 10px;
+    gap: 4px;
   }
-  .pside-remove-btn { opacity: 1; }
+  .pstage-pw-input,
+  .pstage-pw-clear {
+    height: 30px;
+    font-size: 12.5px;
+  }
+  .pstage-caps-keycap {
+    height: 32px;
+    padding: 0 11px;
+    font-size: 12px;
+  }
   .pstage-notice-slot {
     position: static;
-    width: min(360px, 100%);
+    width: min(400px, 100%);
+    flex-shrink: 0;
+  }
+  .pstage-reason-card {
+    padding: 10px 12px;
+    gap: 5px;
   }
   .pstage-dock {
     padding: 8px 12px;
@@ -8022,14 +8186,33 @@ body.modal-open {
   .psub-perms-grid {
     grid-template-columns: 1fr;
   }
-  .pstage-cat-box {
-    width: min(350px, 100%, calc((100dvh - 290px) * 1.125));
+  .pstage-workspace {
+    padding: 48px 10px 8px;
+    gap: 6px;
+  }
+  .pstage-cat-slot {
+    min-height: 205px;
+  }
+  .pstage-dock {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .pstage-dock-summary {
+    padding-right: 8px;
+    font-size: 12px;
+    gap: 6px;
+  }
+  .pstage-dock-empty {
+    font-size: 12px;
+    white-space: normal;
+    line-height: 1.3;
+    overflow: visible;
   }
 }
 
 @media (max-height: 540px) {
-  .pstage-cat-box {
-    width: min(360px, 100%, calc((100dvh - 150px) * 1.125));
+  .pstage-cat-slot {
+    min-height: 160px;
   }
 }
 

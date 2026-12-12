@@ -571,7 +571,10 @@
     settlePomodoro(session, now, false);
 
     if (command === 'start') {
-      if (rt.status === 'running') return;
+      if (rt.status === 'running') {
+        ensurePomodoroTicker();
+        return;
+      }
       if (rt.mode === 'stopwatch') {
         rt.startedAtMs = now;
         rt.status = 'running';
@@ -585,6 +588,7 @@
         rt.status = 'running';
         rt.completionHandled = false;
       }
+      ensurePomodoroTicker();
       applyPomodoroMood(session, rt, now);
     } else if (command === 'pause') {
       if (rt.status !== 'running') return;
@@ -608,6 +612,7 @@
       rt.status = 'running';
       rt.completionHandled = false;
       rt.celebrateUntilMs = 0;
+      ensurePomodoroTicker();
       applyPomodoroMood(session, rt, now);
     } else if (command === 'reset') {
       rt.celebrateUntilMs = 0;
@@ -738,11 +743,13 @@
     if (pomodoroTickTimer) return;
     pomodoroTickTimer = setInterval(() => {
       const pomo = sessionsBySlug.get('pomodoro-timer');
-      if (!pomo || pomo.status !== 'live') {
+      // Keep ticker alive while session is loading so slow-ready sessions never lose settlement! (R1)
+      if (!pomo || pomo.status === 'disposed' || pomo.status === 'error') {
         clearInterval(pomodoroTickTimer);
         pomodoroTickTimer = 0;
         return;
       }
+      if (pomo.status !== 'live') return;
       if (settlePomodoro(pomo, Date.now(), true)) {
         pomo.revision += 1;
         savePersistedPluginState(pomo.slug, pomo.config, pomo.runtime);
@@ -757,7 +764,7 @@
     if (sdkSourceCache) return sdkSourceCache;
     if (sdkSourcePromise) return sdkSourcePromise;
     sdkSourcePromise = (async () => {
-      const res = await fetch('./plugin-sdk.js?v=20261212b', { cache: 'no-cache' });
+      const res = await fetch('./plugin-sdk.js?v=20261212c', { cache: 'no-cache' });
       if (!res.ok) throw new Error(`SDK HTTP ${res.status}`);
       const text = await res.text();
       if (!text.trim()) throw new Error('Empty SDK source');
@@ -800,14 +807,38 @@
       iframe.className = 'pstage-overlay-frame is-passthrough';
       iframe.style.width = '';
       iframe.style.height = '';
+      iframe.style.transform = '';
+      iframe.style.transformOrigin = '';
       return;
     }
     const pos = (session.config && session.config.position) || 'top-right';
-    const w = session.widgetWidth || (session.config && session.config.compact ? 192 : 240);
-    const h = session.widgetHeight || (session.config && session.config.compact ? 132 : 206);
+    const w = Math.max(140, Math.min(280, session.widgetWidth || (session.config && session.config.compact ? 192 : 240)));
+    const h = Math.max(96, Math.min(340, session.widgetHeight || (session.config && session.config.compact ? 132 : 206)));
     iframe.className = `pstage-overlay-frame is-interactive pos-${pos}`;
-    iframe.style.width = `${Math.max(140, Math.min(280, w))}px`;
-    iframe.style.height = `${Math.max(96, Math.min(340, h))}px`;
+    iframe.style.width = `${w}px`;
+    iframe.style.height = `${h}px`;
+
+    // Scale interactive overlay cleanly on narrower stages so it never covers the cat's face (R7)
+    const stageW = stageBox ? stageBox.clientWidth : 560;
+    const scale = stageW > 0 && stageW < 500
+      ? Math.max(0.60, Math.min(0.92, (stageW - 18) / 530))
+      : 1;
+    const originMap = {
+      'top-right': 'top right',
+      'top-left': 'top left',
+      'bottom-right': 'bottom right',
+      'bottom-left': 'bottom left'
+    };
+    iframe.style.transformOrigin = originMap[pos] || 'top right';
+    iframe.style.transform = scale < 0.995 ? `scale(${scale.toFixed(3)})` : '';
+  }
+
+  function relayoutInteractiveOverlays() {
+    for (const session of sessionsBySlug.values()) {
+      if (session.status === 'live' && session.manifest && session.manifest.interactiveOverlay) {
+        applyInteractiveIframeLayout(session);
+      }
+    }
   }
 
   function postToSession(session, payload) {
@@ -877,7 +908,8 @@
   }
 
   function failSession(session, code, userMessage, diagnostic) {
-    if (!session || session.status === 'disposed') return;
+    // Protect terminal states: once error or disposed, preserve first root cause (e.g. LOAD_TIMEOUT, R13)!
+    if (!session || (session.status !== 'loading' && session.status !== 'live')) return;
     session.status = 'error';
     session.errorInfo = {
       code: code || 'RUNTIME_ERROR',
@@ -964,7 +996,7 @@
     try {
       const [sdkCode, entryRes] = await Promise.all([
         loadSdkSource(),
-        fetch(`${manifest.entryPath}?v=20261212b`, {
+        fetch(`${manifest.entryPath}?v=20261212c`, {
           cache: 'no-cache',
           signal: session.abortController.signal
         })
@@ -999,7 +1031,8 @@
         ensurePomodoroTicker();
       }
     } catch (err) {
-      if (session.status === 'disposed' || sessionsBySlug.get(slug) !== session) return session;
+      // Ignore late abort/rejections after session already transitioned to error (LOAD_TIMEOUT) or disposed (R13)
+      if (session.status !== 'loading' || sessionsBySlug.get(slug) !== session) return session;
       failSession(
         session,
         'FETCH_ERROR',
@@ -1214,7 +1247,9 @@
         });
       }
       if (session.slug === 'pomodoro-timer') {
+        settlePomodoro(session, Date.now(), false);
         applyPomodoroMood(session, session.runtime, Date.now());
+        ensurePomodoroTicker();
       }
       notifyListeners('sessionLive', session.slug);
       return;
@@ -1319,6 +1354,13 @@
       return;
     }
 
+    if (data.type === 'capsLockProxy') {
+      if (typeof data.active === 'boolean') {
+        applyRealCapsLockState(data.active);
+      }
+      return;
+    }
+
     if (data.type === 'escapeRequest') {
       if (window.KuroPlugins && typeof window.KuroPlugins.handleEscape === 'function') {
         window.KuroPlugins.handleEscape();
@@ -1380,15 +1422,16 @@
     const hand = options.hand || (typingHandParity === 0 ? 'left' : 'right');
 
     const isPrivacyCovered = mergedVisual.privacyCover && mergedVisual.privacyStyle !== 'closedEyes';
+    const suppressBadge = Boolean(options.suppressKeyLabel || passwordBoxActive || mergedVisual.privacyCover);
 
     if (catState && activeResolvedSkin && Renderer) {
       if (isPrivacyCovered) {
         // Privacy cover active: paws stay firmly over eyes, NEVER spawn plaintext key badge or move covered paws!
         catState.earTwitch = hand === 'left' ? -0.35 : 0.35;
       } else if (options.cap) {
-        Renderer.triggerKeyTap(catState, activeResolvedSkin, options.cap);
+        Renderer.triggerKeyTap(catState, activeResolvedSkin, options.cap, { suppressBadge });
       } else {
-        Renderer.triggerKeyTap(catState, activeResolvedSkin, null);
+        Renderer.triggerKeyTap(catState, activeResolvedSkin, null, { suppressBadge });
       }
     }
 
@@ -1417,20 +1460,23 @@
     notifyListeners('capsChanged', 'caps-lock-indicator');
   }
 
-  function sampleCapsLockEvent(e) {
-    if (!e || typeof e.getModifierState !== 'function') return;
-    // Only sample on real keyboard events when stage is active
+  function applyRealCapsLockState(isOn) {
     if (!stageActive) return;
-    const isOn = Boolean(e.getModifierState('CapsLock'));
-    const nextState = isOn ? 'on' : 'off';
+    const active = Boolean(isOn);
+    const nextState = active ? 'on' : 'off';
     const prevEffective = getEffectiveCapsState();
     realCapsLockState = nextState;
-    // Real keyboard state always overrides local inline demo toggle (P1-08)
+    // Real keyboard state always overrides local inline demo toggle (P1-08 / R6)
     capsDemoOverride = null;
     if (prevEffective !== nextState) {
-      dispatchPluginEvent('capsLock', { state: nextState, active: isOn });
+      dispatchPluginEvent('capsLock', { state: nextState, active });
       notifyListeners('capsChanged', 'caps-lock-indicator');
     }
+  }
+
+  function sampleCapsLockEvent(e) {
+    if (!e || typeof e.getModifierState !== 'function') return;
+    applyRealCapsLockState(Boolean(e.getModifierState('CapsLock')));
   }
 
   function setPasswordExperienceActive(active) {
@@ -2285,7 +2331,14 @@
     getActiveSkinId: () => activeSkinId,
     getActiveSessions: () => Array.from(sessionsBySlug.values()),
     getSession: (slug) => sessionsBySlug.get(slug) || null,
-    isMounted: (slug) => sessionsBySlug.has(slug),
+    isMounted: (slug) => {
+      const s = sessionsBySlug.get(slug);
+      return Boolean(s && s.status === 'live');
+    },
+    getSessionStatus: (slug) => {
+      const s = sessionsBySlug.get(slug);
+      return s ? s.status : 'none';
+    },
     getCanonicalConfig,
     setPasswordExperienceActive,
     setCapsDemoState,
@@ -2294,6 +2347,7 @@
     preloadCoverSkins,
     packageKuroplugin,
     onStateChange,
+    relayoutInteractiveOverlays,
     // Backward-compatible helpers
     isOpen: () => sessionsBySlug.size > 0,
     close: () => unmountAllPlugins(),

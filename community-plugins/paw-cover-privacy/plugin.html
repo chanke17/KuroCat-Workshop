@@ -23,6 +23,19 @@
     .stage.top-right { align-items: flex-start; justify-content: flex-end; }
     .stage.bottom-center { align-items: flex-end; justify-content: center; }
 
+    @media (max-width: 520px) {
+      .stage.top-center {
+        padding-top: 40px;
+        padding-left: 10px;
+        justify-content: flex-start;
+      }
+      .badge {
+        padding: 4px 10px;
+        font-size: 11px;
+        gap: 6px;
+      }
+    }
+
     .badge {
       position: relative;
       display: inline-flex;
@@ -140,8 +153,8 @@
         } else {
           icon.textContent = '🛡️';
           text.textContent = isEn()
-            ? 'Focus the password box below to test'
-            : '聚焦下方密码框即可体验小猫捂眼';
+            ? 'Privacy Ready'
+            : '隐私守护就绪';
         }
       }
 

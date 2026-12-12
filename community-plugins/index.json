@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "generatedAt": "2026-12-12T08:09:15.091Z",
+  "generatedAt": "2026-12-12T09:19:33.066Z",
   "count": 7,
   "plugins": [
     {
@@ -74,7 +74,7 @@
       ],
       "defaultConfig": {
         "style": "keycap",
-        "position": "top-left",
+        "position": "bottom-left",
         "accentColor": "#D97706",
         "scale": 1,
         "showWhenOff": true
@@ -168,7 +168,7 @@
       "manifestPath": "./community-plugins/caps-lock-indicator/manifest.json",
       "entryPath": "./community-plugins/caps-lock-indicator/plugin.html",
       "previewPath": null,
-      "sizeBytes": 9086
+      "sizeBytes": 9095
     },
     {
       "slug": "hover-transparent",
@@ -260,7 +260,7 @@
       "manifestPath": "./community-plugins/hover-transparent/manifest.json",
       "entryPath": "./community-plugins/hover-transparent/plugin.html",
       "previewPath": null,
-      "sizeBytes": 6767
+      "sizeBytes": 6708
     },
     {
       "slug": "paw-cover-privacy",
@@ -380,7 +380,7 @@
       "manifestPath": "./community-plugins/paw-cover-privacy/manifest.json",
       "entryPath": "./community-plugins/paw-cover-privacy/plugin.html",
       "previewPath": null,
-      "sizeBytes": 8654
+      "sizeBytes": 8862
     },
     {
       "slug": "pomodoro-timer",
@@ -804,7 +804,7 @@
       "manifestPath": "./community-plugins/typing-combo-fx/manifest.json",
       "entryPath": "./community-plugins/typing-combo-fx/plugin.html",
       "previewPath": null,
-      "sizeBytes": 15226
+      "sizeBytes": 15133
     }
   ]
 }

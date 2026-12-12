@@ -22,15 +22,17 @@
 
   // Dock state: plugins that have been dragged/installed onto the cat (checked or unchecked)
   let dockSlugs = [];              // Ordered list of plugins in bottom dock
-  let activeCheckedSlugs = new Set(); // Currently checked/mounted slugs
+  let activeCheckedSlugs = new Set(); // Currently checked/retained slugs
   let openSettingsSlug = '';       // Currently open settings popover slug
+  let renderedPopoverSignature = ''; // Tracks visible schema keys to avoid unnecessary DOM rebuilds (R4)
   let noticeState = null;          // { type: 'desktop-only' | 'error' | 'not-found', plugin?, slug?, errorInfo? }
 
-  // Focus return / modal tracking (P2-04)
+  // Focus return / modal tracking (P2-04 / R11)
   let lastCatalogOpener = null;
   let lastSpecOpener = null;
   let lastSubmitOpener = null;
   let customPluginHtml = '';
+  let stageSlotResizeObserver = null;
 
   const FEATURED_ORDER = [
     'pomodoro-timer',
@@ -209,6 +211,83 @@
     if (shell && 'inert' in shell) {
       shell.inert = Boolean(inert);
     }
+  }
+
+  function setCatalogBackdropInert(inert) {
+    const els = [
+      document.querySelector('.studio-sidebar'),
+      document.querySelector('.studio-topbar'),
+      document.getElementById('pstage-workspace'),
+      document.getElementById('plugins-dock')
+    ];
+    for (const el of els) {
+      if (el && 'inert' in el) el.inert = Boolean(inert);
+    }
+  }
+
+  function getFocusableElements(root) {
+    if (!root) return [];
+    const selector = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
+    return Array.from(root.querySelectorAll(selector)).filter((el) => {
+      if (el.hidden || el.closest('[hidden]')) return false;
+      const style = window.getComputedStyle(el);
+      return style.display !== 'none' && style.visibility !== 'hidden';
+    });
+  }
+
+  function bindModalFocusTrap(modalEl) {
+    if (!modalEl || modalEl.dataset.focusTrapBound === '1') return;
+    modalEl.dataset.focusTrapBound = '1';
+    modalEl.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab' || modalEl.hidden) return;
+      const focusables = getFocusableElements(modalEl);
+      if (focusables.length === 0) {
+        e.preventDefault();
+        return;
+      }
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey) {
+        if (active === first || !modalEl.contains(active)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else {
+        if (active === last || !modalEl.contains(active)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
+
+  // Exact proportional 360:320 = 1.125 stage box sizing across all viewports (R7)
+  function updateCatStageBoxSize() {
+    const slot = document.getElementById('plugins-cat-slot');
+    const box = document.getElementById('plugins-stage-box');
+    if (!slot || !box) return;
+    const availW = slot.clientWidth;
+    const availH = slot.clientHeight;
+    if (availW <= 0 || availH <= 0) return;
+    const ratio = 360 / 320; // 1.125
+    const maxW = window.innerWidth <= 920 ? 440 : 560;
+    const w = Math.max(160, Math.min(maxW, Math.floor(Math.min(availW, availH * ratio))));
+    const h = Math.round(w / ratio);
+    box.style.width = `${w}px`;
+    box.style.height = `${h}px`;
+    if (Viewer && typeof Viewer.relayoutInteractiveOverlays === 'function') {
+      Viewer.relayoutInteractiveOverlays();
+    }
+  }
+
+  // Unified 4-state installation status model (R2): 'unchecked' | 'loading' | 'live' | 'error'
+  function getPluginInstallState(slug) {
+    if (!activeCheckedSlugs.has(slug)) return 'unchecked';
+    if (!Viewer || typeof Viewer.getSessionStatus !== 'function') return 'unchecked';
+    const st = Viewer.getSessionStatus(slug);
+    if (st === 'live' || st === 'loading' || st === 'error') return st;
+    return 'unchecked';
   }
 
   // --- Counts & Topbar Meta ---
@@ -477,6 +556,7 @@
   function openCatalogOverlay(openerEl) {
     const overlay = document.getElementById('plugins-catalog-overlay');
     const workspace = document.getElementById('pstage-workspace');
+    const expandBtn = document.getElementById('btn-expand-all-plugins');
     if (!overlay) return;
 
     closeSettingsPopover();
@@ -490,6 +570,8 @@
     if (workspace) workspace.classList.add('is-blurred');
     const dock = document.getElementById('plugins-dock');
     if (dock) dock.classList.add('is-blurred');
+    if (expandBtn) expandBtn.setAttribute('aria-expanded', 'true');
+    setCatalogBackdropInert(true);
 
     const closeBtn = document.getElementById('btn-close-catalog-overlay');
     if (closeBtn) closeBtn.focus();
@@ -498,11 +580,14 @@
   function closeCatalogOverlay(restoreFocus) {
     const overlay = document.getElementById('plugins-catalog-overlay');
     const workspace = document.getElementById('pstage-workspace');
+    const expandBtn = document.getElementById('btn-expand-all-plugins');
     if (!overlay || overlay.hidden) return;
     overlay.hidden = true;
     if (workspace) workspace.classList.remove('is-blurred');
     const dock = document.getElementById('plugins-dock');
     if (dock) dock.classList.remove('is-blurred');
+    if (expandBtn) expandBtn.setAttribute('aria-expanded', 'false');
+    setCatalogBackdropInert(false);
 
     if (restoreFocus !== false && lastCatalogOpener && typeof lastCatalogOpener.focus === 'function') {
       try { lastCatalogOpener.focus(); } catch (_) {}
@@ -630,13 +715,21 @@
     window.addEventListener('pointercancel', onCancel);
   }
 
-  function createFloatingSideCard(plugin) {
+  function createFloatingSideCard(plugin, compactMobile) {
     const slug = plugin.slug;
     const supportsWeb = supportsWebPreview(plugin);
-    const isInstalled = activeCheckedSlugs.has(slug) && Viewer && Viewer.isMounted(slug);
+    const installState = supportsWeb ? getPluginInstallState(slug) : 'desktop-only';
+    const isLive = installState === 'live';
+    const isError = installState === 'error';
+    const isLoading = installState === 'loading';
 
     const card = document.createElement('div');
-    card.className = 'pside-card' + (isInstalled ? ' is-active' : '') + (supportsWeb ? '' : ' is-desktop-only');
+    card.className = 'pside-card'
+      + (compactMobile ? ' is-compact' : '')
+      + (isLive ? ' is-active' : '')
+      + (isError ? ' is-error' : '')
+      + (isLoading ? ' is-loading' : '')
+      + (supportsWeb ? '' : ' is-desktop-only');
     card.dataset.pluginSlug = slug;
     card.setAttribute('tabindex', '0');
     card.setAttribute('role', 'button');
@@ -648,8 +741,8 @@
     const media = document.createElement('div');
     media.className = 'pside-card-media';
     const canvas = document.createElement('canvas');
-    canvas.width = 270;
-    canvas.height = 180;
+    canvas.width = compactMobile ? 144 : 270;
+    canvas.height = compactMobile ? 96 : 180;
     canvas.className = 'pside-cover-canvas';
     canvas.dataset.coverSlug = slug;
     media.appendChild(canvas);
@@ -667,7 +760,6 @@
       renderSideCards();
       renderDock();
     });
-    media.appendChild(removeBtn);
 
     const meta = document.createElement('div');
     meta.className = 'pside-card-meta';
@@ -680,16 +772,28 @@
     statusEl.className = 'pside-card-status';
     if (!supportsWeb) {
       statusEl.innerHTML = `<span class="pside-dot is-desktop"></span><span>${escapeHtml(tr('仅桌面端 · 查看原因', 'Desktop only'))}</span>`;
-    } else if (isInstalled) {
+    } else if (isLive) {
       statusEl.innerHTML = `<span class="pside-dot is-live"></span><span>${escapeHtml(tr('已在小猫身上', 'Active on cat'))}</span>`;
+    } else if (isLoading) {
+      statusEl.innerHTML = `<span class="pside-dot is-loading"></span><span>${escapeHtml(tr('加载中…', 'Loading…'))}</span>`;
+    } else if (isError) {
+      statusEl.innerHTML = `<span class="pside-dot is-error"></span><span>${escapeHtml(tr('运行异常 · 重试', 'Error · Retry'))}</span>`;
     } else {
       statusEl.innerHTML = `<span class="pside-dot"></span><span>${escapeHtml(tr('拖到小猫身上', 'Drag onto cat'))}</span>`;
     }
 
     meta.appendChild(nameEl);
     meta.appendChild(statusEl);
-    card.appendChild(media);
-    card.appendChild(meta);
+
+    if (compactMobile) {
+      card.appendChild(media);
+      card.appendChild(meta);
+      card.appendChild(removeBtn);
+    } else {
+      media.appendChild(removeBtn);
+      card.appendChild(media);
+      card.appendChild(meta);
+    }
 
     card.addEventListener('pointerdown', (e) => startCardPointerDrag(e, plugin, card));
     card.addEventListener('keydown', (e) => {
@@ -705,26 +809,35 @@
   function renderSideCards() {
     const leftRail = document.getElementById('plugins-side-left');
     const rightRail = document.getElementById('plugins-side-right');
+    const mobileRail = document.getElementById('plugins-mobile-rail');
     if (!leftRail || !rightRail) return;
 
     leftRail.innerHTML = '';
     rightRail.innerHTML = '';
+    if (mobileRail) mobileRail.innerHTML = '';
 
     const validPlugins = stagedSlugs.map((s) => findPlugin(s)).filter(Boolean);
     if (validPlugins.length === 0) {
       leftRail.hidden = true;
       rightRail.hidden = true;
+      if (mobileRail) mobileRail.hidden = true;
+      requestAnimationFrame(updateCatStageBoxSize);
       return;
     }
 
     validPlugins.forEach((plugin, idx) => {
-      const card = createFloatingSideCard(plugin);
+      const card = createFloatingSideCard(plugin, false);
       if (idx % 2 === 0) leftRail.appendChild(card);
       else rightRail.appendChild(card);
+      if (mobileRail) {
+        mobileRail.appendChild(createFloatingSideCard(plugin, true));
+      }
     });
 
     leftRail.hidden = leftRail.children.length === 0;
     rightRail.hidden = rightRail.children.length === 0;
+    if (mobileRail) mobileRail.hidden = validPlugins.length === 0;
+    requestAnimationFrame(updateCatStageBoxSize);
   }
 
   // --- Activating / Checking / Unchecking Plugins on Cat ---
@@ -953,16 +1066,36 @@
   // --- Layer 4: Bottom Installed Plugins Dock + Schema-Driven Settings Popover ---
   function renderDock() {
     const countEl = document.getElementById('plugins-installed-count');
+    const extraEl = document.getElementById('plugins-dock-extra');
     const dotEl = document.getElementById('plugins-dock-dot');
     const listEl = document.getElementById('plugins-dock-list');
     if (!countEl || !listEl) return;
 
-    const activeCount = Array.from(activeCheckedSlugs).filter((s) => Boolean(findPlugin(s))).length;
+    let liveCount = 0;
+    let loadingCount = 0;
+    let errorCount = 0;
+    for (const s of activeCheckedSlugs) {
+      if (!findPlugin(s)) continue;
+      const st = getPluginInstallState(s);
+      if (st === 'live') liveCount += 1;
+      else if (st === 'loading') loadingCount += 1;
+      else if (st === 'error') errorCount += 1;
+    }
+
     countEl.textContent = tr(
-      `已安装 ${activeCount} 个插件`,
-      `${activeCount} ${activeCount === 1 ? 'plugin' : 'plugins'} installed`
+      `已安装 ${liveCount} 个插件`,
+      `${liveCount} ${liveCount === 1 ? 'plugin' : 'plugins'} installed`
     );
-    if (dotEl) dotEl.classList.toggle('is-active', activeCount > 0);
+    if (dotEl) dotEl.classList.toggle('is-active', liveCount > 0);
+
+    if (extraEl) {
+      const parts = [];
+      if (loadingCount > 0) parts.push(tr(`${loadingCount} 加载中`, `${loadingCount} loading`));
+      if (errorCount > 0) parts.push(tr(`${errorCount} 异常`, `${errorCount} error`));
+      extraEl.textContent = parts.join(' · ');
+      extraEl.classList.toggle('is-error', errorCount > 0);
+      extraEl.hidden = parts.length === 0;
+    }
 
     listEl.innerHTML = '';
     const validDock = dockSlugs.map((s) => findPlugin(s)).filter(Boolean);
@@ -970,9 +1103,16 @@
     if (validDock.length === 0) {
       const hint = document.createElement('span');
       hint.className = 'pstage-dock-empty';
-      hint.textContent = stagedSlugs.length > 0
-        ? tr('把两侧插件卡片拖到小猫身上即可实时预览', 'Drag a side card onto KuroCat to preview it live')
-        : tr('点击右上角「展开全部插件」选择并装到小猫身上', 'Click "All Plugins" at top-right to pick plugins');
+      const isNarrow = window.innerWidth <= 520;
+      if (stagedSlugs.length > 0) {
+        hint.textContent = isNarrow
+          ? tr('拖到小猫身上，立即体验', 'Drag onto cat to try')
+          : tr('把两侧插件卡片拖到小猫身上即可实时预览', 'Drag a side card onto KuroCat to preview it live');
+      } else {
+        hint.textContent = isNarrow
+          ? tr('点右上角「展开全部插件」挑选', 'Tap "All Plugins" to pick')
+          : tr('点击右上角「展开全部插件」选择并装到小猫身上', 'Click "All Plugins" at top-right to pick plugins');
+      }
       listEl.appendChild(hint);
       return;
     }
@@ -980,12 +1120,17 @@
     for (const plugin of validDock) {
       const slug = plugin.slug;
       const checked = activeCheckedSlugs.has(slug);
-      const session = Viewer ? Viewer.getSession(slug) : null;
+      const installState = getPluginInstallState(slug);
       const hasSettings = Array.isArray(plugin.settingsSchema) && plugin.settingsSchema.length > 0;
 
       const chip = document.createElement('div');
-      chip.className = 'pdock-chip' + (checked ? ' is-checked' : ' is-unchecked') + (openSettingsSlug === slug ? ' is-settings-open' : '');
+      chip.className = 'pdock-chip'
+        + (checked ? ' is-checked' : ' is-unchecked')
+        + (installState === 'error' ? ' is-error' : '')
+        + (installState === 'loading' ? ' is-loading' : '')
+        + (openSettingsSlug === slug ? ' is-settings-open' : '');
       chip.dataset.dockSlug = slug;
+      chip.dataset.installState = installState;
 
       const checkLabel = document.createElement('label');
       checkLabel.className = 'pdock-check-label';
@@ -1000,23 +1145,37 @@
       nameSpan.setAttribute('data-no-i18n', '');
       nameSpan.textContent = pluginTitle(plugin);
 
-      if (session && session.status === 'error') {
+      checkLabel.appendChild(cb);
+      if (installState === 'error') {
         const errDot = document.createElement('span');
         errDot.className = 'pdock-status-err';
         errDot.title = tr('运行异常', 'Error');
-        checkLabel.appendChild(cb);
         checkLabel.appendChild(errDot);
-        checkLabel.appendChild(nameSpan);
-      } else {
-        checkLabel.appendChild(cb);
-        checkLabel.appendChild(nameSpan);
+      } else if (installState === 'loading') {
+        const loadDot = document.createElement('span');
+        loadDot.className = 'pdock-status-loading';
+        loadDot.title = tr('加载中', 'Loading');
+        checkLabel.appendChild(loadDot);
       }
+      checkLabel.appendChild(nameSpan);
       chip.appendChild(checkLabel);
 
       const actions = document.createElement('div');
       actions.className = 'pdock-actions';
 
-      if (hasSettings && checked) {
+      if (installState === 'error') {
+        const retryBtn = document.createElement('button');
+        retryBtn.type = 'button';
+        retryBtn.className = 'pdock-icon-btn is-retry';
+        retryBtn.title = tr('重试', 'Retry');
+        retryBtn.setAttribute('aria-label', tr(`重试 ${pluginTitle(plugin)}`, `Retry ${pluginTitle(plugin)}`));
+        retryBtn.textContent = '↻';
+        retryBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          activatePluginOnCat(plugin);
+        });
+        actions.appendChild(retryBtn);
+      } else if (hasSettings && checked && installState === 'live') {
         const gearBtn = document.createElement('button');
         gearBtn.type = 'button';
         gearBtn.className = 'pdock-icon-btn' + (openSettingsSlug === slug ? ' active' : '');
@@ -1070,12 +1229,83 @@
 
   function closeSettingsPopover() {
     openSettingsSlug = '';
+    renderedPopoverSignature = '';
     const pop = document.getElementById('plugins-settings-popover');
     if (pop) {
       pop.hidden = true;
       pop.innerHTML = '';
     }
     renderDock();
+  }
+
+  function computeVisibleKeysSignature(plugin, config) {
+    const schema = Array.isArray(plugin && plugin.settingsSchema) ? plugin.settingsSchema : [];
+    const vis = [];
+    for (const item of schema) {
+      if (!Schema || Schema.evaluateVisibleWhen(item, config)) {
+        vis.push(item.key);
+      }
+    }
+    return `${plugin.slug}|${isEn() ? 'en' : 'zh'}|${vis.join(',')}`;
+  }
+
+  function formatNumberSettingValue(item, n) {
+    if (item.key === 'hoverOpacity') return `${Math.round(Number(n) * 100)}%`;
+    const unit = formatUnit(item.unit);
+    return unit ? `${n} ${unit}` : String(n);
+  }
+
+  // Incremental DOM value sync inside Settings Popover — preserves pointer capture, focus & scrollTop (R4)!
+  function syncSettingsPopoverValues(slug, plugin, config) {
+    const pop = document.getElementById('plugins-settings-popover');
+    if (!pop || pop.hidden) return;
+    const schema = Array.isArray(plugin.settingsSchema) ? plugin.settingsSchema : [];
+    const activeEl = document.activeElement;
+
+    for (const item of schema) {
+      if (Schema && !Schema.evaluateVisibleWhen(item, config)) continue;
+      const val = config[item.key];
+      const inputId = `pset-${slug}-${item.key}`;
+
+      if (item.type === 'number' && item.widget === 'duration') {
+        const mins = Math.max(item.min || 1, Math.min(item.max || 720, Math.round(Number(val) || 1)));
+        const hEl = pop.querySelector(`#${inputId}-h`);
+        const mEl = pop.querySelector(`#${inputId}-m`);
+        if (hEl && activeEl !== hEl) hEl.value = String(Math.floor(mins / 60));
+        if (mEl && activeEl !== mEl) mEl.value = String(mins % 60);
+        const valEl = pop.querySelector(`[data-val-for="${item.key}"]`);
+        if (valEl) valEl.textContent = formatDurationLabel(mins);
+        pop.querySelectorAll(`[data-preset-for="${item.key}"]`).forEach((btn) => {
+          const match = Number(btn.dataset.presetVal) === mins;
+          btn.classList.toggle('active', match);
+          btn.setAttribute('aria-pressed', match ? 'true' : 'false');
+        });
+      } else if (item.type === 'number') {
+        const range = pop.querySelector(`#${inputId}`);
+        if (range && activeEl !== range) range.value = String(val);
+        const valEl = pop.querySelector(`[data-val-for="${item.key}"]`);
+        if (valEl) valEl.textContent = formatNumberSettingValue(item, val);
+      } else if (item.type === 'boolean') {
+        const cb = pop.querySelector(`#${inputId}`);
+        if (cb) cb.checked = Boolean(val);
+      } else if (item.type === 'color') {
+        const inp = pop.querySelector(`#${inputId}`);
+        const norm = (Schema && Schema.normalizeHexColor(val)) || '#B45309';
+        if (inp && activeEl !== inp) inp.value = norm;
+      } else if (item.type === 'select') {
+        const segBtns = pop.querySelectorAll(`[data-seg-for="${item.key}"]`);
+        if (segBtns.length) {
+          segBtns.forEach((b) => {
+            const act = b.dataset.segVal === val;
+            b.classList.toggle('active', act);
+            b.setAttribute('aria-pressed', act ? 'true' : 'false');
+          });
+        } else {
+          const sel = pop.querySelector(`#${inputId}`);
+          if (sel && activeEl !== sel) sel.value = String(val);
+        }
+      }
+    }
   }
 
   function renderDurationControl(slug, item, currentVal) {
@@ -1096,6 +1326,7 @@
     lbl.textContent = tr(item.label, item.labelEn);
     const valBadge = document.createElement('span');
     valBadge.className = 'pset-val tabular';
+    valBadge.dataset.valFor = item.key;
     valBadge.textContent = formatDurationLabel(curMin);
     head.appendChild(lbl);
     head.appendChild(valBadge);
@@ -1163,6 +1394,8 @@
         const pb = document.createElement('button');
         pb.type = 'button';
         pb.className = 'pset-preset-btn' + (pv === curMin ? ' active' : '');
+        pb.dataset.presetFor = item.key;
+        pb.dataset.presetVal = String(pv);
         pb.setAttribute('aria-pressed', pv === curMin ? 'true' : 'false');
         pb.textContent = formatPresetChip(pv);
         pb.addEventListener('click', () => {
@@ -1227,6 +1460,8 @@
           b.type = 'button';
           const active = opt.value === val;
           b.className = 'pset-seg-btn' + (active ? ' active' : '');
+          b.dataset.segFor = item.key;
+          b.dataset.segVal = opt.value;
           b.setAttribute('aria-pressed', active ? 'true' : 'false');
           b.textContent = tr(opt.label, opt.labelEn);
           b.addEventListener('click', () => {
@@ -1281,12 +1516,8 @@
       lbl.textContent = tr(item.label, item.labelEn);
       const valSpan = document.createElement('span');
       valSpan.className = 'pset-val tabular';
-      const fmtVal = (n) => {
-        if (item.key === 'hoverOpacity') return `${Math.round(n * 100)}%`;
-        const unit = formatUnit(item.unit);
-        return unit ? `${n} ${unit}` : String(n);
-      };
-      valSpan.textContent = fmtVal(val);
+      valSpan.dataset.valFor = item.key;
+      valSpan.textContent = formatNumberSettingValue(item, val);
       head.appendChild(lbl);
       head.appendChild(valSpan);
       row.appendChild(head);
@@ -1301,7 +1532,7 @@
       range.value = String(val);
       range.addEventListener('input', () => {
         const num = Number(range.value);
-        valSpan.textContent = fmtVal(num);
+        valSpan.textContent = formatNumberSettingValue(item, num);
         if (Viewer) Viewer.updatePluginConfig(slug, { [item.key]: num }, 'host');
       });
       row.appendChild(range);
@@ -1311,15 +1542,24 @@
     return row;
   }
 
-  function openSettingsPopover(slug) {
+  function openSettingsPopover(slug, opts) {
     const plugin = findPlugin(slug);
     const session = Viewer ? Viewer.getSession(slug) : null;
     const pop = document.getElementById('plugins-settings-popover');
     if (!plugin || !session || !pop) return;
 
+    const prevScroll = (opts && opts.preserveScroll && openSettingsSlug === slug) ? pop.scrollTop : 0;
+    const prevFoldOpen = {};
+    if (openSettingsSlug === slug) {
+      pop.querySelectorAll('details[data-fold-id]').forEach((d) => {
+        prevFoldOpen[d.dataset.foldId] = d.open;
+      });
+    }
+
     openSettingsSlug = slug;
     const config = session.config || {};
     const schema = Array.isArray(plugin.settingsSchema) ? plugin.settingsSchema : [];
+    renderedPopoverSignature = computeVisibleKeysSignature(plugin, config);
 
     pop.innerHTML = '';
 
@@ -1356,6 +1596,8 @@
     if (appearItems.length > 0) {
       const det = document.createElement('details');
       det.className = 'pset-fold';
+      det.dataset.foldId = 'appearance';
+      if (prevFoldOpen.appearance) det.open = true;
       const sum = document.createElement('summary');
       sum.textContent = tr('外观', 'Appearance');
       det.appendChild(sum);
@@ -1371,6 +1613,8 @@
     // Friendly "Features used" fold (NO raw permission slugs in player view; developer details nested inside!)
     const permsFold = document.createElement('details');
     permsFold.className = 'pset-fold';
+    permsFold.dataset.foldId = 'perms';
+    if (prevFoldOpen.perms) permsFold.open = true;
     const permsSum = document.createElement('summary');
     permsSum.textContent = tr('使用哪些功能', 'Features used');
     permsFold.appendChild(permsSum);
@@ -1387,6 +1631,8 @@
 
     const devFold = document.createElement('details');
     devFold.className = 'pset-dev-fold';
+    devFold.dataset.foldId = 'dev';
+    if (prevFoldOpen.dev) devFold.open = true;
     const devSum = document.createElement('summary');
     devSum.textContent = tr('开发信息', 'Developer details');
     devFold.appendChild(devSum);
@@ -1403,6 +1649,7 @@
 
     pop.appendChild(body);
     pop.hidden = false;
+    if (prevScroll) pop.scrollTop = prevScroll;
 
     head.querySelector('#btn-pset-close').addEventListener('click', closeSettingsPopover);
     head.querySelector('#btn-pset-reset').addEventListener('click', () => {
@@ -1412,10 +1659,106 @@
     renderDock();
   }
 
-  // --- Plugin Spec Modal (Player Guide + Developer Docs) ---
+  // --- Plugin Spec Modal (Structured Bilingual Player Guide + Developer Docs, R10) ---
+  function renderSpecModalContent() {
+    const titleEl = document.getElementById('pspec-modal-title');
+    const subEl = document.getElementById('pspec-modal-sub');
+    const pPane = document.getElementById('pspec-pane-player');
+    const dPane = document.getElementById('pspec-pane-developer');
+    const modal = document.getElementById('plugin-spec-modal');
+
+    if (titleEl) titleEl.textContent = tr('插件说明', 'Plugin Guide');
+    if (subEl) subEl.textContent = tr('了解如何体验插件、隐私边界与开发者接入方式', 'How to try plugins, privacy boundaries, and developer integration');
+
+    if (modal) {
+      const tabsWrap = modal.querySelector('.pspec-tabs');
+      if (tabsWrap) tabsWrap.setAttribute('aria-label', tr('插件说明标签页', 'Plugin guide tabs'));
+      const pTab = modal.querySelector('[data-spec-tab="player"]');
+      const dTab = modal.querySelector('[data-spec-tab="developer"]');
+      if (pTab) pTab.textContent = tr('玩家指南', 'For Players');
+      if (dTab) dTab.textContent = tr('开发者文档', 'For Developers');
+    }
+
+    if (pPane) {
+      pPane.setAttribute('data-no-i18n', '');
+      if (isEn()) {
+        pPane.innerHTML = `
+          <h4>Try plugins in 3 steps</h4>
+          <ol class="pspec-list">
+            <li><strong>Pick plugins:</strong> Click "All Plugins" at the top-right of the cat stage, select any plugins you want, and confirm.</li>
+            <li><strong>Drag onto KuroCat:</strong> Selected plugin cards float beside the cat. Drag any card onto the cat (or click / press Enter) to activate it live — multiple plugins can run together.</li>
+            <li><strong>Keep or remove anytime:</strong> The bottom dock tracks how many plugins are active. Uncheck to unload immediately, open settings to customize, or download the package.</li>
+          </ol>
+          <h4>Privacy &amp; browser limits</h4>
+          <ul class="pspec-list">
+            <li>The host only sends necessary interaction signals such as typing rhythm, pointer-over-cat state, or whether a password field is focused — <strong>it never sends your typed text</strong>.</li>
+            <li>Online previews run in an isolated frame. Plugins that need to inspect which desktop app you are currently using (such as App-Aware Auto Skin) cannot access OS app info inside web browsers and are clearly marked Desktop Only.</li>
+          </ul>
+        `;
+      } else {
+        pPane.innerHTML = `
+          <h4>三步体验插件</h4>
+          <ol class="pspec-list">
+            <li><strong>挑选插件：</strong>点击小猫舞台右上角「展开全部插件」，从卡片中多选你喜欢的插件并确认。</li>
+            <li><strong>拖到小猫身上：</strong>选好的插件卡片会悬浮在小猫两侧，直接拖拽任意卡片到小猫身上（或轻点卡片）即可实时生效，多个插件可同时叠加。</li>
+            <li><strong>随时保留或取消：</strong>底部栏记录当前已装上的插件数量，取消勾选即可立刻卸下，点设置图标可调整参数，点下载图标可保存插件包。</li>
+          </ol>
+          <h4>隐私与网页端限制</h4>
+          <ul class="pspec-list">
+            <li>宿主仅向插件发送打字节奏、鼠标悬停位置、密码框是否正在使用等必要信号，<strong>不发送你的具体输入内容</strong>。</li>
+            <li>网页预览在隔离环境中运行；需要识别你电脑当前正在使用的桌面应用等能力的插件（例如「前台应用自动换装」），网页浏览器无法获取相关信息，因此会在舞台旁清楚提示「仅桌面端」。</li>
+          </ul>
+        `;
+      }
+    }
+
+    if (dPane) {
+      dPane.setAttribute('data-no-i18n', '');
+      if (isEn()) {
+        dPane.innerHTML = `
+          <h4>.kuroplugin v1 Package Structure</h4>
+          <p>Each community plugin lives in <code>community-plugins/&lt;slug&gt;/</code> with <code>manifest.json</code>, <code>plugin.html</code> (required when <code>webPreview.supported</code> is true), and optional <code>preview.png</code> / <code>README.md</code>.</p>
+          <h4>Sandbox Isolation &amp; Permission Whitelist</h4>
+          <ul class="pspec-list">
+            <li>Web previews mount inside <code>&lt;iframe sandbox="allow-scripts"&gt;</code> (no <code>allow-same-origin</code>) with a host-injected strict CSP (<code>default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'</code>) and stripped <code>meta refresh</code> / <code>base</code> tags. Community submissions still undergo code review.</li>
+            <li>Allowed permissions: <code>events:typing-rhythm</code>, <code>events:hover</code>, <code>events:password-state</code>, <code>events:capslock</code>, <code>events:skin-swap</code>, <code>overlay:render</code>, <code>cat:visual-state</code>. Web-previewable plugins must declare <code>overlay:render</code>.</li>
+            <li>SDK v1.1 exposes <code>onInit</code>, <code>onConfigChange</code>, <code>onStateSync</code>, <code>onLocaleChange</code>, <code>onEvent</code>, <code>patchConfig</code>, <code>sendCommand</code>, <code>setCatState</code>, <code>requestResize</code>, and <code>toast</code>.</li>
+          </ul>
+          <div class="pspec-dev-links">
+            <a class="btn btn-secondary btn-sm" href="./community-plugins/README.md" target="_blank" rel="noopener">Read Full Developer Docs (README.md)</a>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-spec-open-submit">Open Package Builder</button>
+          </div>
+        `;
+      } else {
+        dPane.innerHTML = `
+          <h4>.kuroplugin v1 目录与协议</h4>
+          <p>每款社区插件位于 <code>community-plugins/&lt;slug&gt;/</code>，包含 <code>manifest.json</code>、<code>plugin.html</code>（支持网页预览时必填）以及可选的 <code>preview.png</code> / <code>README.md</code>。</p>
+          <h4>运行隔离与权限白名单</h4>
+          <ul class="pspec-list">
+            <li>网页预览采用 <code>&lt;iframe sandbox="allow-scripts"&gt;</code>（不授予 <code>allow-same-origin</code>），宿主壳最先注入严格 CSP（<code>default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'</code>）并剥离 <code>meta refresh</code> / <code>base</code>。社区投稿仍需代码审查。</li>
+            <li>允许声明的最小权限：<code>events:typing-rhythm</code>、<code>events:hover</code>、<code>events:password-state</code>、<code>events:capslock</code>、<code>events:skin-swap</code>、<code>overlay:render</code>、<code>cat:visual-state</code>；支持网页预览的插件必须声明 <code>overlay:render</code>。</li>
+            <li>SDK v1.1 提供 <code>onInit</code>、<code>onConfigChange</code>、<code>onStateSync</code>、<code>onLocaleChange</code>、<code>onEvent</code>、<code>patchConfig</code>、<code>sendCommand</code>、<code>setCatState</code>、<code>requestResize</code> 与 <code>toast</code>。</li>
+          </ul>
+          <div class="pspec-dev-links">
+            <a class="btn btn-secondary btn-sm" href="./community-plugins/README.md" target="_blank" rel="noopener">查看完整开发文档 (README.md)</a>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-spec-open-submit">打开制作插件包</button>
+          </div>
+        `;
+      }
+      const btn = dPane.querySelector('#btn-spec-open-submit');
+      if (btn) {
+        btn.addEventListener('click', () => {
+          closeSpecModal();
+          openPluginSubmitModal(document.getElementById('btn-open-plugin-spec'));
+        });
+      }
+    }
+  }
+
   function openSpecModal(openerEl) {
     const modal = document.getElementById('plugin-spec-modal');
     if (!modal) return;
+    renderSpecModalContent();
     lastSpecOpener = openerEl || document.activeElement;
     modal.hidden = false;
     setBackgroundInert(true);
@@ -1428,6 +1771,10 @@
     if (!modal || modal.hidden) return;
     modal.hidden = true;
     setBackgroundInert(false);
+    const catOverlay = document.getElementById('plugins-catalog-overlay');
+    if (catOverlay && !catOverlay.hidden) {
+      setCatalogBackdropInert(true);
+    }
     if (lastSpecOpener && typeof lastSpecOpener.focus === 'function') {
       try { lastSpecOpener.focus(); } catch (_) {}
     }
@@ -1524,6 +1871,37 @@
     return { valid: errors.length === 0, errors, manifest, normalized, html };
   }
 
+  function localizeValidationError(msg) {
+    const s = String(msg || '');
+    if (!isEn()) return s;
+    const map = [
+      ['id 仅支持小写字母、数字和连字符（2–49 字符）', 'Plugin ID must be 2–49 lowercase letters, digits, or hyphens.'],
+      ['name 必填且不超过 40 字', 'Chinese name is required (max 40 chars).'],
+      ['nameEn 必填且不超过 60 字符', 'English name is required (max 60 chars).'],
+      ['author 必填且不超过 40 字', 'Author name is required (max 40 chars).'],
+      ['authorUrl 必须是 http(s):// 开头的链接或空字符串', 'Website URL must start with http(s):// or be empty.'],
+      ['description 必填且不超过 180 字', 'Chinese description is required (max 180 chars).'],
+      ['descriptionEn 必填且不超过 220 字符', 'English description is required (max 220 chars).'],
+      ['tags 需包含 1–6 个非空字符串标签', 'Provide 1–6 Chinese tags.'],
+      ['permissions 必须是非空权限数组', 'Select at least 1 feature permission.'],
+      ['支持网页预览的插件必须声明 overlay:render 权限', 'Web-previewable plugins must enable "Show a widget beside the cat" (overlay:render).'],
+      ['interactiveOverlay 为 true 时必须声明 overlay:render 权限', 'Interactive overlays must enable "Show a widget beside the cat" (overlay:render).'],
+      ['当 webPreview.supported 为 false 时，必须提供非空中文 reason（≤ 260 字）', 'Provide a Chinese reason explaining why web preview is unavailable (max 260 chars).'],
+      ['当 webPreview.supported 为 false 时，必须提供非空英文 reasonEn（≤ 320 字符）', 'Provide an English reason explaining why web preview is unavailable (max 320 chars).'],
+      ['当 webPreview.supported 为 false 时，必须提供 1–10 项 requiredNativeCapabilities', 'Provide 1–10 valid desktop native capabilities.'],
+      ['内容不能为空', 'Plugin entry HTML cannot be empty.'],
+      ['超过 256 KB 上限', 'Plugin entry HTML exceeds the 256 KB limit.'],
+      ['静态安全检查未通过', 'Static security lint failed for plugin.html.']
+    ];
+    for (const [needle, enText] of map) {
+      if (s.includes(needle)) return enText;
+    }
+    if (s.includes('未知的桌面原生能力')) return 'Contains an unknown desktop native capability.';
+    if (s.includes('超过 16 字')) return 'A tag exceeds the 16-character limit.';
+    if (s.includes('超过 24 字符')) return 'An English tag exceeds the 24-character limit.';
+    return s;
+  }
+
   function updatePluginSubmitPreview() {
     const res = validateSubmitDraft();
     const pathEl = document.getElementById('psub-target-path');
@@ -1540,7 +1918,7 @@
         errBox.hidden = false;
         errBox.innerHTML = `
           <strong>${escapeHtml(tr(`请先修正以下 ${res.errors.length} 项校验问题：`, `Please fix ${res.errors.length} validation issue(s):`))}</strong>
-          <ul>${res.errors.slice(0, 6).map((err) => `<li>${escapeHtml(err)}</li>`).join('')}</ul>
+          <ul>${res.errors.slice(0, 6).map((err) => `<li>${escapeHtml(localizeValidationError(err))}</li>`).join('')}</ul>
         `;
       } else {
         errBox.hidden = true;
@@ -1584,13 +1962,17 @@
     if (!modal || modal.hidden) return;
     modal.hidden = true;
     setBackgroundInert(false);
+    const catOverlay = document.getElementById('plugins-catalog-overlay');
+    if (catOverlay && !catOverlay.hidden) {
+      setCatalogBackdropInert(true);
+    }
     if (lastSubmitOpener && typeof lastSubmitOpener.focus === 'function') {
       try { lastSubmitOpener.focus(); } catch (_) {}
     }
     lastSubmitOpener = null;
   }
 
-  // --- Localized Static Labels inside Plugins View ---
+  // --- Localized Static Labels & A11y Attributes inside Plugins View (R10) ---
   function syncStaticLabels() {
     const expandLbl = document.getElementById('btn-expand-all-plugins-label');
     if (expandLbl) expandLbl.textContent = tr('展开全部插件', 'All Plugins');
@@ -1599,7 +1981,10 @@
     if (catTitle) catTitle.textContent = tr('全部插件', 'All Plugins');
 
     const searchInp = document.getElementById('plugins-search-input');
-    if (searchInp) searchInp.placeholder = tr('搜索插件…', 'Search plugins…');
+    if (searchInp) {
+      searchInp.placeholder = tr('搜索插件…', 'Search plugins…');
+      searchInp.setAttribute('aria-label', tr('搜索插件', 'Search plugins'));
+    }
 
     const specBtn = document.getElementById('btn-open-plugin-spec');
     if (specBtn) specBtn.textContent = tr('插件说明', 'Plugin Guide');
@@ -1620,7 +2005,66 @@
     if (pwInput) pwInput.placeholder = tr('点击或输入示例密码…', 'Focus or type a sample…');
 
     const pwClear = document.getElementById('btn-pstage-pw-clear');
-    if (pwClear) pwClear.textContent = tr('清空', 'Clear');
+    if (pwClear) {
+      pwClear.textContent = tr('清空', 'Clear');
+      pwClear.setAttribute('aria-label', tr('清空示例输入', 'Clear sample input'));
+    }
+
+    const skinBar = document.getElementById('pstage-skin-bar');
+    if (skinBar) {
+      skinBar.setAttribute('aria-label', tr('切换猫咪皮肤', 'Switch cat skin'));
+      const names = {
+        black: tr('经典小黑猫', 'Classic Black'),
+        siamese: tr('挖煤暹罗猫', 'Siamese'),
+        shorthair: tr('美短银虎斑', 'Silver Tabby'),
+        orangeWhite: tr('橘白猫', 'Orange Tabby')
+      };
+      skinBar.querySelectorAll('[data-stage-skin]').forEach((b) => {
+        if (names[b.dataset.stageSkin]) b.textContent = names[b.dataset.stageSkin];
+      });
+    }
+
+    const replayBtn = document.getElementById('btn-pstage-replay-swap');
+    if (replayBtn) {
+      replayBtn.title = tr('重播换肤演出', 'Replay skin swap');
+      replayBtn.setAttribute('aria-label', tr('重播换肤演出', 'Replay skin swap'));
+    }
+
+    const stageCanvas = document.getElementById('plugins-stage-canvas');
+    if (stageCanvas) stageCanvas.setAttribute('aria-label', tr('KuroCat 实时互动小黑猫画布', 'KuroCat interactive live cat canvas'));
+
+    const dockEl = document.getElementById('plugins-dock');
+    if (dockEl) dockEl.setAttribute('aria-label', tr('已安装插件管理栏', 'Installed plugins dock'));
+
+    const popEl = document.getElementById('plugins-settings-popover');
+    if (popEl) popEl.setAttribute('aria-label', tr('插件体验设置', 'Plugin settings'));
+
+    renderSpecModalContent();
+    const submitModal = document.getElementById('plugin-submit-modal');
+    if (submitModal && !submitModal.hidden) updatePluginSubmitPreview();
+  }
+
+  // Idempotently restore all checked web plugins when returning from another route (#plaza -> #plugins, R2)
+  async function restoreCheckedPluginsOnEnter(myEpoch) {
+    if (activeCheckedSlugs.size === 0 || !Viewer) return;
+    if (loadStatus !== 'success') {
+      await loadPluginsData();
+    }
+    if (myEpoch !== routeEpoch) return;
+    const pluginsView = document.getElementById('plugins-view');
+    if (!pluginsView || pluginsView.hidden) return;
+
+    for (const slug of Array.from(activeCheckedSlugs)) {
+      const plugin = findPlugin(slug);
+      if (!plugin || !supportsWebPreview(plugin)) continue;
+      const st = Viewer.getSessionStatus ? Viewer.getSessionStatus(slug) : 'none';
+      if (st !== 'live' && st !== 'loading') {
+        Viewer.mountPlugin(plugin);
+      }
+    }
+    renderSideCards();
+    renderDock();
+    syncContextualBars();
   }
 
   // --- Deep-Link Handling (Single Router Path + routeEpoch Guard) ---
@@ -1635,7 +2079,7 @@
 
     const matched = findPlugin(slug);
     if (!matched) {
-      // Unknown slug: cleanly clear old active sessions and show friendly not-found notice (P1-13)
+      // Unknown slug: cleanly clear old active sessions and show friendly not-found notice (P1-13 / R2)
       if (Viewer) Viewer.unmountAllPlugins();
       activeCheckedSlugs.clear();
       dockSlugs = [];
@@ -1647,7 +2091,16 @@
       return;
     }
 
-    activatePluginOnCat(matched);
+    await restoreCheckedPluginsOnEnter(myEpoch);
+    if (myEpoch !== routeEpoch) return;
+    const st = Viewer && Viewer.getSessionStatus ? Viewer.getSessionStatus(matched.slug) : 'none';
+    if (st !== 'live' && st !== 'loading') {
+      activatePluginOnCat(matched);
+    } else {
+      if (!stagedSlugs.includes(matched.slug)) stagedSlugs.push(matched.slug);
+      renderSideCards();
+      renderDock();
+    }
   }
 
   // --- Event Wiring ---
@@ -1895,6 +2348,22 @@
       });
     }
 
+    // Bind keyboard focus traps on all 3 dialogs (R11)
+    bindModalFocusTrap(document.getElementById('plugins-catalog-overlay'));
+    bindModalFocusTrap(document.getElementById('plugin-spec-modal'));
+    bindModalFocusTrap(document.getElementById('plugin-submit-modal'));
+
+    // Observe cat slot size to guarantee exact 360:320 = 1.125 proportion on all viewports (R7)
+    const catSlot = document.getElementById('plugins-cat-slot');
+    if (catSlot && typeof ResizeObserver !== 'undefined') {
+      stageSlotResizeObserver = new ResizeObserver(() => updateCatStageBoxSize());
+      stageSlotResizeObserver.observe(catSlot);
+    }
+    window.addEventListener('resize', () => {
+      updateCatStageBoxSize();
+      if (dockSlugs.length === 0) renderDock();
+    });
+
     // Listen to runtime state changes from plugin-viewer.js
     if (Viewer && typeof Viewer.onStateChange === 'function') {
       Viewer.onStateChange(({ reason, slug }) => {
@@ -1902,17 +2371,29 @@
           const s = Viewer.getSession(slug);
           const p = findPlugin(slug);
           if (s && p) {
+            if (openSettingsSlug === slug) closeSettingsPopover();
             noticeState = { type: 'error', plugin: p, slug, errorInfo: s.errorInfo };
             renderNoticeCard();
           }
         }
         if (reason === 'configUpdated' && openSettingsSlug && openSettingsSlug === slug) {
-          openSettingsPopover(slug);
+          const p = findPlugin(slug);
+          const s = Viewer.getSession(slug);
+          if (p && s) {
+            const nextSig = computeVisibleKeysSignature(p, s.config || {});
+            // Only rebuild popover DOM if visible schema structure changed; otherwise update in place (R4)!
+            if (nextSig === renderedPopoverSignature) {
+              syncSettingsPopoverValues(slug, p, s.config || {});
+            } else {
+              openSettingsPopover(slug, { preserveScroll: true });
+            }
+          }
         }
-        if (reason === 'sessionLive' || reason === 'sessionDisposed' || reason === 'sessionError' || reason === 'skinChanged' || reason === 'capsChanged') {
+        if (reason === 'sessionLoading' || reason === 'sessionLive' || reason === 'sessionDisposed' || reason === 'sessionError' || reason === 'skinChanged' || reason === 'capsChanged') {
           renderSideCards();
           renderDock();
           syncContextualBars();
+          requestAnimationFrame(updateCatStageBoxSize);
         }
       });
     }
@@ -1926,7 +2407,7 @@
       renderDock();
       renderNoticeCard();
       syncContextualBars();
-      if (openSettingsSlug) openSettingsPopover(openSettingsSlug);
+      if (openSettingsSlug) openSettingsPopover(openSettingsSlug, { preserveScroll: true });
     });
   }
 
@@ -1949,11 +2430,15 @@
         renderDock();
         syncContextualBars();
       }
+      requestAnimationFrame(updateCatStageBoxSize);
       if (slug) {
         applyDeepLinkSlug(slug, myEpoch);
-      } else if (noticeState && noticeState.type === 'not-found') {
-        noticeState = null;
-        renderNoticeCard();
+      } else {
+        if (noticeState && noticeState.type === 'not-found') {
+          noticeState = null;
+          renderNoticeCard();
+        }
+        restoreCheckedPluginsOnEnter(myEpoch);
       }
     },
     onLeave() {

@@ -1853,7 +1853,8 @@
       return;
     }
 
-    if (state.eyePose === 'closed' || (state.eyePose === 'peek' && isLeft)) {
+    const fullPawCover = state.frontPawPose === 'cover' && (state.frontPawCoverProgress || 0) >= 0.72;
+    if (fullPawCover || state.eyePose === 'closed' || (state.eyePose === 'peek' && isLeft)) {
       ctx.strokeStyle = closedLidCss;
       ctx.lineWidth = 2.4;
       ctx.lineCap = 'round';
@@ -2563,6 +2564,75 @@
     ctx.restore();
   }
 
+  // Pose-aware structural contour pass for raised privacy-cover / shy-peek forearms.
+  // Inherits sitting drawIdleFrontLeg crease color & lineWidth so light-chest skins
+  // (Silver Tabby, Orange Tabby) keep crisp forearm & paw separation without harsh black lines.
+  function drawRaisedForearmOutline(ctx, start, control, end, startW, endW, isLeft, skin, coverT, headScale) {
+    const pal = skin.palette;
+    const steps = 16;
+    const leftEdge = [];
+    const rightEdge = [];
+    for (let i = 0; i <= steps; i++) {
+      const u = i / steps;
+      const p = quadPoint(start, control, end, u);
+      const tan = quadTangent(start, control, end, u);
+      const len = Math.max(0.001, Math.hypot(tan.x, tan.y));
+      const nx = -tan.y / len;
+      const ny = tan.x / len;
+      const hw = (startW + (endW - startW) * u) * 0.5;
+      leftEdge.push({ x: p.x + nx * hw, y: p.y + ny * hw });
+      rightEdge.push({ x: p.x - nx * hw, y: p.y - ny * hw });
+    }
+
+    const pawRx = endW * 0.56;
+    const pawRy = pawRx * 0.86;
+    const hs = headScale || 1;
+    const blackRim = isClassicBlackRim(skin);
+    const edgeColor = blackRim
+      ? 'rgba(255,255,255,0.72)'
+      : (skin.colorpoint && pal.points
+        ? rgbaToCss(pal.crease || pal.outline || pal.points, 0.86)
+        : rgbaToCss(pal.crease, 0.94));
+
+    ctx.save();
+    ctx.strokeStyle = edgeColor;
+    ctx.lineWidth = 1.45;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    // Outer & inner forearm contours starting past shoulder clearance (never cutting across torso)
+    ctx.beginPath();
+    ctx.moveTo(leftEdge[2].x, leftEdge[2].y);
+    for (let i = 3; i < leftEdge.length; i++) ctx.lineTo(leftEdge[i].x, leftEdge[i].y);
+    ctx.moveTo(rightEdge[3].x, rightEdge[3].y);
+    for (let i = 4; i < rightEdge.length; i++) ctx.lineTo(rightEdge[i].x, rightEdge[i].y);
+    ctx.stroke();
+
+    // Paw-tip rounded upper & inner-seam contour arc (clearly separates left/right paws on light fur!)
+    const startAng = isLeft ? -Math.PI * 0.92 : -Math.PI * 0.78;
+    const endAng = isLeft ? Math.PI * 0.22 : Math.PI * 0.08;
+    ctx.beginPath();
+    ctx.ellipse(end.x, end.y, pawRx, pawRy, 0, startAng, endAng);
+    ctx.stroke();
+
+    // Subtle skin-matched toe crease ticks at paw tip
+    if (coverT > 0.45) {
+      const toeAlpha = clamp((coverT - 0.45) / 0.55, 0, 1);
+      ctx.strokeStyle = blackRim
+        ? `rgba(255,255,255,${(0.56 * toeAlpha).toFixed(3)})`
+        : rgbaToCss(pal.crease, 0.76 * toeAlpha);
+      ctx.lineWidth = 1.25;
+      const sgn = isLeft ? -1 : 1;
+      ctx.beginPath();
+      ctx.moveTo(end.x - 3.6 * hs, end.y - 6.8 * hs);
+      ctx.lineTo(end.x - 2.8 * hs - sgn * 0.6, end.y - 2.0 * hs);
+      ctx.moveTo(end.x + 3.4 * hs, end.y - 6.6 * hs);
+      ctx.lineTo(end.x + 2.6 * hs - sgn * 0.6, end.y - 1.8 * hs);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   function drawFrontPaws(ctx, seatX, seatY, breath, state, skin, outlineOnly = false, headCenter = null, layerMode = 'normal') {
     const bd = getBuild(skin);
     const bw = skin.shape.bodyWidth;
@@ -2621,10 +2691,11 @@
       };
 
       const isPeek = state.frontPawPose === 'peek';
-      const lEyeGoal = toHeadWorld(-17.2, -2.6, 28.5);
+      // Track exact 3D eye projection depth (z=27.5) so yaw/pitch stay 1:1 with zero parallax leak!
+      const lEyeGoal = toHeadWorld(-16.8, -1.8, 27.5);
       const rEyeGoal = isPeek
-        ? toHeadWorld(21.0, 14.5, 28.5)
-        : toHeadWorld(17.2, -2.6, 28.5);
+        ? toHeadWorld(21.5, 16.5, 27.5)
+        : toHeadWorld(16.8, -1.8, 27.5);
 
       const lStart = { x: seatX - idleBotX, y: idleBotY };
       const rStart = { x: seatX + idleBotX, y: idleBotY };
@@ -2648,28 +2719,15 @@
         y: (rs.y + rCur.y) * 0.5 + 8 * t
       };
 
-      const endW = bd.limbEndW * (1 + 0.56 * t);
+      const targetCoverW = Math.max(bd.limbEndW * 1.76, 25.2 * hs);
+      const endW = bd.limbEndW + (targetCoverW - bd.limbEndW) * t;
+      // Draw both limb fills first, then visible structural outlines so neither fill erases contours
       drawLimb(ctx, ls, lMid, lCur, bd.limbStartW, endW, false, 0.86, skin, true, outlineOnly);
       drawLimb(ctx, rs, rMid, rCur, bd.limbStartW, endW, true, 0.86, skin, true, outlineOnly);
 
-      if (!outlineOnly && t > 0.55) {
-        const toeAlpha = clamp((t - 0.55) / 0.45, 0, 1);
-        const creaseCol = isClassicBlackRim(skin)
-          ? `rgba(255,255,255,${(0.48 * toeAlpha).toFixed(3)})`
-          : rgbaToCss(skin.palette.crease, 0.66 * toeAlpha);
-        ctx.save();
-        ctx.strokeStyle = creaseCol;
-        ctx.lineWidth = 1.25;
-        ctx.lineCap = 'round';
-        for (const [pawPt, sgn] of [[lCur, -1], [rCur, 1]]) {
-          ctx.beginPath();
-          ctx.moveTo(pawPt.x - 3.4 * hs, pawPt.y - 6.0 * hs);
-          ctx.lineTo(pawPt.x - 2.6 * hs - sgn * 0.6, pawPt.y - 1.6 * hs);
-          ctx.moveTo(pawPt.x + 3.2 * hs, pawPt.y - 5.8 * hs);
-          ctx.lineTo(pawPt.x + 2.4 * hs - sgn * 0.6, pawPt.y - 1.4 * hs);
-          ctx.stroke();
-        }
-        ctx.restore();
+      if (!outlineOnly) {
+        drawRaisedForearmOutline(ctx, ls, lMid, lCur, bd.limbStartW, endW, true, skin, t, hs);
+        drawRaisedForearmOutline(ctx, rs, rMid, rCur, bd.limbStartW, endW, false, skin, t, hs);
       }
       return;
     }
@@ -6016,7 +6074,8 @@
     return [nVal, nVel];
   }
 
-  function triggerKeyTap(state, skin, cap) {
+  function triggerKeyTap(state, skin, cap, opts) {
+    const suppressBadge = Boolean(opts && opts.suppressBadge);
     const chosen = cap || KEYCAPS[Math.floor(Math.random() * KEYCAPS.length)];
     state.keyGlow[chosen.id] = 1.0;
 
@@ -6073,7 +6132,7 @@
       state.kbSparkTimer = 0.14;
       state.kbSparkKey = chosen.id;
       state.earTwitch = (useLeft ? -1.8 : 1.8);
-      spawnBadge(state, badgeLabel, 14.0 + info.center.x * 0.405, 22.0 + info.center.y * 0.405 - 12);
+      if (!suppressBadge) spawnBadge(state, badgeLabel, 14.0 + info.center.x * 0.405, 22.0 + info.center.y * 0.405 - 12);
       return chosen;
     }
 
@@ -6092,7 +6151,7 @@
       }
       state.earTwitch = (useLeft ? -1.1 : 1.1);
       const stg = alfieStageRect(skin.renderStyle);
-      spawnBadge(state, badgeLabel, stg.x + kp.x * stg.w, stg.y + kp.y * stg.h - 10);
+      if (!suppressBadge) spawnBadge(state, badgeLabel, stg.x + kp.x * stg.w, stg.y + kp.y * stg.h - 10);
       return chosen;
     }
 
@@ -6112,7 +6171,7 @@
       state.rightPawActive = true;
     }
     state.earTwitch = (pt.x < 188 ? -0.9 : 0.9);
-    spawnBadge(state, badgeLabel, pt.x, pt.y - 10);
+    if (!suppressBadge) spawnBadge(state, badgeLabel, pt.x, pt.y - 10);
     return chosen;
   }
 

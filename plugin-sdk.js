@@ -171,6 +171,15 @@
     postToHost({ type: 'pointerProxy', hovering: false, space: 'iframe', clientX: 0, clientY: 0 });
   }, { passive: true });
 
+  // Capture-phase CapsLock state proxy (boolean only, zero key/code/char sent!) so host stays synced while iframe holds focus
+  function proxyCapsLockState(e) {
+    if (!e || typeof e.getModifierState !== 'function') return;
+    const isOn = Boolean(e.getModifierState('CapsLock'));
+    postToHost({ type: 'capsLockProxy', active: isOn });
+  }
+  window.addEventListener('keydown', proxyCapsLockState, true);
+  window.addEventListener('keyup', proxyCapsLockState, true);
+
   // When an interactive overlay widget holds focus, forward Escape and sanitized typing beats (no raw chars!)
   const IGNORED_KEYS = new Set([
     'Shift', 'Control', 'Alt', 'Meta', 'CapsLock', 'Tab',

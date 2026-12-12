@@ -104,7 +104,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261212b" />
+  <link rel="stylesheet" href="styles.css?v=20261212c" />
 </head>
 <body>
   <div class="studio-shell">
@@ -1015,6 +1015,7 @@
             class="pstage-expand-btn"
             id="btn-expand-all-plugins"
             aria-haspopup="dialog"
+            aria-expanded="false"
             aria-controls="plugins-catalog-overlay"
           >
             <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1035,21 +1036,23 @@
             <button type="button" class="pstage-skin-replay" id="btn-pstage-replay-swap" title="重播换肤演出" aria-label="重播换肤演出">↻</button>
           </div>
 
-          <!-- Left Floating Plugin Cards Rail (Layer 3) -->
+          <!-- Left Floating Plugin Cards Rail (Desktop Layer 3) -->
           <aside class="pstage-side-rail is-left" id="plugins-side-left" aria-label="已选插件（左侧）" hidden></aside>
 
           <!-- Central Original Black Cat Stage (Layer 1) -->
           <div class="pstage-center">
-            <div class="pstage-cat-box" id="plugins-stage-box">
-              <canvas id="plugins-stage-canvas" width="720" height="640" tabindex="0" aria-label="KuroCat 实时互动小黑猫画布"></canvas>
-              <div class="pstage-overlay-stack" id="plugins-overlay-stack"></div>
-              <div class="pstage-drop-halo" id="pstage-drop-halo" hidden aria-live="polite">
-                <span class="pstage-drop-pill" id="pstage-drop-pill">松手为小猫装上插件</span>
+            <div class="pstage-cat-slot" id="plugins-cat-slot">
+              <div class="pstage-cat-box" id="plugins-stage-box">
+                <canvas id="plugins-stage-canvas" width="720" height="640" tabindex="0" aria-label="KuroCat 实时互动小黑猫画布"></canvas>
+                <div class="pstage-overlay-stack" id="plugins-overlay-stack"></div>
+                <div class="pstage-drop-halo" id="pstage-drop-halo" hidden aria-live="polite">
+                  <span class="pstage-drop-pill" id="pstage-drop-pill">松手为小猫装上插件</span>
+                </div>
               </div>
             </div>
 
             <!-- Contextual Natural Interaction Bars (ONLY visible when corresponding plugin is active) -->
-            <div class="pstage-natural-bars">
+            <div class="pstage-natural-bars" id="pstage-natural-bars">
               <!-- Trusted Host-Native Password Input for paw-cover-privacy -->
               <div class="pstage-context-bar pstage-password-bar" id="pstage-password-bar" hidden>
                 <label class="pstage-pw-label" for="pstage-password-input" id="pstage-pw-label">试着输入一段示例，不要使用真实密码</label>
@@ -1076,12 +1079,15 @@
               </div>
             </div>
 
-            <!-- Non-Modal Reason / Error / Not-Found Floating Card -->
-            <div class="pstage-notice-slot" id="pstage-notice-slot" hidden aria-live="polite"></div>
+            <!-- Single Compact Horizontal Card Strip for Narrow Viewports (<= 920px, R7) -->
+            <aside class="pstage-mobile-rail" id="plugins-mobile-rail" aria-label="已选插件卡片" hidden></aside>
           </div>
 
-          <!-- Right Floating Plugin Cards Rail (Layer 3) -->
+          <!-- Right Floating Plugin Cards Rail (Desktop Layer 3) -->
           <aside class="pstage-side-rail is-right" id="plugins-side-right" aria-label="已选插件（右侧）" hidden></aside>
+
+          <!-- Non-Modal Reason / Error / Not-Found Floating Card -->
+          <div class="pstage-notice-slot" id="pstage-notice-slot" hidden aria-live="polite"></div>
         </div>
 
         <!-- Layer 4: Bottom Installed Plugins Dock + Settings Popover -->
@@ -1089,6 +1095,7 @@
           <div class="pstage-dock-summary">
             <span class="pstage-dock-dot" id="plugins-dock-dot" aria-hidden="true"></span>
             <span class="pstage-dock-count tabular" id="plugins-installed-count">已安装 0 个插件</span>
+            <span class="pstage-dock-extra" id="plugins-dock-extra" hidden></span>
           </div>
           <div class="pstage-dock-list" id="plugins-dock-list"></div>
           <div class="pstage-settings-popover" id="plugins-settings-popover" hidden role="dialog" aria-label="插件体验设置"></div>
@@ -1756,18 +1763,18 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="i18n.js?v=20261212b"></script>
+  <script src="i18n.js?v=20261212c"></script>
   <script src="spec.js?v=20261128b"></script>
-  <script src="renderer.js?v=20261212b"></script>
+  <script src="renderer.js?v=20261212c"></script>
   <script src="pixel-layers.js?v=20261128l"></script>
   <script src="decorations.js?v=20261125b"></script>
   <script src="photo-analyzer.js?v=20261125b"></script>
   <script src="app.js?v=20261212b"></script>
   <script src="exploded-studio.js?v=20261128l"></script>
   <script src="comments.js?v=20261202a"></script>
-  <script src="plugin-schema.js?v=20261212b"></script>
-  <script src="plugin-viewer.js?v=20261212b"></script>
-  <script src="plugins.js?v=20261212b"></script>
+  <script src="plugin-schema.js?v=20261212c"></script>
+  <script src="plugin-viewer.js?v=20261212c"></script>
+  <script src="plugins.js?v=20261212c"></script>
   <script src="plaza.js?v=20261212b"></script>
 </body>
 </html>

@@ -17,7 +17,7 @@
   ],
   "defaultConfig": {
     "style": "keycap",
-    "position": "top-left",
+    "position": "bottom-left",
     "accentColor": "#D97706",
     "scale": 1.0,
     "showWhenOff": true

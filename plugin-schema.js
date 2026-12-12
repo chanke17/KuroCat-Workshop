@@ -518,6 +518,9 @@
       : { settingsSchema: [], normalizedConfig: {} };
 
     const supportsWebPreview = webPreview.supported !== false;
+    if (supportsWebPreview && !permSet.has('overlay:render') && !interactiveOverlay) {
+      errors.push(`${prefix}/manifest.json: 支持网页预览的插件必须声明 overlay:render 权限`);
+    }
     if (supportsWebPreview) {
       if (entry !== 'plugin.html') {
         errors.push(`${prefix}/manifest.json: 支持网页预览的插件 entry 必须为 "plugin.html"`);
