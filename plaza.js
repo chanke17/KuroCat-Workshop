@@ -27,15 +27,15 @@
 
 请按仓库规范自动完成以下全部步骤：
 1. Fork 并 Star 并 clone https://github.com/chanke17/KuroCat-Workshop（若本地已有目录则同步最新 main）；
-2. 根据我提供的素材自动判断投稿类型并放入对应独立目录（slug 仅用小写字母/数字/连字符，2–49 字符，绝不手动修改 index.json）：
-   - 皮肤：community/<slug>/ 放 skin.kurocat + meta.json（可选 preview.gif 或 preview.png）
-   - 饰品：community-accessories/<slug>/ 放透明底 accessory.png（≤1MB, ≤1024×1024）+ meta.json（含 anchor/offsetX/offsetY/scale/rotation）
-   - 键盘：community-keyboards/<slug>/ 放 keyboard.json（formatVersion:1 + colors 8色值 + darkText）+ meta.json
+2. 根据我提供的素材自动判断投稿类型并放入对应独立目录（slug 仅用小写字母/数字/连字符，2–49 字符）：
+   - 皮肤：community/<slug>/ 放 skin.kurocat + meta.json（可选 preview.gif 或 preview.png；勿修改或提交 index.json）
+   - 饰品：community-accessories/<slug>/ 放透明底 accessory.png（≤1MB, ≤1024×1024）+ meta.json（含 anchor/offsetX/offsetY/scale/rotation；勿修改或提交 index.json）
+   - 键盘：community-keyboards/<slug>/ 放 keyboard.json（formatVersion:1 + colors 8色值 + darkText）+ meta.json（勿修改或提交 index.json）
    - 插件：community-plugins/<slug>/ 放 manifest.json（≤32KB，id 与目录名一致，网页可预览须含 overlay:render）+ plugin.html（≤256KB，无外链/动态执行/跳转，详见 community-plugins/README.md）
 3. 运行本地校验确认 0 报错：
-   - 皮肤/饰品/键盘：node scripts/validate-community.mjs
-   - 插件：node scripts/validate-plugins.mjs（如按 CI 要求同步索引可运行 node scripts/build-plugin-index.mjs --check 检查）
-4. 提交清晰的 commit 并向 chanke17/KuroCat-Workshop 发起 Pull Request，把 PR 链接发给我。
+   - 皮肤/饰品/键盘：运行 node scripts/validate-community.mjs（如运行了 build-plaza-index.mjs，提 PR 前不要提交 index.json 变动）
+   - 插件：先运行 node scripts/build-plugin-index.mjs 自动同步生成 community-plugins/index.json（勿手工编辑 JSON 字段），再运行 node scripts/validate-plugins.mjs && node scripts/build-plugin-index.mjs --check 确认零差异
+4. 提交清晰的 commit（插件 PR 须包含同步后的 community-plugins/index.json）并向 chanke17/KuroCat-Workshop 发起 Pull Request，把 PR 链接发给我。
 
 我的作品信息与素材如下：
 - 作品名称：（请填写）
@@ -82,8 +82,8 @@
    - manifest.json（必填，≤32KB，formatVersion: 1，含中英文 name/nameEn、description/descriptionEn、category、permissions、defaultConfig、settingsSchema、webPreview、entry、createdAt；支持网页预览须声明 overlay:render）；
    - plugin.html（支持网页预览时必填，≤256KB，使用 KuroPlugin SDK v1.1，严禁外链脚本/样式、fetch/WebSocket、eval/new Function、<iframe> 或跳转脚本）；
    - 可选：1 个 preview.png/.gif/.webp/.jpg（≤5MB）与 README.md（≤64KB），不要放其他未允许的额外文件；
-3. 运行 node scripts/validate-plugins.mjs 验证清单与安全规则 0 报错（如需同步插件索引可运行 node scripts/build-plugin-index.mjs --check 检查）；
-4. 提交清晰的 commit 并向 chanke17/KuroCat-Workshop 的 main 分支发起 Pull Request，把 PR 链接发给我。
+3. 先运行 node scripts/build-plugin-index.mjs 自动同步生成 community-plugins/index.json（勿手工编辑 JSON 字段），再运行 node scripts/validate-plugins.mjs && node scripts/build-plugin-index.mjs --check 验证清单、安全规则与索引零差异；
+4. 提交新增插件目录与同步后的 community-plugins/index.json，向 chanke17/KuroCat-Workshop 的 main 分支发起 Pull Request，把 PR 链接发给我。
 
 我的插件文件或功能想法：
 - 插件名称与分类（productivity / fx / visual / privacy / stream）：
@@ -96,15 +96,15 @@
 
 Please follow the repository rules automatically:
 1. Fork, Star, and clone https://github.com/chanke17/KuroCat-Workshop (or sync the latest main branch if already cloned);
-2. Place my submission in its own isolated folder (slug: 2–49 lowercase letters, digits, hyphens; never hand-edit index.json):
-   - Skin: community/<slug>/ with skin.kurocat + meta.json (optional preview.gif or preview.png)
-   - Accessory: community-accessories/<slug>/ with transparent accessory.png (<=1MB, <=1024x1024) + meta.json (including anchor/offsetX/offsetY/scale/rotation)
-   - Keyboard: community-keyboards/<slug>/ with keyboard.json (formatVersion:1 + 8 hex colors + darkText) + meta.json
+2. Place my submission in its own isolated folder (slug: 2–49 lowercase letters, digits, hyphens):
+   - Skin: community/<slug>/ with skin.kurocat + meta.json (optional preview.gif or preview.png; do not edit or commit index.json)
+   - Accessory: community-accessories/<slug>/ with transparent accessory.png (<=1MB, <=1024x1024) + meta.json (including anchor/offsetX/offsetY/scale/rotation; do not edit or commit index.json)
+   - Keyboard: community-keyboards/<slug>/ with keyboard.json (formatVersion:1 + 8 hex colors + darkText) + meta.json (do not edit or commit index.json)
    - Plugin: community-plugins/<slug>/ with manifest.json (<=32KB, id matching folder slug; web-previewable plugins must declare overlay:render) + plugin.html (<=256KB, no external scripts/CSS, fetch/WebSocket, eval, iframes, or navigation; see community-plugins/README.md)
 3. Run local validation with 0 errors:
-   - Skins / Accessories / Keyboards: node scripts/validate-community.mjs
-   - Plugins: node scripts/validate-plugins.mjs (and check index sync with node scripts/build-plugin-index.mjs --check)
-4. Commit cleanly and open a Pull Request to chanke17/KuroCat-Workshop main, then share the PR URL with me.
+   - Skins / Accessories / Keyboards: run node scripts/validate-community.mjs (do not commit plaza index.json changes; CI rebuilds on merge)
+   - Plugins: run node scripts/build-plugin-index.mjs to auto-sync community-plugins/index.json (never hand-edit JSON fields), then run node scripts/validate-plugins.mjs && node scripts/build-plugin-index.mjs --check to confirm zero drift
+4. Commit cleanly (including the synced community-plugins/index.json for plugin PRs) and open a Pull Request to chanke17/KuroCat-Workshop main, then share the PR URL with me.
 
 My creation details & assets:
 - Title: (fill in)
@@ -151,8 +151,8 @@ My keyboard theme idea & info:
    - manifest.json (required, <=32KB, formatVersion: 1, name/nameEn, description/descriptionEn, category, permissions, defaultConfig, settingsSchema, webPreview, entry, createdAt; web-previewable plugins must include overlay:render);
    - plugin.html (required for web preview, <=256KB, using KuroPlugin SDK v1.1; no external scripts/CSS, fetch/WebSocket, eval/new Function, <iframe>, or navigation scripts);
    - Optional: one preview.png/.gif/.webp/.jpg (<=5MB) and README.md (<=64KB); no other extra files allowed;
-3. Run node scripts/validate-plugins.mjs to verify 0 errors (and check index sync via node scripts/build-plugin-index.mjs --check);
-4. Commit cleanly and open a Pull Request to chanke17/KuroCat-Workshop main, then send me the PR link.
+3. Run node scripts/build-plugin-index.mjs to auto-sync community-plugins/index.json (do not hand-edit JSON fields), then run node scripts/validate-plugins.mjs && node scripts/build-plugin-index.mjs --check to verify 0 errors and zero index drift;
+4. Commit the new plugin folder together with the synced community-plugins/index.json and open a Pull Request to chanke17/KuroCat-Workshop main, then send me the PR link.
 
 My plugin files or idea:
 - Plugin name & category (productivity / fx / visual / privacy / stream):
@@ -1144,7 +1144,9 @@ My plugin files or idea:
   function selectPromptKind(kind) {
     activePromptKind = kind || 'all';
     document.querySelectorAll('#agent-prompt-tabs .pill').forEach((b) => {
-      b.classList.toggle('active', (b.dataset.promptKind || 'all') === activePromptKind);
+      const isActive = (b.dataset.promptKind || 'all') === activePromptKind;
+      b.classList.toggle('active', isActive);
+      b.setAttribute('aria-selected', isActive ? 'true' : 'false');
     });
     renderAgentPrompt();
   }
@@ -1152,7 +1154,7 @@ My plugin files or idea:
   const GUIDE_COPY = {
     zh: {
       agentDesc: '如果你正在使用 <strong>豆包工作、Workbuddy、Codex、Claude Code、Antigravity、Cursor、OpenClaw</strong> 等具备文件操作或 Git 能力的 AI Agent，不需要手动研究目录结构，把下方提示词和你的文件（皮肤 <code>.kurocat</code>、饰品透明 PNG、键盘配色想法或插件 <code>manifest.json</code> / <code>plugin.html</code>）一起发给它，Agent 会自动完成 Fork、Star、Clone、打包、规范校验并提交 Pull Request。',
-      specProse: 'KuroCat 广场与插件市场采用 <strong>每件作品独立目录</strong> 的零冲突架构：所有投稿只需新增自己的子目录，<strong>严禁手动修改 <code>index.json</code></strong>。提交 PR 后，GitHub Actions（<code>Validate Community Plaza PR</code>）会自动运行 <code>node scripts/validate-community.mjs</code> 与 <code>node scripts/validate-plugins.mjs</code> 校验格式、安全规则与体积；合并进 <code>main</code> 后自动重建索引并部署到 GitHub Pages。',
+      specProse: 'KuroCat 广场与插件市场采用 <strong>每件作品独立目录</strong> 架构：<strong>皮肤 / 饰品 / 键盘</strong>只需新增子目录，<strong>无需修改或提交 <code>index.json</code></strong>（合并到 <code>main</code> 后自动重建）；<strong>社区插件（<code>community-plugins/</code>）</strong>请勿手工编辑 JSON 字段，提 PR 前运行 <code>node scripts/build-plugin-index.mjs</code> 自动同步 <code>community-plugins/index.json</code> 并用 <code>--check</code> 确认零差异。GitHub Actions（<code>Validate Community Plaza PR</code>）会自动校验格式、安全规则与插件索引一致性。',
       skinList: `
         <li><strong>skin.kurocat</strong>（必填）：符合 v1 规范的皮肤 JSON，体积 ≤ 2 MB。</li>
         <li><strong>meta.json</strong>（必填）：包含 <code>title</code>、<code>author</code>、<code>authorUrl</code>（可选）、<code>description</code>（≤ 180 字）、<code>tags</code>（1–6 个）、<code>createdAt</code>（<code>YYYY-MM-DD</code>）。</li>
@@ -1171,10 +1173,10 @@ My plugin files or idea:
       pluginSteps: `
         <li><strong>准备工作：</strong>进入「插件市场 → 展开全部插件 → 制作插件包」，填写插件信息、声明所需权限（支持网页预览须包含 <code>overlay:render</code>；交互浮窗另需 <code>interactiveOverlay: true</code>）、编写或上传 <code>plugin.html</code>，导出 <code>.kuroplugin</code> 或下载 <code>manifest.json</code> + <code>plugin.html</code>。</li>
         <li><strong>目录放置规范：</strong>在 Fork 后的仓库中创建 <code>community-plugins/&lt;plugin-slug&gt;/</code>（2–49 位小写字母、数字和连字符，须与 <code>manifest.id</code> 一致），放入 <code>manifest.json</code>（≤ 32 KB）与 <code>plugin.html</code>（支持网页预览时必填，≤ 256 KB），可选附带 1 个 <code>preview.png/.gif/.webp/.jpg</code>（≤ 5 MB）或 <code>README.md</code>（≤ 64 KB）。严禁放未允许的额外文件，且 <code>plugin.html</code> 不得包含外链脚本/样式、<code>fetch</code>/<code>WebSocket</code>、<code>eval</code>/<code>new Function</code>、<code>&lt;iframe&gt;</code> 或页面跳转脚本。</li>
-        <li><strong>本地校验（推荐）：</strong>运行 <code>node scripts/validate-plugins.mjs</code> 验证清单字段与入口安全规则（可用 <code>node scripts/build-plugin-index.mjs --check</code> 检查索引同步）。</li>
-        <li><strong>提交 PR 与自动上线：</strong>向 <code>chanke17/KuroCat-Workshop</code> 发起 Pull Request，CI（<code>Validate Community Plaza PR</code>）自动校验通过并在合并到 <code>main</code> 后自动构建索引上线至插件市场。</li>
+        <li><strong>同步索引与本地校验：</strong>先运行 <code>node scripts/build-plugin-index.mjs</code> 自动同步生成 <code>community-plugins/index.json</code>（勿手工编辑 JSON 字段），再运行 <code>node scripts/validate-plugins.mjs &amp;&amp; node scripts/build-plugin-index.mjs --check</code> 确认清单、入口安全规则与索引零差异。</li>
+        <li><strong>提交 PR 与自动上线：</strong>提交新增插件目录与同步后的 <code>community-plugins/index.json</code>，向 <code>chanke17/KuroCat-Workshop</code> 发起 Pull Request，CI（<code>Validate Community Plaza PR</code>）自动校验通过并在合并到 <code>main</code> 后自动部署上线至插件市场。</li>
       `,
-      verifyNote: '注意：<code>slug</code> 目录名仅允许小写英文字母、数字和连字符（2–49 字符），且请勿手动修改 <code>index.json</code>，只提交你新增的子目录文件（或按 CI 提示保持索引同步）。',
+      verifyNote: '注意：<code>slug</code> 目录名仅允许小写英文字母、数字和连字符（2–49 字符）。<strong>皮肤 / 饰品 / 键盘</strong>请勿修改或提交 <code>index.json</code>（合并后自动重建）；<strong>社区插件</strong>须先运行 <code>node scripts/build-plugin-index.mjs</code> 自动同步 <code>community-plugins/index.json</code>（勿手工编辑），并确保 <code>--check</code> 零差异后再提交 PR。',
       fallbackDesc: '没关系！皮肤、饰品和键盘可直接点击下方 GitHub Issue 表单，把文件拖进文本框并填写作者与简介，维护者审核后会帮你打包上架；插件可先在浏览器用「制作插件包」一键生成并校验文件。',
       codeSkin: `{
   "title": "草莓奶油三花猫",
@@ -1244,7 +1246,7 @@ My plugin files or idea:
     },
     en: {
       agentDesc: 'If you use an AI Agent with file or Git access — such as <strong>Codex, Claude Code, Antigravity, Cursor, Workbuddy, or OpenClaw</strong> — you do not need to set up folders manually. Paste the prompt below with your assets (<code>.kurocat</code> skin, transparent accessory PNG, keyboard color idea, or plugin <code>manifest.json</code> / <code>plugin.html</code>), and your Agent will fork, star, clone, package, validate, and open a Pull Request automatically.',
-      specProse: 'KuroCat Plaza and Plugin Market use an <strong>isolated folder per entry</strong> zero-conflict architecture: just add your own subdirectory and <strong>never hand-edit <code>index.json</code></strong>. When you open a PR, GitHub Actions (<code>Validate Community Plaza PR</code>) automatically runs <code>node scripts/validate-community.mjs</code> and <code>node scripts/validate-plugins.mjs</code> to check schema, security rules, and file sizes; merging into <code>main</code> rebuilds the index and deploys to GitHub Pages.',
+      specProse: 'KuroCat Plaza and Plugin Market use an <strong>isolated folder per entry</strong> architecture: for <strong>Skins / Accessories / Keyboards</strong>, just add your own subdirectory and <strong>do not edit or commit <code>index.json</code></strong> (rebuilt automatically on merge to <code>main</code>); for <strong>Community Plugins (<code>community-plugins/</code>)</strong>, never hand-edit JSON fields — run <code>node scripts/build-plugin-index.mjs</code> before your PR to auto-sync <code>community-plugins/index.json</code> and confirm zero drift with <code>--check</code>. GitHub Actions (<code>Validate Community Plaza PR</code>) automatically checks schema, security rules, and plugin index sync.',
       skinList: `
         <li><strong>skin.kurocat</strong> (required): Valid v1 skin JSON, file size ≤ 2 MB.</li>
         <li><strong>meta.json</strong> (required): Includes <code>title</code>, <code>author</code>, <code>authorUrl</code> (optional), <code>description</code> (≤ 180 chars), <code>tags</code> (1–6 items), and <code>createdAt</code> (<code>YYYY-MM-DD</code>).</li>
@@ -1263,10 +1265,10 @@ My plugin files or idea:
       pluginSteps: `
         <li><strong>Prepare your package:</strong> Open <em>Plugin Market → All Plugins → Create Package</em>, fill in plugin details, declare minimal permissions (web-previewable plugins must include <code>overlay:render</code>; clickable overlays also need <code>interactiveOverlay: true</code>), write or upload <code>plugin.html</code>, and export <code>.kuroplugin</code> or download <code>manifest.json</code> + <code>plugin.html</code>.</li>
         <li><strong>Directory layout &amp; limits:</strong> In your forked repo, create <code>community-plugins/&lt;plugin-slug&gt;/</code> (2–49 lowercase letters, digits, or hyphens; must match <code>manifest.id</code>) and place <code>manifest.json</code> (≤ 32 KB) and <code>plugin.html</code> (required for web preview, ≤ 256 KB), plus an optional <code>preview.png/.gif/.webp/.jpg</code> (≤ 5 MB) or <code>README.md</code> (≤ 64 KB). No extra unlisted files are allowed, and <code>plugin.html</code> must not use external scripts/CSS, <code>fetch</code>/<code>WebSocket</code>, <code>eval</code>/<code>new Function</code>, <code>&lt;iframe&gt;</code>, or navigation scripts.</li>
-        <li><strong>Local validation (recommended):</strong> Run <code>node scripts/validate-plugins.mjs</code> to verify manifest schema and entry security checks (and <code>node scripts/build-plugin-index.mjs --check</code> to verify index sync).</li>
-        <li><strong>Open PR &amp; auto-publish:</strong> Open a Pull Request against <code>chanke17/KuroCat-Workshop</code>. CI (<code>Validate Community Plaza PR</code>) validates automatically, and merging into <code>main</code> rebuilds the index and publishes your plugin to the Plugin Market.</li>
+        <li><strong>Sync index &amp; validate locally:</strong> Run <code>node scripts/build-plugin-index.mjs</code> to auto-sync <code>community-plugins/index.json</code> (never hand-edit JSON fields), then run <code>node scripts/validate-plugins.mjs &amp;&amp; node scripts/build-plugin-index.mjs --check</code> to verify manifest schema, entry security checks, and zero index drift.</li>
+        <li><strong>Open PR &amp; auto-publish:</strong> Commit your new plugin folder together with the synced <code>community-plugins/index.json</code> and open a Pull Request against <code>chanke17/KuroCat-Workshop</code>. CI (<code>Validate Community Plaza PR</code>) validates automatically, and merging into <code>main</code> deploys your plugin to the Plugin Market.</li>
       `,
-      verifyNote: 'Note: Folder <code>slug</code> names allow only lowercase letters, digits, and hyphens (2–49 chars). Do not hand-edit <code>index.json</code> — commit only your new folder (or keep the index synced per CI instructions).',
+      verifyNote: 'Note: Folder <code>slug</code> names allow only lowercase letters, digits, and hyphens (2–49 chars). For <strong>Skins / Accessories / Keyboards</strong>, do not edit or commit <code>index.json</code> (rebuilt on merge). For <strong>Community Plugins</strong>, run <code>node scripts/build-plugin-index.mjs</code> to auto-sync <code>community-plugins/index.json</code> (never hand-edit) and confirm zero drift with <code>--check</code> before opening your PR.',
       fallbackDesc: 'No problem! For skins, accessories, and keyboards, click a GitHub Issue form below and drop your files in for maintainers to publish. For plugins, use the built-in "Create Package" tool right in your browser to generate and validate your files.',
       codeSkin: `{
   "title": "Strawberry Cream Calico",
@@ -1362,8 +1364,10 @@ My plugin files or idea:
       const el = document.getElementById(id);
       if (el) el.textContent = txt;
     }
-    if (copyPromptLabel && !copyPromptTimer) {
-      copyPromptLabel.textContent = isEnglishLocale() ? 'Copy for Agent' : '复制发给 Agent';
+    if (copyPromptLabel) {
+      copyPromptLabel.textContent = copyPromptTimer
+        ? (isEnglishLocale() ? 'Copied! Paste to your Agent' : '已复制，直接发给 Agent 吧')
+        : (isEnglishLocale() ? 'Copy for Agent' : '复制发给 Agent');
     }
     renderAgentPrompt();
   }

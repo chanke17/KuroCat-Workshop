@@ -1157,18 +1157,18 @@
 
             <div class="prompt-toolbar">
               <div class="prompt-mode-tabs" id="agent-prompt-tabs" role="tablist" aria-label="选择投稿类型提示词">
-                <button type="button" class="pill active" data-prompt-kind="all">全能通用版</button>
-                <button type="button" class="pill" data-prompt-kind="skin">投稿皮肤</button>
-                <button type="button" class="pill" data-prompt-kind="accessory">投稿饰品</button>
-                <button type="button" class="pill" data-prompt-kind="keyboard">投稿键盘</button>
-                <button type="button" class="pill" data-prompt-kind="plugin">投稿插件</button>
+                <button type="button" class="pill active" role="tab" aria-selected="true" data-prompt-kind="all">全能通用版</button>
+                <button type="button" class="pill" role="tab" aria-selected="false" data-prompt-kind="skin">投稿皮肤</button>
+                <button type="button" class="pill" role="tab" aria-selected="false" data-prompt-kind="accessory">投稿饰品</button>
+                <button type="button" class="pill" role="tab" aria-selected="false" data-prompt-kind="keyboard">投稿键盘</button>
+                <button type="button" class="pill" role="tab" aria-selected="false" data-prompt-kind="plugin">投稿插件</button>
               </div>
               <button type="button" class="btn btn-primary btn-sm" id="btn-copy-agent-prompt">
                 <svg viewBox="0 0 18 18" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="6" y="6" width="9" height="9" rx="1.5"/>
                   <path d="M4.5 12H4a1.5 1.5 0 0 1-1.5-1.5v-7A1.5 1.5 0 0 1 4 2h7a1.5 1.5 0 0 1 1.5 1.5V4"/>
                 </svg>
-                <span id="copy-prompt-label">复制发给 Agent</span>
+                <span id="copy-prompt-label" data-no-i18n>复制发给 Agent</span>
               </button>
             </div>
 
@@ -1181,7 +1181,7 @@
           <section class="guide-section">
             <h2>给 Agent 与开发者的投稿规范</h2>
             <p class="guide-prose" id="guide-spec-prose" data-no-i18n>
-              KuroCat 广场与插件市场采用 <strong>每件作品独立目录</strong> 的零冲突架构：所有投稿只需新增自己的子目录，<strong>严禁手动修改 <code>index.json</code></strong>。提交 PR 后，GitHub Actions（<code>Validate Community Plaza PR</code>）会自动运行 <code>node scripts/validate-community.mjs</code> 与 <code>node scripts/validate-plugins.mjs</code> 校验格式、安全规则与体积；合并进 <code>main</code> 后自动重建索引并部署到 GitHub Pages。
+              KuroCat 广场与插件市场采用 <strong>每件作品独立目录</strong> 架构：<strong>皮肤 / 饰品 / 键盘</strong>只需新增子目录，<strong>无需修改或提交 <code>index.json</code></strong>（合并到 <code>main</code> 后自动重建）；<strong>社区插件（<code>community-plugins/</code>）</strong>请勿手工编辑 JSON 字段，提 PR 前运行 <code>node scripts/build-plugin-index.mjs</code> 自动同步 <code>community-plugins/index.json</code> 并用 <code>--check</code> 确认零差异。GitHub Actions（<code>Validate Community Plaza PR</code>）会自动校验格式、安全规则与插件索引一致性。
             </p>
 
             <div class="spec-grid">
@@ -1278,8 +1278,8 @@
                 <ol class="spec-steps" id="guide-spec-plugin-steps" data-no-i18n>
                   <li><strong>准备工作：</strong>进入「插件市场 → 展开全部插件 → 制作插件包」，填写插件信息、声明所需权限（支持网页预览须包含 <code>overlay:render</code>；交互浮窗另需 <code>interactiveOverlay: true</code>）、编写或上传 <code>plugin.html</code>，导出 <code>.kuroplugin</code> 或下载 <code>manifest.json</code> + <code>plugin.html</code>。</li>
                   <li><strong>目录放置规范：</strong>在 Fork 后的仓库中创建 <code>community-plugins/&lt;plugin-slug&gt;/</code>（2–49 位小写字母、数字和连字符，须与 <code>manifest.id</code> 一致），放入 <code>manifest.json</code>（≤ 32 KB）与 <code>plugin.html</code>（支持网页预览时必填，≤ 256 KB），可选附带 1 个 <code>preview.png/.gif/.webp/.jpg</code>（≤ 5 MB）或 <code>README.md</code>（≤ 64 KB）。严禁放未允许的额外文件，且 <code>plugin.html</code> 不得包含外链脚本/样式、<code>fetch</code>/<code>WebSocket</code>、<code>eval</code>/<code>new Function</code>、<code>&lt;iframe&gt;</code> 或页面跳转脚本。</li>
-                  <li><strong>本地校验（推荐）：</strong>运行 <code>node scripts/validate-plugins.mjs</code> 验证清单字段与入口安全规则（可用 <code>node scripts/build-plugin-index.mjs --check</code> 检查索引同步）。</li>
-                  <li><strong>提交 PR 与自动上线：</strong>向 <code>chanke17/KuroCat-Workshop</code> 发起 Pull Request，CI（<code>Validate Community Plaza PR</code>）自动校验通过并在合并到 <code>main</code> 后自动构建索引上线至插件市场。</li>
+                  <li><strong>同步索引与本地校验：</strong>先运行 <code>node scripts/build-plugin-index.mjs</code> 自动同步生成 <code>community-plugins/index.json</code>（勿手工编辑 JSON 字段），再运行 <code>node scripts/validate-plugins.mjs &amp;&amp; node scripts/build-plugin-index.mjs --check</code> 确认清单、入口安全规则与索引零差异。</li>
+                  <li><strong>提交 PR 与自动上线：</strong>提交新增插件目录与同步后的 <code>community-plugins/index.json</code>，向 <code>chanke17/KuroCat-Workshop</code> 发起 Pull Request，CI（<code>Validate Community Plaza PR</code>）自动校验通过并在合并到 <code>main</code> 后自动部署上线至插件市场。</li>
                 </ol>
                 <pre class="guide-code" id="guide-code-plugin">{
   "formatVersion": 1,
@@ -1329,11 +1329,11 @@
               <div class="verify-cmd-group">
                 <div class="verify-cmd-label">社区插件（.kuroplugin）：</div>
                 <div class="verify-cmd-row">
-                  <pre class="guide-code">node scripts/validate-plugins.mjs &amp;&amp; node scripts/build-plugin-index.mjs --check</pre>
-                  <button type="button" class="mini-btn guide-cmd-copy" data-copy-text="node scripts/validate-plugins.mjs && node scripts/build-plugin-index.mjs --check">复制命令</button>
+                  <pre class="guide-code">node scripts/build-plugin-index.mjs &amp;&amp; node scripts/validate-plugins.mjs &amp;&amp; node scripts/build-plugin-index.mjs --check</pre>
+                  <button type="button" class="mini-btn guide-cmd-copy" data-copy-text="node scripts/build-plugin-index.mjs && node scripts/validate-plugins.mjs && node scripts/build-plugin-index.mjs --check">复制命令</button>
                 </div>
               </div>
-              <p class="muted-note" id="guide-verify-note" data-no-i18n>注意：<code>slug</code> 目录名仅允许小写英文字母、数字和连字符（2–49 字符），且请勿手动修改 <code>index.json</code>，只提交你新增的子目录文件（或按 CI 提示保持索引同步）。</p>
+              <p class="muted-note" id="guide-verify-note" data-no-i18n>注意：<code>slug</code> 目录名仅允许小写英文字母、数字和连字符（2–49 字符）。<strong>皮肤 / 饰品 / 键盘</strong>请勿修改或提交 <code>index.json</code>（合并后自动重建）；<strong>社区插件</strong>须先运行 <code>node scripts/build-plugin-index.mjs</code> 自动同步 <code>community-plugins/index.json</code>（勿手工编辑），并确保 <code>--check</code> 零差异后再提交 PR。</p>
             </div>
           </section>
 
@@ -1850,6 +1850,6 @@
   <script src="plugin-schema.js?v=20261212c"></script>
   <script src="plugin-viewer.js?v=20261212c"></script>
   <script src="plugins.js?v=20261212d"></script>
-  <script src="plaza.js?v=20261212c"></script>
+  <script src="plaza.js?v=20261212d"></script>
 </body>
 </html>

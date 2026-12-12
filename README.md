@@ -66,7 +66,7 @@ KuroCat-Workshop/
 
 ### 方式一：Fork + Pull Request（推荐，合并后自动上架）
 
-每位创作者只新增自己独立的子目录（`slug` 仅允许小写字母、数字和连字符，2–49 字符），**请勿手动修改 `index.json`，避免合并冲突**：
+每位创作者只需新增自己独立的子目录（`slug` 仅允许小写字母、数字和连字符，2–49 字符）。**皮肤 / 饰品 / 键盘**广场无需修改或提交 `index.json`（合并后由 CI 自动重建）；**社区插件（`community-plugins/`）** 请勿手工编辑 `index.json`，提 PR 前运行 `node scripts/build-plugin-index.mjs` 自动同步 `community-plugins/index.json` 并提交：
 
 - **投稿皮肤**：新增目录 `community/<你的英文slug>/`，放入：
   - `skin.kurocat`（必填，≤ 2 MB）
@@ -82,8 +82,9 @@ KuroCat-Workshop/
   - `manifest.json`（必填，≤ 32 KB，符合 `.kuroplugin` v1 规范；支持网页预览时权限列表须包含 `overlay:render`）
   - `plugin.html`（支持网页预览时必填，≤ 256 KB，不得包含外链脚本/样式、网络请求、`eval`/`new Function`、`<iframe>` 或页面跳转脚本）
   - `preview.png` / `preview.gif` / `preview.webp` / `preview.jpg`（可选，≤ 5 MB）与 `README.md`（可选，≤ 64 KB）；不可放入未允许的额外文件
+  - 提 PR 前运行 `node scripts/build-plugin-index.mjs` 同步生成 `community-plugins/index.json`，再运行 `node scripts/validate-plugins.mjs && node scripts/build-plugin-index.mjs --check` 确认零差异
 
-提 PR 后 GitHub Actions（`Validate Community Plaza PR`）会自动运行 `node scripts/validate-community.mjs` 与 `node scripts/validate-plugins.mjs` 校验规范；PR 合并到 `main` 后会自动重建广场与插件索引并部署到 GitHub Pages！
+提 PR 后 GitHub Actions（`Validate Community Plaza PR`）会自动运行 `node scripts/validate-community.mjs`、`node scripts/validate-plugins.mjs` 与 `node scripts/build-plugin-index.mjs --check` 校验规范与插件索引一致性；PR 合并到 `main` 后会自动部署到 GitHub Pages！
 
 - 皮肤投稿规范详见：[community/README.md](./community/README.md)
 - 插件开发、权限白名单与 SDK v1.1 规范详见：[community-plugins/README.md](./community-plugins/README.md)
@@ -105,16 +106,13 @@ KuroCat-Workshop/
 git clone https://github.com/chanke17/KuroCat-Workshop.git
 cd KuroCat-Workshop
 
-# 校验社区皮肤 / 饰品 / 键盘投稿并重建广场索引
+# 校验社区皮肤 / 饰品 / 键盘投稿（本地预览可再运行 build-plaza-index.mjs，但勿提交其 index.json 变动）
 node scripts/validate-community.mjs
 node scripts/build-plaza-index.mjs
 
-# 校验社区插件清单与安全规则，并检查索引一致性
-node scripts/validate-plugins.mjs
-node scripts/build-plugin-index.mjs --check
-
-# 如需在本地重建 community-plugins/index.json（仅预览或按需同步）
-# node scripts/build-plugin-index.mjs
+# 新增或修改社区插件后：先同步生成索引，再校验清单、安全规则与索引零差异（PR 必跑）
+node scripts/build-plugin-index.mjs
+node scripts/validate-plugins.mjs && node scripts/build-plugin-index.mjs --check
 
 # 本地预览
 python3 -m http.server 8765
