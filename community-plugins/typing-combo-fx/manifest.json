@@ -3,13 +3,14 @@
   "id": "typing-combo-fx",
   "name": "连击计数与星光粒子",
   "nameEn": "Typing Combo & Spark FX",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "KuroCat 社区",
   "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
   "category": "fx",
-  "description": "随连续击键节拍在键盘上方绽放霓虹/星光/樱花粒子并累计连击数与实时 KPM，绝不读取任何明文字符。",
-  "descriptionEn": "Bursts neon, starlight, or sakura particles from the keyboard on every typing beat with animated combo counter and live KPM — zero keystroke text ever read.",
-  "tags": ["粒子特效", "连击", "KPM", "霓虹"],
+  "description": "敲键盘时在键帽上方绽放星光、霓虹、樱花或余烬粒子，并统计连击数与实时打字速度，只接收打字节奏，不发送输入内容。",
+  "descriptionEn": "Bursts starlight, neon, sakura, or ember particles above the keyboard on each typing beat with combo count and live typing speed — rhythm only, no text sent.",
+  "tags": ["粒子特效", "连击", "打字速度", "星光"],
+  "tagsEn": ["Particles", "Combo", "Speed", "Starlight"],
   "permissions": [
     "events:typing-rhythm",
     "overlay:render",
@@ -18,8 +19,8 @@
   "defaultConfig": {
     "theme": "starlight",
     "particleCount": 12,
-    "showKpm": true,
     "showComboCounter": true,
+    "showKpm": true,
     "comboTimeoutSec": 3.0
   },
   "settingsSchema": [
@@ -28,6 +29,7 @@
       "type": "select",
       "label": "粒子主题",
       "labelEn": "Particle Theme",
+      "group": "main",
       "options": [
         { "value": "starlight", "label": "星光流金", "labelEn": "Starlight Gold" },
         { "value": "neon", "label": "赛博霓虹", "labelEn": "Cyber Neon" },
@@ -40,31 +42,35 @@
       "type": "number",
       "label": "单次击键粒子数",
       "labelEn": "Particles per Beat",
+      "group": "main",
       "min": 4,
       "max": 24,
       "step": 2
-    },
-    {
-      "key": "showKpm",
-      "type": "boolean",
-      "label": "显示实时击键速度 (KPM)",
-      "labelEn": "Show Live KPM"
-    },
-    {
-      "key": "showComboCounter",
-      "type": "boolean",
-      "label": "显示连击数字 HUD",
-      "labelEn": "Show Combo HUD"
     },
     {
       "key": "comboTimeoutSec",
       "type": "number",
       "label": "连击保持时长",
       "labelEn": "Combo Hold Timeout",
+      "group": "main",
       "min": 1.5,
       "max": 6.0,
       "step": 0.5,
       "unit": "s"
+    },
+    {
+      "key": "showComboCounter",
+      "type": "boolean",
+      "label": "显示连击数",
+      "labelEn": "Show Combo Counter",
+      "group": "appearance"
+    },
+    {
+      "key": "showKpm",
+      "type": "boolean",
+      "label": "显示打字速度 (KPM)",
+      "labelEn": "Show Typing Speed (KPM)",
+      "group": "appearance"
     }
   ],
   "webPreview": {

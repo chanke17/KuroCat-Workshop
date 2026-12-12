@@ -7,6 +7,18 @@ on:
       - "community-accessories/**"
       - "community-keyboards/**"
       - "community-plugins/**"
+      - "plugin-schema.js"
+      - "plugin-sdk.js"
+      - "plugin-viewer.js"
+      - "plugins.js"
+      - "renderer.js"
+      - "index.html"
+      - "styles.css"
+      - "i18n.js"
+      - "app.js"
+      - "plaza.js"
+      - "scripts/**"
+      - ".github/workflows/validate-pr.yml"
 
 permissions:
   contents: read
@@ -21,11 +33,21 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Check JS syntax
+        run: |
+          node --check plugin-schema.js
+          node --check plugin-sdk.js
+          node --check plugin-viewer.js
+          node --check plugins.js
+          node --check renderer.js
+          node --check app.js
+          node --check plaza.js
+          node --check i18n.js
       - name: Validate skins, accessories & keyboards
         run: node scripts/validate-community.mjs
-      - name: Dry-run plaza index build
+      - name: Rebuild plaza index in temporary checkout
         run: node scripts/build-plaza-index.mjs
       - name: Validate community plugins
         run: node scripts/validate-plugins.mjs
-      - name: Dry-run plugin index build
-        run: node scripts/build-plugin-index.mjs
+      - name: Verify plugin index matches source manifests
+        run: node scripts/build-plugin-index.mjs --check

@@ -1853,6 +1853,18 @@
       return;
     }
 
+    if (state.eyePose === 'closed' || (state.eyePose === 'peek' && isLeft)) {
+      ctx.strokeStyle = closedLidCss;
+      ctx.lineWidth = 2.4;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-10.5, 0.8);
+      ctx.quadraticCurveTo(0, 4.8, 10.5, 0.8);
+      ctx.stroke();
+      ctx.restore();
+      return;
+    }
+
     if (state.petBody > 0.35) {
       ctx.fillStyle = eyeColorCss;
       ctx.beginPath();
@@ -2551,7 +2563,7 @@
     ctx.restore();
   }
 
-  function drawFrontPaws(ctx, seatX, seatY, breath, state, skin, outlineOnly = false) {
+  function drawFrontPaws(ctx, seatX, seatY, breath, state, skin, outlineOnly = false, headCenter = null, layerMode = 'normal') {
     const bd = getBuild(skin);
     const bw = skin.shape.bodyWidth;
     const hs = skin.shape.headScale || 1;
@@ -2582,12 +2594,92 @@
     const rIdleTop = { x: rs.x - lieS * 5.0, y: rs.y + lieS * 16.0 };
     const idleBotX = bd.idleBotX * bw * armSp - lieS * 4.5;
     const idleBotY = Math.max(Math.max(lIdleTop.y, rIdleTop.y) + 14.0, (seatY + 12.0 + (armLen - 1.0) * 16.0) + lieS * 12.0);
+    const elbowFlare = (armLen - 1.0) * 18.0;
+
+    // Unified 2-forepaw solver: when covering/peeking (coverP > 0), these SAME two limbs
+    // smoothly arc from the shoulders up to cover the eyes in the overlay pass — NEVER 4 paws!
+    const coverP = clamp(state.frontPawCoverProgress || 0, 0, 1);
+    if (coverP > 0.001) {
+      if (!outlineOnly && layerMode !== 'overlay') return;
+      const t = coverP * coverP * (3.0 - 2.0 * coverP);
+      const hc = headCenter || {
+        x: seatX + state.bodyTilt * 36 + (state.headYaw || 0) * RIG.headShiftPerYaw - lieS * 4.0,
+        y: headBottom
+      };
+      const yawRad = (state.headYaw || 0) * RIG.yawPerUnit;
+      const pitchRad = (state.headPitch || 0) * RIG.pitchPerUnit;
+      const headCos = Math.cos(state.headTilt || 0);
+      const headSin = Math.sin(state.headTilt || 0);
+      const toHeadWorld = (hx, hy, hz) => {
+        const p = projectHead3D(hx, hy, hz, yawRad, pitchRad);
+        const sxH = p.x * hs;
+        const syH = p.y * hs;
+        return {
+          x: hc.x + sxH * headCos - syH * headSin,
+          y: hc.y + sxH * headSin + syH * headCos
+        };
+      };
+
+      const isPeek = state.frontPawPose === 'peek';
+      const lEyeGoal = toHeadWorld(-17.2, -2.6, 28.5);
+      const rEyeGoal = isPeek
+        ? toHeadWorld(21.0, 14.5, 28.5)
+        : toHeadWorld(17.2, -2.6, 28.5);
+
+      const lStart = { x: seatX - idleBotX, y: idleBotY };
+      const rStart = { x: seatX + idleBotX, y: idleBotY };
+      const arc = Math.sin(t * Math.PI) * 13.5;
+
+      const lCur = {
+        x: lStart.x + (lEyeGoal.x - lStart.x) * t - arc,
+        y: lStart.y + (lEyeGoal.y - lStart.y) * t
+      };
+      const rCur = {
+        x: rStart.x + (rEyeGoal.x - rStart.x) * t + arc,
+        y: rStart.y + (rEyeGoal.y - rStart.y) * t
+      };
+
+      const lMid = {
+        x: (ls.x + lCur.x) * 0.5 - (11 + 7 * t) - elbowFlare * 0.45,
+        y: (ls.y + lCur.y) * 0.5 + 8 * t
+      };
+      const rMid = {
+        x: (rs.x + rCur.x) * 0.5 + (11 + 7 * t) + elbowFlare * 0.45,
+        y: (rs.y + rCur.y) * 0.5 + 8 * t
+      };
+
+      const endW = bd.limbEndW * (1 + 0.56 * t);
+      drawLimb(ctx, ls, lMid, lCur, bd.limbStartW, endW, false, 0.86, skin, true, outlineOnly);
+      drawLimb(ctx, rs, rMid, rCur, bd.limbStartW, endW, true, 0.86, skin, true, outlineOnly);
+
+      if (!outlineOnly && t > 0.55) {
+        const toeAlpha = clamp((t - 0.55) / 0.45, 0, 1);
+        const creaseCol = isClassicBlackRim(skin)
+          ? `rgba(255,255,255,${(0.48 * toeAlpha).toFixed(3)})`
+          : rgbaToCss(skin.palette.crease, 0.66 * toeAlpha);
+        ctx.save();
+        ctx.strokeStyle = creaseCol;
+        ctx.lineWidth = 1.25;
+        ctx.lineCap = 'round';
+        for (const [pawPt, sgn] of [[lCur, -1], [rCur, 1]]) {
+          ctx.beginPath();
+          ctx.moveTo(pawPt.x - 3.4 * hs, pawPt.y - 6.0 * hs);
+          ctx.lineTo(pawPt.x - 2.6 * hs - sgn * 0.6, pawPt.y - 1.6 * hs);
+          ctx.moveTo(pawPt.x + 3.2 * hs, pawPt.y - 5.8 * hs);
+          ctx.lineTo(pawPt.x + 2.4 * hs - sgn * 0.6, pawPt.y - 1.4 * hs);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+      return;
+    }
+
+    if (layerMode === 'overlay') return;
 
     const lPos = state.leftPaw, rPos = state.rightPaw;
     const lDist = Math.hypot(lPos.x - LEFT_PAW_REST.x, lPos.y - LEFT_PAW_REST.y);
     const rDist = Math.hypot(rPos.x - RIGHT_PAW_REST.x, rPos.y - RIGHT_PAW_REST.y);
 
-    const elbowFlare = (armLen - 1.0) * 18.0;
     if (lDist < 6.0 && !state.leftPawActive) {
       if (lieS < 0.78) drawIdleFrontLeg(ctx, lIdleTop, { x: seatX - idleBotX, y: idleBotY }, true, skin, outlineOnly);
     } else {
@@ -6007,6 +6099,11 @@
     const su = 1 - (chosen.xUnits + chosen.widthUnits * 0.5);
     const sv = 1 - (chosen.row + 0.5) / 5;
     const pt = screenQuadPoint(su, sv);
+    const privacyActive = (state.frontPawCoverProgress || 0) > 0.01 || (state.frontPawPose && state.frontPawPose !== 'keyboard');
+    if (privacyActive) {
+      state.earTwitch = (pt.x < 188 ? -0.45 : 0.45);
+      return chosen;
+    }
     if (pt.x < 188) {
       state.leftPaw = { x: pt.x, y: pt.y };
       state.leftPawActive = true;
@@ -7304,7 +7401,7 @@
       drawEarsLayer(true);
       drawUnifiedSilhouette(ctx, seatX, seatY, headCenter, breath, state, skin, true);
       drawHindFootLayer(true);
-      drawFrontPaws(ctx, seatX, seatY, breath, state, skin, true);
+      drawFrontPaws(ctx, seatX, seatY, breath, state, skin, true, headCenter, 'normal');
     }
 
     if (isDazedSkin(skin)) {
@@ -7329,7 +7426,7 @@
     drawHindFootLayer(false);
 
     // Front arms/paws emerge from shoulders underneath neck accessories (collar/scarf/bowtie)
-    drawFrontPaws(ctx, seatX, seatY, breath, state, skin);
+    drawFrontPaws(ctx, seatX, seatY, breath, state, skin, false, headCenter, 'normal');
     if (holdingStylus) {
       drawHeldStylus(ctx, state, kbTheme);
     }
@@ -7340,6 +7437,8 @@
     }
 
     drawHeadFeatures(ctx, headCenter, state, eyeTheme, skin);
+    // Raised privacy-cover front paws draw above face features using the SAME 2-forepaw skeleton
+    drawFrontPaws(ctx, seatX, seatY, breath, state, skin, false, headCenter, 'overlay');
     // Face & head-top decorations cleanly above head, ears & features
     if (hasDecos) {
       drawDecorations(ctx, seatX, seatY, headCenter, state, skin, { anchors: ['face', 'headTop'] });
@@ -8457,6 +8556,9 @@
       rightPaw: { ...RIGHT_PAW_REST },
       leftPawActive: false,
       rightPawActive: false,
+      frontPawPose: 'keyboard',
+      frontPawCoverProgress: 0,
+      eyePose: 'normal',
       hindFoot: { ...HIND_FOOT_REST },
       hindFootActive: 0,
       keyGlow: {},

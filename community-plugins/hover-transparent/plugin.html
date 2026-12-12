@@ -22,7 +22,7 @@
       gap: 8px;
       padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(255, 253, 249, 0.9);
+      background: rgba(255, 253, 249, 0.92);
       border: 1px solid rgba(23, 25, 30, 0.12);
       box-shadow: 0 6px 18px rgba(23, 25, 30, 0.09);
       color: #434956;
@@ -37,14 +37,13 @@
       transform: translateX(-50%) translateY(0);
     }
     .hud.ghosting {
-      background: rgba(23, 25, 30, 0.84);
+      background: rgba(23, 25, 30, 0.86);
       border-color: rgba(255, 255, 255, 0.18);
       color: #FFFCF8;
     }
     .meter {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
       font-variant-numeric: tabular-nums;
       font-size: 11px;
       padding: 1px 7px;
@@ -71,7 +70,7 @@
 <body>
   <div class="hud visible" id="hud">
     <span class="dot"></span>
-    <span id="label">悬停小猫或点击右侧触发器测试半透明</span>
+    <span id="label">靠近时淡出</span>
     <span class="meter" id="meter">100%</span>
   </div>
 
@@ -80,13 +79,13 @@
       const api = window.KuroPlugin;
       let locale = 'zh';
       let cfg = {
-        hoverOpacity: 0.28,
+        hoverOpacity: 0.30,
         transitionMs: 220,
         restoreDelayMs: 150,
-        onlyCatBody: false,
+        includeKeyboard: false,
         showIndicator: true
       };
-      let isHovering = false;
+      let catHit = false;
       let currentZone = 'none';
       let restoreTimer = 0;
       let activeGhost = false;
@@ -97,33 +96,30 @@
 
       function isEn() { return locale === 'en'; }
 
+      function renderHud() {
+        const opacity = activeGhost ? Number(cfg.hoverOpacity) : 1.0;
+        hud.classList.toggle('visible', Boolean(cfg.showIndicator));
+        hud.classList.toggle('ghosting', activeGhost);
+        meter.textContent = Math.round(opacity * 100) + '%';
+        if (activeGhost) {
+          label.textContent = isEn() ? 'Faded out' : '半透明躲避中';
+        } else {
+          label.textContent = isEn() ? 'Move pointer over cat' : '移到小猫身上自动淡出';
+        }
+      }
+
       function applyState(ghost) {
         activeGhost = ghost;
         const opacity = ghost ? Number(cfg.hoverOpacity) : 1.0;
         const transitionMs = Number(cfg.transitionMs) || 220;
-        api.setCatState({
-          opacity,
-          transitionMs
-        });
-
-        hud.classList.toggle('visible', Boolean(cfg.showIndicator));
-        hud.classList.toggle('ghosting', ghost);
-        meter.textContent = Math.round(opacity * 100) + '%';
-
-        if (ghost) {
-          label.textContent = isEn()
-            ? 'Ghost dodge active (' + transitionMs + 'ms)'
-            : '半透明躲避中（' + transitionMs + 'ms）';
-        } else {
-          label.textContent = isEn()
-            ? 'Hover the cat or trigger Ghost Hover'
-            : '移到猫身或点右侧「鼠标悬停猫身」';
-        }
+        api.setCatState({ opacity, transitionMs });
+        renderHud();
       }
 
       function evaluateHover() {
-        const zoneMatched = !cfg.onlyCatBody || currentZone === 'head' || currentZone === 'body';
-        const shouldGhost = isHovering && zoneMatched;
+        const isCatSilhouette = catHit && (currentZone === 'head' || currentZone === 'body');
+        const isDeskZone = Boolean(cfg.includeKeyboard) && (currentZone === 'keyboard' || currentZone === 'mouse');
+        const shouldGhost = isCatSilhouette || isDeskZone;
         clearTimeout(restoreTimer);
         if (shouldGhost) {
           applyState(true);
@@ -148,9 +144,14 @@
         evaluateHover();
       });
 
+      api.onLocaleChange((nextLocale) => {
+        locale = nextLocale === 'en' ? 'en' : 'zh';
+        renderHud();
+      });
+
       api.onEvent('mouseHover', (ev) => {
-        isHovering = Boolean(ev && ev.hovering);
-        currentZone = (ev && ev.zone) || (isHovering ? 'body' : 'none');
+        catHit = Boolean(ev && ev.catHit);
+        currentZone = (ev && typeof ev.zone === 'string') ? ev.zone : 'none';
         evaluateHover();
       });
     })();

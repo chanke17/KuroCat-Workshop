@@ -28,9 +28,9 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 7px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
-      background: rgba(255, 253, 249, 0.9);
+      background: rgba(255, 253, 249, 0.92);
       border: 1px solid rgba(23, 25, 30, 0.12);
       color: #434956;
       font-size: 12px;
@@ -63,6 +63,9 @@
       0% { transform: scale(0.98); opacity: 0.65; }
       100% { transform: scale(1.12, 1.32); opacity: 0; }
     }
+    @media (prefers-reduced-motion: reduce) {
+      .badge.active.ripple::after { animation: none; }
+    }
     .icon {
       display: inline-flex;
       align-items: center;
@@ -73,9 +76,7 @@
       background: rgba(23, 25, 30, 0.07);
       font-size: 11px;
     }
-    .badge.active .icon {
-      background: rgba(255, 255, 255, 0.2);
-    }
+    .badge.active .icon { background: rgba(255, 255, 255, 0.2); }
     .sub-pill {
       font-size: 10.5px;
       padding: 1px 7px;
@@ -91,8 +92,8 @@
   <div class="stage top-center" id="stage">
     <div class="badge" id="badge">
       <span class="icon" id="icon">🛡️</span>
-      <span id="text">隐私守护待命 · 未在密码框</span>
-      <span class="sub-pill" id="sub-pill">绝不偷看</span>
+      <span id="text">密码框聚焦时小猫会自动捂眼</span>
+      <span class="sub-pill" id="sub-pill">已回避</span>
     </div>
   </div>
 
@@ -117,7 +118,7 @@
 
       function isEn() { return locale === 'en'; }
 
-      function render() {
+      function renderUiOnly() {
         document.documentElement.style.setProperty('--shield', cfg.badgeColor || '#1E5631');
         stage.className = 'stage ' + (cfg.badgePosition || 'top-center');
         badge.classList.toggle('active', passwordActive);
@@ -127,28 +128,36 @@
         if (passwordActive) {
           icon.textContent = '🙈';
           if (cfg.coverStyle === 'peek') {
-            text.textContent = isEn() ? 'Privacy Active · Shy Peek' : '隐私守护中 · 轻轻捂眼';
-            subPill.textContent = isEn() ? 'No Logging' : '零明文';
+            text.textContent = isEn() ? 'Privacy Active · Shy Peek' : '隐私守护中 · 害羞偷瞄';
+            subPill.textContent = isEn() ? 'Shielded' : '已回避';
           } else if (cfg.coverStyle === 'closedEyes') {
             text.textContent = isEn() ? 'Privacy Active · Eyes Closed' : '隐私守护中 · 乖巧闭眼';
-            subPill.textContent = isEn() ? 'Protected' : '已回避';
+            subPill.textContent = isEn() ? 'Shielded' : '已回避';
           } else {
             text.textContent = isEn() ? 'Privacy Active · Paws Covered' : '隐私守护中 · 双爪捂眼';
             subPill.textContent = isEn() ? 'No Peeking' : '绝不偷看';
           }
-          api.setCatState({
-            privacyCover: true,
-            privacyStyle: cfg.coverStyle || 'paws',
-            earFold: 0.42,
-            mood: 'shy'
-          });
         } else {
           icon.textContent = '🛡️';
           text.textContent = isEn()
-            ? 'Privacy Guard Ready · Click "Password Focus"'
-            : '隐私守护待命 · 点击「模拟密码框聚焦」体验';
+            ? 'Focus the password box below to test'
+            : '聚焦下方密码框即可体验小猫捂眼';
+        }
+      }
+
+      function syncCatAndUi() {
+        renderUiOnly();
+        if (passwordActive) {
+          api.setCatState({
+            privacyCover: true,
+            privacyStyle: cfg.coverStyle || 'paws',
+            earFold: cfg.coverStyle === 'closedEyes' ? 0.22 : 0.42,
+            mood: 'shy'
+          });
+        } else {
           api.setCatState({
             privacyCover: false,
+            privacyStyle: cfg.coverStyle || 'paws',
             earFold: 0,
             mood: 'normal'
           });
@@ -158,17 +167,22 @@
       api.onInit((ctx) => {
         locale = ctx.locale || 'zh';
         cfg = Object.assign({}, cfg, ctx.config || {});
-        render();
+        syncCatAndUi();
       });
 
       api.onConfigChange((next) => {
         cfg = Object.assign({}, cfg, next);
-        render();
+        syncCatAndUi();
+      });
+
+      api.onLocaleChange((nextLocale) => {
+        locale = nextLocale === 'en' ? 'en' : 'zh';
+        renderUiOnly();
       });
 
       api.onEvent('passwordFocus', (ev) => {
         passwordActive = Boolean(ev && ev.active);
-        render();
+        syncCatAndUi();
       });
     })();
   </script>

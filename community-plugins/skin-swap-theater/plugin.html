@@ -19,32 +19,32 @@
       width: 52%;
       background: linear-gradient(135deg, #2B1F19 0%, #4A2B1D 100%);
       opacity: 0;
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
       z-index: 20;
     }
     .curtain-left { left: 0; transform: translateX(-105%); border-right: 2px solid #F59E0B; }
     .curtain-right { right: 0; transform: translateX(105%); border-left: 2px solid #F59E0B; }
-    .curtain-open .curtain-left { transform: translateX(0); opacity: 0.92; }
-    .curtain-open .curtain-right { transform: translateX(0); opacity: 0.92; }
+    .curtain-closed .curtain-left { transform: translateX(0); opacity: 0.94; }
+    .curtain-closed .curtain-right { transform: translateX(0); opacity: 0.94; }
 
     .sparkle-flash {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at 50% 45%, rgba(254, 240, 138, 0.52), transparent 64%);
+      background: radial-gradient(circle at 50% 45%, rgba(254, 240, 138, 0.46), transparent 62%);
       opacity: 0;
-      transition: opacity 0.35s ease;
+      transition: opacity 0.28s ease;
       z-index: 15;
     }
     .sparkle-flash.active { opacity: 1; }
 
     .bubble-wrap {
       position: fixed;
-      top: 14px;
+      top: 52px;
       left: 16px;
-      max-width: 280px;
+      max-width: 268px;
       opacity: 0;
-      transform: translateY(8px) scale(0.94);
-      transition: opacity 0.24s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(8px) scale(0.95);
+      transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 10;
     }
     .bubble-wrap.visible {
@@ -56,12 +56,12 @@
       padding: 10px 14px;
       border-radius: 14px;
       border: 1.5px solid #D9C4A7;
-      background: rgba(255, 252, 246, 0.95);
+      background: rgba(255, 252, 246, 0.96);
       color: #2A211B;
       box-shadow: 0 10px 26px rgba(23, 25, 30, 0.14);
     }
     .bubble.theme-dark {
-      background: rgba(20, 22, 28, 0.9);
+      background: rgba(20, 22, 28, 0.92);
       border-color: rgba(251, 191, 36, 0.45);
       color: #F8FAFC;
     }
@@ -83,14 +83,11 @@
       transform: rotate(45deg);
     }
     .bubble-kicker {
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       color: #B45309;
       margin-bottom: 3px;
-      display: flex;
-      align-items: center;
-      gap: 5px;
     }
     .bubble.theme-dark .bubble-kicker { color: #FBBF24; }
     .bubble.theme-candy .bubble-kicker { color: #E11D48; }
@@ -98,39 +95,6 @@
       font-size: 12.5px;
       font-weight: 600;
       line-height: 1.45;
-    }
-
-    .voice-dock {
-      position: fixed;
-      bottom: 14px;
-      right: 16px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 11px;
-      border-radius: 999px;
-      background: rgba(23, 25, 30, 0.84);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #F8FAFC;
-      font-size: 11px;
-      font-weight: 600;
-      opacity: 0;
-      transform: translateY(6px);
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-    .voice-dock.visible { opacity: 1; transform: translateY(0); }
-    .bars {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 2.5px;
-      height: 14px;
-    }
-    .bar {
-      width: 3px;
-      height: 4px;
-      border-radius: 2px;
-      background: #F59E0B;
-      transition: height 0.08s ease;
     }
   </style>
 </head>
@@ -141,19 +105,8 @@
 
   <div class="bubble-wrap" id="bubble-wrap">
     <div class="bubble theme-warm" id="bubble">
-      <div class="bubble-kicker" id="bubble-kicker">🎭 小剧场交班</div>
-      <div class="bubble-line" id="bubble-line">准备就绪！点击「模拟换肤演出」或切换顶部皮肤看看吧～</div>
-    </div>
-  </div>
-
-  <div class="voice-dock" id="voice-dock">
-    <span id="voice-label">🎙 ON AIR</span>
-    <div class="bars" id="bars">
-      <span class="bar"></span>
-      <span class="bar"></span>
-      <span class="bar"></span>
-      <span class="bar"></span>
-      <span class="bar"></span>
+      <div class="bubble-kicker" id="bubble-kicker">🎭 换肤小剧场</div>
+      <div class="bubble-line" id="bubble-line">点击左上角猫咪皮肤，欣赏换肤交班演出吧～</div>
     </div>
   </div>
 
@@ -161,79 +114,141 @@
     (function () {
       const api = window.KuroPlugin;
       const LINES_ZH = {
-        black: '「暗夜打字特工」接班上线！今晚代码交给我守着。',
+        black: '「暗夜打字特工」接班上线！今晚键盘交给我守着。',
         siamese: '挖煤小猫打卡上岗～炭烤手速准备就绪！',
         shorthair: '美短巡逻队长来交班啦，记得坐直喝口水。',
         orangeWhite: '大橘前来顶班！打字够快就奖励小鱼干。'
       };
       const LINES_EN = {
-        black: 'Midnight Tuxedo Agent on duty! Ready to code all night.',
+        black: 'Midnight Tuxedo Agent on duty! Ready to guard the desk.',
         siamese: 'Siamese shift started — toasted paws warmed up!',
         shorthair: 'Silver Tabby Captain taking over the keyboard watch.',
         orangeWhite: 'Orange Tabby clocking in! Fast typing earns treats.'
       };
 
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let locale = 'zh';
       let cfg = {
-        transitionStyle: 'sparkle',
+        transitionStyle: 'curtain',
         bubbleTheme: 'warm',
         durationSec: 4.0,
-        showVoiceMeter: true,
-        autoCueOnIdle: true
+        showOpeningCue: true
       };
-      let hideTimer = 0;
+      let cueId = 0;
+      let isOpeningCueShowing = false;
+      let lastSwapEvent = null;
+      const activeTimers = new Set();
 
       const bubbleWrap = document.getElementById('bubble-wrap');
       const bubble = document.getElementById('bubble');
       const kicker = document.getElementById('bubble-kicker');
       const line = document.getElementById('bubble-line');
       const flash = document.getElementById('sparkle-flash');
-      const voiceDock = document.getElementById('voice-dock');
-      const barEls = document.querySelectorAll('#bars .bar');
 
       function isEn() { return locale === 'en'; }
 
+      function clearAllTimers() {
+        for (const t of activeTimers) clearTimeout(t);
+        activeTimers.clear();
+      }
+
+      function scheduleTimer(myCue, fn, delay) {
+        const id = setTimeout(() => {
+          activeTimers.delete(id);
+          if (myCue !== cueId) return;
+          fn();
+        }, delay);
+        activeTimers.add(id);
+      }
+
       function applyStyle() {
         bubble.className = 'bubble theme-' + (cfg.bubbleTheme || 'warm');
-        voiceDock.classList.toggle('visible', Boolean(cfg.showVoiceMeter));
-      }
-
-      function showCue(kickerText, bodyText) {
-        kicker.textContent = kickerText;
-        line.textContent = bodyText;
-        bubbleWrap.classList.add('visible');
-        clearTimeout(hideTimer);
-        hideTimer = setTimeout(() => {
+        if (!cfg.showOpeningCue && isOpeningCueShowing) {
+          isOpeningCueShowing = false;
           bubbleWrap.classList.remove('visible');
-        }, Math.max(2000, (Number(cfg.durationSec) || 4.0) * 1000));
+        }
       }
 
-      function playTransition(style) {
-        if (style === 'curtain') {
-          document.body.classList.add('curtain-open');
-          setTimeout(() => document.body.classList.remove('curtain-open'), 420);
+      function renderOpeningText() {
+        kicker.textContent = isEn() ? '🎭 Shift Theater Ready' : '🎭 换肤小剧场就绪';
+        line.textContent = isEn()
+          ? 'Pick another cat skin at top-left to watch the handover!'
+          : '点击左上角切换猫咪皮肤，欣赏不同风格的交班转场吧～';
+      }
+
+      function renderSwapText(ev) {
+        const toId = (ev && ev.toSkinId) || 'black';
+        const fromName = (ev && ev.fromSkinName) || '';
+        const toName = (ev && ev.toSkinName) || toId;
+        const map = isEn() ? LINES_EN : LINES_ZH;
+        const customLine = map[toId] || (isEn() ? toName + ' has joined the desk!' : '「' + toName + '」闪亮登场接班！');
+        kicker.textContent = fromName
+          ? (isEn() ? '🎭 ' + fromName + ' → ' + toName : '🎭 ' + fromName + ' 交班 → ' + toName)
+          : (isEn() ? '🎭 Now On Shift: ' + toName : '🎭 当前值班：' + toName);
+        line.textContent = customLine;
+      }
+
+      function showCue(myCue, isOpening) {
+        isOpeningCueShowing = isOpening;
+        bubbleWrap.classList.add('visible');
+        const holdMs = Math.max(2000, Math.min(8000, (Number(cfg.durationSec) || 4.0) * 1000));
+        scheduleTimer(myCue, () => {
+          isOpeningCueShowing = false;
+          bubbleWrap.classList.remove('visible');
+          api.setCatState({ mood: 'normal', skinSwapAnim: 'none' });
+        }, holdMs);
+      }
+
+      function runSwapShow(ev) {
+        cueId += 1;
+        const myCue = cueId;
+        clearAllTimers();
+        document.body.classList.remove('curtain-closed');
+        flash.classList.remove('active');
+        lastSwapEvent = ev;
+
+        const style = cfg.transitionStyle || 'curtain';
+        const requestId = ev && ev.swapRequestId;
+
+        if (style === 'curtain' && !reducedMotion) {
+          // Close curtain first, commit new skin at midpoint, then reveal!
+          document.body.classList.add('curtain-closed');
+          scheduleTimer(myCue, () => {
+            if (requestId) api.sendCommand('commitSkinSwap', { swapRequestId: requestId });
+            api.setCatState({ skinSwapAnim: 'curtain', mood: 'happy' });
+            renderSwapText(ev);
+            showCue(myCue, false);
+          }, 240);
+          scheduleTimer(myCue, () => {
+            document.body.classList.remove('curtain-closed');
+          }, 340);
         } else if (style === 'sparkle') {
-          flash.classList.add('active');
-          setTimeout(() => flash.classList.remove('active'), 360);
+          if (requestId) api.sendCommand('commitSkinSwap', { swapRequestId: requestId });
+          if (!reducedMotion) {
+            flash.classList.add('active');
+            scheduleTimer(myCue, () => flash.classList.remove('active'), 320);
+          }
+          api.setCatState({ skinSwapAnim: 'sparkle', mood: 'happy' });
+          renderSwapText(ev);
+          showCue(myCue, false);
+        } else {
+          // 'pop': bounce only, zero flash!
+          if (requestId) api.sendCommand('commitSkinSwap', { swapRequestId: requestId });
+          api.setCatState({ skinSwapAnim: 'pop', mood: 'happy', bounce: true });
+          renderSwapText(ev);
+          showCue(myCue, false);
         }
-        api.setCatState({
-          skinSwapAnim: style || 'sparkle',
-          mood: 'happy',
-          bounce: true
-        });
       }
 
       api.onInit((ctx) => {
         locale = ctx.locale || 'zh';
         cfg = Object.assign({}, cfg, ctx.config || {});
         applyStyle();
-        if (cfg.autoCueOnIdle) {
-          showCue(
-            isEn() ? '🎭 Shift Theater Ready' : '🎭 换肤小剧场就绪',
-            isEn()
-              ? 'Switch a skin above or click "Skin Swap Show" to see the shift handover!'
-              : '切换上方内置皮肤或点「模拟换肤演出」，看小猫们交班演戏吧～'
-          );
+        if (cfg.showOpeningCue) {
+          cueId += 1;
+          const myCue = cueId;
+          renderOpeningText();
+          showCue(myCue, true);
         }
       });
 
@@ -242,32 +257,17 @@
         applyStyle();
       });
 
-      api.onEvent('skinSwap', (ev) => {
-        const toId = (ev && ev.toSkinId) || 'black';
-        const fromName = (ev && ev.fromSkinName) || '';
-        const toName = (ev && ev.toSkinName) || toId;
-        playTransition(cfg.transitionStyle || 'sparkle');
-        const map = isEn() ? LINES_EN : LINES_ZH;
-        const customLine = map[toId] || (isEn() ? toName + ' has joined the desk!' : '「' + toName + '」闪亮登场接班！');
-        const header = fromName
-          ? (isEn() ? '🎭 ' + fromName + ' → ' + toName : '🎭 ' + fromName + ' 交班 → ' + toName)
-          : (isEn() ? '🎭 Now On Shift: ' + toName : '🎭 当前值班：' + toName);
-        showCue(header, customLine);
+      api.onLocaleChange((nextLocale) => {
+        locale = nextLocale === 'en' ? 'en' : 'zh';
+        if (isOpeningCueShowing) {
+          renderOpeningText();
+        } else if (lastSwapEvent && bubbleWrap.classList.contains('visible')) {
+          renderSwapText(lastSwapEvent);
+        }
       });
 
-      api.onEvent('audioLevel', (ev) => {
-        if (!cfg.showVoiceMeter) return;
-        const level = Math.max(0, Math.min(1, Number(ev && ev.level) || 0));
-        voiceDock.classList.add('visible');
-        barEls.forEach((b, idx) => {
-          const weight = idx === 2 ? 1.0 : (idx === 1 || idx === 3 ? 0.78 : 0.52);
-          const jitter = 0.75 + Math.sin(performance.now() * 0.02 + idx * 1.4) * 0.25;
-          const h = Math.max(3, Math.round(3 + level * 11 * weight * jitter));
-          b.style.height = h + 'px';
-        });
-        if (level > 0.55) {
-          api.setCatState({ mood: 'happy' });
-        }
+      api.onEvent('skinSwap', (ev) => {
+        runSwapShow(ev || {});
       });
     })();
   </script>

@@ -368,7 +368,11 @@
     else if (activeRoute === 'plaza-keyboards') topbarPageMeta.textContent = `${keyboardsData.length} 款配色`;
     else if (activeRoute === 'plugins') {
       const cnt = window.KuroPlugins && typeof window.KuroPlugins.getCount === 'function' ? window.KuroPlugins.getCount() : 0;
-      topbarPageMeta.textContent = `${cnt} 款插件 · WebViewer 沙箱实时预览`;
+      const playable = window.KuroPlugins && typeof window.KuroPlugins.getPlayableCount === 'function' ? window.KuroPlugins.getPlayableCount() : 0;
+      const isEnLang = window.KuroI18n && window.KuroI18n.lang === 'en';
+      topbarPageMeta.textContent = isEnLang
+        ? `${cnt} plugins · ${playable} playable online`
+        : `${cnt} 款插件 · ${playable} 款可在线体验`;
     }
     else if (activeRoute === 'guide') topbarPageMeta.textContent = 'AI Agent 一键投稿 · Fork PR 规范 · 无代码 Issue';
     else topbarPageMeta.textContent = '';
@@ -470,10 +474,8 @@
 
   window.addEventListener('hashchange', () => {
     const nextRoute = hashToRoute(window.location.hash);
-    const pluginSlug = pendingPluginSlug;
     navigate(nextRoute, true);
-    if (nextRoute === 'plugins' && window.KuroPlugins) {
-      window.KuroPlugins.openBySlug(pluginSlug);
+    if (nextRoute === 'plugins') {
       return;
     }
     if (pendingSkinSlug && dataLoaded && skinsData.length) {

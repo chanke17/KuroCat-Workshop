@@ -3,13 +3,14 @@
   "id": "paw-cover-privacy",
   "name": "密码捂眼隐私守护",
   "nameEn": "Paw-Cover Privacy Shield",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "KuroCat 社区",
   "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
   "category": "privacy",
-  "description": "当系统聚焦密码框时，小猫立刻双爪捂眼或乖巧闭眼回避，并亮起隐私守护徽章；全程仅接收布尔焦点态，零明文采集。",
-  "descriptionEn": "When a password field is focused, KuroCat immediately covers its eyes with both paws and displays a privacy shield badge using only a boolean focus signal.",
+  "description": "当使用密码框时，小猫立刻抬起双爪捂眼、害羞偷瞄或乖巧闭眼回避，仅接收密码框状态信号，不发送输入内容。",
+  "descriptionEn": "When a password field is active, KuroCat lifts its paws to cover its eyes, peeks shyly, or closes its eyes — receiving only a boolean status signal with no text sent.",
   "tags": ["隐私守护", "捂眼", "密码安全"],
+  "tagsEn": ["Privacy", "Paw Cover", "Password"],
   "permissions": [
     "events:password-state",
     "cat:visual-state",
@@ -28,6 +29,7 @@
       "type": "select",
       "label": "小猫回避动作",
       "labelEn": "Cat Cover Pose",
+      "group": "main",
       "options": [
         { "value": "paws", "label": "双爪捂眼", "labelEn": "Both Paws Cover" },
         { "value": "peek", "label": "害羞偷瞄", "labelEn": "Shy Peek" },
@@ -39,6 +41,7 @@
       "type": "select",
       "label": "徽章位置",
       "labelEn": "Badge Position",
+      "group": "main",
       "options": [
         { "value": "top-center", "label": "顶部居中", "labelEn": "Top Center" },
         { "value": "top-left", "label": "左上角", "labelEn": "Top Left" },
@@ -50,19 +53,22 @@
       "key": "badgeColor",
       "type": "color",
       "label": "守护徽章色",
-      "labelEn": "Shield Color"
+      "labelEn": "Shield Color",
+      "group": "appearance"
     },
     {
       "key": "hideWhenIdle",
       "type": "boolean",
       "label": "非密码态自动隐藏徽章",
-      "labelEn": "Hide Badge When Idle"
+      "labelEn": "Hide Badge When Idle",
+      "group": "appearance"
     },
     {
       "key": "showShieldRipple",
       "type": "boolean",
       "label": "保护态光环波纹",
-      "labelEn": "Active Shield Ripple"
+      "labelEn": "Active Shield Ripple",
+      "group": "appearance"
     }
   ],
   "webPreview": {

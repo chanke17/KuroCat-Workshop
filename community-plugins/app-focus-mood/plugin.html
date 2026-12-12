@@ -28,26 +28,20 @@
   </style>
 </head>
 <body>
-  <div class="pill" id="pill">Desktop App Watcher</div>
+  <div class="pill" id="pill">Desktop App Mood</div>
   <script>
     (function () {
       const api = window.KuroPlugin;
       const pill = document.getElementById('pill');
-      let cfg = { codingMood: 'focused', showAppToast: true };
-      api.onInit((ctx) => {
-        cfg = Object.assign({}, cfg, ctx.config || {});
-      });
-      api.onConfigChange((next) => {
-        cfg = Object.assign({}, cfg, next);
-      });
+      let hideTimer = 0;
       api.onEvent('appFocus', (ev) => {
         if (!ev || !ev.appName) return;
-        api.setCatState({ mood: cfg.codingMood || 'focused' });
-        if (cfg.showAppToast) {
-          pill.textContent = ev.appName;
-          pill.classList.add('show');
-          setTimeout(() => pill.classList.remove('show'), 2200);
-        }
+        const mood = ev.category === 'design' ? 'happy' : 'focused';
+        api.setCatState({ mood });
+        pill.textContent = String(ev.appName).slice(0, 32);
+        pill.classList.add('show');
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => pill.classList.remove('show'), 2200);
       });
     })();
   </script>
