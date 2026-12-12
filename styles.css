@@ -2606,15 +2606,69 @@ textarea {
   color: var(--ink);
 }
 
-.spec-list {
+.guide-path-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px 2px 3px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  cursor: pointer;
+  color: var(--ink-secondary);
+  font-size: 12px;
+  max-width: 100%;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.guide-path-copy:hover {
+  border-color: var(--accent, #C4704E);
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.guide-path-copy code {
+  border: none;
+  background: transparent;
+  padding: 1px 4px;
+  word-break: break-all;
+}
+
+.guide-copy-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent, #C4704E);
+  white-space: nowrap;
+}
+
+.spec-list,
+.spec-steps {
   margin: 0;
   padding-left: 18px;
   display: flex;
   flex-direction: column;
   gap: 6px;
   font-size: 13.5px;
-  line-height: 1.6;
+  line-height: 1.62;
   color: var(--ink-secondary);
+}
+
+.spec-steps {
+  padding-left: 20px;
+  gap: 8px;
+}
+
+.spec-block-plugin {
+  border-color: rgba(196, 112, 78, 0.34);
+  box-shadow: 0 2px 12px rgba(196, 112, 78, 0.06);
+}
+
+.spec-block-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 4px;
 }
 
 .guide-code {
@@ -2636,13 +2690,42 @@ textarea {
   padding: 14px 16px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .verify-cmd-title {
   font-size: 13px;
   font-weight: 700;
   color: var(--ink);
+}
+
+.verify-cmd-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.verify-cmd-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.verify-cmd-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.verify-cmd-row .guide-code {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.guide-cmd-copy {
+  flex: 0 0 auto;
+  align-self: center;
+  white-space: nowrap;
 }
 
 .verify-cmd-box p {
@@ -4590,6 +4673,24 @@ textarea {
     max-width: 100%;
     overflow-x: auto;
     box-sizing: border-box;
+  }
+
+  .verify-cmd-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .guide-cmd-copy {
+    align-self: flex-start;
+  }
+
+  .spec-block {
+    padding: 14px 14px;
+  }
+
+  .agent-prompt-section,
+  .guide-fallback {
+    padding: 16px 14px;
   }
 
   /* Compact mobile topbar that strictly stays within viewport width */
