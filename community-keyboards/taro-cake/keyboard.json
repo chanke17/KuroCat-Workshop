@@ -1,0 +1,16 @@
+{
+  "formatVersion": 1,
+  "name": "芋泥蛋糕",
+  "author": "chm",
+  "colors": {
+    "mouseBody": "#F6EFE8",
+    "mouseBorder": "#BEADCB",
+    "wheel": "#AC94BD",
+    "base": "#D4C3E0",
+    "deck": "#EEE5F3",
+    "key": "#FFF8EF",
+    "keyBorder": "#CBB8D7",
+    "accent": "#B59CC8",
+    "darkText": true
+  }
+}
