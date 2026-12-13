@@ -104,7 +104,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261213a" />
+  <link rel="stylesheet" href="styles.css?v=20261213b" />
   <script>
     try {
       if (sessionStorage.getItem('kuro-sky-dismissed') === '1') {
@@ -1889,9 +1889,16 @@
           <p class="memorial-kicker"><span class="memorial-kicker-bar" aria-hidden="true"></span><span id="memorialKickerText">STOP ASIAN HATE · #JusticeForJacky</span></p>
           <h3 id="memorialTitle">Stop Asian Hate · 记住梁杰财（Jackie Liang）</h3>
         </div>
-        <button class="memorial-x" type="button" id="closeMemorialBtn" aria-label="关闭梁杰财事迹与行动指南窗口">
-          <svg class="sky-icon sky-icon-xs" aria-hidden="true"><use href="#i-sky-close" /></svg>
-        </button>
+        <div class="memorial-head-controls">
+          <button class="memorial-lang-btn" type="button" id="memorialLangBtn" data-active-lang="zh" aria-label="Switch dialog language to English" title="切换弹窗语言 / Switch language">
+            <span class="memorial-lang-opt is-active" data-lang-opt="zh">中文</span>
+            <span class="memorial-lang-sep" aria-hidden="true">/</span>
+            <span class="memorial-lang-opt" data-lang-opt="en">EN</span>
+          </button>
+          <button class="memorial-x" type="button" id="closeMemorialBtn" aria-label="关闭梁杰财事迹与行动指南窗口">
+            <svg class="sky-icon sky-icon-xs" aria-hidden="true"><use href="#i-sky-close" /></svg>
+          </button>
+        </div>
       </header>
       <div class="memorial-body" id="memorialBody">
         <article class="memorial-letter" id="memorialLetter">
@@ -1960,7 +1967,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="i18n.js?v=20261212d"></script>
-  <script src="memorial.js?v=20261213a"></script>
+  <script src="memorial.js?v=20261213b"></script>
   <script src="spec.js?v=20261128b"></script>
   <script src="renderer.js?v=20261212c"></script>
   <script src="pixel-layers.js?v=20261128l"></script>

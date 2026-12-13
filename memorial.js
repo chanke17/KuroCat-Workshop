@@ -208,25 +208,50 @@
     );
   }
 
+  let currentModalLang = 'zh';
+
   function getLang() {
     if (window.KuroI18n && window.KuroI18n.lang === 'en') return 'en';
     return document.documentElement.lang === 'en' ? 'en' : 'zh';
   }
 
-  function applyLocale(lang) {
-    const data = CONTENT[lang === 'en' ? 'en' : 'zh'];
+  function applyBannerLocale(lang) {
+    const resolved = lang === 'en' ? 'en' : 'zh';
+    const data = CONTENT[resolved];
     const skyBar = document.getElementById('skyBar');
-    if (skyBar) {
-      skyBar.setAttribute('aria-label', data.skyAria);
-      const lane = skyBar.querySelector('.sky-lane');
-      if (lane) lane.setAttribute('aria-label', data.skyAria);
-      skyBar.querySelectorAll('.sky-text').forEach((el) => {
-        el.textContent = data.skyText;
+    if (!skyBar) return;
+    skyBar.setAttribute('aria-label', data.skyAria);
+    const lane = skyBar.querySelector('.sky-lane');
+    if (lane) lane.setAttribute('aria-label', data.skyAria);
+    skyBar.querySelectorAll('.sky-text').forEach((el) => {
+      el.textContent = data.skyText;
+    });
+    const ctaLabel = skyBar.querySelector('.sky-cta-label');
+    if (ctaLabel) ctaLabel.textContent = data.skyCta;
+    const closeSky = document.getElementById('dismissSkyBar');
+    if (closeSky) closeSky.setAttribute('aria-label', data.skyCloseAria);
+  }
+
+  function applyModalLocale(lang) {
+    const resolved = lang === 'en' ? 'en' : 'zh';
+    currentModalLang = resolved;
+    const data = CONTENT[resolved];
+
+    const memorialDlg = document.getElementById('memorialDialog');
+    if (memorialDlg) {
+      memorialDlg.setAttribute('lang', resolved === 'en' ? 'en' : 'zh-CN');
+    }
+
+    const langBtn = document.getElementById('memorialLangBtn');
+    if (langBtn) {
+      langBtn.dataset.activeLang = resolved;
+      langBtn.setAttribute(
+        'aria-label',
+        resolved === 'en' ? '切换弹窗阅读语言为中文' : 'Switch dialog reading language to English'
+      );
+      langBtn.querySelectorAll('[data-lang-opt]').forEach((opt) => {
+        opt.classList.toggle('is-active', opt.dataset.langOpt === resolved);
       });
-      const ctaLabel = skyBar.querySelector('.sky-cta-label');
-      if (ctaLabel) ctaLabel.textContent = data.skyCta;
-      const closeSky = document.getElementById('dismissSkyBar');
-      if (closeSky) closeSky.setAttribute('aria-label', data.skyCloseAria);
     }
 
     const kickerText = document.getElementById('memorialKickerText');
@@ -247,10 +272,17 @@
     if (actionsContent) actionsContent.innerHTML = renderActionsHtml(data);
   }
 
+  function applyLocale(lang) {
+    const resolved = lang === 'en' ? 'en' : 'zh';
+    applyBannerLocale(resolved);
+    applyModalLocale(resolved);
+  }
+
   function init() {
     const memorialDlg = document.getElementById('memorialDialog');
     const memorialBody = document.getElementById('memorialBody');
     const closeMemorialBtn = document.getElementById('closeMemorialBtn');
+    const memorialLangBtn = document.getElementById('memorialLangBtn');
     const dismissSkyBtn = document.getElementById('dismissSkyBar');
     let lastTrigger = null;
 
@@ -261,6 +293,7 @@
     function openMemorial(triggerEl) {
       if (!memorialDlg) return;
       lastTrigger = triggerEl || document.activeElement;
+      applyModalLocale(getLang());
       if (memorialBody) memorialBody.scrollTop = 0;
       if (typeof memorialDlg.showModal === 'function') {
         if (!memorialDlg.open) memorialDlg.showModal();
@@ -286,6 +319,12 @@
     document.querySelectorAll('[data-open-memorial]').forEach((btn) => {
       btn.addEventListener('click', () => openMemorial(btn));
     });
+
+    if (memorialLangBtn) {
+      memorialLangBtn.addEventListener('click', () => {
+        applyModalLocale(currentModalLang === 'en' ? 'zh' : 'en');
+      });
+    }
 
     if (closeMemorialBtn) {
       closeMemorialBtn.addEventListener('click', closeMemorial);
@@ -329,6 +368,7 @@
       close: closeMemorial,
       isOpen: isMemorialOpen,
       applyLocale,
+      applyModalLocale,
     };
   }
 

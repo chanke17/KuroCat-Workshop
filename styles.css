@@ -8661,10 +8661,64 @@ html.sky-dismissed .sky-bar {
 .memorial-head h3 {
   margin: 0;
   font-weight: 700;
-  font-size: clamp(19px, 2.3vw, 23px);
+  font-size: clamp(18px, 2.05vw, 21.5px);
   line-height: 1.32;
   letter-spacing: -0.01em;
   color: #141416;
+  text-wrap: balance;
+}
+
+.memorial-head-controls {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.memorial-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 32px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid #DFDACB;
+  background: #EFECE2;
+  color: #6B685E;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.memorial-lang-btn:hover {
+  background: #E6E1D3;
+  border-color: #CFC8B5;
+  color: #3D3B35;
+}
+
+.memorial-lang-btn:focus-visible {
+  outline: 2px solid #C89216;
+  outline-offset: 2px;
+}
+
+.memorial-lang-opt {
+  padding: 3px 5px;
+  border-radius: 999px;
+  transition: background-color 0.18s, color 0.18s;
+}
+
+.memorial-lang-opt.is-active {
+  background: #17171B;
+  color: #FAF9F5;
+  font-weight: 700;
+}
+
+.memorial-lang-sep {
+  color: #ABA698;
+  font-weight: 500;
 }
 
 .memorial-x {
@@ -8989,11 +9043,19 @@ html.sky-dismissed .sky-bar {
   }
   .memorial-head {
     padding: 16px 16px 14px;
-    gap: 12px;
+    gap: 10px;
+  }
+  .memorial-head-controls {
+    gap: 6px;
+  }
+  .memorial-lang-btn {
+    height: 30px;
+    padding: 0 7px;
+    font-size: 11.5px;
   }
   .memorial-x {
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
   }
   .memorial-body {
     padding: 16px 16px 22px;
@@ -9026,6 +9088,8 @@ html.sky-dismissed .sky-bar {
   .sky-cta,
   .sky-close,
   .memorial-x,
+  .memorial-lang-btn,
+  .memorial-lang-opt,
   .memorial-tracker,
   .memorial-link {
     transition: none !important;
