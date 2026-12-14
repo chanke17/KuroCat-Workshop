@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "generatedAt": "2026-12-14T02:21:10.049Z",
+  "generatedAt": "2026-12-14T02:32:45.939Z",
   "count": 7,
   "plugins": [
     {
@@ -380,7 +380,7 @@
       "manifestPath": "./community-plugins/paw-cover-privacy/manifest.json",
       "entryPath": "./community-plugins/paw-cover-privacy/plugin.html",
       "previewPath": null,
-      "sizeBytes": 9969
+      "sizeBytes": 9980
     },
     {
       "slug": "pomodoro-timer",
@@ -692,7 +692,7 @@
       "manifestPath": "./community-plugins/skin-swap-theater/manifest.json",
       "entryPath": "./community-plugins/skin-swap-theater/plugin.html",
       "previewPath": null,
-      "sizeBytes": 16112
+      "sizeBytes": 16361
     },
     {
       "slug": "typing-combo-fx",

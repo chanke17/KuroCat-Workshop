@@ -146,27 +146,6 @@
       border-bottom: inherit;
       transform: translateX(-50%) rotate(45deg);
     }
-    @media (max-width: 480px) {
-      .bubble-wrap {
-        top: auto;
-        bottom: 12px;
-        left: 50%;
-        max-width: min(216px, calc(100vw - 24px));
-        transform: translateX(-50%) translateY(6px) scale(0.95);
-      }
-      .bubble-wrap.visible {
-        transform: translateX(-50%) translateY(0) scale(1);
-      }
-      .bubble::after {
-        bottom: auto;
-        top: -6px;
-        left: 50%;
-        border-right: none;
-        border-bottom: none;
-        border-left: inherit;
-        border-top: inherit;
-      }
-    }
     .bubble-kicker {
       font-size: 10.5px;
       font-weight: 700;
@@ -182,10 +161,42 @@
       line-height: 1.4;
     }
 
+    @media (max-width: 480px) {
+      .bubble-wrap {
+        top: auto;
+        bottom: 8px;
+        left: 50%;
+        max-width: min(244px, calc(100vw - 24px));
+        transform: translateX(-50%) translateY(6px) scale(0.95);
+      }
+      .bubble-wrap.visible {
+        transform: translateX(-50%) translateY(0) scale(1);
+      }
+      .bubble {
+        padding: 7px 11px;
+      }
+      .bubble::after {
+        bottom: auto;
+        top: -6px;
+        left: 50%;
+        border-right: none;
+        border-bottom: none;
+        border-left: inherit;
+        border-top: inherit;
+      }
+      .bubble-kicker {
+        font-size: 10px;
+      }
+      .bubble-line {
+        font-size: 11.5px;
+        line-height: 1.32;
+      }
+    }
     @media (max-width: 400px) {
-      .bubble-wrap { bottom: 10px; }
+      .bubble-wrap { bottom: 8px; }
       .bubble { padding: 6px 10px; }
-      .bubble-line { font-size: 11px; }
+      .bubble-kicker { font-size: 10px; }
+      .bubble-line { font-size: 11px; line-height: 1.32; }
     }
     @media (prefers-reduced-motion: reduce) {
       .curtain-left, .curtain-right, .sparkle-flash, .bubble-wrap {
