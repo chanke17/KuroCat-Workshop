@@ -15,56 +15,51 @@
     }
     .stage {
       position: fixed;
-      inset: 14px;
+      inset: 12px;
       display: flex;
+      z-index: 10;
     }
     .stage.top-center { align-items: flex-start; justify-content: center; }
     .stage.top-left { align-items: flex-start; justify-content: flex-start; }
     .stage.top-right { align-items: flex-start; justify-content: flex-end; }
     .stage.bottom-center { align-items: flex-end; justify-content: center; }
 
-    /* De-collide from top-left combo badge and top-right pomodoro widget across desktop 560px & narrow stages (R7-C) */
-    @media (max-width: 640px) {
-      .stage.top-center {
-        padding-top: 28px;
-        padding-left: 0;
-        justify-content: flex-start;
-      }
-    }
-
     .badge {
       position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 13px;
+      gap: 7px;
+      max-width: calc(100vw - 24px);
+      padding: 5px 12px;
       border-radius: 999px;
       background: rgba(255, 253, 249, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(23, 25, 30, 0.12);
       color: #434956;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       box-shadow: 0 6px 18px rgba(23, 25, 30, 0.08);
-      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
       opacity: 1;
-      transform: scale(1);
+      transform: translateY(0) scale(1);
+      white-space: nowrap;
     }
-    @media (max-width: 520px) {
-      .badge {
-        padding: 4px 10px;
-        font-size: 11px;
-        gap: 6px;
-      }
+    .badge.ready-toast {
+      background: rgba(255, 253, 249, 0.90);
+      border-color: color-mix(in srgb, var(--shield) 28%, rgba(23, 25, 30, 0.12));
+      color: #363C47;
     }
     .badge.hidden {
       opacity: 0;
-      transform: scale(0.92) translateY(-4px);
+      transform: translateY(-5px) scale(0.94);
     }
     .badge.active {
+      padding: 5px 11px;
       background: var(--shield);
-      border-color: rgba(255, 255, 255, 0.24);
+      border-color: rgba(255, 255, 255, 0.26);
       color: #FFFFFF;
-      box-shadow: 0 10px 26px color-mix(in srgb, var(--shield) 38%, transparent);
+      box-shadow: 0 8px 20px color-mix(in srgb, var(--shield) 38%, transparent);
     }
     .badge.active.ripple::after {
       content: "";
@@ -79,9 +74,6 @@
       0% { transform: scale(0.98); opacity: 0.65; }
       100% { transform: scale(1.12, 1.32); opacity: 0; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      .badge.active.ripple::after { animation: none; }
-    }
     .icon {
       display: inline-flex;
       align-items: center;
@@ -91,24 +83,52 @@
       border-radius: 50%;
       background: rgba(23, 25, 30, 0.07);
       font-size: 11px;
+      flex-shrink: 0;
     }
-    .badge.active .icon { background: rgba(255, 255, 255, 0.2); }
+    .badge.active .icon { background: rgba(255, 255, 255, 0.22); }
+    .badge-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     .sub-pill {
-      font-size: 10.5px;
-      padding: 1px 7px;
+      font-size: 10px;
+      padding: 1px 6px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.2);
       color: #FFFFFF;
       display: none;
+      flex-shrink: 0;
     }
     .badge.active .sub-pill { display: inline-block; }
+
+    @media (max-width: 440px) {
+      .stage { inset: 10px; }
+      .badge {
+        padding: 4px 10px;
+        font-size: 11px;
+        gap: 6px;
+      }
+      .badge.active {
+        padding: 5px 11px;
+      }
+      .icon {
+        width: 16px;
+        height: 16px;
+        font-size: 10px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .badge { transition: opacity 0.01ms !important; }
+      .badge.hidden { transform: none; }
+      .badge.active.ripple::after { animation: none; }
+    }
   </style>
 </head>
 <body>
   <div class="stage top-center" id="stage">
-    <div class="badge" id="badge">
+    <div class="badge hidden" id="badge">
       <span class="icon" id="icon">🛡️</span>
-      <span id="text">密码框聚焦时小猫会自动捂眼</span>
+      <span class="badge-text" id="text">隐私守护已就绪</span>
       <span class="sub-pill" id="sub-pill">已回避</span>
     </div>
   </div>
@@ -121,10 +141,12 @@
         coverStyle: 'paws',
         badgePosition: 'top-center',
         badgeColor: '#1E5631',
-        hideWhenIdle: false,
+        hideWhenIdle: true,
         showShieldRipple: true
       };
       let passwordActive = false;
+      let readyToastActive = false;
+      let readyToastTimer = 0;
 
       const stage = document.getElementById('stage');
       const badge = document.getElementById('badge');
@@ -134,12 +156,20 @@
 
       function isEn() { return locale === 'en'; }
 
+      function clearReadyToast() {
+        clearTimeout(readyToastTimer);
+        readyToastTimer = 0;
+        readyToastActive = false;
+      }
+
       function renderUiOnly() {
         document.documentElement.style.setProperty('--shield', cfg.badgeColor || '#1E5631');
         stage.className = 'stage ' + (cfg.badgePosition || 'top-center');
+        const shouldHide = !passwordActive && Boolean(cfg.hideWhenIdle) && !readyToastActive;
         badge.classList.toggle('active', passwordActive);
         badge.classList.toggle('ripple', passwordActive && Boolean(cfg.showShieldRipple));
-        badge.classList.toggle('hidden', !passwordActive && Boolean(cfg.hideWhenIdle));
+        badge.classList.toggle('ready-toast', !passwordActive && readyToastActive);
+        badge.classList.toggle('hidden', shouldHide);
 
         if (passwordActive) {
           icon.textContent = '🙈';
@@ -156,8 +186,8 @@
         } else {
           icon.textContent = '🛡️';
           text.textContent = isEn()
-            ? 'Privacy Ready'
-            : '隐私守护就绪';
+            ? 'Shield Ready'
+            : '隐私守护已就绪';
         }
       }
 
@@ -183,11 +213,21 @@
       api.onInit((ctx) => {
         locale = ctx.locale || 'zh';
         cfg = Object.assign({}, cfg, ctx.config || {});
+        if (Boolean(cfg.hideWhenIdle) && !passwordActive) {
+          readyToastActive = true;
+          clearTimeout(readyToastTimer);
+          readyToastTimer = setTimeout(() => {
+            readyToastActive = false;
+            readyToastTimer = 0;
+            renderUiOnly();
+          }, 2200);
+        }
         syncCatAndUi();
       });
 
       api.onConfigChange((next) => {
         cfg = Object.assign({}, cfg, next);
+        if (!cfg.hideWhenIdle) clearReadyToast();
         syncCatAndUi();
       });
 
@@ -198,6 +238,7 @@
 
       api.onEvent('passwordFocus', (ev) => {
         passwordActive = Boolean(ev && ev.active);
+        if (passwordActive) clearReadyToast();
         syncCatAndUi();
       });
     })();

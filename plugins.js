@@ -1372,18 +1372,33 @@
     inputsRow.appendChild(rangeHint);
     wrap.appendChild(inputsRow);
 
-    const commitDuration = () => {
+    let liveInputTimer = 0;
+
+    const commitDuration = (normalizeInputs) => {
+      clearTimeout(liveInputTimer);
       const rawH = Math.max(0, Math.min(maxH, Math.floor(Number(hInput.value) || 0)));
       const rawM = Math.max(0, Math.min(59, Math.floor(Number(mInput.value) || 0)));
       const total = Math.max(minVal, Math.min(maxVal, rawH * 60 + rawM));
-      hInput.value = String(Math.floor(total / 60));
-      mInput.value = String(total % 60);
+      if (normalizeInputs) {
+        hInput.value = String(Math.floor(total / 60));
+        mInput.value = String(total % 60);
+      }
       valBadge.textContent = formatDurationLabel(total);
       if (Viewer) Viewer.updatePluginConfig(slug, { [item.key]: total }, 'host');
     };
 
-    hInput.addEventListener('change', commitDuration);
-    mInput.addEventListener('change', commitDuration);
+    const scheduleLiveDuration = () => {
+      clearTimeout(liveInputTimer);
+      liveInputTimer = setTimeout(() => {
+        if (hInput.value === '' && mInput.value === '') return;
+        commitDuration(false);
+      }, 160);
+    };
+
+    hInput.addEventListener('input', scheduleLiveDuration);
+    mInput.addEventListener('input', scheduleLiveDuration);
+    hInput.addEventListener('change', () => commitDuration(true));
+    mInput.addEventListener('change', () => commitDuration(true));
 
     if (Array.isArray(item.presets) && item.presets.length) {
       const presetRow = document.createElement('div');
