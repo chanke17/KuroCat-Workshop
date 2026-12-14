@@ -1390,15 +1390,32 @@
     const scheduleLiveDuration = () => {
       clearTimeout(liveInputTimer);
       liveInputTimer = setTimeout(() => {
-        if (hInput.value === '' && mInput.value === '') return;
+        const hRaw = hInput.value.trim();
+        const mRaw = mInput.value.trim();
+        if (!/^\d+$/.test(hRaw) || !/^\d+$/.test(mRaw)) return;
+        const hNum = Number(hRaw);
+        const mNum = Number(mRaw);
+        if (!Number.isFinite(hNum) || !Number.isFinite(mNum) || hNum < 0 || mNum < 0) return;
+        if (hNum === 0 && mNum === 0) return;
         commitDuration(false);
       }, 160);
+    };
+
+    const normalizeOnBlur = () => {
+      clearTimeout(liveInputTimer);
+      const hRaw = hInput.value.trim();
+      const mRaw = mInput.value.trim();
+      if (!/^\d+$/.test(hRaw) || !/^\d+$/.test(mRaw) || (Number(hRaw) === 0 && Number(mRaw) === 0)) {
+        commitDuration(true);
+      }
     };
 
     hInput.addEventListener('input', scheduleLiveDuration);
     mInput.addEventListener('input', scheduleLiveDuration);
     hInput.addEventListener('change', () => commitDuration(true));
     mInput.addEventListener('change', () => commitDuration(true));
+    hInput.addEventListener('blur', normalizeOnBlur);
+    mInput.addEventListener('blur', normalizeOnBlur);
 
     if (Array.isArray(item.presets) && item.presets.length) {
       const presetRow = document.createElement('div');

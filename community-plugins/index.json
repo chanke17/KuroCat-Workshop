@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "generatedAt": "2026-12-14T02:03:12.026Z",
+  "generatedAt": "2026-12-14T02:21:10.049Z",
   "count": 7,
   "plugins": [
     {
@@ -290,7 +290,7 @@
       ],
       "defaultConfig": {
         "coverStyle": "paws",
-        "badgePosition": "top-left",
+        "badgePosition": "bottom-center",
         "badgeColor": "#1E5631",
         "hideWhenIdle": true,
         "showShieldRipple": true
@@ -380,7 +380,7 @@
       "manifestPath": "./community-plugins/paw-cover-privacy/manifest.json",
       "entryPath": "./community-plugins/paw-cover-privacy/plugin.html",
       "previewPath": null,
-      "sizeBytes": 9778
+      "sizeBytes": 9969
     },
     {
       "slug": "pomodoro-timer",
@@ -581,7 +581,7 @@
       "manifestPath": "./community-plugins/pomodoro-timer/manifest.json",
       "entryPath": "./community-plugins/pomodoro-timer/plugin.html",
       "previewPath": null,
-      "sizeBytes": 39871
+      "sizeBytes": 41988
     },
     {
       "slug": "skin-swap-theater",
@@ -692,7 +692,7 @@
       "manifestPath": "./community-plugins/skin-swap-theater/manifest.json",
       "entryPath": "./community-plugins/skin-swap-theater/plugin.html",
       "previewPath": null,
-      "sizeBytes": 15708
+      "sizeBytes": 16112
     },
     {
       "slug": "typing-combo-fx",

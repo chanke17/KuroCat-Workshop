@@ -93,6 +93,8 @@
 
     @media (max-width: 440px) {
       .stage { inset: 10px; }
+      /* On narrow 360px desktop windows, lift bottom-center above bottom-left CapsLock & bottom-right Hover pills */
+      .stage.bottom-center { padding-bottom: 38px; }
       .badge,
       .badge.active {
         padding: 4px 9px 4px 6px;
@@ -113,7 +115,7 @@
   </style>
 </head>
 <body>
-  <div class="stage top-left" id="stage">
+  <div class="stage bottom-center" id="stage">
     <div class="badge hidden" id="badge">
       <span class="icon" id="icon">🛡️</span>
       <span class="badge-text" id="text">隐私守护已就绪</span>
@@ -126,7 +128,7 @@
       let locale = 'zh';
       let cfg = {
         coverStyle: 'paws',
-        badgePosition: 'top-left',
+        badgePosition: 'bottom-center',
         badgeColor: '#1E5631',
         hideWhenIdle: true,
         showShieldRipple: true
@@ -150,7 +152,7 @@
 
       function renderUiOnly() {
         document.documentElement.style.setProperty('--shield', cfg.badgeColor || '#1E5631');
-        stage.className = 'stage ' + (cfg.badgePosition || 'top-left');
+        stage.className = 'stage ' + (cfg.badgePosition || 'bottom-center');
         const shouldHide = !passwordActive && Boolean(cfg.hideWhenIdle) && !readyToastActive;
         badge.classList.toggle('active', passwordActive);
         badge.classList.toggle('ripple', passwordActive && Boolean(cfg.showShieldRipple));

@@ -95,13 +95,14 @@
       }
     }
 
-    /* Safe top-center speech bubble on 360x320 desktop windows; nudged slightly left on >=481px stages to clear top-right Pomodoro AND top-left Combo */
+    /* Speech bubble: top-nudged-left on >=481px WebViewer stages (clears both top-left Combo & top-right Pomodoro);
+       bottom-center with upward pointer on <=480px desktop stages (clears top-right Pomodoro cleanly on 360x320!) */
     .bubble-wrap {
       position: fixed;
       top: 12px;
-      left: 50%;
+      left: calc(50% - 66px);
       width: max-content;
-      max-width: min(206px, calc(100vw - 24px));
+      max-width: 190px;
       opacity: 0;
       transform: translateX(-50%) translateY(-6px) scale(0.95);
       transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
@@ -110,12 +111,6 @@
     .bubble-wrap.visible {
       opacity: 1;
       transform: translateX(-50%) translateY(0) scale(1);
-    }
-    @media (min-width: 481px) {
-      .bubble-wrap {
-        left: calc(50% - 66px);
-        max-width: 190px;
-      }
     }
     .bubble {
       position: relative;
@@ -143,7 +138,7 @@
       content: "";
       position: absolute;
       bottom: -6px;
-      left: 50%;
+      left: 72%;
       width: 10px;
       height: 10px;
       background: inherit;
@@ -151,9 +146,25 @@
       border-bottom: inherit;
       transform: translateX(-50%) rotate(45deg);
     }
-    @media (min-width: 481px) {
+    @media (max-width: 480px) {
+      .bubble-wrap {
+        top: auto;
+        bottom: 12px;
+        left: 50%;
+        max-width: min(216px, calc(100vw - 24px));
+        transform: translateX(-50%) translateY(6px) scale(0.95);
+      }
+      .bubble-wrap.visible {
+        transform: translateX(-50%) translateY(0) scale(1);
+      }
       .bubble::after {
-        left: 72%;
+        bottom: auto;
+        top: -6px;
+        left: 50%;
+        border-right: none;
+        border-bottom: none;
+        border-left: inherit;
+        border-top: inherit;
       }
     }
     .bubble-kicker {
@@ -172,9 +183,9 @@
     }
 
     @media (max-width: 400px) {
-      .bubble-wrap { top: 10px; }
-      .bubble { padding: 7px 11px; }
-      .bubble-line { font-size: 11.5px; }
+      .bubble-wrap { bottom: 10px; }
+      .bubble { padding: 6px 10px; }
+      .bubble-line { font-size: 11px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .curtain-left, .curtain-right, .sparkle-flash, .bubble-wrap {
