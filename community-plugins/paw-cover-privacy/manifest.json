@@ -18,7 +18,7 @@
   ],
   "defaultConfig": {
     "coverStyle": "paws",
-    "badgePosition": "top-center",
+    "badgePosition": "top-left",
     "badgeColor": "#1E5631",
     "hideWhenIdle": true,
     "showShieldRipple": true

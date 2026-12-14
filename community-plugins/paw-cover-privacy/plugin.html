@@ -15,12 +15,12 @@
     }
     .stage {
       position: fixed;
-      inset: 12px;
+      inset: 14px;
       display: flex;
       z-index: 10;
     }
-    .stage.top-center { align-items: flex-start; justify-content: center; }
     .stage.top-left { align-items: flex-start; justify-content: flex-start; }
+    .stage.top-center { align-items: flex-start; justify-content: center; }
     .stage.top-right { align-items: flex-start; justify-content: flex-end; }
     .stage.bottom-center { align-items: flex-end; justify-content: center; }
 
@@ -28,18 +28,18 @@
       position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      max-width: calc(100vw - 24px);
-      padding: 5px 12px;
+      gap: 6px;
+      max-width: calc(100vw - 28px);
+      padding: 4.5px 10px 4.5px 7px;
       border-radius: 999px;
       background: rgba(255, 253, 249, 0.92);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(23, 25, 30, 0.12);
       color: #434956;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
-      box-shadow: 0 6px 18px rgba(23, 25, 30, 0.08);
+      box-shadow: 0 6px 16px rgba(23, 25, 30, 0.08);
       transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
       opacity: 1;
       transform: translateY(0) scale(1);
@@ -55,9 +55,9 @@
       transform: translateY(-5px) scale(0.94);
     }
     .badge.active {
-      padding: 5px 11px;
+      padding: 4.5px 11px 4.5px 7px;
       background: var(--shield);
-      border-color: rgba(255, 255, 255, 0.26);
+      border-color: rgba(255, 255, 255, 0.24);
       color: #FFFFFF;
       box-shadow: 0 8px 20px color-mix(in srgb, var(--shield) 38%, transparent);
     }
@@ -78,11 +78,11 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       border-radius: 50%;
       background: rgba(23, 25, 30, 0.07);
-      font-size: 11px;
+      font-size: 10.5px;
       flex-shrink: 0;
     }
     .badge.active .icon { background: rgba(255, 255, 255, 0.22); }
@@ -90,31 +90,19 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .sub-pill {
-      font-size: 10px;
-      padding: 1px 6px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.2);
-      color: #FFFFFF;
-      display: none;
-      flex-shrink: 0;
-    }
-    .badge.active .sub-pill { display: inline-block; }
 
     @media (max-width: 440px) {
       .stage { inset: 10px; }
-      .badge {
-        padding: 4px 10px;
-        font-size: 11px;
-        gap: 6px;
-      }
+      .badge,
       .badge.active {
-        padding: 5px 11px;
+        padding: 4px 9px 4px 6px;
+        font-size: 10.5px;
+        gap: 5px;
       }
       .icon {
-        width: 16px;
-        height: 16px;
-        font-size: 10px;
+        width: 15px;
+        height: 15px;
+        font-size: 9.5px;
       }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -125,11 +113,10 @@
   </style>
 </head>
 <body>
-  <div class="stage top-center" id="stage">
+  <div class="stage top-left" id="stage">
     <div class="badge hidden" id="badge">
       <span class="icon" id="icon">🛡️</span>
       <span class="badge-text" id="text">隐私守护已就绪</span>
-      <span class="sub-pill" id="sub-pill">已回避</span>
     </div>
   </div>
 
@@ -139,7 +126,7 @@
       let locale = 'zh';
       let cfg = {
         coverStyle: 'paws',
-        badgePosition: 'top-center',
+        badgePosition: 'top-left',
         badgeColor: '#1E5631',
         hideWhenIdle: true,
         showShieldRipple: true
@@ -152,7 +139,6 @@
       const badge = document.getElementById('badge');
       const icon = document.getElementById('icon');
       const text = document.getElementById('text');
-      const subPill = document.getElementById('sub-pill');
 
       function isEn() { return locale === 'en'; }
 
@@ -164,7 +150,7 @@
 
       function renderUiOnly() {
         document.documentElement.style.setProperty('--shield', cfg.badgeColor || '#1E5631');
-        stage.className = 'stage ' + (cfg.badgePosition || 'top-center');
+        stage.className = 'stage ' + (cfg.badgePosition || 'top-left');
         const shouldHide = !passwordActive && Boolean(cfg.hideWhenIdle) && !readyToastActive;
         badge.classList.toggle('active', passwordActive);
         badge.classList.toggle('ripple', passwordActive && Boolean(cfg.showShieldRipple));
@@ -174,14 +160,11 @@
         if (passwordActive) {
           icon.textContent = '🙈';
           if (cfg.coverStyle === 'peek') {
-            text.textContent = isEn() ? 'Privacy Active · Shy Peek' : '隐私守护中 · 害羞偷瞄';
-            subPill.textContent = isEn() ? 'Shielded' : '已回避';
+            text.textContent = isEn() ? 'Shy Peek · Shielded' : '害羞偷瞄 · 隐私保护中';
           } else if (cfg.coverStyle === 'closedEyes') {
-            text.textContent = isEn() ? 'Privacy Active · Eyes Closed' : '隐私守护中 · 乖巧闭眼';
-            subPill.textContent = isEn() ? 'Shielded' : '已回避';
+            text.textContent = isEn() ? 'Eyes Closed · Shielded' : '乖巧闭眼 · 隐私保护中';
           } else {
-            text.textContent = isEn() ? 'Privacy Active · Paws Covered' : '隐私守护中 · 双爪捂眼';
-            subPill.textContent = isEn() ? 'No Peeking' : '绝不偷看';
+            text.textContent = isEn() ? 'Paws Covered · Shielded' : '双爪捂眼 · 隐私保护中';
           }
         } else {
           icon.textContent = '🛡️';

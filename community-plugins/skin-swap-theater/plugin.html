@@ -95,13 +95,13 @@
       }
     }
 
-    /* Safe top-center speech bubble that never covers the cat's eyes/ears on 360x320 desktop windows */
+    /* Safe top-center speech bubble on 360x320 desktop windows; nudged slightly left on >=481px stages to clear top-right Pomodoro AND top-left Combo */
     .bubble-wrap {
       position: fixed;
       top: 12px;
       left: 50%;
       width: max-content;
-      max-width: min(244px, calc(100vw - 24px));
+      max-width: min(206px, calc(100vw - 24px));
       opacity: 0;
       transform: translateX(-50%) translateY(-6px) scale(0.95);
       transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
@@ -111,16 +111,22 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0) scale(1);
     }
+    @media (min-width: 481px) {
+      .bubble-wrap {
+        left: calc(50% - 66px);
+        max-width: 190px;
+      }
+    }
     .bubble {
       position: relative;
-      padding: 8px 13px;
-      border-radius: 13px;
+      padding: 7px 11px;
+      border-radius: 12px;
       border: 1.5px solid #D9C4A7;
       background: rgba(255, 252, 246, 0.96);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       color: #2A211B;
-      box-shadow: 0 10px 26px rgba(23, 25, 30, 0.14);
+      box-shadow: 0 10px 24px rgba(23, 25, 30, 0.13);
       text-align: center;
     }
     .bubble.theme-dark {
@@ -145,6 +151,11 @@
       border-bottom: inherit;
       transform: translateX(-50%) rotate(45deg);
     }
+    @media (min-width: 481px) {
+      .bubble::after {
+        left: 72%;
+      }
+    }
     .bubble-kicker {
       font-size: 10.5px;
       font-weight: 700;
@@ -155,9 +166,9 @@
     .bubble.theme-dark .bubble-kicker { color: #FBBF24; }
     .bubble.theme-candy .bubble-kicker { color: #E11D48; }
     .bubble-line {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      line-height: 1.42;
+      line-height: 1.4;
     }
 
     @media (max-width: 400px) {
