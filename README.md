@@ -3,7 +3,7 @@
 为桌面互动小猫 **[KuroCat](https://github.com/chanke17/KuroCat)** 打造的纯前端创作工坊、社区广场与插件市场。  
 无需安装依赖、无需后端服务器，打开网页就能用**自家猫照片**、**手绘插画**或**多图层画笔**做出专属 `.kurocat` 皮肤，在**皮肤 / 饰品 / 键盘广场**一键试玩与下载，还能在全新上线的 **「插件市场（`#plugins`）」** 上传、在线实时预览并投稿 `.kuroplugin` 社区插件！
 
-- 🌐 **KuroCat 官方网站**：https://kurocat.cc/ （[English](https://kurocat.cc/en/) · [OBS 直播指南](https://kurocat.cc/obs-guide/)）
+- 🌐 **[KuroCat 官网 (kurocat.cc)](https://kurocat.cc/)**（[English · KuroCat Official Website](https://kurocat.cc/en/) · [OBS 直播指南](https://kurocat.cc/obs-guide/)）
 - 🎨 **在线皮肤工坊**：https://workshop.kurocat.cc/
 - ✨ **社区皮肤广场**：https://workshop.kurocat.cc/#plaza
 - 🎀 **社区饰品广场**：https://workshop.kurocat.cc/#accessories

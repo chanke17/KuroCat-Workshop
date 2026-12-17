@@ -12,18 +12,30 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ItemList",
-    "name": "KuroCat 官方插件市场 (.kuroplugin)",
-    "url": "https://workshop.kurocat.cc/plugins/",
-    "numberOfItems": 7,
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "番茄专注钟 (pomodoro-timer)", "url": "https://workshop.kurocat.cc/#plugins" },
-      { "@type": "ListItem", "position": 2, "name": "密码捂眼 (paw-cover-privacy)", "url": "https://workshop.kurocat.cc/#plugins" },
-      { "@type": "ListItem", "position": 3, "name": "悬停半透明 (hover-transparent)", "url": "https://workshop.kurocat.cc/#plugins" },
-      { "@type": "ListItem", "position": 4, "name": "连击星光粒子 (typing-combo-fx)", "url": "https://workshop.kurocat.cc/#plugins" },
-      { "@type": "ListItem", "position": 5, "name": "大小写状态徽章 (caps-lock-indicator)", "url": "https://workshop.kurocat.cc/#plugins" },
-      { "@type": "ListItem", "position": 6, "name": "换肤交班小剧场 (skin-swap-theater)", "url": "https://workshop.kurocat.cc/#plugins" },
-      { "@type": "ListItem", "position": 7, "name": "前台应用联动 (app-focus-mood)", "url": "https://workshop.kurocat.cc/#plugins" }
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "KuroCat 官网", "item": "https://kurocat.cc/" },
+          { "@type": "ListItem", "position": 2, "name": "KuroCat 皮肤工坊", "item": "https://workshop.kurocat.cc/" },
+          { "@type": "ListItem", "position": 3, "name": "官方插件市场", "item": "https://workshop.kurocat.cc/plugins/" }
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "name": "KuroCat 官方插件市场 (.kuroplugin)",
+        "url": "https://workshop.kurocat.cc/plugins/",
+        "numberOfItems": 7,
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "番茄专注钟 (pomodoro-timer)", "url": "https://workshop.kurocat.cc/#plugins" },
+          { "@type": "ListItem", "position": 2, "name": "密码捂眼 (paw-cover-privacy)", "url": "https://workshop.kurocat.cc/#plugins" },
+          { "@type": "ListItem", "position": 3, "name": "悬停半透明 (hover-transparent)", "url": "https://workshop.kurocat.cc/#plugins" },
+          { "@type": "ListItem", "position": 4, "name": "连击星光粒子 (typing-combo-fx)", "url": "https://workshop.kurocat.cc/#plugins" },
+          { "@type": "ListItem", "position": 5, "name": "大小写状态徽章 (caps-lock-indicator)", "url": "https://workshop.kurocat.cc/#plugins" },
+          { "@type": "ListItem", "position": 6, "name": "换肤交班小剧场 (skin-swap-theater)", "url": "https://workshop.kurocat.cc/#plugins" },
+          { "@type": "ListItem", "position": 7, "name": "前台应用联动 (app-focus-mood)", "url": "https://workshop.kurocat.cc/#plugins" }
+        ]
+      }
     ]
   }
   </script>
@@ -40,8 +52,9 @@
 </head>
 <body>
   <main>
+    <nav aria-label="站点导航" style="font-size:14px;margin-bottom:18px;"><a href="https://kurocat.cc/">KuroCat 官网</a> · <a href="/">皮肤工坊首页</a> · <a href="/skins/">社区皮肤 (138)</a> · <a href="/accessories/">配饰目录 (140)</a> · <a href="/keyboards/">键盘皮肤 (45)</a> · <a href="/plugins/">插件市场 (7)</a> · <a href="https://kurocat.cc/download/">下载 KuroCat 桌面端</a></nav>
     <h1>KuroCat 官方插件市场（.kuroplugin）</h1>
-    <p>保持 KuroCat 桌面本体极致轻盈（Windows 仅 ~1.7 MB，零 Electron），按需扩展桌宠玩法。下载任意 <code>.kuroplugin</code> 文件后，直接拖放到桌面小猫身上即可安装。</p>
+    <p>保持 <a href="https://kurocat.cc/">KuroCat 官网</a> 桌面本体极致轻盈（Windows 仅 ~1.7 MB，零 Electron），按需扩展桌宠玩法。下载任意 <code>.kuroplugin</code> 文件后，直接拖放到桌面小猫身上即可安装。</p>
     <a class="cta" href="https://workshop.kurocat.cc/#plugins">进入交互式插件市场预览 &amp; 下载 →</a>
     <section class="grid">
       <article class="card"><h2>番茄专注钟（pomodoro-timer）</h2><p>支持专注/休息切换、鼠标悬停滚轮直调时长与原位抽屉调时，不抢键盘焦点。</p></article>
@@ -52,6 +65,7 @@
       <article class="card"><h2>换肤交班小剧场（skin-swap-theater）</h2><p>切换猫咪皮肤时播放可爱的幕布交班动画。</p></article>
       <article class="card"><h2>前台应用联动（app-focus-mood）</h2><p>根据当前前台应用类别（代码、设计、音乐等）展示对应状态气泡。</p></article>
     </section>
+    <footer style="margin-top:28px;padding-top:14px;border-top:1px solid #e7dfd5;font-size:13px;color:#6e655f;"><a href="https://kurocat.cc/">KuroCat 官网</a> · <a href="https://kurocat.cc/en/">KuroCat Official Website</a> · <a href="/">皮肤工坊首页</a> · <a href="https://kurocat.cc/download/">下载 KuroCat 桌面端</a> · <a href="https://github.com/chanke17/KuroCat" rel="noopener">GitHub</a></footer>
   </main>
 </body>
 </html>
