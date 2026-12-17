@@ -3800,6 +3800,11 @@
       const api = API();
       if (api && typeof api.switchTab === 'function') api.switchTab(subTab);
     }
+
+    const api = API();
+    if (api && typeof api.onStudioDrawerChange === 'function') {
+      api.onStudioDrawerChange(name);
+    }
   }
 
   function closeDrawers() {

@@ -3,7 +3,7 @@
   "id": "pomodoro-timer",
   "name": "番茄专注钟 · 倒计时",
   "nameEn": "Pomodoro & Focus Timer",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "author": "KuroCat 社区",
   "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
   "category": "productivity",
@@ -22,6 +22,8 @@
     "focusMinutes": 25,
     "breakMinutes": 5,
     "countdownMinutes": 25,
+    "soundAlert": true,
+    "autoStartNext": false,
     "showLaps": true,
     "position": "top-right",
     "accentColor": "#B45309",
@@ -81,6 +83,21 @@
       "unit": "min",
       "presets": [10, 25, 45, 60, 90, 120, 180],
       "visibleWhen": { "key": "mode", "equals": "countdown" }
+    },
+    {
+      "key": "soundAlert",
+      "type": "boolean",
+      "label": "到点轻提示音",
+      "labelEn": "Chime Alert",
+      "group": "main"
+    },
+    {
+      "key": "autoStartNext",
+      "type": "boolean",
+      "label": "自动进入下一阶段",
+      "labelEn": "Auto-Start Next Phase",
+      "group": "main",
+      "visibleWhen": { "key": "mode", "equals": "pomodoro" }
     },
     {
       "key": "showLaps",

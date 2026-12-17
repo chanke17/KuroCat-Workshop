@@ -105,7 +105,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261213b" />
+  <link rel="stylesheet" href="styles.css?v=20261217a" />
   <script>
     try {
       if (sessionStorage.getItem('kuro-sky-dismissed') === '1') {
@@ -567,6 +567,13 @@
             <div class="floating-pet-toolbar" id="floating-pet-toolbar" hidden>
               <button type="button" class="fpet-btn btn-skeleton" id="btn-toggle-skeleton" title="在小猫身上拖动圆点调整双手间距、手臂根部与长短">调骨架</button>
               <button type="button" class="fpet-btn" id="btn-turn-check" title="并排看向左转、正脸、向右转">转头检查</button>
+              <button type="button" class="fpet-btn fpet-dock-btn" id="btn-pet-dock-toggle" data-no-i18n title="停靠左侧" aria-label="停靠左侧">
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2.5" width="12" height="11" rx="2"/>
+                  <path d="M6 2.5v11"/>
+                  <path d="M11.6 8H8.2m0 0 1.8-1.8M8.2 8 10 9.8"/>
+                </svg>
+              </button>
               <button type="button" class="fpet-btn" id="btn-pet-settings" title="悬浮桌宠外观与大小设置" aria-expanded="false">⚙</button>
               <button type="button" class="fpet-btn" id="btn-pet-minimize" title="临时收起到角落气泡">−</button>
             </div>
@@ -1099,8 +1106,15 @@
 
             <!-- Contextual Natural Interaction Bars (ONLY visible when corresponding plugin is active) -->
             <div class="pstage-natural-bars" id="pstage-natural-bars">
+              <!-- Quick PhaseAlert Preview Bar for pomodoro-timer -->
+              <div class="pstage-context-bar pstage-action-bar" id="pstage-pomo-bar" hidden>
+                <span class="pstage-action-hint" id="pstage-pomo-hint">立即预览 00:00 到点提醒、呼吸光环与小猫庆祝</span>
+                <button type="button" class="pstage-sim-btn" id="btn-pstage-pomo-alert">⚡ 模拟到点</button>
+              </div>
+
               <!-- Trusted Host-Native Password Input for paw-cover-privacy -->
               <div class="pstage-context-bar pstage-password-bar" id="pstage-password-bar" hidden>
+                <div class="pstage-pw-note" id="pstage-pw-note">浏览器无法读取系统级密码框，下方用于网页模拟预览；桌面端将自动识别真实密码输入</div>
                 <label class="pstage-pw-label" for="pstage-password-input" id="pstage-pw-label">试着输入一段示例，不要使用真实密码</label>
                 <div class="pstage-pw-row">
                   <input
@@ -1115,6 +1129,18 @@
                 </div>
               </div>
 
+              <!-- Quick Hover Guidance & Touch Toggle for hover-transparent -->
+              <div class="pstage-context-bar pstage-action-bar" id="pstage-hover-bar" hidden>
+                <span class="pstage-action-hint" id="pstage-hover-hint">移到小猫身上自动半透明，也可点击快速模拟</span>
+                <button type="button" class="pstage-sim-btn" id="btn-pstage-hover-toggle" aria-pressed="false">👻 模拟悬停</button>
+              </div>
+
+              <!-- Quick Typing Burst Trigger for typing-combo-fx -->
+              <div class="pstage-context-bar pstage-action-bar" id="pstage-combo-bar" hidden>
+                <span class="pstage-action-hint" id="pstage-combo-hint">敲击键盘或点小猫键盘，也可一键模拟连击粒子</span>
+                <button type="button" class="pstage-sim-btn" id="btn-pstage-combo-burst">⚡ 模拟连击</button>
+              </div>
+
               <!-- Inline CapsLock Keycap Fallback for caps-lock-indicator -->
               <div class="pstage-context-bar pstage-caps-bar" id="pstage-caps-bar" hidden>
                 <button type="button" class="pstage-caps-keycap" id="btn-pstage-caps-toggle" aria-pressed="false">
@@ -1122,6 +1148,36 @@
                   <span>⇪ Caps Lock</span>
                   <span class="pstage-caps-hint" id="pstage-caps-hint">点击体验</span>
                 </button>
+              </div>
+
+              <!-- Honest Browser-Limitation Banner + Interactive App-Focus Simulation Pills for app-focus-mood -->
+              <div class="pstage-context-bar pstage-appfocus-bar" id="pstage-appfocus-bar" hidden>
+                <div class="pstage-appfocus-banner">
+                  <span class="pstage-appfocus-badge" id="pstage-appfocus-badge">仅桌面端 · 网页模拟</span>
+                  <span class="pstage-appfocus-notice" id="pstage-appfocus-notice">浏览器无法直接读取系统前台应用，以下为交互模拟预览；安装到桌面端后将自动随真实窗口切换</span>
+                </div>
+                <div class="pstage-appfocus-pills" id="pstage-appfocus-pills" role="group" aria-label="模拟前台应用切换">
+                  <button type="button" class="pstage-app-pill" data-sim-category="code" data-sim-app="VS Code" data-sim-bundle="com.microsoft.VSCode" aria-pressed="false">
+                    <span class="pstage-app-dot" style="--app-dot:#3B82F6"></span>
+                    <span class="pstage-app-label">VS Code (编码)</span>
+                  </button>
+                  <button type="button" class="pstage-app-pill" data-sim-category="design" data-sim-app="Figma" data-sim-bundle="com.figma.Desktop" aria-pressed="false">
+                    <span class="pstage-app-dot" style="--app-dot:#8B5CF6"></span>
+                    <span class="pstage-app-label">Figma (设计)</span>
+                  </button>
+                  <button type="button" class="pstage-app-pill" data-sim-category="music" data-sim-app="Music" data-sim-bundle="com.apple.Music" aria-pressed="false">
+                    <span class="pstage-app-dot" style="--app-dot:#F59E0B"></span>
+                    <span class="pstage-app-label">Music (音乐)</span>
+                  </button>
+                  <button type="button" class="pstage-app-pill" data-sim-category="browser" data-sim-app="Browser" data-sim-bundle="com.google.Chrome" aria-pressed="false">
+                    <span class="pstage-app-dot" style="--app-dot:#14B8A6"></span>
+                    <span class="pstage-app-label">Browser (浏览)</span>
+                  </button>
+                  <button type="button" class="pstage-app-pill" data-sim-category="game" data-sim-app="Game" data-sim-bundle="com.valvesoftware.steam" aria-pressed="false">
+                    <span class="pstage-app-dot" style="--app-dot:#EF4444"></span>
+                    <span class="pstage-app-label">Game (游戏)</span>
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -1967,19 +2023,19 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="i18n.js?v=20261212d"></script>
+  <script src="i18n.js?v=20261217a"></script>
   <script src="memorial.js?v=20261213b"></script>
   <script src="spec.js?v=20261128b"></script>
   <script src="renderer.js?v=20261212c"></script>
   <script src="pixel-layers.js?v=20261128l"></script>
   <script src="decorations.js?v=20261125b"></script>
   <script src="photo-analyzer.js?v=20261125b"></script>
-  <script src="app.js?v=20261212b"></script>
-  <script src="exploded-studio.js?v=20261128l"></script>
+  <script src="app.js?v=20261217a"></script>
+  <script src="exploded-studio.js?v=20261217a"></script>
   <script src="comments.js?v=20261202a"></script>
   <script src="plugin-schema.js?v=20261212c"></script>
-  <script src="plugin-viewer.js?v=20261212c"></script>
-  <script src="plugins.js?v=20261212d"></script>
+  <script src="plugin-viewer.js?v=20261217a"></script>
+  <script src="plugins.js?v=20261217a"></script>
   <script src="plaza.js?v=20261212d"></script>
 </body>
 </html>

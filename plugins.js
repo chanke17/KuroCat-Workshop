@@ -165,6 +165,10 @@
     return !(plugin && plugin.webPreview && plugin.webPreview.supported === false);
   }
 
+  function canMountPreview(plugin) {
+    return Boolean(plugin && (supportsWebPreview(plugin) || plugin.entryPath));
+  }
+
   function pluginTitle(plugin) {
     if (!plugin) return '';
     return tr(plugin.name, plugin.nameEn || plugin.name);
@@ -299,7 +303,7 @@
     const meta = document.getElementById('topbar-page-meta');
     const pluginsView = document.getElementById('plugins-view');
     if (meta && pluginsView && !pluginsView.hidden) {
-      const playable = pluginsData.filter((p) => supportsWebPreview(p)).length;
+      const playable = pluginsData.filter((p) => canMountPreview(p)).length;
       meta.textContent = tr(
         `${total} 款插件 · ${playable} 款可在线体验`,
         `${total} plugins · ${playable} playable online`
@@ -716,7 +720,8 @@
   function createFloatingSideCard(plugin, compactMobile) {
     const slug = plugin.slug;
     const supportsWeb = supportsWebPreview(plugin);
-    const installState = supportsWeb ? getPluginInstallState(slug) : 'desktop-only';
+    const canMount = canMountPreview(plugin);
+    const installState = canMount ? getPluginInstallState(slug) : 'desktop-only';
     const isLive = installState === 'live';
     const isError = installState === 'error';
     const isLoading = installState === 'loading';
@@ -768,14 +773,18 @@
 
     const statusEl = document.createElement('div');
     statusEl.className = 'pside-card-status';
-    if (!supportsWeb) {
+    if (!canMount) {
       statusEl.innerHTML = `<span class="pside-dot is-desktop"></span><span>${escapeHtml(tr('仅桌面端 · 查看原因', 'Desktop only'))}</span>`;
+    } else if (isLive && !supportsWeb) {
+      statusEl.innerHTML = `<span class="pside-dot is-live"></span><span>${escapeHtml(tr('交互模拟预览中', 'Simulating on cat'))}</span>`;
     } else if (isLive) {
       statusEl.innerHTML = `<span class="pside-dot is-live"></span><span>${escapeHtml(tr('已在小猫身上', 'Active on cat'))}</span>`;
     } else if (isLoading) {
       statusEl.innerHTML = `<span class="pside-dot is-loading"></span><span>${escapeHtml(tr('加载中…', 'Loading…'))}</span>`;
     } else if (isError) {
       statusEl.innerHTML = `<span class="pside-dot is-error"></span><span>${escapeHtml(tr('运行异常 · 重试', 'Error · Retry'))}</span>`;
+    } else if (!supportsWeb) {
+      statusEl.innerHTML = `<span class="pside-dot is-desktop"></span><span>${escapeHtml(tr('仅桌面端 · 拖来模拟', 'Desktop · Drag to sim'))}</span>`;
     } else {
       statusEl.innerHTML = `<span class="pside-dot"></span><span>${escapeHtml(tr('拖到小猫身上', 'Drag onto cat'))}</span>`;
     }
@@ -846,8 +855,8 @@
       stagedSlugs.push(slug);
     }
 
-    if (!supportsWebPreview(plugin)) {
-      // Desktop-only plugin: show clear non-modal reason card beside the cat (P1-17)
+    if (!canMountPreview(plugin)) {
+      // Desktop-only plugin with no web entry: show clear non-modal reason card beside the cat (P1-17)
       noticeState = { type: 'desktop-only', plugin };
       renderNoticeCard();
       renderSideCards();
@@ -905,14 +914,23 @@
   function syncContextualBars() {
     if (!Viewer) return;
     const skinBar = document.getElementById('pstage-skin-bar');
+    const pomoBar = document.getElementById('pstage-pomo-bar');
     const pwBar = document.getElementById('pstage-password-bar');
     const pwInput = document.getElementById('pstage-password-input');
+    const hoverBar = document.getElementById('pstage-hover-bar');
+    const hoverBtn = document.getElementById('btn-pstage-hover-toggle');
+    const comboBar = document.getElementById('pstage-combo-bar');
     const capsBar = document.getElementById('pstage-caps-bar');
     const capsBtn = document.getElementById('btn-pstage-caps-toggle');
+    const appFocusBar = document.getElementById('pstage-appfocus-bar');
 
     const hasTheater = Viewer.isMounted('skin-swap-theater');
+    const hasPomo = Viewer.isMounted('pomodoro-timer');
     const hasPrivacy = Viewer.isMounted('paw-cover-privacy');
+    const hasHover = Viewer.isMounted('hover-transparent');
+    const hasCombo = Viewer.isMounted('typing-combo-fx');
     const hasCaps = Viewer.isMounted('caps-lock-indicator');
+    const hasAppFocus = Viewer.isMounted('app-focus-mood');
 
     if (skinBar) {
       skinBar.hidden = !hasTheater;
@@ -926,6 +944,10 @@
       }
     }
 
+    if (pomoBar) {
+      pomoBar.hidden = !hasPomo;
+    }
+
     if (pwBar) {
       const wasVisible = !pwBar.hidden;
       pwBar.hidden = !hasPrivacy;
@@ -933,6 +955,22 @@
         pwInput.value = '';
         Viewer.setPasswordExperienceActive(false);
       }
+    }
+
+    if (hoverBar && hoverBtn) {
+      hoverBar.hidden = !hasHover;
+      if (hasHover && typeof Viewer.isHoverDemoActive === 'function') {
+        const active = Viewer.isHoverDemoActive();
+        hoverBtn.classList.toggle('is-active', active);
+        hoverBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        hoverBtn.textContent = active
+          ? tr('👻 取消悬停', '👻 Exit Hover')
+          : tr('👻 模拟悬停', '👻 Simulate Hover');
+      }
+    }
+
+    if (comboBar) {
+      comboBar.hidden = !hasCombo;
     }
 
     if (capsBar && capsBtn) {
@@ -946,6 +984,18 @@
         if (hintEl) {
           hintEl.textContent = isOn ? tr('大写已开', 'ON') : tr('点击体验', 'Click to test');
         }
+      }
+    }
+
+    if (appFocusBar) {
+      appFocusBar.hidden = !hasAppFocus;
+      if (hasAppFocus && typeof Viewer.getSimulatedAppCategory === 'function') {
+        const curCat = Viewer.getSimulatedAppCategory();
+        appFocusBar.querySelectorAll('[data-sim-category]').forEach((btn) => {
+          const active = btn.dataset.simCategory === curCat;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
       }
     }
   }
@@ -2028,6 +2078,14 @@
     const confirmBtn = document.getElementById('btn-catalog-confirm');
     if (confirmBtn) confirmBtn.textContent = tr('确认', 'Confirm');
 
+    const pwNote = document.getElementById('pstage-pw-note');
+    if (pwNote) {
+      pwNote.textContent = tr(
+        '浏览器无法读取系统级密码框，下方用于网页模拟预览；桌面端将自动识别真实密码输入',
+        'Browsers cannot read OS password fields — test with the demo box below; desktop auto-detects real password fields.'
+      );
+    }
+
     const pwLabel = document.getElementById('pstage-pw-label');
     if (pwLabel) pwLabel.textContent = tr('试着输入一段示例，不要使用真实密码', 'Try typing a sample phrase — do not use a real password');
 
@@ -2038,6 +2096,44 @@
     if (pwClear) {
       pwClear.textContent = tr('清空', 'Clear');
       pwClear.setAttribute('aria-label', tr('清空示例输入', 'Clear sample input'));
+    }
+
+    const pomoHint = document.getElementById('pstage-pomo-hint');
+    if (pomoHint) pomoHint.textContent = tr('立即预览 00:00 到点提醒、呼吸光环与小猫庆祝', 'Preview 00:00 phase alert, halo & celebration now');
+    const pomoAlertBtn = document.getElementById('btn-pstage-pomo-alert');
+    if (pomoAlertBtn) pomoAlertBtn.textContent = tr('⚡ 模拟到点', '⚡ Test Alert');
+
+    const hoverHint = document.getElementById('pstage-hover-hint');
+    if (hoverHint) hoverHint.textContent = tr('移到小猫身上自动半透明，也可点击快速模拟', 'Hover over the cat to ghost, or toggle below');
+
+    const comboHint = document.getElementById('pstage-combo-hint');
+    if (comboHint) comboHint.textContent = tr('敲击键盘或点小猫键盘，也可一键模拟连击粒子', 'Type on your keyboard or trigger a quick combo burst');
+    const comboBtn = document.getElementById('btn-pstage-combo-burst');
+    if (comboBtn) comboBtn.textContent = tr('⚡ 模拟连击', '⚡ Typing Burst');
+
+    const appBadge = document.getElementById('pstage-appfocus-badge');
+    if (appBadge) appBadge.textContent = tr('仅桌面端 · 网页模拟', 'Desktop Only · Web Sim');
+    const appNotice = document.getElementById('pstage-appfocus-notice');
+    if (appNotice) {
+      appNotice.textContent = tr(
+        '浏览器无法直接读取系统前台应用，以下为交互模拟预览；安装到桌面端后将自动随真实窗口切换',
+        'Browsers cannot directly read your active desktop app — try the interactive simulation below; on desktop it switches automatically.'
+      );
+    }
+    const appPills = document.getElementById('pstage-appfocus-pills');
+    if (appPills) {
+      appPills.setAttribute('aria-label', tr('模拟前台应用切换', 'Simulate foreground app switch'));
+      const pillLabels = {
+        code: tr('VS Code (编码)', 'VS Code (Code)'),
+        design: tr('Figma (设计)', 'Figma (Design)'),
+        music: tr('Music (音乐)', 'Music'),
+        browser: tr('Browser (浏览)', 'Browser'),
+        game: tr('Game (游戏)', 'Game')
+      };
+      appPills.querySelectorAll('[data-sim-category]').forEach((b) => {
+        const lbl = b.querySelector('.pstage-app-label');
+        if (lbl && pillLabels[b.dataset.simCategory]) lbl.textContent = pillLabels[b.dataset.simCategory];
+      });
     }
 
     const skinBar = document.getElementById('pstage-skin-bar');
@@ -2086,7 +2182,7 @@
 
     for (const slug of Array.from(activeCheckedSlugs)) {
       const plugin = findPlugin(slug);
-      if (!plugin || !supportsWebPreview(plugin)) continue;
+      if (!plugin || !canMountPreview(plugin)) continue;
       const st = Viewer.getSessionStatus ? Viewer.getSessionStatus(slug) : 'none';
       if (st !== 'live' && st !== 'loading') {
         Viewer.mountPlugin(plugin);
@@ -2226,6 +2322,52 @@
       capsBtn.addEventListener('click', () => {
         const isOn = Viewer.getEffectiveCapsState() === 'on';
         Viewer.setCapsDemoState(!isOn);
+      });
+    }
+
+    // Pomodoro Quick-Try Test Alert Button
+    const pomoAlertBtn = document.getElementById('btn-pstage-pomo-alert');
+    if (pomoAlertBtn && Viewer) {
+      pomoAlertBtn.addEventListener('click', () => {
+        if (typeof Viewer.triggerPomodoroTestAlert === 'function') {
+          Viewer.triggerPomodoroTestAlert();
+        }
+      });
+    }
+
+    // Hover-Transparent Quick Toggle Button (touch & fast preview)
+    const hoverToggleBtn = document.getElementById('btn-pstage-hover-toggle');
+    if (hoverToggleBtn && Viewer) {
+      hoverToggleBtn.addEventListener('click', () => {
+        if (typeof Viewer.setHoverDemoActive === 'function' && typeof Viewer.isHoverDemoActive === 'function') {
+          Viewer.setHoverDemoActive(!Viewer.isHoverDemoActive());
+        }
+      });
+    }
+
+    // Typing-Combo-FX Quick Typing Burst Button
+    const comboBurstBtn = document.getElementById('btn-pstage-combo-burst');
+    if (comboBurstBtn && Viewer) {
+      comboBurstBtn.addEventListener('click', () => {
+        if (typeof Viewer.triggerTypingBurst === 'function') {
+          Viewer.triggerTypingBurst(12);
+        }
+      });
+    }
+
+    // App-Focus-Mood Interactive Simulation Pills
+    const appFocusPills = document.getElementById('pstage-appfocus-pills');
+    if (appFocusPills && Viewer) {
+      appFocusPills.querySelectorAll('[data-sim-category]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (typeof Viewer.simulateAppFocus === 'function') {
+            Viewer.simulateAppFocus({
+              appName: btn.dataset.simApp || 'VS Code',
+              bundleId: btn.dataset.simBundle || 'com.microsoft.VSCode',
+              category: btn.dataset.simCategory || 'code'
+            });
+          }
+        });
       });
     }
 
@@ -2419,7 +2561,24 @@
             }
           }
         }
-        if (reason === 'sessionLoading' || reason === 'sessionLive' || reason === 'sessionDisposed' || reason === 'sessionError' || reason === 'skinChanged' || reason === 'capsChanged') {
+        if (reason === 'sessionLive' && slug === 'app-focus-mood' && Viewer && typeof Viewer.simulateAppFocus === 'function') {
+          if (!Viewer.getSimulatedAppCategory || !Viewer.getSimulatedAppCategory()) {
+            setTimeout(() => {
+              if (Viewer.isMounted('app-focus-mood')) {
+                Viewer.simulateAppFocus({
+                  appName: 'VS Code',
+                  bundleId: 'com.microsoft.VSCode',
+                  category: 'code'
+                });
+              }
+            }, 180);
+          }
+        }
+        if (
+          reason === 'sessionLoading' || reason === 'sessionLive' || reason === 'sessionDisposed' ||
+          reason === 'sessionError' || reason === 'skinChanged' || reason === 'capsChanged' ||
+          reason === 'hoverDemoChanged' || reason === 'appFocusSimulated'
+        ) {
           renderSideCards();
           renderDock();
           syncContextualBars();
@@ -2444,7 +2603,7 @@
   window.KuroPlugins = {
     load: loadPluginsData,
     getCount: () => pluginsData.length,
-    getPlayableCount: () => pluginsData.filter((p) => supportsWebPreview(p)).length,
+    getPlayableCount: () => pluginsData.filter((p) => canMountPreview(p)).length,
     onEnter(slug) {
       routeEpoch += 1;
       const myEpoch = routeEpoch;

@@ -1,0 +1,43 @@
+{
+  "name": "kurocat-mcp",
+  "version": "2.0.0",
+  "description": "Official Model Context Protocol (MCP) server for KuroCat (kurocat.cc) & KuroCat Workshop (workshop.kurocat.cc) — design & validate .kurocat v2 desktop cat skins (up to 1024 marks, part textures & gradients), .kurokb 65% mechanical keyboard themes, and browse or install free assets from the Community Plaza.",
+  "type": "module",
+  "main": "./server.mjs",
+  "bin": {
+    "kurocat-mcp": "server.mjs"
+  },
+  "scripts": {
+    "test": "node test.mjs"
+  },
+  "files": [
+    "server.mjs",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "kurocat",
+    "kurocat-workshop",
+    "desktop-pet",
+    "bongo-cat",
+    "obs-overlay",
+    "cat-skin",
+    "kurokb"
+  ],
+  "homepage": "https://workshop.kurocat.cc/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chanke17/KuroCat-Workshop.git",
+    "directory": "mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/chanke17/KuroCat-Workshop/issues"
+  },
+  "author": "chanke17",
+  "license": "MIT"
+}

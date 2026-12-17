@@ -197,6 +197,8 @@
     '完成调整': 'Done Adjusting',
     '调骨架': 'Edit Rig',
     '调骨架位置': 'Adjust Rig Positions',
+    '停靠左侧': 'Dock Left',
+    '停靠右侧': 'Dock Right',
     '恢复默认体型': 'Reset Default Shape',
     '已恢复默认体型': 'Reset to default body shape',
     '已开启「调骨架」，直接拖动小猫身上的橙色圆点即可调整间距、根部和长短': 'Rig editor enabled — drag the orange handles on the cat to adjust spacing, roots, and length',

@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "generatedAt": "2026-12-14T02:32:45.939Z",
+  "generatedAt": "2026-12-17T09:41:57.103Z",
   "count": 7,
   "plugins": [
     {
@@ -45,7 +45,7 @@
       "manifestPath": "./community-plugins/app-focus-mood/manifest.json",
       "entryPath": "./community-plugins/app-focus-mood/plugin.html",
       "previewPath": null,
-      "sizeBytes": 5631
+      "sizeBytes": 5766
     },
     {
       "slug": "caps-lock-indicator",
@@ -380,14 +380,14 @@
       "manifestPath": "./community-plugins/paw-cover-privacy/manifest.json",
       "entryPath": "./community-plugins/paw-cover-privacy/plugin.html",
       "previewPath": null,
-      "sizeBytes": 9980
+      "sizeBytes": 9982
     },
     {
       "slug": "pomodoro-timer",
       "id": "pomodoro-timer",
       "name": "番茄专注钟 · 倒计时",
       "nameEn": "Pomodoro & Focus Timer",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "author": "KuroCat 社区",
       "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
       "category": "productivity",
@@ -415,6 +415,8 @@
         "focusMinutes": 25,
         "breakMinutes": 5,
         "countdownMinutes": 25,
+        "soundAlert": true,
+        "autoStartNext": false,
         "showLaps": true,
         "position": "top-right",
         "accentColor": "#B45309",
@@ -518,6 +520,24 @@
           }
         },
         {
+          "key": "soundAlert",
+          "type": "boolean",
+          "label": "到点轻提示音",
+          "labelEn": "Chime Alert",
+          "group": "main"
+        },
+        {
+          "key": "autoStartNext",
+          "type": "boolean",
+          "label": "自动进入下一阶段",
+          "labelEn": "Auto-Start Next Phase",
+          "group": "main",
+          "visibleWhen": {
+            "key": "mode",
+            "equals": "pomodoro"
+          }
+        },
+        {
           "key": "showLaps",
           "type": "boolean",
           "label": "显示计次列表",
@@ -581,7 +601,7 @@
       "manifestPath": "./community-plugins/pomodoro-timer/manifest.json",
       "entryPath": "./community-plugins/pomodoro-timer/plugin.html",
       "previewPath": null,
-      "sizeBytes": 41988
+      "sizeBytes": 48106
     },
     {
       "slug": "skin-swap-theater",

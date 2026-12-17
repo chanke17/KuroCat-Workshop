@@ -98,7 +98,7 @@
 
   // Floating transparent desktop pet layout controller (active when workbench is in .mode-editing)
   const PET_LAYOUT_KEY = 'kurocat_floating_pet_v1';
-  const defaultPetLayout = () => ({ x: null, y: null, width: 228, minimized: false });
+  const defaultPetLayout = () => ({ x: null, y: null, dockSide: 'right', width: 228, minimized: false });
   let petLayout = (() => {
     try {
       const saved = JSON.parse(localStorage.getItem(PET_LAYOUT_KEY) || 'null');
@@ -106,6 +106,7 @@
         return {
           x: typeof saved.x === 'number' && isFinite(saved.x) ? saved.x : null,
           y: typeof saved.y === 'number' && isFinite(saved.y) ? saved.y : null,
+          dockSide: saved.dockSide === 'left' ? 'left' : 'right',
           width: Spec.clamp(saved.width, 136, 480),
           minimized: Boolean(saved.minimized)
         };
@@ -113,6 +114,8 @@
     } catch (_) {}
     return defaultPetLayout();
   })();
+  let activeStudioDrawer = null; // 'accessories' | 'more' | null
+  let drawerDodgeState = null;   // { active, prevX, prevY, prevDockSide, userMovedWhileOpen }
 
   function savePetLayout() {
     try { localStorage.setItem(PET_LAYOUT_KEY, JSON.stringify(petLayout)); } catch (_) {}
@@ -121,6 +124,81 @@
   function isFloatingPetMode() {
     const wb = document.getElementById('workshop-view');
     return !!(wb && wb.classList.contains('mode-editing') && stageColumn);
+  }
+
+  function getDrawerLeftEdge(drawerName) {
+    const vw = window.innerWidth || 1280;
+    const el = drawerName === 'accessories'
+      ? document.getElementById('drawer-accessories')
+      : (drawerName === 'more' ? document.getElementById('drawer-more') : null);
+    if (el && !el.hidden) {
+      const r = el.getBoundingClientRect();
+      if (r.width > 0) return r.left;
+    }
+    return Math.max(0, vw - Math.min(440, Math.round(vw * 0.94)));
+  }
+
+  function getSafeCanvasLeftEdge() {
+    const mainEl = document.querySelector('.studio-main');
+    if (mainEl) {
+      const r = mainEl.getBoundingClientRect();
+      if (Number.isFinite(r.left) && r.left > 0 && r.left < (window.innerWidth || 1280) * 0.5) {
+        return Math.round(r.left);
+      }
+    }
+    return 0;
+  }
+
+  function getFloatingPetDims() {
+    const vw = window.innerWidth || 1280;
+    const vh = window.innerHeight || 800;
+    const isNarrow = vw <= 1040;
+    const marginX = isNarrow ? 12 : 22;
+    const marginB = isNarrow ? 12 : 18;
+    if (petLayout.minimized) {
+      const bubble = document.getElementById('floating-pet-bubble');
+      const bw = (bubble && bubble.offsetWidth) || 84;
+      const bh = (bubble && bubble.offsetHeight) || 36;
+      return { w: bw, h: bh, styleW: null, marginX, marginB, vw, vh };
+    }
+    const maxW = Math.max(136, Math.min(480, vw - 16));
+    const desiredW = (isNarrow && petLayout.width === 228) ? 168 : petLayout.width;
+    const w = Spec.clamp(Math.round(desiredW), 136, maxW);
+    const h = Math.round((w * 320) / 360);
+    return { w, h, styleW: w, marginX, marginB, vw, vh };
+  }
+
+  function computeDockPosition(side, dims, drawerLeft) {
+    const { w, h, marginX, marginB, vw, vh } = dims;
+    const top = Spec.clamp(vh - h - marginB, 38, Math.max(38, vh - h - 8));
+    if (side === 'left') {
+      const canvasLeft = getSafeCanvasLeftEdge();
+      let left = canvasLeft + marginX;
+      if (typeof drawerLeft === 'number') {
+        const maxNonOverlap = drawerLeft - w - 12;
+        if (left > maxNonOverlap) left = Math.max(8, maxNonOverlap);
+      }
+      left = Spec.clamp(left, 8, Math.max(8, vw - w - 8));
+      return { left, top };
+    }
+    const left = Spec.clamp(vw - w - marginX, 8, Math.max(8, vw - w - 8));
+    return { left, top };
+  }
+
+  function isPositionOnLeft(left, w, vw) {
+    return (left + w * 0.5) < (vw * 0.5);
+  }
+
+  function updateDockToggleUI(onLeft) {
+    if (!stageColumn) return;
+    stageColumn.classList.toggle('is-dock-left', Boolean(onLeft));
+    const dockBtn = document.getElementById('btn-pet-dock-toggle');
+    if (dockBtn) {
+      const en = Boolean(window.KuroI18n && window.KuroI18n.lang === 'en');
+      const label = onLeft ? (en ? 'Dock Right' : '停靠右侧') : (en ? 'Dock Left' : '停靠左侧');
+      dockBtn.title = label;
+      dockBtn.setAttribute('aria-label', label);
+    }
   }
 
   function applyFloatingPetLayout() {
@@ -134,7 +212,7 @@
     if (sizeValEl) sizeValEl.textContent = Math.round(petLayout.width) + 'px';
 
     if (!isFloat) {
-      stageColumn.classList.remove('is-minimized', 'is-floating-active');
+      stageColumn.classList.remove('is-minimized', 'is-floating-active', 'is-drawer-open', 'is-dock-left', 'is-dragging-pet', 'is-resizing-pet');
       stageColumn.style.width = '';
       stageColumn.style.left = '';
       stageColumn.style.top = '';
@@ -150,26 +228,106 @@
     if (toolbar) toolbar.hidden = false;
     if (resizeBtn) resizeBtn.hidden = false;
     stageColumn.classList.toggle('is-minimized', !!petLayout.minimized);
+    stageColumn.classList.toggle('is-drawer-open', Boolean(activeStudioDrawer));
     if (bubble) bubble.hidden = !petLayout.minimized;
 
-    const w = Spec.clamp(Math.round(petLayout.width), 136, 480);
-    const h = Math.round((w * 320) / 360);
-    stageColumn.style.width = w + 'px';
+    const dims = getFloatingPetDims();
+    stageColumn.style.width = dims.styleW !== null ? (dims.styleW + 'px') : '';
+    const drawerLeft = activeStudioDrawer ? getDrawerLeftEdge(activeStudioDrawer) : null;
+
     if (typeof petLayout.x === 'number' && typeof petLayout.y === 'number') {
-      const clampedX = Spec.clamp(petLayout.x, 8, Math.max(8, window.innerWidth - w - 8));
-      const clampedY = Spec.clamp(petLayout.y, 38, Math.max(38, window.innerHeight - h - 8));
+      const clampedX = Spec.clamp(petLayout.x, 8, Math.max(8, dims.vw - dims.w - 8));
+      const clampedY = Spec.clamp(petLayout.y, 38, Math.max(38, dims.vh - dims.h - 8));
       petLayout.x = clampedX;
       petLayout.y = clampedY;
-      stageColumn.style.left = clampedX + 'px';
-      stageColumn.style.top = clampedY + 'px';
+      stageColumn.style.left = Math.round(clampedX) + 'px';
+      stageColumn.style.top = Math.round(clampedY) + 'px';
       stageColumn.style.right = 'auto';
       stageColumn.style.bottom = 'auto';
+      updateDockToggleUI(isPositionOnLeft(clampedX, dims.w, dims.vw));
     } else {
-      stageColumn.style.left = '';
-      stageColumn.style.top = '';
-      stageColumn.style.right = '22px';
-      stageColumn.style.bottom = '18px';
+      const side = petLayout.dockSide === 'left' ? 'left' : 'right';
+      const pos = computeDockPosition(side, dims, drawerLeft);
+      stageColumn.style.left = Math.round(pos.left) + 'px';
+      stageColumn.style.top = Math.round(pos.top) + 'px';
+      stageColumn.style.right = 'auto';
+      stageColumn.style.bottom = 'auto';
+      updateDockToggleUI(side === 'left');
     }
+  }
+
+  function onStudioDrawerChange(drawerName) {
+    const nextDrawer = (drawerName === 'accessories' || drawerName === 'more') ? drawerName : null;
+    activeStudioDrawer = nextDrawer;
+
+    if (!isFloatingPetMode()) {
+      if (stageColumn) stageColumn.classList.remove('is-drawer-open');
+      if (!nextDrawer) drawerDodgeState = null;
+      return;
+    }
+
+    if (stageColumn) stageColumn.classList.toggle('is-drawer-open', Boolean(nextDrawer));
+
+    if (nextDrawer) {
+      const dims = getFloatingPetDims();
+      const curLeft = typeof petLayout.x === 'number'
+        ? petLayout.x
+        : computeDockPosition(petLayout.dockSide === 'left' ? 'left' : 'right', dims, null).left;
+      const curRight = curLeft + dims.w;
+      const drawerLeft = getDrawerLeftEdge(nextDrawer);
+      const overlapsDrawer = curRight > (drawerLeft - 8);
+      const manuallyOnLeftSafe = typeof petLayout.x === 'number'
+        && isPositionOnLeft(curLeft, dims.w, dims.vw)
+        && !overlapsDrawer;
+
+      if (overlapsDrawer && !manuallyOnLeftSafe) {
+        if (!drawerDodgeState) {
+          drawerDodgeState = {
+            active: true,
+            prevX: petLayout.x,
+            prevY: petLayout.y,
+            prevDockSide: petLayout.dockSide === 'left' ? 'left' : 'right',
+            userMovedWhileOpen: false
+          };
+        }
+        const dodged = computeDockPosition('left', dims, drawerLeft);
+        if (typeof petLayout.y === 'number') {
+          petLayout.x = dodged.left;
+          petLayout.y = Spec.clamp(petLayout.y, 38, Math.max(38, dims.vh - dims.h - 8));
+        } else {
+          petLayout.x = null;
+          petLayout.y = null;
+          petLayout.dockSide = 'left';
+        }
+      }
+      applyFloatingPetLayout();
+    } else {
+      if (drawerDodgeState && drawerDodgeState.active && !drawerDodgeState.userMovedWhileOpen) {
+        petLayout.x = drawerDodgeState.prevX;
+        petLayout.y = drawerDodgeState.prevY;
+        petLayout.dockSide = drawerDodgeState.prevDockSide === 'left' ? 'left' : 'right';
+      }
+      drawerDodgeState = null;
+      applyFloatingPetLayout();
+    }
+  }
+
+  function toggleFloatingPetDock() {
+    if (!isFloatingPetMode()) return;
+    const dims = getFloatingPetDims();
+    const drawerLeft = activeStudioDrawer ? getDrawerLeftEdge(activeStudioDrawer) : null;
+    const curLeft = typeof petLayout.x === 'number'
+      ? petLayout.x
+      : computeDockPosition(petLayout.dockSide === 'left' ? 'left' : 'right', dims, drawerLeft).left;
+    const nextSide = isPositionOnLeft(curLeft, dims.w, dims.vw) ? 'right' : 'left';
+    petLayout.x = null;
+    petLayout.y = null;
+    petLayout.dockSide = nextSide;
+    if (drawerDodgeState && drawerDodgeState.active) {
+      drawerDodgeState.userMovedWhileOpen = true;
+    }
+    applyFloatingPetLayout();
+    savePetLayout();
   }
 
   const photoCanvas = document.getElementById('photo-canvas');
@@ -830,6 +988,7 @@
         const vx = (dx / dtMs) * 1000;
         const vy = (dy / dtMs) * 1000;
         if (isFloatingPetMode()) {
+          if (stageColumn) stageColumn.classList.add('is-dragging-pet');
           if (typeof petLayout.x !== 'number' || typeof petLayout.y !== 'number') {
             const r = stageColumn.getBoundingClientRect();
             petLayout.x = r.left;
@@ -837,6 +996,9 @@
           }
           petLayout.x += dx;
           petLayout.y += dy;
+          if (drawerDodgeState && drawerDodgeState.active) {
+            drawerDodgeState.userMovedWhileOpen = true;
+          }
           applyFloatingPetLayout();
         } else {
           live.dragOffsetX = e.clientX - live.draggingCat.startClientX;
@@ -882,6 +1044,7 @@
     const dc = live.draggingCat;
     if (!dc) return;
     live.draggingCat = null;
+    if (stageColumn) stageColumn.classList.remove('is-dragging-pet');
     if (dc.engaged) {
       if (isFloatingPetMode()) savePetLayout();
     } else {
@@ -2699,6 +2862,8 @@
     getResolvedSkin: () => resolvedSkin,
     syncSkin: (pushHist, syncOpts) => syncSkin(pushHist, syncOpts),
     refreshFloatingPet: applyFloatingPetLayout,
+    onStudioDrawerChange,
+    toggleFloatingPetDock,
     undo: () => { const b = document.getElementById('btn-undo'); if (b && !b.disabled) b.click(); },
     redo: () => { const b = document.getElementById('btn-redo'); if (b && !b.disabled) b.click(); },
     exportSkin: () => { const b = document.getElementById('btn-export'); if (b) b.click(); },
@@ -2822,6 +2987,7 @@
   // Floating desktop pet toolbar, resize handle, settings popover, and minimize bubble
   (() => {
     const resizeBtn = document.getElementById('btn-pet-resize');
+    const dockToggleBtn = document.getElementById('btn-pet-dock-toggle');
     const settingsBtn = document.getElementById('btn-pet-settings');
     const settingsPop = document.getElementById('floating-pet-settings');
     const minBtn = document.getElementById('btn-pet-minimize');
@@ -2829,6 +2995,16 @@
     const smallerBtn = document.getElementById('btn-pet-smaller');
     const largerBtn = document.getElementById('btn-pet-larger');
     const resetPosBtn = document.getElementById('btn-pet-reset-pos');
+
+    if (dockToggleBtn) {
+      dockToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleFloatingPetDock();
+      });
+    }
+    window.addEventListener('kurocat:langchange', () => {
+      if (isFloatingPetMode()) applyFloatingPetLayout();
+    });
 
     if (settingsBtn && settingsPop) {
       settingsBtn.addEventListener('click', (e) => {
@@ -2878,6 +3054,9 @@
     if (resetPosBtn) {
       resetPosBtn.addEventListener('click', () => {
         petLayout = defaultPetLayout();
+        if (drawerDodgeState && drawerDodgeState.active) {
+          drawerDodgeState.userMovedWhileOpen = true;
+        }
         applyFloatingPetLayout();
         savePetLayout();
       });
@@ -2891,7 +3070,7 @@
         const r = stageColumn.getBoundingClientRect();
         resizing = { pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, startW: r.width };
         resizeBtn.setPointerCapture(e.pointerId);
-        stageColumn.classList.add('is-floating-active');
+        stageColumn.classList.add('is-floating-active', 'is-resizing-pet');
       });
       resizeBtn.addEventListener('pointermove', (e) => {
         if (!resizing || e.pointerId !== resizing.pointerId) return;
@@ -2902,7 +3081,7 @@
       const finishResize = (e) => {
         if (!resizing || e.pointerId !== resizing.pointerId) return;
         resizing = null;
-        stageColumn.classList.remove('is-floating-active');
+        stageColumn.classList.remove('is-floating-active', 'is-resizing-pet');
         savePetLayout();
       };
       resizeBtn.addEventListener('pointerup', finishResize);
@@ -2920,6 +3099,12 @@
       window.addEventListener('resize', () => {
         if (isFloatingPetMode()) applyFloatingPetLayout();
       });
+      const mainCol = document.querySelector('.studio-main');
+      if (mainCol) {
+        mainCol.addEventListener('transitionend', (e) => {
+          if (e.propertyName === 'margin-left' && isFloatingPetMode()) applyFloatingPetLayout();
+        });
+      }
     }
   })();
 
