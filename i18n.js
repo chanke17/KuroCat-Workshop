@@ -29,8 +29,8 @@
     'KuroCat 皮肤工坊': 'KuroCat Workshop',
     'KuroCat 捏猫工坊': 'KuroCat Workshop',
     'KuroCat 皮肤广场': 'KuroCat Skin Plaza',
-    'KuroCat 官方网站': 'KuroCat Official Site',
-    'KuroCat 官网': 'KuroCat Home',
+    'KuroCat 官方网站': 'KuroCat Official Website',
+    'KuroCat 官网': 'KuroCat Official Website',
     'GitHub 开源仓库': 'GitHub Repository',
 
     // Navigation & Sidebar

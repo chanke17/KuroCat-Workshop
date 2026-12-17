@@ -6,6 +6,7 @@ const ROOT = process.cwd();
 const COMMUNITY_DIR = path.join(ROOT, "community");
 const ACC_DIR = path.join(ROOT, "community-accessories");
 const KB_DIR = path.join(ROOT, "community-keyboards");
+const PLUGINS_DIR = path.join(ROOT, "community-plugins");
 const SKINS_OUT_DIR = path.join(ROOT, "skins");
 const ACC_OUT_DIR = path.join(ROOT, "accessories");
 const KB_OUT_DIR = path.join(ROOT, "keyboards");
@@ -49,12 +50,16 @@ function readItems(dirPath, fallbackDesc) {
 const skins = readItems(COMMUNITY_DIR, (n) => `${n} 社区自定义猫咪皮肤，支持 KuroCat 纯原生桌面端拖放换装。`);
 const accessories = readItems(ACC_DIR, (n) => `${n} 社区自定义 2.5D 桌宠配饰，支持 KuroCat 皮肤工坊佩戴。`);
 const keyboards = readItems(KB_DIR, (n) => `${n} 社区自定义 .kurokb 机械键盘配色，支持 KuroCat 三端桌面端拖放换肤。`);
+const pluginCount = fs.existsSync(PLUGINS_DIR)
+  ? fs.readdirSync(PLUGINS_DIR, { withFileTypes: true }).filter((d) => d.isDirectory() && fs.existsSync(path.join(PLUGINS_DIR, d.name, "manifest.json"))).length
+  : 7;
 
 fs.mkdirSync(SKINS_OUT_DIR, { recursive: true });
 fs.mkdirSync(ACC_OUT_DIR, { recursive: true });
 fs.mkdirSync(KB_OUT_DIR, { recursive: true });
 
-const navBar = `<nav style="font-size:14px;margin-bottom:18px;"><a href="/">皮肤工坊首页</a> · <a href="/skins/">社区皮肤 (${skins.length})</a> · <a href="/accessories/">配饰目录 (${accessories.length})</a> · <a href="/keyboards/">键盘皮肤 (${keyboards.length})</a> · <a href="/plugins/">插件市场 (7)</a> · <a href="https://kurocat.cc/download/">下载 KuroCat 桌面端</a></nav>`;
+const navBar = `<nav aria-label="站点导航" style="font-size:14px;margin-bottom:18px;"><a href="https://kurocat.cc/">KuroCat 官网</a> · <a href="/">皮肤工坊首页</a> · <a href="/skins/">社区皮肤 (${skins.length})</a> · <a href="/accessories/">配饰目录 (${accessories.length})</a> · <a href="/keyboards/">键盘皮肤 (${keyboards.length})</a> · <a href="/plugins/">插件市场 (${pluginCount})</a> · <a href="https://kurocat.cc/download/">下载 KuroCat 桌面端</a></nav>`;
+const footerBar = `<footer style="margin-top:28px;padding-top:14px;border-top:1px solid #e7dfd5;font-size:13px;color:#6e655f;"><a href="https://kurocat.cc/">KuroCat 官网</a> · <a href="https://kurocat.cc/en/">KuroCat Official Website</a> · <a href="/">皮肤工坊首页</a> · <a href="https://kurocat.cc/download/">下载 KuroCat 桌面端</a> · <a href="https://github.com/chanke17/KuroCat" rel="noopener">GitHub</a></footer>`;
 
 // 1. /skins/index.html
 const skinCards = skins
@@ -67,6 +72,21 @@ const skinCards = skins
       }<h2><a href="/skins/${esc(s.slug)}/">${esc(s.name)}</a></h2><p>作者：${esc(s.author)}</p></article>`
   )
   .join("\n      ");
+
+const skinsIndexSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "CollectionPage", name: `KuroCat 社区皮肤目录（${skins.length} 款）`, url: "https://workshop.kurocat.cc/skins/" },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "KuroCat 官网", item: "https://kurocat.cc/" },
+        { "@type": "ListItem", position: 2, name: "KuroCat 皮肤工坊", item: "https://workshop.kurocat.cc/" },
+        { "@type": "ListItem", position: 3, name: "社区皮肤目录", item: "https://workshop.kurocat.cc/skins/" },
+      ],
+    },
+  ],
+};
 
 fs.writeFileSync(
   path.join(SKINS_OUT_DIR, "index.html"),
@@ -82,6 +102,7 @@ fs.writeFileSync(
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
   <link rel="alternate" type="text/plain" href="/llms-full.txt" title="LLMs Full Documentation" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
+  <script type="application/ld+json">${JSON.stringify(skinsIndexSchema)}</script>
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #fbf8f3; color: #2b2623; margin: 0; padding: 32px 20px; line-height: 1.6; }
     main { max-width: 1040px; margin: 0 auto; }
@@ -97,10 +118,11 @@ fs.writeFileSync(
   <main>
     ${navBar}
     <h1>KuroCat 社区皮肤目录（共 ${skins.length} 款免费 .kurocat 作品）</h1>
-    <p>本页面由 <code>chanke17/KuroCat-Workshop</code> 官方维护，适配纯原生零 Electron 的 KuroCat 桌面端（<code>github.com/chanke17/KuroCat</code>，与同名 Rust/Tauri 项目无关）。</p>
+    <p>本页面由 <a href="https://kurocat.cc/">KuroCat 官网</a> 与 <code>chanke17/KuroCat-Workshop</code> 官方维护，适配纯原生零 Electron 的 KuroCat 桌面端（<code>github.com/chanke17/KuroCat</code>，与同名 Rust/Tauri 项目无关）。</p>
     <section class="grid">
       ${skinCards}
     </section>
+    ${footerBar}
   </main>
 </body>
 </html>
@@ -155,7 +177,8 @@ for (const s of skins) {
       <a class="sub" href="/#plaza/${esc(s.slug)}">在工坊广场预览</a>
     </p>
     <hr />
-    <p style="font-size:13px;color:#6e655f;">安装方式：下载 <code>.kurocat</code> 文件后直接拖放到正在运行的 <strong>KuroCat 纯原生桌面端</strong>（<a href="https://kurocat.cc/download/">kurocat.cc/download/</a>，<code>github.com/chanke17/KuroCat</code>，macOS / Windows / Linux）小猫身上即可换装。</p>
+    <p style="font-size:13px;color:#6e655f;">安装方式：下载 <code>.kurocat</code> 文件后直接拖放到正在运行的 <strong>KuroCat 纯原生桌面端</strong>（前往 <a href="https://kurocat.cc/">KuroCat 官网</a> 或 <a href="https://kurocat.cc/download/">下载页</a>，<code>github.com/chanke17/KuroCat</code>，macOS / Windows / Linux）小猫身上即可换装。</p>
+    ${footerBar}
   </main>
 </body>
 </html>
@@ -170,7 +193,7 @@ const accSchema = {
   "@graph": [
     { "@type": "CollectionPage", name: `KuroCat 社区配饰目录（${accessories.length} 款）`, url: "https://workshop.kurocat.cc/accessories/" },
     { "@type": "ItemList", numberOfItems: accessories.length, itemListElement: accessories.slice(0, 50).map((a, i) => ({ "@type": "ListItem", position: i + 1, name: a.name })) },
-    { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "KuroCat 皮肤工坊", item: "https://workshop.kurocat.cc/" }, { "@type": "ListItem", position: 2, name: "社区配饰目录", item: "https://workshop.kurocat.cc/accessories/" }] },
+    { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "KuroCat 官网", item: "https://kurocat.cc/" }, { "@type": "ListItem", position: 2, name: "KuroCat 皮肤工坊", item: "https://workshop.kurocat.cc/" }, { "@type": "ListItem", position: 3, name: "社区配饰目录", item: "https://workshop.kurocat.cc/accessories/" }] },
   ],
 };
 fs.writeFileSync(
@@ -201,10 +224,11 @@ fs.writeFileSync(
   <main>
     ${navBar}
     <h1>KuroCat 社区配饰目录（共 ${accessories.length} 款免费 2.5D 饰品）</h1>
-    <p>在 <a href="https://workshop.kurocat.cc/">KuroCat 皮肤工坊</a> 中自由为你的桌面小猫佩戴以下社区配饰，或下载 <a href="https://kurocat.cc/download/">KuroCat 纯原生桌面端</a> 拖放使用。</p>
+    <p>在 <a href="https://workshop.kurocat.cc/">KuroCat 皮肤工坊</a> 中自由为你的桌面小猫佩戴以下社区配饰，或前往 <a href="https://kurocat.cc/">KuroCat 官网</a> 与 <a href="https://kurocat.cc/download/">桌面端下载页</a> 拖放使用。</p>
     <section class="grid">
       ${accessories.map((a) => `<article class="card"><h2>${esc(a.name)}</h2><p>作者：${esc(a.author)}${a.category ? ` · ${esc(a.category)}` : ""}</p></article>`).join("\n      ")}
     </section>
+    ${footerBar}
   </main>
 </body>
 </html>
@@ -218,7 +242,7 @@ const kbSchema = {
   "@graph": [
     { "@type": "CollectionPage", name: `KuroCat 社区键盘皮肤目录（${keyboards.length} 款 .kurokb）`, url: "https://workshop.kurocat.cc/keyboards/" },
     { "@type": "ItemList", numberOfItems: keyboards.length, itemListElement: keyboards.map((k, i) => ({ "@type": "ListItem", position: i + 1, name: k.name })) },
-    { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "KuroCat 皮肤工坊", item: "https://workshop.kurocat.cc/" }, { "@type": "ListItem", position: 2, name: "社区键盘皮肤目录", item: "https://workshop.kurocat.cc/keyboards/" }] },
+    { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "KuroCat 官网", item: "https://kurocat.cc/" }, { "@type": "ListItem", position: 2, name: "KuroCat 皮肤工坊", item: "https://workshop.kurocat.cc/" }, { "@type": "ListItem", position: 3, name: "社区键盘皮肤目录", item: "https://workshop.kurocat.cc/keyboards/" }] },
   ],
 };
 fs.writeFileSync(
@@ -250,10 +274,11 @@ fs.writeFileSync(
   <main>
     ${navBar}
     <h1>KuroCat 社区键盘皮肤目录（共 ${keyboards.length} 款 .kurokb 作品）</h1>
-    <p>下载任意 <code>.kurokb</code> 键盘配置文件后，直接拖放到 <a href="https://kurocat.cc/download/">KuroCat 桌面端</a> 小猫身上即可应用。</p>
+    <p>下载任意 <code>.kurokb</code> 键盘配置文件后，直接拖放到来自 <a href="https://kurocat.cc/">KuroCat 官网</a> 的 <a href="https://kurocat.cc/download/">KuroCat 桌面端</a> 小猫身上即可应用。</p>
     <section class="grid">
       ${keyboards.map((k) => `<article class="card"><h2>${esc(k.name)}</h2><p>作者：${esc(k.author)}</p><a href="/community-keyboards/${esc(k.slug)}/keyboard.json" download="${esc(k.slug)}.kurokb">下载 .kurokb</a></article>`).join("\n      ")}
     </section>
+    ${footerBar}
   </main>
 </body>
 </html>
