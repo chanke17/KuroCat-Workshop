@@ -48,6 +48,10 @@
     .card.beat {
       box-shadow: 0 5px 14px rgba(23, 25, 30, 0.12), 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent);
     }
+    .card.phase-alert {
+      border-color: color-mix(in srgb, var(--accent) 52%, rgba(23, 25, 30, 0.12));
+      box-shadow: 0 7px 20px color-mix(in srgb, var(--accent) 22%, rgba(23, 25, 30, 0.12)), 0 0 0 1.5px color-mix(in srgb, var(--accent) 34%, transparent);
+    }
     .card.compact {
       width: 176px;
       padding: 8px 10px;
@@ -104,6 +108,23 @@
       height: 44px;
       flex-shrink: 0;
     }
+    .ring-wrap::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2.5px solid var(--accent);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .ring-wrap.alert-halo::after {
+      animation: alertHalo 0.85s ease-out 3;
+    }
+    @keyframes alertHalo {
+      0% { transform: scale(0.92); opacity: 0.72; }
+      65% { transform: scale(1.28); opacity: 0.22; }
+      100% { transform: scale(1.36); opacity: 0; }
+    }
     .card.compact .ring-wrap { width: 34px; height: 34px; }
     .ring-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
     .ring-bg { fill: none; stroke: rgba(23, 25, 30, 0.09); stroke-width: 4; }
@@ -137,6 +158,11 @@
       display: flex;
       align-items: center;
       gap: 5px;
+      max-width: 100%;
+    }
+    .phase-label.is-alert {
+      color: var(--accent);
+      font-weight: 700;
     }
     .live-dot {
       width: 6px;
@@ -147,6 +173,7 @@
       flex-shrink: 0;
     }
     .live-dot.running { opacity: 1; animation: pulse 1.4s ease-in-out infinite; }
+    .live-dot.alert { opacity: 1; animation: pulse 0.9s ease-in-out 3; }
     @keyframes pulse {
       0%, 100% { transform: scale(1); opacity: 1; }
       50% { transform: scale(1.32); opacity: 0.6; }
@@ -421,7 +448,7 @@
     .lap-row strong { color: var(--ink); font-weight: 700; }
 
     @media (prefers-reduced-motion: reduce) {
-      .live-dot.running { animation: none; }
+      .live-dot.running, .live-dot.alert, .ring-wrap.alert-halo::after { animation: none; }
       .card, .time-drawer, .time-text, .time-cue, .ring-fg { transition-duration: 0.01ms !important; }
       .time-text.wheel-pulse { transform: none; }
     }
@@ -436,7 +463,7 @@
         <button type="button" class="mode-tab" data-mode="stopwatch" role="tab" aria-selected="false">秒表</button>
       </div>
       <div class="dial-row">
-        <div class="ring-wrap">
+        <div class="ring-wrap" id="ring-wrap">
           <svg viewBox="0 0 44 44" aria-hidden="true">
             <circle class="ring-bg" cx="22" cy="22" r="18"></circle>
             <circle class="ring-fg" id="ring-fg" cx="22" cy="22" r="18" stroke-dasharray="113.1" stroke-dashoffset="0"></circle>
@@ -444,7 +471,7 @@
           <span class="ring-icon" id="ring-icon" aria-hidden="true">🍅</span>
         </div>
         <div class="readout">
-          <div class="phase-label">
+          <div class="phase-label" id="phase-label">
             <span class="live-dot" id="live-dot"></span>
             <span id="phase-text">准备开始</span>
           </div>
@@ -503,6 +530,8 @@
         focusMinutes: 25,
         breakMinutes: 5,
         countdownMinutes: 25,
+        soundAlert: true,
+        autoStartNext: false,
         showLaps: true,
         position: 'top-right',
         accentColor: '#B45309',
@@ -512,6 +541,9 @@
         mode: 'pomodoro',
         phase: 'focus',
         status: 'idle',
+        alertPhase: null,
+        alertSeq: 0,
+        hostChime: false,
         durationMs: 25 * 60 * 1000,
         deadlineMs: null,
         remainingMs: 25 * 60 * 1000,
@@ -520,6 +552,10 @@
         cycleId: 0,
         laps: []
       };
+      let lastSeenAlertSeq = 0;
+      let haloTimer = 0;
+      let sharedAudioCtx = null;
+      const reducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
       let beatCount = 0;
       let beatTimer = 0;
       let wheelPulseTimer = 0;
@@ -535,8 +571,10 @@
 
       const wrap = document.getElementById('wrap');
       const card = document.getElementById('card');
+      const ringWrap = document.getElementById('ring-wrap');
       const ringFg = document.getElementById('ring-fg');
       const ringIcon = document.getElementById('ring-icon');
+      const phaseLabel = document.getElementById('phase-label');
       const liveDot = document.getElementById('live-dot');
       const phaseText = document.getElementById('phase-text');
       const timeText = document.getElementById('time-text');
@@ -559,6 +597,64 @@
       const modeTabs = document.querySelectorAll('.mode-tab');
 
       function isEn() { return locale === 'en'; }
+
+      function playWarmChime() {
+        if (!cfg.soundAlert || rt.hostChime === true) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          if (!sharedAudioCtx) {
+            sharedAudioCtx = new AudioCtx();
+          }
+          const ctx = sharedAudioCtx;
+          const scheduleNotes = () => {
+            try {
+              const now = ctx.currentTime + 0.01;
+              // Warm dual-tone wind-chime (~350ms total): C6 (1046.5Hz) + E6 (1318.5Hz)
+              const tones = [
+                { freq: 1046.5, start: 0, dur: 0.28, peak: 0.085 },
+                { freq: 1318.5, start: 0.08, dur: 0.27, peak: 0.075 }
+              ];
+              for (const t of tones) {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(t.freq, now + t.start);
+                gain.gain.setValueAtTime(0.0001, now + t.start);
+                gain.gain.exponentialRampToValueAtTime(t.peak, now + t.start + 0.018);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + t.start + t.dur);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now + t.start);
+                osc.stop(now + t.start + t.dur + 0.02);
+              }
+            } catch (_) {}
+          };
+          if (ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+            Promise.resolve(ctx.resume()).then(() => {
+              if (ctx.state === 'running') scheduleNotes();
+            }).catch(() => {});
+          } else if (ctx.state === 'running') {
+            scheduleNotes();
+          }
+        } catch (_) {
+          // Silently ignore AudioContext autoplay/environment restrictions
+        }
+      }
+
+      function triggerAlertEffects() {
+        if (ringWrap && !reducedMotion) {
+          ringWrap.classList.remove('alert-halo');
+          void ringWrap.offsetWidth;
+          ringWrap.classList.add('alert-halo');
+          clearTimeout(haloTimer);
+          haloTimer = setTimeout(() => ringWrap.classList.remove('alert-halo'), 2650);
+        }
+        // Desktop host (e.g. macOS KeySoundEngine) sets rt.hostChime === true to avoid double-chime.
+        if (rt.hostChime !== true) {
+          playWarmChime();
+        }
+      }
 
       function fmtSeconds(totalSec) {
         const s = Math.max(0, Math.floor(totalSec));
@@ -819,6 +915,10 @@
         renderTimeTriggerState();
 
         let ratio = 1;
+        const isPhaseAlert = rt.status === 'phaseAlert';
+        const isCompleted = rt.status === 'completed';
+        const isAlertVisual = isPhaseAlert || isCompleted;
+
         if (cfg.mode === 'stopwatch') {
           ratio = (sec % 60) / 60;
           ringIcon.textContent = '⏱';
@@ -827,35 +927,51 @@
             : (rt.status === 'paused' ? (isEn() ? 'Paused' : '已暂停') : (isEn() ? 'Stopwatch' : '正向秒表'));
         } else if (cfg.mode === 'countdown') {
           const dur = Math.max(1000, Number(rt.durationMs) || 60000);
-          ratio = ms / dur;
-          ringIcon.textContent = rt.status === 'completed' ? '🎉' : '⏳';
-          if (rt.status === 'completed') phaseText.textContent = isEn() ? 'Completed' : '倒计时完成';
+          ratio = isCompleted ? 1 : (ms / dur);
+          ringIcon.textContent = isCompleted ? '🎉' : '⏳';
+          if (isCompleted) phaseText.textContent = isEn() ? 'Timer Finished' : '倒计时完成';
           else if (rt.status === 'paused') phaseText.textContent = isEn() ? 'Paused' : '已暂停';
           else if (rt.status === 'running') phaseText.textContent = isEn() ? 'Counting down' : '倒计时中';
           else phaseText.textContent = isEn() ? 'Ready' : '待开始';
         } else {
           const dur = Math.max(1000, Number(rt.durationMs) || 60000);
-          ratio = ms / dur;
-          ringIcon.textContent = rt.phase === 'break' ? '☕' : '🍅';
-          if (rt.status === 'idle') {
-            phaseText.textContent = rt.phase === 'break'
-              ? (isEn() ? 'Break · Ready' : '休息 · 待开始')
-              : (isEn() ? 'Focus · Ready' : '专注 · 待开始');
-          } else if (rt.status === 'paused') {
-            phaseText.textContent = isEn() ? 'Paused' : '已暂停';
+          ratio = isPhaseAlert ? 1 : (ms / dur);
+          const endedPhase = rt.alertPhase || rt.phase;
+          if (isPhaseAlert) {
+            ringIcon.textContent = endedPhase === 'break' ? '✨' : '🎉';
+            phaseText.textContent = endedPhase === 'break'
+              ? (isEn() ? 'Break Done · Ready to Focus' : '休息结束 · 开始专注')
+              : (isEn() ? 'Focus Done · Take a Break' : '专注完成 · 休息一下');
           } else {
-            phaseText.textContent = rt.phase === 'break'
-              ? (isEn() ? 'Short Break' : '小憩休息')
-              : (isEn() ? 'Focus Session' : '专注中');
+            ringIcon.textContent = rt.phase === 'break' ? '☕' : '🍅';
+            if (rt.status === 'idle') {
+              phaseText.textContent = rt.phase === 'break'
+                ? (isEn() ? 'Break · Ready' : '休息 · 待开始')
+                : (isEn() ? 'Focus · Ready' : '专注 · 待开始');
+            } else if (rt.status === 'paused') {
+              phaseText.textContent = isEn() ? 'Paused' : '已暂停';
+            } else {
+              phaseText.textContent = rt.phase === 'break'
+                ? (isEn() ? 'Short Break' : '小憩休息')
+                : (isEn() ? 'Focus Session' : '专注中');
+            }
           }
         }
 
         ringFg.style.strokeDashoffset = String(CIRC * (1 - Math.max(0, Math.min(1, ratio))));
         liveDot.classList.toggle('running', rt.status === 'running');
+        liveDot.classList.toggle('alert', isAlertVisual);
+        card.classList.toggle('phase-alert', isAlertVisual);
+        if (phaseLabel) phaseLabel.classList.toggle('is-alert', isAlertVisual);
 
         if (rt.status === 'running') {
           btnToggle.textContent = isEn() ? 'Pause' : '暂停';
-        } else if (rt.status === 'completed') {
+        } else if (isPhaseAlert) {
+          const endedPhase = rt.alertPhase || rt.phase;
+          btnToggle.textContent = endedPhase === 'break'
+            ? (isEn() ? 'Start Focus' : '开始专注')
+            : (isEn() ? 'Start Break' : '开始休息');
+        } else if (isCompleted) {
           btnToggle.textContent = isEn() ? 'Restart' : '再来一次';
         } else if (rt.status === 'paused') {
           btnToggle.textContent = isEn() ? 'Resume' : '继续';
@@ -866,12 +982,21 @@
         // Only show +5m extend button while actively running (non-stopwatch)
         btnAdd.hidden = cfg.mode === 'stopwatch' || rt.status !== 'running';
         btnAdd.textContent = '+5m';
-        btnSkip.hidden = cfg.mode !== 'pomodoro' || Boolean(cfg.compact);
+        btnSkip.hidden = cfg.mode !== 'pomodoro' || Boolean(cfg.compact) || isPhaseAlert;
         btnSkip.textContent = isEn() ? 'Skip' : '跳过';
         btnLap.hidden = cfg.mode !== 'stopwatch';
         btnLap.textContent = isEn() ? 'Lap' : '计次';
 
-        if (beatCount > 0) {
+        if (isPhaseAlert) {
+          const endedPhase = rt.alertPhase || rt.phase;
+          subHint.textContent = endedPhase === 'break'
+            ? (isEn() ? 'Ready for the next focus round' : '小猫已充好电，点击开启新一轮')
+            : (isEn() ? 'Great job! Stretch & rest your eyes' : '太棒啦！活动一下眼睛和肩膀吧');
+        } else if (isCompleted) {
+          subHint.textContent = isEn()
+            ? 'Countdown complete · Take a breather'
+            : '倒计时已结束 · 休息一下吧';
+        } else if (beatCount > 0) {
           subHint.textContent = isEn()
             ? 'Typing rhythm · ' + beatCount
             : '专注节奏同步 · ' + beatCount + ' 拍';
@@ -1013,7 +1138,8 @@
           api.sendCommand('pause');
         } else {
           if (drawerOpen) setDrawerOpen(false);
-          if (rt.status === 'completed') api.sendCommand('restart');
+          if (rt.status === 'phaseAlert') api.sendCommand('startNextPhase');
+          else if (rt.status === 'completed') api.sendCommand('restart');
           else api.sendCommand('start');
         }
       });
@@ -1026,7 +1152,10 @@
       api.onInit((ctx) => {
         locale = ctx.locale || 'zh';
         if (ctx.config) cfg = Object.assign({}, cfg, ctx.config);
-        if (ctx.runtime) rt = Object.assign({}, rt, ctx.runtime);
+        if (ctx.runtime) {
+          rt = Object.assign({}, rt, ctx.runtime);
+          lastSeenAlertSeq = Number(rt.alertSeq) || 0;
+        }
         syncDrawerInteractivity();
         render();
       });
@@ -1034,6 +1163,13 @@
       api.onStateSync((pkt) => {
         if (pkt.config) cfg = Object.assign({}, cfg, pkt.config);
         if (pkt.runtime) rt = Object.assign({}, rt, pkt.runtime);
+        const nextSeq = Number(rt.alertSeq) || 0;
+        if (nextSeq > lastSeenAlertSeq) {
+          lastSeenAlertSeq = nextSeq;
+          triggerAlertEffects();
+        } else if (nextSeq < lastSeenAlertSeq) {
+          lastSeenAlertSeq = nextSeq;
+        }
         render();
       });
 

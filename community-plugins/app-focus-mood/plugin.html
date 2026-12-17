@@ -84,6 +84,7 @@
         design: { color: '#8B5CF6', mood: 'happy', zh: '灵感创作', en: 'Creative Flow' },
         music: { color: '#F59E0B', mood: 'excited', zh: '节拍陪伴', en: 'Music Rhythm' },
         browser: { color: '#14B8A6', mood: 'normal', zh: '浏览探索', en: 'Browsing' },
+        game: { color: '#EF4444', mood: 'excited', zh: '游戏激战', en: 'Gaming Mode' },
         other: { color: '#94A3B8', mood: 'normal', zh: '陪伴中', en: 'Companion' }
       };
 
@@ -120,11 +121,11 @@
           : 'other';
         lastCategory = cat;
         const meta = renderMoodMeta(cat);
-        api.setCatState({ mood: meta.mood });
+        api.setCatState({ mood: meta.mood, bounce: cat === 'game' || cat === 'music' });
         appNameEl.textContent = String(ev.appName).trim().slice(0, 32);
         pill.classList.add('show');
         clearTimeout(hideTimer);
-        hideTimer = setTimeout(() => pill.classList.remove('show'), 2200);
+        hideTimer = setTimeout(() => pill.classList.remove('show'), 4200);
       });
     })();
   </script>

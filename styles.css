@@ -3521,7 +3521,28 @@ textarea {
   pointer-events: auto;
   user-select: none;
   -webkit-user-select: none;
-  transition: filter 0.16s ease;
+  transition: left 260ms cubic-bezier(0.22, 1, 0.36, 1), top 260ms cubic-bezier(0.22, 1, 0.36, 1), filter 0.16s ease;
+}
+
+.workbench.mode-editing .stage-column.is-dragging-pet,
+.workbench.mode-editing .stage-column.is-resizing-pet {
+  transition: filter 0.16s ease !important;
+}
+
+.workbench.mode-editing .stage-column.is-drawer-open {
+  z-index: 90;
+  pointer-events: auto;
+}
+
+.workbench.mode-editing .stage-column.is-dock-left .floating-pet-settings {
+  left: 0;
+  right: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workbench.mode-editing .stage-column {
+    transition-duration: 0.01ms !important;
+  }
 }
 
 .workbench.mode-editing .stage-column.is-minimized {
@@ -3655,6 +3676,22 @@ textarea {
 .fpet-btn.active {
   background: #d97736;
   color: #ffffff;
+}
+
+.fpet-dock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 6px;
+}
+
+.fpet-dock-btn svg {
+  display: block;
+  transition: transform 0.18s ease;
+}
+
+.workbench.mode-editing .stage-column.is-dock-left .fpet-dock-btn svg {
+  transform: scaleX(-1);
 }
 
 .floating-pet-settings {
@@ -6803,6 +6840,150 @@ body.modal-open {
   font-size: 12px;
   font-weight: 600;
   color: var(--ink-secondary);
+}
+
+.pstage-pw-note {
+  font-size: 11px;
+  line-height: 1.45;
+  color: #1E5631;
+  background: rgba(30, 86, 49, 0.08);
+  border-radius: 8px;
+  padding: 5px 8px;
+}
+
+.pstage-action-bar {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 8px 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.94);
+  border: 1px solid rgba(23, 25, 30, 0.12);
+  box-shadow: 0 6px 18px rgba(23, 25, 30, 0.07);
+  max-width: 100%;
+}
+
+.pstage-action-hint {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.pstage-sim-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(180, 83, 9, 0.34);
+  background: linear-gradient(180deg, #FFFBEB 0%, #FEF3C7 100%);
+  color: #92400E;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.12s ease, background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.pstage-sim-btn:hover {
+  border-color: #B45309;
+  background: #FDE68A;
+  color: #78350F;
+}
+
+.pstage-sim-btn:active {
+  transform: scale(0.97);
+}
+
+.pstage-sim-btn.is-active {
+  background: #B45309;
+  border-color: #B45309;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(180, 83, 9, 0.25);
+}
+
+.pstage-appfocus-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 253, 249, 0.95);
+  border: 1px solid rgba(180, 83, 9, 0.24);
+  box-shadow: 0 8px 22px rgba(23, 25, 30, 0.08);
+  width: min(520px, 100%);
+}
+
+.pstage-appfocus-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.pstage-appfocus-badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 10.5px;
+  font-weight: 700;
+  margin-top: 1px;
+}
+
+.pstage-appfocus-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pstage-app-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(23, 25, 30, 0.14);
+  background: #FFFFFF;
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, transform 0.12s ease, box-shadow 0.14s ease;
+}
+
+.pstage-app-pill:hover {
+  border-color: rgba(23, 25, 30, 0.30);
+  background: #FAF8F5;
+}
+
+.pstage-app-pill.is-active {
+  background: #17191E;
+  border-color: #17191E;
+  color: #FFFDF9;
+  box-shadow: 0 4px 12px rgba(23, 25, 30, 0.18);
+}
+
+.pstage-app-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--app-dot, #94A3B8);
+  box-shadow: 0 0 6px var(--app-dot, #94A3B8);
+  flex-shrink: 0;
+}
+
+.pstage-context-bar[hidden] {
+  display: none !important;
 }
 
 .pstage-pw-row {

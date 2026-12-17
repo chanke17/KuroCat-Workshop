@@ -152,6 +152,9 @@
   let realCapsLockState = 'unknown'; // 'unknown' | 'on' | 'off'
   let capsDemoOverride = null;       // null | boolean (only for caps-lock-indicator inline keycap)
   let passwordBoxActive = false;
+  let hoverDemoActive = false;       // touch/quick toggle for hover-transparent
+  let simulatedAppCategory = null;   // active category pill for app-focus-mood web simulation
+  let typingBurstTimers = [];        // active burst timers for typing-combo-fx quick preview
 
   // Pomodoro tick interval (host-driven canonical settlement)
   let pomodoroTickTimer = 0;
@@ -386,6 +389,8 @@
       mode,
       phase: 'focus',
       status: 'idle',
+      alertPhase: null,
+      alertSeq: 0,
       durationMs: mode === 'stopwatch' ? 0 : durMs,
       deadlineMs: null,
       remainingMs: mode === 'stopwatch' ? 0 : durMs,
@@ -410,7 +415,9 @@
       rt = {
         mode: ['pomodoro', 'countdown', 'stopwatch'].includes(s.mode) ? s.mode : cfg.mode,
         phase: s.phase === 'break' ? 'break' : 'focus',
-        status: ['idle', 'running', 'paused', 'completed'].includes(s.status) ? s.status : 'idle',
+        status: ['idle', 'running', 'paused', 'phaseAlert', 'completed'].includes(s.status) ? s.status : 'idle',
+        alertPhase: (s.alertPhase === 'focus' || s.alertPhase === 'break') ? s.alertPhase : null,
+        alertSeq: Number.isFinite(Number(s.alertSeq)) ? Math.max(0, Number(s.alertSeq)) : 0,
         durationMs: Number.isFinite(Number(s.durationMs)) ? Math.max(0, Number(s.durationMs)) : rt.durationMs,
         deadlineMs: Number.isFinite(Number(s.deadlineMs)) ? Number(s.deadlineMs) : null,
         remainingMs: Number.isFinite(Number(s.remainingMs)) ? Math.max(0, Number(s.remainingMs)) : rt.remainingMs,
@@ -443,7 +450,7 @@
 
   function applyPomodoroMood(session, rt, now) {
     if (!session || session.status !== 'live') return;
-    if (rt.celebrateUntilMs && now < rt.celebrateUntilMs) {
+    if (rt.status === 'phaseAlert' || (rt.celebrateUntilMs && now < rt.celebrateUntilMs)) {
       session.visualPatch.mood = 'happy';
     } else if (rt.status === 'running' && (rt.mode === 'countdown' || (rt.mode === 'pomodoro' && rt.phase === 'focus'))) {
       session.visualPatch.mood = 'focused';
@@ -508,8 +515,10 @@
         rt.remainingMs = 0;
         rt.deadlineMs = null;
         rt.status = 'completed';
+        rt.alertPhase = null;
         rt.completionHandled = true;
         rt.cycleId += 1;
+        rt.alertSeq = (Number(rt.alertSeq) || 0) + 1;
         rt.celebrateUntilMs = now + POMO_CELEBRATE_MS;
         triggerBounce();
         applyPomodoroMood(session, rt, now);
@@ -521,7 +530,33 @@
       return changed;
     }
 
-    // Pomodoro rollover from original deadline anchor (handles sleep/throttling mathematically)
+    // Pomodoro phase completion: pause in phaseAlert when autoStartNext is false (default)
+    if (!cfg.autoStartNext) {
+      if (!rt.completionHandled) {
+        const finishedPhase = rt.phase === 'break' ? 'break' : 'focus';
+        rt.remainingMs = 0;
+        rt.deadlineMs = null;
+        rt.status = 'phaseAlert';
+        rt.alertPhase = finishedPhase;
+        rt.completionHandled = true;
+        rt.cycleId += 1;
+        rt.alertSeq = (Number(rt.alertSeq) || 0) + 1;
+        rt.celebrateUntilMs = now + POMO_CELEBRATE_MS;
+        triggerBounce();
+        applyPomodoroMood(session, rt, now);
+        if (allowNotify) {
+          if (finishedPhase === 'focus') {
+            showToast(tr('专注完成 · 休息一下吧！', 'Focus done! Time for a break.'));
+          } else {
+            showToast(tr('休息结束 · 准备好开始专注了！', 'Break done! Ready to focus.'));
+          }
+        }
+        changed = true;
+      }
+      return changed;
+    }
+
+    // Pomodoro autoStartNext === true: rollover from original deadline anchor (handles sleep/throttling mathematically)
     let cursorDeadline = rt.deadlineMs;
     let transitions = 0;
     let lastCompletedPhase = rt.phase;
@@ -545,6 +580,8 @@
     }
     rt.deadlineMs = cursorDeadline;
     rt.remainingMs = Math.max(0, cursorDeadline - now);
+    rt.alertPhase = lastCompletedPhase;
+    rt.alertSeq = (Number(rt.alertSeq) || 0) + 1;
     rt.completionHandled = false;
     rt.celebrateUntilMs = now + POMO_CELEBRATE_MS;
     triggerBounce();
@@ -570,7 +607,20 @@
 
     settlePomodoro(session, now, false);
 
-    if (command === 'start') {
+    if (command === 'startNextPhase' || (command === 'start' && rt.status === 'phaseAlert')) {
+      const finishedPhase = rt.alertPhase || rt.phase;
+      rt.phase = finishedPhase === 'focus' ? 'break' : 'focus';
+      const target = getPomodoroPhaseTargetMs(cfg, 'pomodoro', rt.phase);
+      rt.durationMs = target;
+      rt.remainingMs = target;
+      rt.deadlineMs = now + target;
+      rt.status = 'running';
+      rt.alertPhase = null;
+      rt.completionHandled = false;
+      rt.celebrateUntilMs = 0;
+      ensurePomodoroTicker();
+      applyPomodoroMood(session, rt, now);
+    } else if (command === 'start') {
       if (rt.status === 'running') {
         ensurePomodoroTicker();
         return;
@@ -586,6 +636,7 @@
         }
         rt.deadlineMs = now + rt.remainingMs;
         rt.status = 'running';
+        rt.alertPhase = null;
         rt.completionHandled = false;
       }
       ensurePomodoroTicker();
@@ -610,6 +661,7 @@
       rt.remainingMs = target;
       rt.deadlineMs = now + target;
       rt.status = 'running';
+      rt.alertPhase = null;
       rt.completionHandled = false;
       rt.celebrateUntilMs = 0;
       ensurePomodoroTicker();
@@ -617,6 +669,7 @@
     } else if (command === 'reset') {
       rt.celebrateUntilMs = 0;
       rt.completionHandled = false;
+      rt.alertPhase = null;
       rt.deadlineMs = null;
       rt.startedAtMs = null;
       rt.status = 'idle';
@@ -650,8 +703,9 @@
       rt.remainingMs = curRem + addMs;
       if (rt.status === 'running') {
         rt.deadlineMs = now + rt.remainingMs;
-      } else if (rt.status === 'completed') {
+      } else if (rt.status === 'completed' || rt.status === 'phaseAlert') {
         rt.status = 'paused';
+        rt.alertPhase = null;
         rt.completionHandled = false;
       }
     } else if (command === 'skipPhase') {
@@ -661,6 +715,7 @@
       const target = getPomodoroPhaseTargetMs(cfg, 'pomodoro', rt.phase);
       rt.durationMs = target;
       rt.remainingMs = target;
+      rt.alertPhase = null;
       rt.completionHandled = false;
       rt.celebrateUntilMs = 0;
       rt.cycleId += 1;
@@ -685,6 +740,60 @@
     savePersistedPluginState(session.slug, session.config, rt);
     broadcastStateSync(session, 'command', false);
     notifyListeners('runtimeUpdated', session.slug);
+  }
+
+  function triggerPomodoroTestAlert() {
+    const session = sessionsBySlug.get('pomodoro-timer');
+    if (!session || session.status !== 'live' || !session.runtime) return false;
+    if (session.config.mode === 'stopwatch') {
+      updatePluginConfig('pomodoro-timer', { mode: 'pomodoro' }, 'host');
+    }
+    const now = Date.now();
+    const cfg = session.config;
+    const rt = session.runtime;
+    if (cfg.mode === 'countdown') {
+      rt.remainingMs = 0;
+      rt.deadlineMs = null;
+      rt.status = 'completed';
+      rt.alertPhase = null;
+      rt.completionHandled = true;
+      rt.cycleId += 1;
+      rt.alertSeq = (Number(rt.alertSeq) || 0) + 1;
+      rt.celebrateUntilMs = now + POMO_CELEBRATE_MS;
+      triggerBounce();
+      applyPomodoroMood(session, rt, now);
+      showToast(tr('倒计时完成啦！和小猫休息一下吧', 'Countdown finished! Take a breather with KuroCat.'));
+    } else if (cfg.autoStartNext) {
+      rt.status = 'running';
+      rt.deadlineMs = now - 5;
+      rt.remainingMs = 0;
+      rt.completionHandled = false;
+      settlePomodoro(session, now, true);
+      ensurePomodoroTicker();
+    } else {
+      const finishedPhase = rt.phase === 'break' ? 'break' : 'focus';
+      rt.remainingMs = 0;
+      rt.deadlineMs = null;
+      rt.status = 'phaseAlert';
+      rt.alertPhase = finishedPhase;
+      rt.completionHandled = true;
+      rt.cycleId += 1;
+      rt.alertSeq = (Number(rt.alertSeq) || 0) + 1;
+      rt.celebrateUntilMs = now + POMO_CELEBRATE_MS;
+      triggerBounce();
+      applyPomodoroMood(session, rt, now);
+      showToast(
+        finishedPhase === 'focus'
+          ? tr('专注完成 · 休息一下吧！', 'Focus done! Time for a break.')
+          : tr('休息结束 · 准备好开始专注了！', 'Break done! Ready to focus.')
+      );
+    }
+    session.revision += 1;
+    persistedRuntimes.set(session.slug, rt);
+    savePersistedPluginState(session.slug, session.config, rt);
+    broadcastStateSync(session, 'simulateAlert', false);
+    notifyListeners('runtimeUpdated', session.slug);
+    return true;
   }
 
   function applyPomodoroConfigChange(session, prevCfg, nextCfg) {
@@ -716,12 +825,13 @@
 
     if (affectsActivePhase) {
       const newDurMs = getPomodoroPhaseTargetMs(nextCfg, nextCfg.mode, rt.phase);
-      if (rt.status === 'idle' || rt.status === 'completed') {
+      if (rt.status === 'idle' || rt.status === 'completed' || rt.status === 'phaseAlert') {
         rt.durationMs = newDurMs;
         rt.remainingMs = newDurMs;
         rt.deadlineMs = null;
-        if (rt.status === 'completed') {
+        if (rt.status === 'completed' || rt.status === 'phaseAlert') {
           rt.status = 'idle';
+          rt.alertPhase = null;
           rt.completionHandled = false;
         }
       } else {
@@ -764,7 +874,7 @@
     if (sdkSourceCache) return sdkSourceCache;
     if (sdkSourcePromise) return sdkSourcePromise;
     sdkSourcePromise = (async () => {
-      const res = await fetch('./plugin-sdk.js?v=20261212c', { cache: 'no-cache' });
+      const res = await fetch('./plugin-sdk.js?v=20261217a', { cache: 'no-cache' });
       if (!res.ok) throw new Error(`SDK HTTP ${res.status}`);
       const text = await res.text();
       if (!text.trim()) throw new Error('Empty SDK source');
@@ -887,6 +997,15 @@
     if (session.slug === 'paw-cover-privacy') {
       passwordBoxActive = false;
     }
+    if (session.slug === 'hover-transparent') {
+      hoverDemoActive = false;
+    }
+    if (session.slug === 'app-focus-mood') {
+      simulatedAppCategory = null;
+    }
+    if (session.slug === 'typing-combo-fx') {
+      clearTypingBurstTimers();
+    }
     if (session.slug === 'skin-swap-theater' && pendingSkinCommit) {
       commitPreparedSkin(pendingSkinCommit.skinId, pendingSkinCommit.resolved);
     }
@@ -944,6 +1063,7 @@
     }
 
     const supportsWeb = !(manifest.webPreview && manifest.webPreview.supported === false);
+    const canMountInWeb = supportsWeb || Boolean(manifest.entryPath);
     const config = getCanonicalConfig(manifest);
     const runtime = slug === 'pomodoro-timer' ? getPomodoroRuntime(config) : null;
 
@@ -954,7 +1074,8 @@
       config,
       runtime,
       revision: 1,
-      status: supportsWeb ? 'loading' : 'desktop-only',
+      status: canMountInWeb ? 'loading' : 'desktop-only',
+      isDesktopSimulated: !supportsWeb && canMountInWeb,
       abortController: new AbortController(),
       loadDeadlineTimer: 0,
       iframe: null,
@@ -967,7 +1088,7 @@
     };
 
     sessionsBySlug.set(slug, session);
-    if (!supportsWeb) {
+    if (!canMountInWeb) {
       notifyListeners('sessionMounted', slug);
       return session;
     }
@@ -996,7 +1117,7 @@
     try {
       const [sdkCode, entryRes] = await Promise.all([
         loadSdkSource(),
-        fetch(`${manifest.entryPath}?v=20261212c`, {
+        fetch(`${manifest.entryPath}?v=20261217a`, {
           cache: 'no-cache',
           signal: session.abortController.signal
         })
@@ -1058,10 +1179,13 @@
       pomodoroTickTimer = 0;
     }
     // Reset transient cat states cleanly
+    clearTypingBurstTimers();
     typingTimestamps = [];
     lastTapMs = 0;
     passwordBoxActive = false;
     capsDemoOverride = null;
+    hoverDemoActive = false;
+    simulatedAppCategory = null;
     if (catState) {
       catState.frontPawPose = 'keyboard';
       catState.frontPawCoverProgress = 0;
@@ -1498,6 +1622,57 @@
     notifyListeners('passwordChanged', 'paw-cover-privacy');
   }
 
+  function setHoverDemoActive(active) {
+    hoverDemoActive = Boolean(active);
+    lastHoverPacket = {
+      catHit: hoverDemoActive,
+      zone: hoverDemoActive ? 'head' : 'none',
+      pointerInsideStage: hoverDemoActive
+    };
+    dispatchPluginEvent('mouseHover', {
+      pointerInsideStage: hoverDemoActive,
+      catHit: hoverDemoActive,
+      zone: hoverDemoActive ? 'head' : 'none',
+      hovering: hoverDemoActive
+    });
+    notifyListeners('hoverDemoChanged', 'hover-transparent');
+  }
+
+  function clearTypingBurstTimers() {
+    for (const id of typingBurstTimers) clearTimeout(id);
+    typingBurstTimers = [];
+  }
+
+  function triggerTypingBurst(count) {
+    clearTypingBurstTimers();
+    const total = Math.max(4, Math.min(20, Number(count) || 12));
+    for (let i = 0; i < total; i++) {
+      const id = setTimeout(() => {
+        if (!stageActive) return;
+        emitSanitizedTypingBeat({
+          hand: i % 2 === 0 ? 'left' : 'right',
+          originX: i % 2 === 0 ? 0.40 + (i % 3) * 0.03 : 0.56 + (i % 3) * 0.03,
+          originY: 0.77
+        });
+      }, i * 62);
+      typingBurstTimers.push(id);
+    }
+  }
+
+  function simulateAppFocus(appInfo) {
+    const session = sessionsBySlug.get('app-focus-mood');
+    if (!session || session.status !== 'live') return false;
+    const payload = {
+      appName: String((appInfo && appInfo.appName) || 'VS Code'),
+      bundleId: String((appInfo && appInfo.bundleId) || 'com.microsoft.VSCode'),
+      category: String((appInfo && appInfo.category) || 'code')
+    };
+    simulatedAppCategory = payload.category;
+    postToSession(session, { type: 'event', event: 'appFocus', payload });
+    notifyListeners('appFocusSimulated', 'app-focus-mood');
+    return true;
+  }
+
   // --- Stage Coordinate Mapping & Hit Testing (Single Shared ContentRect) ---
   function mapClientToLogicalCat(clientX, clientY) {
     if (!stageCanvas) return null;
@@ -1517,6 +1692,10 @@
   function handleStagePointerClientXY(clientX, clientY) {
     const pt = mapClientToLogicalCat(clientX, clientY);
     if (!pt) return;
+    if (hoverDemoActive) {
+      hoverDemoActive = false;
+      notifyListeners('hoverDemoChanged', 'hover-transparent');
+    }
     pointerInsideStage = pt.inside;
     pointerGazeX = Math.max(-1, Math.min(1, (pt.nx - 0.5) * 2.2));
     pointerGazeY = Math.max(-1, Math.min(1, (pt.ny - 0.45) * 2.0));
@@ -2354,6 +2533,12 @@
     setPasswordExperienceActive,
     setCapsDemoState,
     getEffectiveCapsState,
+    setHoverDemoActive,
+    isHoverDemoActive: () => hoverDemoActive,
+    triggerTypingBurst,
+    triggerPomodoroTestAlert,
+    simulateAppFocus,
+    getSimulatedAppCategory: () => simulatedAppCategory,
     renderPluginCoverCanvas,
     preloadCoverSkins,
     packageKuroplugin,
