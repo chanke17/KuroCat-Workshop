@@ -4,7 +4,9 @@
  * Run via: node mcp/test.mjs (or npm test inside mcp/)
  */
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -60,6 +62,16 @@ async function run() {
     assert.equal(SERVER_INFO.version, "2.0.0");
     assert.equal(Spec.FORMAT_VERSION_MAX, 2);
     assert.equal(Spec.MAX_MARKS, 1024);
+    const bundledSpecPath = path.resolve(__dirname, "spec.js");
+    assert.equal(fs.existsSync(bundledSpecPath), true, "mcp/spec.js must be bundled alongside server.mjs");
+    const rootSpecPath = path.resolve(__dirname, "..", "spec.js");
+    if (fs.existsSync(rootSpecPath)) {
+      assert.equal(
+        fs.readFileSync(bundledSpecPath).equals(fs.readFileSync(rootSpecPath)),
+        true,
+        "mcp/spec.js drifted from root spec.js; run `npm --prefix mcp run sync-spec`"
+      );
+    }
   });
 
   // 2. .kurocat v2 full generation & validation
@@ -305,6 +317,64 @@ async function run() {
     assert.ok(clRes.stdout.startsWith("Content-Length:"));
     const clJson = clRes.stdout.split("\r\n\r\n")[1];
     assert.equal(JSON.parse(clJson).id, 11);
+  });
+
+  // 6. Standalone npm pack + symlink bin invocation smoke test (no parent ../spec.js)
+  await test("npm pack tarball works standalone without parent ../spec.js and launches via bin symlink", async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "kurocat-mcp-pack-"));
+    try {
+      const npmCmd = process.platform === "win32" ? "npm.cmd" : "npm";
+      const packOut = execFileSync(npmCmd, ["pack", __dirname, "--silent"], {
+        cwd: tmpDir,
+        encoding: "utf8",
+      }).trim();
+      const tarballName = packOut.split(/\r?\n/).pop().trim();
+      const tarballPath = path.join(tmpDir, tarballName);
+      assert.equal(fs.existsSync(tarballPath), true, `Expected packed tarball at ${tarballPath}`);
+
+      const extractDir = path.join(tmpDir, "isolated", "nested");
+      fs.mkdirSync(extractDir, { recursive: true });
+      execFileSync("tar", ["-xzf", tarballPath, "-C", extractDir]);
+
+      const unpackedDir = path.join(extractDir, "package");
+      const unpackedServer = path.join(unpackedDir, "server.mjs");
+      const unpackedSpec = path.join(unpackedDir, "spec.js");
+      const parentSpec = path.resolve(unpackedDir, "..", "spec.js");
+      assert.equal(fs.existsSync(unpackedServer), true, "Packed tarball must include server.mjs");
+      assert.equal(fs.existsSync(unpackedSpec), true, "Packed tarball must include spec.js");
+      assert.equal(fs.existsSync(parentSpec), false, "Isolated unpack directory must not contain parent ../spec.js");
+
+      const binDir = path.join(tmpDir, "bin");
+      fs.mkdirSync(binDir, { recursive: true });
+      const symlinkPath = path.join(binDir, "kurocat-mcp");
+      fs.symlinkSync(unpackedServer, symlinkPath);
+
+      const res = await new Promise((resolve, reject) => {
+        const child = spawn(process.execPath, [symlinkPath], {
+          cwd: tmpDir,
+          stdio: ["pipe", "pipe", "pipe"],
+        });
+        let stdout = "";
+        let stderr = "";
+        child.stdout.on("data", (d) => { stdout += d.toString("utf8"); });
+        child.stderr.on("data", (d) => { stderr += d.toString("utf8"); });
+        child.on("error", reject);
+        child.on("close", (code) => {
+          if (code !== 0) reject(new Error(`Symlink server exited ${code}: ${stderr}`));
+          else resolve({ stdout, stderr });
+        });
+        child.stdin.end(JSON.stringify({ jsonrpc: "2.0", id: 99, method: "initialize", params: {} }) + "\n");
+      });
+
+      assert.ok(res.stdout.trim().length > 0, "Symlink invocation must emit MCP initialize response (not silent exit)");
+      const parsed = JSON.parse(res.stdout.trim());
+      assert.equal(parsed.id, 99);
+      assert.ok(parsed.result.protocolVersion, "Expected protocolVersion in initialize response");
+      assert.equal(parsed.result.serverInfo.name, "kurocat-mcp");
+      assert.equal(parsed.result.serverInfo.version, "2.0.0");
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
   });
 
   console.log(`\n✅ All ${passed} kurocat-mcp v2.0.0 tests passed!`);

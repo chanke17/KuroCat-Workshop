@@ -8,10 +8,12 @@
     "kurocat-mcp": "server.mjs"
   },
   "scripts": {
+    "sync-spec": "node -e \"require('node:fs').copyFileSync('../spec.js', './spec.js')\"",
     "test": "node test.mjs"
   },
   "files": [
     "server.mjs",
+    "spec.js",
     "README.md"
   ],
   "engines": {

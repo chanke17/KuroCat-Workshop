@@ -3,7 +3,8 @@
  * KuroCat MCP Server v2.0.0 (Model Context Protocol, JSON-RPC 2.0 over stdio)
  * Zero external runtime dependencies — Node.js 18+ ESM.
  *
- * Single source of truth: loads canonical .kurocat v2 rules directly from ../spec.js.
+ * Single source of truth: loads canonical .kurocat v2 rules from bundled ./spec.js
+ * (falling back to ../spec.js when running directly inside the Workshop monorepo).
  * Official Homepage: https://kurocat.cc/
  * Skin Workshop & Plaza: https://workshop.kurocat.cc/
  * Repository: https://github.com/chanke17/KuroCat-Workshop (directory: mcp/)
@@ -17,9 +18,11 @@ import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const SPEC_PATH = path.resolve(__dirname, "..", "spec.js");
+const LOCAL_SPEC_PATH = path.resolve(__dirname, "spec.js");
+const PARENT_SPEC_PATH = path.resolve(__dirname, "..", "spec.js");
+const SPEC_PATH = fs.existsSync(LOCAL_SPEC_PATH) ? LOCAL_SPEC_PATH : PARENT_SPEC_PATH;
 
-// Load KuroCat-Workshop/spec.js directly so MCP validation never drifts from the Workshop & desktop schema.
+// Load bundled ./spec.js first (for npm pack / npx standalone installs), falling back to ../spec.js in monorepo dev.
 export const Spec = (() => {
   const ctx = {
     console,
@@ -1021,6 +1024,16 @@ function startStdioServer() {
   });
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+function isDirectEntry(argv1, moduleUrl) {
+  if (!argv1) return false;
+  const modulePath = fileURLToPath(moduleUrl);
+  try {
+    return fs.realpathSync(argv1) === fs.realpathSync(modulePath);
+  } catch {
+    return path.resolve(argv1) === path.resolve(modulePath);
+  }
+}
+
+if (isDirectEntry(process.argv[1], import.meta.url)) {
   startStdioServer();
 }

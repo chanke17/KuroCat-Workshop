@@ -543,6 +543,7 @@
         status: 'idle',
         alertPhase: null,
         alertSeq: 0,
+        hostChime: false,
         durationMs: 25 * 60 * 1000,
         deadlineMs: null,
         remainingMs: 25 * 60 * 1000,
@@ -598,7 +599,7 @@
       function isEn() { return locale === 'en'; }
 
       function playWarmChime() {
-        if (!cfg.soundAlert) return;
+        if (!cfg.soundAlert || rt.hostChime === true) return;
         try {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           if (!AudioCtx) return;
@@ -649,7 +650,10 @@
           clearTimeout(haloTimer);
           haloTimer = setTimeout(() => ringWrap.classList.remove('alert-halo'), 2650);
         }
-        playWarmChime();
+        // Desktop host (e.g. macOS KeySoundEngine) sets rt.hostChime === true to avoid double-chime.
+        if (rt.hostChime !== true) {
+          playWarmChime();
+        }
       }
 
       function fmtSeconds(totalSec) {
@@ -1163,6 +1167,8 @@
         if (nextSeq > lastSeenAlertSeq) {
           lastSeenAlertSeq = nextSeq;
           triggerAlertEffects();
+        } else if (nextSeq < lastSeenAlertSeq) {
+          lastSeenAlertSeq = nextSeq;
         }
         render();
       });

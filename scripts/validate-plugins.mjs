@@ -35,9 +35,26 @@ export function validateManifestObject(raw, expectedSlug, prefix) {
   return Schema.validateManifestObject(raw, expectedSlug, prefix);
 }
 
+export function validateMcpSpecSync(errors) {
+  const mcpDir = path.join(ROOT, 'mcp');
+  const rootSpecPath = path.join(ROOT, 'spec.js');
+  if (!fs.existsSync(mcpDir) || !fs.existsSync(rootSpecPath)) return;
+  const mcpSpecPath = path.join(mcpDir, 'spec.js');
+  if (!fs.existsSync(mcpSpecPath)) {
+    errors.push('mcp/spec.js: 缺失同步副本，请运行 npm --prefix mcp run sync-spec');
+    return;
+  }
+  const rootBuf = fs.readFileSync(rootSpecPath);
+  const mcpBuf = fs.readFileSync(mcpSpecPath);
+  if (!rootBuf.equals(mcpBuf)) {
+    errors.push('mcp/spec.js: 与根目录 spec.js 字节不一致，请运行 npm --prefix mcp run sync-spec 同步');
+  }
+}
+
 export function scanAndValidatePlugins() {
   const errors = [];
   const entries = [];
+  validateMcpSpecSync(errors);
   if (!fs.existsSync(PLUGINS_DIR)) {
     return { entries, errors: ['缺少 community-plugins/ 目录'] };
   }

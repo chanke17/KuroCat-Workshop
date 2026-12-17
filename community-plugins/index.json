@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "generatedAt": "2026-12-17T09:41:57.103Z",
+  "generatedAt": "2026-12-17T10:36:59.675Z",
   "count": 7,
   "plugins": [
     {
@@ -601,7 +601,7 @@
       "manifestPath": "./community-plugins/pomodoro-timer/manifest.json",
       "entryPath": "./community-plugins/pomodoro-timer/plugin.html",
       "previewPath": null,
-      "sizeBytes": 48106
+      "sizeBytes": 48395
     },
     {
       "slug": "skin-swap-theater",
