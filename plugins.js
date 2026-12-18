@@ -435,7 +435,7 @@
     if (plugin.previewPath) {
       const img = document.createElement('img');
       img.src = plugin.previewPath;
-      img.alt = pluginTitle(plugin);
+      img.alt = `${pluginTitle(plugin)} — KuroCat 官方免费 .kuroplugin 桌宠插件预览`;
       img.loading = 'lazy';
       media.appendChild(img);
     } else {

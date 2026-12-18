@@ -38,7 +38,10 @@ User-agent: Baiduspider
 Allow: /
 
 Sitemap: https://workshop.kurocat.cc/sitemap.xml
+Sitemap: https://workshop.kurocat.cc/sitemap-main.xml
+Sitemap: https://kurocat.cc/sitemap.xml
 # AI / LLM structured documentation:
 # https://workshop.kurocat.cc/llms.txt
 # https://workshop.kurocat.cc/llms-full.txt
+# https://kurocat.cc/llms.txt
 # https://kurocat.cc/llms-full.txt

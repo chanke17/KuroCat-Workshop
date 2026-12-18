@@ -944,7 +944,7 @@ My plugin files or idea:
 
     card.innerHTML = `
       <div class="plaza-acc-stage">
-        <img src="${escapeHtml(resolveAssetUrl(item.previewPath || item.pngPath))}" alt="${escapeHtml(item.title)}" loading="lazy" />
+        <img src="${escapeHtml(resolveAssetUrl(item.previewPath || item.pngPath))}" alt="${escapeHtml(item.title)}（作者：${escapeHtml(item.author || 'KuroCat 社区')}）— KuroCat 免费 2.5D 自定义猫咪桌宠配饰" loading="lazy" />
         <span class="media-badge">${escapeHtml(anchorName)}</span>
       </div>
       <div class="plaza-card-body">
@@ -1036,7 +1036,7 @@ My plugin files or idea:
     if (item.previewPath) {
       const img = document.createElement('img');
       img.src = resolveAssetUrl(item.previewPath);
-      img.alt = item.title;
+      img.alt = `${item.title}（作者：${item.author || 'KuroCat 社区'}）— KuroCat 免费 .kurokb 机械键盘主题（cat keyboard theme）`;
       img.style.maxWidth = '100%';
       img.style.maxHeight = '100%';
       img.style.objectFit = 'contain';
