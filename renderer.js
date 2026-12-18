@@ -2543,6 +2543,11 @@
         ctx.quadraticCurveTo(iCtrl.x, iCtrl.y, iTop.x, iTop.y);
         ctx.closePath();
         ctx.clip();
+        if (pal.paws) {
+          ctx.fillStyle = rgbaToCss(pal.paws);
+          roundedRectPath(ctx, bottom.x - 7.5, bottom.y - 13, 15, 18, 6.5);
+          ctx.fill();
+        }
         drawIdleArmPartTexture(ctx, armTex, top, bottom, sign);
         ctx.restore();
       } else {

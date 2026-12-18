@@ -8,6 +8,7 @@
 
   const PART_KEYS = Spec.PART_TEXTURE_KEYS.slice();
   const PART_SPECS = Spec.PART_TEXTURE_SPECS;
+  const LIMB_TEX_KEYS = { leftArm: true, rightArm: true, hindLeg: true };
 
   const BLEND_MODES = [
     { id: 'normal', label: '正常', op: 'source-over' },
@@ -119,6 +120,7 @@
       layers: [layer],
       activeLayerId: layer.id,
       compositeCanvas: comp,
+      limbAutoBakedOnly: false,
       rev: 1
     };
     liveCanvasMap[texKey] = null;
@@ -294,6 +296,11 @@
     };
   }
 
+  function markPartMutated(texKey) {
+    const p = parts[texKey];
+    if (p) p.limbAutoBakedOnly = false;
+  }
+
   // --- Undo / Redo Snapshot Helpers ---
   function clonePartSnapshot(texKey) {
     const p = parts[texKey];
@@ -301,6 +308,7 @@
     return {
       texKey,
       activeLayerId: p.activeLayerId,
+      limbAutoBakedOnly: !!p.limbAutoBakedOnly,
       layers: p.layers.map((l) => {
         const ctx = l.canvas.getContext('2d', { willReadFrequently: true });
         return {
@@ -335,6 +343,7 @@
       };
     });
     p.activeLayerId = snap.activeLayerId;
+    p.limbAutoBakedOnly = !!snap.limbAutoBakedOnly;
     recompositePart(snap.texKey);
   }
 
@@ -427,6 +436,7 @@
     const insertIdx = o.atTop ? p.layers.length : (activeIdx >= 0 ? activeIdx + 1 : p.layers.length);
     p.layers.splice(insertIdx, 0, layer);
     p.activeLayerId = layer.id;
+    markPartMutated(texKey);
     recompositePart(texKey);
     emitChange('layers');
     scheduleSave();
@@ -450,6 +460,7 @@
       const next = p.layers[Math.min(idx, p.layers.length - 1)];
       p.activeLayerId = next ? next.id : null;
     }
+    markPartMutated(texKey);
     recompositePart(texKey);
     emitChange('layers');
     scheduleSave();
@@ -463,6 +474,7 @@
     if (!layer) return false;
     pushUndoEntry(texKey, '清空图层');
     layer.canvas.getContext('2d').clearRect(0, 0, p.width, p.height);
+    markPartMutated(texKey);
     recompositePart(texKey);
     emitChange('paint');
     scheduleSave();
@@ -504,6 +516,7 @@
           p.activeLayerId = p.layers[p.layers.length - 1].id;
         }
       }
+      markPartMutated(tk);
       recompositePart(tk);
     }
     if (changed) {
@@ -529,6 +542,7 @@
     };
     p.layers = [blank];
     p.activeLayerId = blank.id;
+    markPartMutated(texKey);
     recompositePart(texKey);
     emitChange('layers');
     scheduleSave();
@@ -562,6 +576,7 @@
     else if (prop === 'blendMode') l.blendMode = BLEND_MODES.some((b) => b.id === value) ? value : 'normal';
     else if (prop === 'clipToBelow') l.clipToBelow = Boolean(value);
     else if (prop === 'alphaLock') l.alphaLock = Boolean(value);
+    markPartMutated(texKey);
     recompositePart(texKey);
     emitChange('layers');
     if (!skipUndo) scheduleSave();
@@ -579,6 +594,7 @@
     const [item] = p.layers.splice(idx, 1);
     p.layers.splice(target, 0, item);
     if (p.layers[0]) p.layers[0].clipToBelow = false;
+    markPartMutated(texKey);
     recompositePart(texKey);
     emitChange('layers');
     scheduleSave();
@@ -604,6 +620,7 @@
     }
     p.layers.splice(idx, 1);
     p.activeLayerId = lower.id;
+    markPartMutated(texKey);
     recompositePart(texKey);
     emitChange('layers');
     scheduleSave();
@@ -631,6 +648,7 @@
     };
     p.layers.splice(idx + 1, 0, copy);
     p.activeLayerId = copy.id;
+    markPartMutated(texKey);
     recompositePart(texKey);
     emitChange('layers');
     scheduleSave();
@@ -760,6 +778,7 @@
         stampDab(ctx, tool, pt.x, pt.y, r0, rgba, smudgeCarry);
       });
       session.dirty = true;
+      markPartMutated(texKey);
       recompositePart(texKey);
       emitChange('paint');
     }
@@ -826,6 +845,7 @@
     session.lastTexPt = pt;
     session.lastTime = now;
     session.dirty = true;
+    markPartMutated(session.texKey);
     recompositePart(session.texKey);
     emitChange('paint');
   }
@@ -850,6 +870,7 @@
           ctx.fill();
         });
         s.dirty = true;
+        markPartMutated(s.texKey);
         recompositePart(s.texKey);
       }
       if (s.dirty) {
@@ -965,6 +986,7 @@
     }
 
     lCtx.putImageData(imgData, 0, 0);
+    markPartMutated(texKey);
     recompositePart(texKey);
     emitChange('paint');
     scheduleSave();
@@ -1054,6 +1076,7 @@
       scaleY: 1,
       rot: 0
     };
+    markPartMutated(texKey);
     recompositePart(texKey);
     emitChange('selection');
     return floatingTransform;
@@ -1115,6 +1138,7 @@
       scaleY: fitScale,
       rot: 0
     };
+    markPartMutated(texKey);
     recompositePart(texKey);
     emitChange('selection');
     return floatingTransform;
@@ -1147,6 +1171,7 @@
     ft.preSnap = clonePartSnapshot(ft.texKey);
     ft.cx += 10;
     ft.cy += 10;
+    markPartMutated(ft.texKey);
     recompositePart(ft.texKey);
     emitChange('selection');
     scheduleSave();
@@ -1170,6 +1195,7 @@
       floatingTransform = null;
       if (preSnap) pushPreCapturedUndo([preSnap], options, '删除选区像素');
     }
+    markPartMutated(tk);
     recompositePart(tk);
     emitChange('layers');
     scheduleSave();
@@ -1208,6 +1234,7 @@
     if (ft.preSnap) {
       pushPreCapturedUndo([ft.preSnap], options, ft.kind === 'import' ? '导入图片图层' : '选区变换');
     }
+    markPartMutated(ft.texKey);
     recompositePart(ft.texKey);
     emitChange('layers');
     scheduleSave();
@@ -1664,6 +1691,9 @@
         });
       }
       dropInitialBlankIfMore(key);
+      if (!regs.length && !marks.length) {
+        parts[key].limbAutoBakedOnly = true;
+      }
     });
 
     // 5. Tail
@@ -1720,6 +1750,40 @@
     return url.replace(/^data:image\/png;base64,/, '');
   }
 
+  // Safe rounded limb+paw capsule in canonical limb UV space (x in [-8, 122], y in [-14, 14]).
+  // Trims unclipped UV margin pixels outside limbPath ∪ pawRect so macOS KuroCat's CoreGraphics
+  // limb mask never leaks a tilted rectangle past the mouse paw tip.
+  function traceSafeLimbExportClip(ctx, texKey) {
+    const sp = PART_SPECS[texKey];
+    if (!sp) return;
+    const xMin = partToTex(texKey, { x: 1.0, y: 0 }).x;
+    const xEnd = partToTex(texKey, { x: 100, y: 0 }).x;
+    const yTop = partToTex(texKey, { x: 0, y: -9.6 }).y;
+    const yBot = partToTex(texKey, { x: 0, y: 9.6 }).y;
+    const yMid = (yTop + yBot) * 0.5;
+    const ry = (yBot - yTop) * 0.5;
+    const capRx = partToTex(texKey, { x: 103.8, y: 0 }).x - xEnd;
+    ctx.beginPath();
+    ctx.moveTo(xMin, yTop);
+    ctx.lineTo(xEnd, yTop);
+    ctx.ellipse(xEnd, yMid, capRx, ry, 0, -Math.PI * 0.5, Math.PI * 0.5, false);
+    ctx.lineTo(xMin, yBot);
+    ctx.closePath();
+  }
+
+  function encodePartCanvasBase64Png(texKey, c) {
+    if (!c || !isCanvasNonEmpty(c)) return null;
+    if (!LIMB_TEX_KEYS[texKey]) return encodeCanvasBase64Png(c);
+    const clipped = getScratch(scratchA, c.width, c.height);
+    const cx = clipped.getContext('2d', { willReadFrequently: true });
+    cx.save();
+    traceSafeLimbExportClip(cx, texKey);
+    cx.clip();
+    cx.drawImage(c, 0, 0);
+    cx.restore();
+    return encodeCanvasBase64Png(clipped);
+  }
+
   // Write flattened 1.6.0 partTextures into an exported .kurocat object and strip rasterized legacy vectors
   function applyToExportObject(exportObj) {
     if (!exportObj || typeof exportObj !== 'object') return exportObj;
@@ -1730,7 +1794,8 @@
       const tk = PART_KEYS[i];
       const p = parts[tk];
       if (!p) continue;
-      const b64 = encodeCanvasBase64Png(p.compositeCanvas);
+      if (LIMB_TEX_KEYS[tk] && p.limbAutoBakedOnly) continue;
+      const b64 = encodePartCanvasBase64Png(tk, p.compositeCanvas);
       if (b64) {
         pt[tk] = b64;
         count++;
@@ -1777,6 +1842,7 @@
       const p = parts[tk];
       serParts[tk] = {
         activeLayerId: p.activeLayerId,
+        limbAutoBakedOnly: !!p.limbAutoBakedOnly,
         layers: p.layers.map((l) => {
           const src = getLayerRenderSource(tk, l);
           return {
@@ -1857,6 +1923,7 @@
         layers: restoredLayers,
         activeLayerId: srcPart.activeLayerId || restoredLayers[restoredLayers.length - 1].id,
         compositeCanvas: comp,
+        limbAutoBakedOnly: Boolean(srcPart.limbAutoBakedOnly),
         rev: 1
       };
     }
