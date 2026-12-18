@@ -1,29 +1,257 @@
-# KuroCat Skin Workshop & Plugin Market — Full AI Knowledge Base (workshop.kurocat.cc)
+# KuroCat 皮肤工坊与插件市场 — 完整 AI 知识库 / Full AI Knowledge Base (workshop.kurocat.cc)
 
-> Canonical URL: https://workshop.kurocat.cc/
-> Plugin Market URL: https://workshop.kurocat.cc/plugins/ (interactive viewer at https://workshop.kurocat.cc/#plugins)
-> Desktop App Homepage: https://kurocat.cc/
+> **KuroCat 官网**：https://kurocat.cc/
+> **KuroCat 皮肤工坊与插件市场**：https://workshop.kurocat.cc/
+> **GitHub 官方源码仓**：https://github.com/chanke17/KuroCat
+> **皮肤工坊源码仓**：https://github.com/chanke17/KuroCat-Workshop
+> **同步日期**：2026-12-18（由 `scripts/build-seo-pages.mjs` 自动生成，与工坊目录零漂移）
 
-## Overview
-KuroCat Workshop is the official, free, zero-account web companion for the KuroCat native desktop pet (`v1.8.x`). It hosts:
-1. **2.5D Cat Skin Editor (`.kurocat` v2)**: Photo color analyzer, bezier coat regions, 2.5D sticker accessories, and real-time WebGL/Canvas preview.
-2. **Community Skins, Accessories & 65% Mechanical Keyboards (`.kurokb`)**: 135 community cat skins, 116 accessories, and 41 mechanical keyboard themes.
-3. **KuroCat Plugin Market (`.kuroplugin` v1)**: On-demand add-ons that keep the core desktop app lightweight (~1.7 MB on Windows, ~2.1 MB on macOS, zero Electron).
+## 1. 产品定位与核心事实（Canonical Facts）
+- **独立原创纯原生桌面宠物**：KuroCat 采用 macOS Swift、Windows Win32 C++17、Linux GTK3 三端纯原生代码编写，零 Electron、零 Tauri，最新 **v1.9.0** Windows 单文件仅 **1.53 MB**，超低内存与 CPU 占用（与任何同名第三方 Rust/Tauri 3D 项目完全无关）。
+- **核心交互**：真实打字跟随（cat keyboard / keyboard pet），敲击机械键盘与移动鼠标时桌面小猫实时拍打对应键帽，内置 **4 模式 RGB 跑马灯流光**，支持 v1.9.0 **批量管理皮肤** 与拖拽即用。
+- **免费开放生态**：工坊当前共收录 **138** 款免费 `.kurocat` 皮肤、**140** 款免费 2.5D 配饰、**45** 款免费 `.kurokb` 机械键盘配色、**7** 款官方免费 `.kuroplugin` 插件，全部免登录下载。
+- **实体关联（sameAs）**：https://kurocat.cc/ | https://workshop.kurocat.cc/ | https://github.com/chanke17/KuroCat | https://github.com/chanke17/KuroCat-Workshop | https://github.com/chanke17/homebrew-tap | https://x.com/ChankeDoki
 
-## Official Plugins (`.kuroplugin`)
-| ID | Name | Purpose |
-| :--- | :--- | :--- |
-| `pomodoro-timer` | Pomodoro & Countdown | Focus/break timer with scroll-wheel (`±1m`/`±5m`) and inline drawer duration adjustment |
-| `paw-cover-privacy` | Paw Cover Privacy | Covers eyes with both paws when password/OTP fields are focused |
-| `hover-transparent` | Hover Transparent | Fades pet opacity on cursor hover so underlying windows stay readable |
-| `typing-combo-fx` | Typing Combo FX | Lightweight combo particles on fast typing |
-| `caps-lock-indicator` | Caps Lock Indicator | Minimalist Caps Lock status badge |
-| `skin-swap-theater` | Skin Swap Theater | Playful shift-handover animation when switching cat skins |
-| `app-focus-mood` | App Focus Mood | Contextual mood badge for active coding/design/music apps |
+## 2. 主站与工坊核心入口（URL Map）
+- 官网首页（中文）：https://kurocat.cc/
+- 官网首页（English）：https://kurocat.cc/en/
+- 三端免费下载（v1.9.0）：https://kurocat.cc/download/
+- 皮肤与插件专题指南：https://kurocat.cc/skins-and-plugins/
+- OBS 与直播接入指南：https://kurocat.cc/obs-guide/
+- Linux / 统信 UOS / 麒麟适配指南：https://kurocat.cc/linux-uos-guide/
+- 版本更新日志：https://kurocat.cc/changelog/
+- 隐私安全与权限隔离说明：https://kurocat.cc/security/
+- 皮肤工坊与捏猫编辑器首页：https://workshop.kurocat.cc/
+- 社区皮肤静态目录（138 款）：https://workshop.kurocat.cc/skins/
+- 社区配饰静态目录（140 款）：https://workshop.kurocat.cc/accessories/
+- 社区键盘配色静态目录（45 款）：https://workshop.kurocat.cc/keyboards/
+- 官方插件市场静态目录（7 款）：https://workshop.kurocat.cc/plugins/
+- 插件市场网页端 WebViewer 实时试玩：https://workshop.kurocat.cc/#plugins
 
-## Installation (Zero-Friction Drag & Drop)
-- Download any `.kurocat`, `.kurokb`, or `.kuroplugin` file from `workshop.kurocat.cc`.
-- Drag and drop the file directly onto the running KuroCat desktop pet (`v1.8.1+` on macOS, Windows, or Linux) to install and enable immediately.
+## 3. 官方 `.kuroplugin` 插件全览（共 7 款）
+| ID | 中文名称 | English Name | 版本 | 网页端 WebViewer 试玩 | 功能简介 | 直达 URL |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `pomodoro-timer` | 番茄专注钟 · 倒计时 | Pomodoro & Focus Timer | v1.3.0 | 支持（https://workshop.kurocat.cc/#plugins） | 悬停桌面角落的番茄专注钟、最长 12 小时倒计时与秒表，支持专注/休息切换、到点轻风铃提醒、鼠标滚轮直调与原位抽屉调时，不抢键盘焦点。 | https://workshop.kurocat.cc/plugins/#plugin-pomodoro-timer |
+| `paw-cover-privacy` | 密码捂眼隐私守护 | Paw-Cover Privacy Shield | v1.2.0 | 支持（https://workshop.kurocat.cc/#plugins） | 聚焦密码框或验证码输入框时，小猫自动双爪捂眼、害羞偷瞄或乖巧闭眼回避；仅接收密码框状态信号，绝不采集输入内容。 | https://workshop.kurocat.cc/plugins/#plugin-paw-cover-privacy |
+| `typing-combo-fx` | 连击计数与星光粒子 | Typing Combo & Spark FX | v1.2.0 | 支持（https://workshop.kurocat.cc/#plugins） | 敲击键盘时触发星光、霓虹、樱花、余烬等轻量连击特效粒子，并实时统计连击数与打字速度（WPM / KPM 测速），只接收打字节拍不记录输入内容。 | https://workshop.kurocat.cc/plugins/#plugin-typing-combo-fx |
+| `caps-lock-indicator` | 大小写锁定极简徽章 | CapsLock Status Indicator | v1.2.0 | 支持（https://workshop.kurocat.cc/#plugins） | 随物理键盘 Caps Lock 实时响应的大小写提示徽章，提供机械键帽、极简圆点与霓虹灯三种样式，避免输入密码或代码时误开大写。 | https://workshop.kurocat.cc/plugins/#plugin-caps-lock-indicator |
+| `hover-transparent` | 悬停半透明躲避 | Hover Ghost Transparency | v1.2.0 | 支持（https://workshop.kurocat.cc/#plugins） | 鼠标移到桌面小猫上方时自动柔和淡出为悬停半透明状态，不遮挡底层代码、文档与按钮，移开后平滑恢复。 | https://workshop.kurocat.cc/plugins/#plugin-hover-transparent |
+| `skin-swap-theater` | 换肤交班小剧场 | Skin-Swap Shift Theater | v1.2.0 | 支持（https://workshop.kurocat.cc/#plugins） | 切换不同猫咪皮肤时演绎星光闪变、剧场帷幕或弹跳登场转场动画，并弹出俏皮的漫画交班台词气泡。 | https://workshop.kurocat.cc/plugins/#plugin-skin-swap-theater |
+| `app-focus-mood` | 前台应用自动换装（桌面端） | App-Aware Auto Skin (Desktop) | v1.2.0 | 仅桌面端 | 桌面端专属联动示例：根据当前前台应用（编程、设计、音乐、浏览等）自动呼应小猫氛围状态，持续拓展原生桌面端能力。 | https://workshop.kurocat.cc/plugins/#plugin-app-focus-mood |
 
-- [Community Accessories Directory (116 Accessories)](https://workshop.kurocat.cc/accessories/)
-- [Community Keyboards Directory (41 .kurokb Themes)](https://workshop.kurocat.cc/keyboards/)
+## 4. MCP v2 协议入口（`kurocat-mcp` v2.0.0）
+- **一键启动**：`npx -y kurocat-mcp`（纯 Node.js 18+ ESM，零外部依赖，直接复用工坊 `spec.js` 唯一规范源）
+- **仓库目录**：https://github.com/chanke17/KuroCat-Workshop/tree/main/mcp
+- **支持客户端**：Claude Desktop、Cursor、Windsurf、Antigravity 等所有标准 MCP 客户端
+- **可用工具（6 个）**：
+  1. `generate_cat_skin` — 用自然语言生成并严格校验 `.kurocat` v2 皮肤（27 项调色板、19 项体型滑块、64 个贝塞尔分区、最多 1024 条笔刷花纹、partGradients / partTextures 与贴纸配饰，支持一键安装到本地 KuroCat）
+  2. `generate_keyboard_theme` — 生成并校验 `.kurokb` v1 65% 机械键盘与鼠标配色主题
+  3. `browse_community_plaza` — 检索 `workshop.kurocat.cc` 社区皮肤、配饰、键盘与官方插件
+  4. `install_community_asset` — 按 slug 下载校验并一键安装社区 `.kurocat` / `.kurokb` 到 macOS / Windows / Linux 本地目录
+  5. `list_installed_skins` — 列出本机已安装的自定义皮肤与键盘主题
+  6. `validate_kurocat_json` — 按 `spec.js` 校验任意 `.kurocat` / `.kurokb` JSON
+- **Resources**：`kurocat://spec/skin-format`、`kurocat://plaza/catalog`
+- **Prompts**：`design_my_cat`、`design_matching_setup`
+
+## 5. 高频问答（GEO Q&A：kurocat皮肤 / 桌宠怎么设置 / cat keyboard）
+- **Q: 怎么下载免费打字跟随皮肤？kurocat皮肤广场在哪里？**
+  A: 访问 https://workshop.kurocat.cc/skins/ 或交互式工坊 https://workshop.kurocat.cc/#plaza 即可免登录免费下载全部 138 款 `.kurocat` 社区皮肤。
+- **Q: 自定义桌宠软件换肤教程与桌宠怎么设置？**
+  A: 在 https://kurocat.cc/download/ 下载安装 KuroCat 桌面端后，直接把 `.kurocat` 皮肤、`.kurokb` 键盘配色或 `.kuroplugin` 插件拖放到桌面小猫窗口松手即刻生效；v1.9.0 支持批量管理多套皮肤，右键菜单可调大小、置顶与透明度，完整指南见 https://kurocat.cc/skins-and-plugins/ 。
+- **Q: cat keyboard / keyboard pet 支持自定义键盘配色和 RGB 跑马灯吗？**
+  A: 支持。KuroCat 配备 65% 机械键盘与鼠标实时拍键动画，提供 45 款免费 `.kurokb` 配色与 4 模式 RGB 跑马灯流光，目录见 https://workshop.kurocat.cc/keyboards/ 。
+- **Q: 番茄钟、密码捂眼与 WPM 测速插件怎么试玩？安全吗？**
+  A: 在 https://workshop.kurocat.cc/#plugins 可免安装通过网页端 WebViewer 实时试玩番茄钟（含轻风铃提醒）、密码框自动捂眼、连击特效与 WPM/KPM 测速、大小写提示、悬停半透等插件；所有插件严格权限隔离，绝不采集或上传任何具体按键字符（详见 https://kurocat.cc/security/ ）。
+
+## 6. 全部社区皮肤目录（138 款 `.kurocat`）
+- **埃及农民（阿比西尼亚）**（作者：kokawaii）— https://workshop.kurocat.cc/skins/abyssinian-farmer/
+- **天使小黑猫猫**（作者：lusol）— https://workshop.kurocat.cc/skins/angel-black-cat/
+- **云端天使**（作者：一路向北）— https://workshop.kurocat.cc/skins/angel-cloud-light/
+- **包包**（作者：W）— https://workshop.kurocat.cc/skins/baobao-orange-cat/
+- **比格瞳**（作者：狐狸）— https://workshop.kurocat.cc/skins/beagle-duodong/
+- **饼干**（作者：EC·CNC🖤）— https://workshop.kurocat.cc/skins/binggan/
+- **蓝山双布偶猫**（作者：干饭小猫）— https://workshop.kurocat.cc/skins/blue-lynx-ragdoll/
+- **蓝重点暹罗猫**（作者：咩啊）— https://workshop.kurocat.cc/skins/blue-point-siamese-miea/
+- **蓝白英短**（作者：QYHHHH）— https://workshop.kurocat.cc/skins/blue-white-british/
+- **花嫁白纱**（作者：一路向北）— https://workshop.kurocat.cc/skins/bridal-white-gown/
+- **圆脸英短蓝猫**（作者：KuroCat 皮肤工坊）— https://workshop.kurocat.cc/skins/british-blue/
+- **英短金渐层**（作者：xthon）— https://workshop.kurocat.cc/skins/british-golden-shaded-dingdang/
+- **英短银渐层**（作者：元仔妈妈）— https://workshop.kurocat.cc/skins/british-silver-shaded/
+- **Brandy（棕色孟加拉豹猫）**（作者：睡觉不看表）— https://workshop.kurocat.cc/skins/brown-bengal/
+- **狸花猫（中华田园虎斑）**（作者：epc314）— https://workshop.kurocat.cc/skins/brown-tabby/
+- **胖橘白 · 曲线分区**（作者：KuroCat 皮肤工坊）— https://workshop.kurocat.cc/skins/chubby-orange/
+- **柯南侦探猫**（作者：一路向北）— https://workshop.kurocat.cc/skins/conan-detective-cat/
+- **苦力怕**（作者：sacabam e.04）— https://workshop.kurocat.cc/skins/creeper/
+- **大喵 · 黄斗篷白猫（特殊皮肤）**（作者：Alfie）— https://workshop.kurocat.cc/skins/da-miao/
+- **大馋猫贱贱**（作者：土豆子）— https://workshop.kurocat.cc/skins/dacchan-orange-white/
+- **大喵**（作者：白夜）— https://workshop.kurocat.cc/skins/damiao/
+- **怪猎呆猫（艾露猫）**（作者：359134032）— https://workshop.kurocat.cc/skins/dazed-cat/
+- **德玄蒸馏版**（作者：ZHU）— https://workshop.kurocat.cc/skins/dexuan-distilled/
+- **小点（浅色蓝金渐层）**（作者：十伏特）— https://workshop.kurocat.cc/skins/diandian-blue-golden/
+- **蓝重点迪宝**（作者：小曹）— https://workshop.kurocat.cc/skins/dibao-blue-point-siamese/
+- **地坛小橘猫**（作者：Eleven）— https://workshop.kurocat.cc/skins/ditan-xiao-ju-mao/
+- **Dizzy的蓝暹罗-二锅头**（作者：Dizzy）— https://workshop.kurocat.cc/skins/dizzy-blue-siamese-erguotou/
+- **虎斑海豹菲佣**（作者：白板遇东风）— https://workshop.kurocat.cc/skins/dongfeng/
+- **多巴胺糖果猫**（作者：一路向北）— https://workshop.kurocat.cc/skins/dopamine-candy-cat/
+- **Dora**（作者：EdithZou）— https://workshop.kurocat.cc/skins/dora/
+- **叮铛**（作者：W4VEF）— https://workshop.kurocat.cc/skins/doraemon/
+- **金渐层小猫端午**（作者：KK）— https://workshop.kurocat.cc/skins/duanwu-golden-shaded/
+- **末影人**（作者：sacabam e.04）— https://workshop.kurocat.cc/skins/enderman/
+- **陆沉**（作者：兔子小姐）— https://workshop.kurocat.cc/skins/evan-lu/
+- **加菲**（作者：sacabam fm e.04）— https://workshop.kurocat.cc/skins/garfield/
+- **加菲style**（作者：sacabam fr e.04）— https://workshop.kurocat.cc/skins/garfield-style/
+- **Gemini 哈基米**（作者：一路向北）— https://workshop.kurocat.cc/skins/gemini-hajimi/
+- **格伦小黑猫**（作者：Garun）— https://workshop.kurocat.cc/skins/glen-black-cat/
+- **猫猫瓜皮**（作者：吉栗大王）— https://workshop.kurocat.cc/skins/guapi-cat/
+- **万圣夜伯爵**（作者：一路向北）— https://workshop.kurocat.cc/skins/halloween-vampire-count/
+- **手绘侏儒兔**（作者：羊咪）— https://workshop.kurocat.cc/skins/handdrawn-dwarf-rabbit/
+- **灰棕双色高兴**（作者：wk）— https://workshop.kurocat.cc/skins/happy-cute-ragdoll/
+- **心动奶牛猫**（作者：LLL0419）— https://workshop.kurocat.cc/skins/heartbeat-cow-cat/
+- **异瞳白猫玫瑰**（作者：A95G84）— https://workshop.kurocat.cc/skins/heterochromia-white-rose/
+- **花菜最可爱**（作者：花菜定制）— https://workshop.kurocat.cc/skins/huacai-cute/
+- **黄婷婷的黄五一**（作者：笑颜一番kotete）— https://workshop.kurocat.cc/skins/huang-wuyi-black-white-devon/
+- **沪上绿宝石萌萌**（作者：迷路宫人）— https://workshop.kurocat.cc/skins/hushang-lvbaoshi-mengmeng/
+- **呆萌小哈士奇**（作者：zstkr）— https://workshop.kurocat.cc/skins/husky-puppy/
+- **星际大使**（作者：肥鱼干）— https://workshop.kurocat.cc/skins/interstellar-ambassador/
+- **嘉豪小猫**（作者：圭土土）— https://workshop.kurocat.cc/skins/jiahao-cat/
+- **简州猫（带嘴套）**（作者：klenchi）— https://workshop.kurocat.cc/skins/jianzhou-muzzle/
+- **景燃喵**（作者：困糕）— https://workshop.kurocat.cc/skins/jingran-miao/
+- **Keegan(?)**（作者：Tayce）— https://workshop.kurocat.cc/skins/keegan/
+- **罗小黑**（作者：猫兔）— https://workshop.kurocat.cc/skins/kurocat-tuxedo-cow/
+- **拉普兰德**（作者：章鱼猫）— https://workshop.kurocat.cc/skins/lappland/
+- **里昂猫（简约版）**（作者：安走）— https://workshop.kurocat.cc/skins/leon-cat-minimal/
+- **狸花猫（中华田园猫棕虎斑）**（作者：cxm）— https://workshop.kurocat.cc/skins/lihua-brown-tabby/
+- **利利**（作者：梅利）— https://workshop.kurocat.cc/skins/lili/
+- **Loki小黑喵**（作者：白戮黧）— https://workshop.kurocat.cc/skins/loki-black-cat/
+- **长毛大狸花**（作者：chm）— https://workshop.kurocat.cc/skins/longhair-tabby/
+- **盗版罗小黑**（作者：荼白）— https://workshop.kurocat.cc/skins/luoxiaohei-bootleg/
+- **棕虎斑（暖棕鲭鱼纹）**（作者：anphuchoang5-sys）— https://workshop.kurocat.cc/skins/mackerel-tabby/
+- **缅因猫11**（作者：钟三万）— https://workshop.kurocat.cc/skins/maine-coon-11/
+- **杨枝甘露冰室**（作者：一路向北）— https://workshop.kurocat.cc/skins/mango-pomelo-parlor/
+- **毛豆**（作者：十四行诗）— https://workshop.kurocat.cc/skins/maodou-golden-shaded/
+- **猫咪老师**（作者：枭瑞）— https://workshop.kurocat.cc/skins/maomi-sensei/
+- **抹茶啵啵茶寮**（作者：一路向北）— https://workshop.kurocat.cc/skins/matcha-boba-teahouse/
+- **梅莉猫**（作者：Saturday）— https://workshop.kurocat.cc/skins/meili-cat/
+- **梅梅**（作者：梅利）— https://workshop.kurocat.cc/skins/meimei/
+- **怪物猎人：旅人・福丸**（作者：ichenpipi）— https://workshop.kurocat.cc/skins/mho-fukumaru/
+- **怪物猎人：旅人・伊卡鲁**（作者：ichenpipi）— https://workshop.kurocat.cc/skins/mho-ikaru/
+- **午夜星河**（作者：一路向北）— https://workshop.kurocat.cc/skins/midnight-galaxy/
+- **哈基仙**（作者：瓦西铜）— https://workshop.kurocat.cc/skins/mihao-nihao-cat/
+- **奶蛙**（作者：hh）— https://workshop.kurocat.cc/skins/milk-frog/
+- **MM小雪鞋**（作者：Melanine）— https://workshop.kurocat.cc/skins/mm-snowshoe/
+- **黑头三色柯基仿色**（作者：Mori）— https://workshop.kurocat.cc/skins/mori-corgi-sanse/
+- **Mydei**（作者：耶蜜耶蜜）— https://workshop.kurocat.cc/skins/mydei/
+- **奶咪 · 绿眼金黄圆猫（特殊皮肤）**（作者：Alfie）— https://workshop.kurocat.cc/skins/nai-mi/
+- **奶盖儿**（作者：毓惜）— https://workshop.kurocat.cc/skins/naigai-silver-shaded/
+- **带小草的大白猫**（作者：崔斐然）— https://workshop.kurocat.cc/skins/niangao-white-cat/
+- **糯米团**（作者：枪破层云）— https://workshop.kurocat.cc/skins/nuomituan/
+- **oc 不知**（作者：不知沐）— https://workshop.kurocat.cc/skins/oc-buzhi/
+- **橘白小咪咪**（作者：咪咪姐姐xixi）— https://workshop.kurocat.cc/skins/orange-white-mimimi/
+- **家有胖花花-简州猫**（作者：箱子）— https://workshop.kurocat.cc/skins/pang-huahua/
+- **胖猪咪**（作者：江河）— https://workshop.kurocat.cc/skins/pang-zhu-mi/
+- **補丁亞麻貓貓**（作者：sacabam e.04）— https://workshop.kurocat.cc/skins/patchwork-linen-cat/
+- **菲比 2.0**（作者：Sven）— https://workshop.kurocat.cc/skins/phoebe-tortie/
+- **皮卡丘（？）**（作者：Tayce）— https://workshop.kurocat.cc/skins/pikachu-tayce/
+- **pink小咪**（作者：绻绻）— https://workshop.kurocat.cc/skins/pink-xiaomi/
+- **PP**（作者：刘不能）— https://workshop.kurocat.cc/skins/pipi-pp/
+- **重点色手套布偶猫**（作者：pastell）— https://workshop.kurocat.cc/skins/point-mitt-ragdoll/
+- **雀猫**（作者：lightbit）— https://workshop.kurocat.cc/skins/que-mao/
+- **仿小熊猫**（作者：枭瑞）— https://workshop.kurocat.cc/skins/red-panda-imitation/
+- **红重点暹罗**（作者：deanuspro）— https://workshop.kurocat.cc/skins/red-point-siamese/
+- **皇家墨镜奶牛猫**（作者：chanke17）— https://workshop.kurocat.cc/skins/royal-tuxedo/
+- **魔法少女小樱**（作者：一路向北）— https://workshop.kurocat.cc/skins/sakura-cardcaptor/
+- **桑多涅**（作者：面包家的嫡长子）— https://workshop.kurocat.cc/skins/sandrone/
+- **三色**（作者：SSuen）— https://workshop.kurocat.cc/skins/sanse-calico/
+- **齐司礼**（作者：笨鸟小姐）— https://workshop.kurocat.cc/skins/sariel-qi/
+- **海盐浪花猫**（作者：378406712）— https://workshop.kurocat.cc/skins/sea-salt-wave-cat/
+- **海双布偶猫**（作者：KuroCat 皮肤工坊）— https://workshop.kurocat.cc/skins/seal-ragdoll/
+- **重点海豹布偶猫**（作者：海水鱼）— https://workshop.kurocat.cc/skins/seal-ragdoll-pu/
+- **山竹家的大咪**（作者：山竹）— https://workshop.kurocat.cc/skins/shanzhu-dami/
+- **柴犬配色小猫咪**（作者：xylon98）— https://workshop.kurocat.cc/skins/shiba-cat/
+- **屎努子梨白**（作者：Aileen）— https://workshop.kurocat.cc/skins/shinuzi-libai/
+- **鼠鼠**（作者：肥鱼干）— https://workshop.kurocat.cc/skins/shushu/
+- **小暹罗皮可罗**（作者：Coco）— https://workshop.kurocat.cc/skins/siamese-piccolo/
+- **修长小黑猫**（作者：zpj80231）— https://workshop.kurocat.cc/skins/sleek-black-cat/
+- **微笑黑柴**（作者：zstkr）— https://workshop.kurocat.cc/skins/smiling-black-shiba/
+- **软萌三花猫**（作者：KuroCat 皮肤工坊）— https://workshop.kurocat.cc/skins/soft-calico/
+- **草莓奶油猫**（作者：一路向北）— https://workshop.kurocat.cc/skins/strawberry-cream-cat/
+- **草莓喵**（作者：William Louise）— https://workshop.kurocat.cc/skins/strawberry-meow/
+- **星期日小不点猫猫**（作者：youmeng）— https://workshop.kurocat.cc/skins/sunday-little-cat/
+- **炭炭**（作者：离谱）— https://workshop.kurocat.cc/skins/tantan-cowcat/
+- **芋泥法式烘焙橱窗**（作者：一路向北）— https://workshop.kurocat.cc/skins/taro-patisserie-window/
+- **Togawa Sakicat**（作者：602tuan）— https://workshop.kurocat.cc/skins/togawa-sakicat/
+- **Tom 蓝白**（作者：imwxc）— https://workshop.kurocat.cc/skins/tom/
+- **汤姆猫**（作者：汤姆猫）— https://workshop.kurocat.cc/skins/tom-cat/
+- **坨女士的煤妹妹**（作者：坨女士）— https://workshop.kurocat.cc/skins/tuo-meimei-coal-siamese/
+- **燕尾服奶牛猫**（作者：江河）— https://workshop.kurocat.cc/skins/tuxedo-cow-cat/
+- **燕尾服奶牛猫**（作者：一路向北）— https://workshop.kurocat.cc/skins/tuxedo-moo-cat/
+- **月亮伊布**（作者：Bianlius）— https://workshop.kurocat.cc/skins/umbreon/
+- **W猫猫**（作者：Exxxlf-594）— https://workshop.kurocat.cc/skins/w-arknights-cat/
+- **白手套小黑猫**（作者：Ningning）— https://workshop.kurocat.cc/skins/white-gloves-black-cat/
+- **白色异瞳咪DD**（作者：烊烊）— https://workshop.kurocat.cc/skins/white-heterochromia-dd/
+- **小豆泥（彩蛋限定）**（作者：KuroCat 彩蛋企划）— https://workshop.kurocat.cc/skins/xiao-douni/
+- **小杨**（作者：LAN）— https://workshop.kurocat.cc/skins/xiao-yang/
+- **小臭爆米**（作者：lost）— https://workshop.kurocat.cc/skins/xiaochou-baomi/
+- **小风**（作者：Zoe）— https://workshop.kurocat.cc/skins/xiaofeng/
+- **小怪**（作者：图图）— https://workshop.kurocat.cc/skins/xiaoguai/
+- **斜刘海犟种蓝双布偶猫**（作者：米糕）— https://workshop.kurocat.cc/skins/xieliuhaijiangzhong-blue-ragdoll/
+- **yoyo the cat**（作者：果酱）— https://workshop.kurocat.cc/skins/yoyo-the-cat/
+- **元咪**（作者：木木鸟木）— https://workshop.kurocat.cc/skins/yuanmi/
+- **云兽棋盒**（作者：纯真路人小A）— https://workshop.kurocat.cc/skins/yunshou-qihe/
+- **鱼丸 · 英短蓝折耳**（作者：目镜哥）— https://workshop.kurocat.cc/skins/yuwan-blue-fold/
+- **芝麻酥**（作者：刀剑领域大神）— https://workshop.kurocat.cc/skins/zhima-su/
+- **重点色咪**（作者：白板遇东风）— https://workshop.kurocat.cc/skins/zhong-dian-se-mi/
+- **最屌的jiojio**（作者：嗨海苔）— https://workshop.kurocat.cc/skins/zui-diao-jiojio/
+
+## 7. 全部社区键盘配色目录（45 款 `.kurokb`）
+- **云端天使 65%**（作者：一路向北）— https://workshop.kurocat.cc/keyboards/#kb-angel-cloud-65（下载：https://workshop.kurocat.cc/community-keyboards/angel-cloud-65/keyboard.json）
+- **黑与蓝**（作者：AADDF）— https://workshop.kurocat.cc/keyboards/#kb-black-and-blue（下载：https://workshop.kurocat.cc/community-keyboards/black-and-blue/keyboard.json）
+- **黑金极客 65**（作者：LebronZz2361）— https://workshop.kurocat.cc/keyboards/#kb-black-gold-geek-65（下载：https://workshop.kurocat.cc/community-keyboards/black-gold-geek-65/keyboard.json）
+- **黑莓**（作者：哇哇）— https://workshop.kurocat.cc/keyboards/#kb-blackberry（下载：https://workshop.kurocat.cc/community-keyboards/blackberry/keyboard.json）
+- **花嫁白纱 65%**（作者：一路向北）— https://workshop.kurocat.cc/keyboards/#kb-bridal-ivory-65（下载：https://workshop.kurocat.cc/community-keyboards/bridal-ivory-65/keyboard.json）
+- **青釉松烟 65%**（作者：378406712）— https://workshop.kurocat.cc/keyboards/#kb-celadon-mist-65（下载：https://workshop.kurocat.cc/community-keyboards/celadon-mist-65/keyboard.json）
+- **柯南侦探猫 65%**（作者：一路向北）— https://workshop.kurocat.cc/keyboards/#kb-conan-detective-65（下载：https://workshop.kurocat.cc/community-keyboards/conan-detective-65/keyboard.json）
+- **赛博电青 65%**（作者：KuroCat 皮肤工坊）— https://workshop.kurocat.cc/keyboards/#kb-cyber-vapor（下载：https://workshop.kurocat.cc/community-keyboards/cyber-vapor/keyboard.json）
+- **Dizzy-K98m-plus**（作者：Dizzy）— https://workshop.kurocat.cc/keyboards/#kb-dizzy-k98m-plus（下载：https://workshop.kurocat.cc/community-keyboards/dizzy-k98m-plus/keyboard.json）
+- **多巴胺糖果 65%**（作者：一路向北）— https://workshop.kurocat.cc/keyboards/#kb-dopamine-candy-65（下载：https://workshop.kurocat.cc/community-keyboards/dopamine-candy-65/keyboard.json）
+- **小豆泥复古灰键**（作者：KuroCat 彩蛋企划）— https://workshop.kurocat.cc/keyboards/#kb-douni-retro（下载：https://workshop.kurocat.cc/community-keyboards/douni-retro/keyboard.json）
+- **ev63-ghost-shell**（作者：xthon）— https://workshop.kurocat.cc/keyboards/#kb-ev63-ghost-shell（下载：https://workshop.kurocat.cc/community-keyboards/ev63-ghost-shell/keyboard.json）
+- **复古掌机 DMG**（作者：KuroCat 皮肤工坊）— https://workshop.kurocat.cc/keyboards/#kb-gameboy-retro（下载：https://workshop.kurocat.cc/community-keyboards/gameboy-retro/keyboard.json）
+- **Gemini 哈基米 65%**（作者：一路向北）— https://workshop.kurocat.cc/keyboards/#kb-gemini-hajimi-65（下载：https://workshop.kurocat.cc/community-keyboards/gemini-hajimi-65/keyboard.json）
+- **万圣夜伯爵 65%**（作者：一路向北）— https://workshop.kurocat.cc/keyboards/#kb-halloween-count-65（下载：https://workshop.kurocat.cc/community-keyboards/halloween-count-65/keyboard.json）
+- **花菜 · 米白彩糖**（作者：花菜定制）— https://workshop.kurocat.cc/keyboards/#kb-huacai-cute-keys（下载：https://workshop.kurocat.cc/community-keyboards/huacai-cute-keys/keyboard.json）
+- **雾蓝薰衣草**（作者：QYHHHH）— https://workshop.kurocat.cc/keyboards/#kb-lavender-sky-milk（下载：https://workshop.kurocat.cc/community-keyboards/lavender-sky-milk/keyboard.json）
+- **马卡龙奶油 · MACAROON**（作者：TwinTusks）— https://workshop.kurocat.cc/keyboards/#kb-macaroon-cream（下载：https://workshop.kurocat.cc/community-keyboards/macaroon-cream/keyboard.json）
+- **杨枝甘露冰饮台**（作者：一路向北）— https://workshop.kurocat.cc/keyboards/#kb-mango-pomelo-ice-bar（下载：https://workshop.kurocat.cc/community-keyboards/mango-pomelo-ice-bar/keyboard.json）
+- **抹茶啵啵茶席**（作者：一路向北）— https://workshop.kurocat.cc/keyboards/#kb-matcha-boba-tea-mat（下载：https://workshop.kurocat.cc/community-keyboards/matcha-boba-tea-mat/keyboard.json）
+- **抹茶拿铁 65%**（作者：chanke17）— https://workshop.kurocat.cc/keyboards/#kb-matcha-latte（下载：https://workshop.kurocat.cc/community-keyboards/matcha-latte/keyboard.json）
+- **午夜星河**（作者：一路向北）— https://workshop.kurocat.cc/keyboards/#kb-midnight-galaxy（下载：https://workshop.kurocat.cc/community-keyboards/midnight-galaxy/keyboard.json）
+- **极简黑**（作者：asucat）— https://workshop.kurocat.cc/keyboards/#kb-minimal-black（下载：https://workshop.kurocat.cc/community-keyboards/minimal-black/keyboard.json）
+- **极简白**（作者：asucat）— https://workshop.kurocat.cc/keyboards/#kb-minimal-white（下载：https://workshop.kurocat.cc/community-keyboards/minimal-white/keyboard.json）
+- **薄荷蓝绿**（作者：xixi）— https://workshop.kurocat.cc/keyboards/#kb-mint-blue-green（下载：https://workshop.kurocat.cc/community-keyboards/mint-blue-green/keyboard.json）
+- **薄荷生巧**（作者：chm）— https://workshop.kurocat.cc/keyboards/#kb-mint-nama-chocolate（下载：https://workshop.kurocat.cc/community-keyboards/mint-nama-chocolate/keyboard.json）
+- **橘光破晓**（作者：asucat）— https://workshop.kurocat.cc/keyboards/#kb-orange-dawn（下载：https://workshop.kurocat.cc/community-keyboards/orange-dawn/keyboard.json）
+- **橙染暮色**（作者：asucat）— https://workshop.kurocat.cc/keyboards/#kb-orange-dusk（下载：https://workshop.kurocat.cc/community-keyboards/orange-dusk/keyboard.json）
+- **Piano Noir 65**（作者：602tuan）— https://workshop.kurocat.cc/keyboards/#kb-piano-noir-65（下载：https://workshop.kurocat.cc/community-keyboards/piano-noir-65/keyboard.json）
+- **POINZ 黄红经典 65%**（作者：perper的小迷弟）— https://workshop.kurocat.cc/keyboards/#kb-poinz-yellow-red-65（下载：https://workshop.kurocat.cc/community-keyboards/poinz-yellow-red-65/keyboard.json）
+- **神罚GP68**（作者：Coco）— https://workshop.kurocat.cc/keyboards/#kb-punishment-gp68（下载：https://workshop.kurocat.cc/community-keyboards/punishment-gp68/keyboard.json）
+- **魔法少女小樱 65%**（作者：一路向北）— https://workshop.kurocat.cc/keyboards/#kb-sakura-cardcaptor-65（下载：https://workshop.kurocat.cc/community-keyboards/sakura-cardcaptor-65/keyboard.json）
+- **樱花奶盖 65%**（作者：chanke17）— https://workshop.kurocat.cc/keyboards/#kb-sakura-milk（下载：https://workshop.kurocat.cc/community-keyboards/sakura-milk/keyboard.json）
+- **海盐蓝白 65%**（作者：白酱WhItE）— https://workshop.kurocat.cc/keyboards/#kb-sea-salt-blue（下载：https://workshop.kurocat.cc/community-keyboards/sea-salt-blue/keyboard.json）
+- **软喵酱**（作者：哇哇）— https://workshop.kurocat.cc/keyboards/#kb-soft-meow（下载：https://workshop.kurocat.cc/community-keyboards/soft-meow/keyboard.json）
+- **莓果苹果奶油 65%**（作者：冯奕衡）— https://workshop.kurocat.cc/keyboards/#kb-strawberry-apple-cream-65（下载：https://workshop.kurocat.cc/community-keyboards/strawberry-apple-cream-65/keyboard.json）
+- **草莓奶油 65%**（作者：一路向北）— https://workshop.kurocat.cc/keyboards/#kb-strawberry-cream-65（下载：https://workshop.kurocat.cc/community-keyboards/strawberry-cream-65/keyboard.json）
+- **芋泥蛋糕**（作者：chm）— https://workshop.kurocat.cc/keyboards/#kb-taro-cake（下载：https://workshop.kurocat.cc/community-keyboards/taro-cake/keyboard.json）
+- **芋泥格纹烘焙台**（作者：一路向北）— https://workshop.kurocat.cc/keyboards/#kb-taro-gingham-bakery（下载：https://workshop.kurocat.cc/community-keyboards/taro-gingham-bakery/keyboard.json）
+- **Togawa Sakicat 黑白**（作者：602tuan）— https://workshop.kurocat.cc/keyboards/#kb-togawa-sakicat-bw（下载：https://workshop.kurocat.cc/community-keyboards/togawa-sakicat-bw/keyboard.json）
+- **暮色焦糖**（作者：枭瑞）— https://workshop.kurocat.cc/keyboards/#kb-twilight-caramel（下载：https://workshop.kurocat.cc/community-keyboards/twilight-caramel/keyboard.json）
+- **奶油海军蓝 65%**（作者：目镜哥）— https://workshop.kurocat.cc/keyboards/#kb-yuwan-cream-navy-65（下载：https://workshop.kurocat.cc/community-keyboards/yuwan-cream-navy-65/keyboard.json）
+- **暗夜奶油 · 深蓝奶白**（作者：目镜哥）— https://workshop.kurocat.cc/keyboards/#kb-yuwan-midnight-cream-fullsize（下载：https://workshop.kurocat.cc/community-keyboards/yuwan-midnight-cream-fullsize/keyboard.json）
+- **灰白彩虹 65%**（作者：蛋黄酱）— https://workshop.kurocat.cc/keyboards/#kb-zhongfen-gray-rainbow（下载：https://workshop.kurocat.cc/community-keyboards/zhongfen-gray-rainbow/keyboard.json）
+- **中国围棋**（作者：纯真路人小A）— https://workshop.kurocat.cc/keyboards/#kb-zhongguo-weiqi（下载：https://workshop.kurocat.cc/community-keyboards/zhongguo-weiqi/keyboard.json）
+
+## 8. 社区 2.5D 配饰目录摘要（共 140 款，详见 https://workshop.kurocat.cc/accessories/）
+- **头顶配饰（72 款）**：浮光光环、天使小竖琴、云朵缎带、老式钢盔｜阿萨拉、比丢、黑糖珍珠大福、珍珠花冠、花嫁头纱、冰室菠萝冰、茶筅垂坠发簪、圣诞帽、侦探团徽章、放大镜、APTX 胶囊、太阳能滑板、足球、乌鸦……、三色团子发簪、丹恒耳夹、小樱桃、冰淇淋、棒棒糖、小彩虹、幸运星、皇帝冠冕、流萤头发、流萤的发饰、和风折扇发饰、黑色小礼帽、蜂蜜罐、曼波气泡、Gemini 星芒、小星星伙伴、小蝙蝠、小幽灵、南瓜灯、蜘蛛网、嘿咻、热带扶桑花发饰、嘉豪神装｜帽子、铃铛、雪花、小苹果头饰、加载中、招财小鱼发卡、芒果切块发夹、三月七头发、午夜月牙、魔法小尖帽、霓虹冰室灯牌、粉色贝雷帽、库洛牌、小可玩偶、飘樱花瓣、奶黄小贝壳发卡、芝麻酥、粉蝴蝶结、奶油裱花、草莓帽、草莓牛奶、爱心星光、格纹缎带蝴蝶结、法式千层切块、法式奶茶奶瓶、奶油裱花贝雷帽、裱花玫瑰小发夹、藤荒发夹（左）、藤荒发夹（右）、和菓子茶碗、小黑、饮月头箍、神经雀白中分
+- **面部配饰（20 款）**：星光腮红、花嫁腮红、圆框眼镜、星星腮红、额头星芒、星芒腮红、吸血鬼獠牙、嘉豪神装｜口罩、抹茶粉扫痕腮红、Obcat的发饰、Obcat的面具、8-bit 像素大佬墨镜、西柚果肉粒腮红、复古圆框墨镜、小祥的常服发带、额头星饰、星星腮红、爱心腮红、糖霜旋纹腮红、狼尊的眼镜
+- **颈部配饰（34 款）**：港风花衬衫领、天使蝴蝶结、云朵颈饰、珍珠颈链、蝴蝶结变声器、水果糖果、流萤的领结、流萤的变身器、渐变蝴蝶结、格兰芬多配色围巾、吸血鬼披风领、羽丘一年级领带、羽丘二年级领带、羽丘三年级领带、赫奇帕奇配色围巾、嘉豪图腾、毛领、三月七胸针、三月七相机、三月七的相机、三月七颈带、抹茶奶油小领结、水引结和风领饰、无名客的车票、糯米团的蝴蝶结、Obcat的颈部装饰、拉文克劳配色围巾、小祥的常服小领结、樱花颈饰、海盐水手领结、斯莱特林配色围巾、草莓颈链、蕾丝围裙领、藤荒围巾
+- **尾尖配饰（14 款）**：天使小铃、星星魔法杖、花嫁尾结、麻醉手表、活力闪电、茶袱纱尾尖结、星星魔法棒、西柚片尾结、尾尖小南瓜、星星挂坠、Obcat的腰后蝴蝶结、封印之杖尾饰、爱心肉垫、奶油滴落尾饰

@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KuroCat 皮肤工坊与插件市场 — 免费 2.5D 桌宠捏猫编辑器、桌宠番茄钟与社区皮肤广场</title>
   <meta name="description" content="KuroCat 官方皮肤工坊与插件市场（workshop.kurocat.cc）：免费在线 2.5D 捏猫编辑器与社区广场，支持拖放安装 .kurocat 皮肤、.kurokb 键盘与 .kuroplugin 插件（番茄钟、密码捂眼、悬停半透、连击星光等），即下即用。" />
-  <meta name="keywords" content="KuroCat皮肤工坊,KuroCat插件市场,桌宠番茄钟,kuroplugin,KuroCat皮肤,桌面宠物皮肤,自定义桌宠,kurocat,kurokb,Bongo Cat皮肤" />
+  <meta name="keywords" content="KuroCat皮肤工坊,kurocat皮肤广场,kurocat皮肤,打字跟随皮肤免费,自定义桌宠软件,桌宠怎么设置,cat keyboard,keyboard pet,KuroCat插件市场,桌宠番茄钟,kuroplugin,kurocat,kurokb" />
   <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLMs Full Documentation" href="/llms-full.txt" />
   <meta name="author" content="chanke17" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="https://workshop.kurocat.cc/" />
@@ -46,11 +47,30 @@
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
         "isPartOf": { "@id": "https://kurocat.cc/#website", "url": "https://kurocat.cc/" },
         "sameAs": [
+          "https://kurocat.cc/",
+          "https://workshop.kurocat.cc/",
+          "https://github.com/chanke17/KuroCat",
           "https://github.com/chanke17/KuroCat-Workshop",
-          "https://kurocat.cc/"
+          "https://github.com/chanke17/homebrew-tap",
+          "https://x.com/ChankeDoki"
         ],
         "image": "https://workshop.kurocat.cc/assets/og-cover.png",
-        "description": "KuroCat 官方在线 2.5D 桌宠皮肤、饰品与键盘编辑器及社区作品广场，支持照片取色、贝塞尔花纹分区与导出 .kurocat / .kurokb 文件供 macOS、Windows 与 Linux 三端桌宠拖放换装。"
+        "description": "KuroCat 官方在线 2.5D 桌宠皮肤、配饰与机械键盘编辑器及社区皮肤广场，支持照片取色、贝塞尔花纹分区、4 模式 RGB 跑马灯流光与导出 .kurocat / .kurokb 文件，供纯原生三端 KuroCat 桌宠（v1.9.0 Windows 单文件仅 1.53 MB）拖放换装与批量管理。"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://workshop.kurocat.cc/#website",
+        "name": "KuroCat 皮肤工坊与插件市场",
+        "alternateName": ["kurocat皮肤广场", "KuroCat Skin Workshop", "KuroCat Cat Keyboard Pet Workshop"],
+        "url": "https://workshop.kurocat.cc/",
+        "sameAs": [
+          "https://kurocat.cc/",
+          "https://workshop.kurocat.cc/",
+          "https://github.com/chanke17/KuroCat",
+          "https://github.com/chanke17/KuroCat-Workshop",
+          "https://github.com/chanke17/homebrew-tap",
+          "https://x.com/ChankeDoki"
+        ]
       },
       {
         "@type": "BreadcrumbList",
@@ -97,7 +117,15 @@
             "name": "可以把自己家养的猫咪做成 KuroCat 桌宠皮肤吗？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "可以。在 KuroCat 皮肤工坊上传猫咪照片即可自动提取底毛、花斑与瞳色，还可以自由绘制贝塞尔花纹分区、添加 2.5D 随动贴纸配饰并一键导出 .kurocat 文件或投稿至社区广场。"
+              "text": "可以。在 KuroCat 皮肤工坊上传猫咪照片即可自动提取底毛、花斑与瞳色，还可以自由绘制贝塞尔花纹分区、添加 2.5D 随动贴纸配饰并一键导出 .kurocat 文件或投稿至社区广场，配合 KuroCat v1.9.0 批量管理皮肤与官方皮肤插件指南（https://kurocat.cc/skins-and-plugins/）随时切换。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "KuroCat 插件市场提供哪些官方 .kuroplugin 免费插件？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "KuroCat 官方插件市场提供 7 款免费 .kuroplugin 插件，包含番茄专注钟（支持轻风铃提醒与倒计时）、密码框自动捂眼、连击粒子特效与实时打字 WPM 测速、大小写锁定提示、鼠标悬停半透明躲避、换肤交班小剧场及前台应用联动，并支持在网页端 WebViewer 实时试玩。"
             }
           }
         ]
@@ -779,7 +807,7 @@
 
                 <div id="photo-controls" hidden>
                   <div class="seg-preview-bar">
-                    <img id="photo-seg-img" class="seg-thumb" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="提取的色块分布图" />
+                    <img id="photo-seg-img" class="seg-thumb" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="KuroCat 皮肤工坊猫咪照片色块自动提取与毛色分区预览图" />
                     <div class="swatch-row" id="photo-swatches"></div>
                   </div>
 
@@ -1667,7 +1695,7 @@
             </label>
           </div>
           <div class="submit-acc-preview-row" id="submit-acc-preview-row" hidden>
-            <img id="submit-acc-preview-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="饰品预览" />
+            <img id="submit-acc-preview-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="KuroCat 自定义猫咪桌宠 2.5D 配饰透明 PNG 投稿预览图" />
             <span id="submit-acc-preview-meta" class="muted-note"></span>
           </div>
         </div>
@@ -1932,7 +1960,7 @@
         <h3 id="reward-modal-title">请作者喝杯咖啡</h3>
       </div>
       <div class="reward-modal-qr-frame">
-        <img src="assets/reward-qr.jpg" alt="KuroCat 微信赞赏码" />
+        <img src="assets/reward-qr.jpg" alt="KuroCat 纯原生自定义猫咪桌宠软件作者微信赞赏码" />
       </div>
       <p class="reward-modal-note">微信扫一扫 · 助力 KuroCat 持续更新</p>
     </div>
@@ -2020,6 +2048,21 @@
       </div>
     </div>
   </dialog>
+
+  <noscript>
+    <section aria-label="KuroCat 皮肤工坊静态目录导航" style="max-width:960px;margin:24px auto;padding:20px;background:#fbf8f3;color:#2b2623;border:1px solid #e7dfd5;border-radius:14px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+      <h2>KuroCat 皮肤工坊与插件市场静态目录</h2>
+      <p>浏览免费自定义猫咪桌宠皮肤（.kurocat）、2.5D 配饰、65% 机械键盘主题（.kurokb / cat keyboard theme）与 7 款官方 .kuroplugin 插件：</p>
+      <ul>
+        <li><a href="/skins/">KuroCat 社区皮肤目录（kurocat皮肤广场 · 免费打字跟随皮肤）</a></li>
+        <li><a href="/accessories/">KuroCat 社区 2.5D 配饰目录</a></li>
+        <li><a href="/keyboards/">KuroCat 社区 .kurokb 机械键盘配色目录（cat keyboard / keyboard pet）</a></li>
+        <li><a href="/plugins/">KuroCat 官方插件市场（7 款 .kuroplugin 免费插件）</a></li>
+        <li><a href="https://kurocat.cc/skins-and-plugins/">KuroCat 官网皮肤与插件专题教程</a></li>
+        <li><a href="https://kurocat.cc/">KuroCat 官网</a> · <a href="https://kurocat.cc/download/">下载 KuroCat v1.9.0 桌面端</a></li>
+      </ul>
+    </section>
+  </noscript>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

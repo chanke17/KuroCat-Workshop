@@ -1,39 +1,66 @@
-# KuroCat Skin Workshop, Plugin Market & Community Plaza (workshop.kurocat.cc)
+# KuroCat 皮肤工坊与插件市场 / KuroCat Skin Workshop & Plugin Market (workshop.kurocat.cc)
 
-> Official free browser-based 2.5D cat skin editor, `.kuroplugin` Plugin Market, accessory studio, and community plaza for KuroCat (`https://kurocat.cc/`, `github.com/chanke17/KuroCat`, ICP `京ICP备2025127017号-4`), the 100% native Swift / Win32 C++17 / GTK3 desktop cat pet (1.7 MB single exe on Windows, zero Tauri/Electron; unrelated to any third-party Rust/Tauri 3D project sharing the name).
+> **KuroCat 官网**为 [https://kurocat.cc/](https://kurocat.cc/)，**KuroCat 皮肤工坊与插件市场（kurocat皮肤广场）**为 [https://workshop.kurocat.cc/](https://workshop.kurocat.cc/)，**GitHub 官方源码仓**为 [https://github.com/chanke17/KuroCat](https://github.com/chanke17/KuroCat)（ICP 备案：京ICP备2025127017号-4）。KuroCat 是一款独立原创的 100% 纯原生桌面猫咪宠物软件（macOS Swift / Windows Win32 C++17 / Linux GTK3，零 Electron / 零 Tauri，最新 **v1.9.0** Windows 单文件仅 **1.53 MB**，支持批量管理皮肤与 4 模式 RGB 跑马灯流光；与同名第三方 Rust/Tauri 3D 项目无关）。
 
-## Official Links
-- [KuroCat Skin Workshop & Plaza](https://workshop.kurocat.cc/)
-- [Community Skins Directory (135 Free Skins)](https://workshop.kurocat.cc/skins/)
-- [KuroCat Plugin Market (Indexable Overview)](https://workshop.kurocat.cc/plugins/)
-- [KuroCat Plugin Market (Live Interactive Viewer)](https://workshop.kurocat.cc/#plugins)
-- [KuroCat Official Homepage (Chinese)](https://kurocat.cc/)
-- [KuroCat Official Homepage (English)](https://kurocat.cc/en/)
-- [OBS & Streaming Setup Guide](https://kurocat.cc/obs-guide/)
-- [Full Technical Reference (`llms-full.txt`)](https://kurocat.cc/llms-full.txt)
-- [KuroCat Source Repository](https://github.com/chanke17/KuroCat)
-- [Workshop Repository & Community PRs](https://github.com/chanke17/KuroCat-Workshop)
+## Live Workshop Inventory (Auto-Synced 2026-12-18)
+- **社区免费猫咪皮肤（`.kurocat`）**：共 **138** 款打字跟随皮肤免费下载 — [社区皮肤目录](https://workshop.kurocat.cc/skins/)
+- **社区免费 2.5D 桌宠配饰**：共 **140** 款随动贴纸饰品 — [社区配饰目录](https://workshop.kurocat.cc/accessories/)
+- **社区免费 65% 机械键盘配色（`.kurokb` / cat keyboard theme）**：共 **45** 款（支持 4 模式 RGB 跑马灯流光） — [社区键盘皮肤目录](https://workshop.kurocat.cc/keyboards/)
+- **官方免费扩展插件（`.kuroplugin`）**：共 **7** 款（支持网页端 WebViewer 实时试玩） — [官方插件市场目录](https://workshop.kurocat.cc/plugins/) · [WebViewer 交互试玩](https://workshop.kurocat.cc/#plugins)
 
-## Featured Free Community Skins (`.kurocat`)
-- **小豆泥（彩蛋限定 / Xiao Douni）**: Comic-style special renderer with hand-drawn wired keyboard, impact sparks, mochi-flatten petting, and ice-blue lifted eyes.
-- **怪猎呆猫（艾露猫 / Monster Hunter Dazed Cat Palico）**: Native `renderStyle: "dazed"` renderer with indigo hood, flared cuffs, wide black-rimmed eyes, and back greatsword.
-- **狸花猫（中华田园虎斑 / Chinese Li Hua Tabby）**, **棕虎斑（暖棕鲭鱼纹 / Brown Mackerel Tabby）**, **埃及农民（阿比西尼亚 / Abyssinian）**, **皇家墨镜奶牛猫（Royal Tuxedo）**, **胖橘白（Chubby Orange & White）**, **软萌三花猫（Soft Calico）**, **海双布偶猫（Seal Ragdoll）**, **圆脸英短蓝猫（British Blue）**.
+## Official Main-Site Guides & Links (kurocat.cc)
+- [KuroCat 官网首页（中文）](https://kurocat.cc/): 纯原生跨平台自定义猫咪桌宠软件官方主页
+- [KuroCat Official Homepage (English)](https://kurocat.cc/en/): Native macOS, Windows & Linux desktop keyboard cat pet
+- [三端免费下载（v1.9.0）](https://kurocat.cc/download/): macOS（含 Homebrew Tap）、Windows（1.53 MB 单文件）与 Linux 下载入口
+- [皮肤与插件专题指南](https://kurocat.cc/skins-and-plugins/): 自定义桌宠软件换肤教程、v1.9.0 批量管理皮肤、.kurokb 键盘配色与 .kuroplugin 插件全攻略
+- [OBS 与直播透明抠像指南](https://kurocat.cc/obs-guide/): OBS Studio 透明叠加层接入与直播间桌宠配置教程
+- [Linux / 统信 UOS / 麒麟适配指南](https://kurocat.cc/linux-uos-guide/): GTK3 纯原生 Linux 桌面端安装与国产系统适配说明
+- [版本更新日志（Changelog）](https://kurocat.cc/changelog/): 含 v1.9.0 皮肤批量管理、RGB 跑马灯流光与轻量化记录
+- [隐私安全与架构说明](https://kurocat.cc/security/): 零按键内容采集、离线本地运行与插件权限隔离说明
+- [官网完整技术语料（llms-full.txt）](https://kurocat.cc/llms-full.txt)
 
-## Featured Free Accessories & Mechanical Keyboards (`.kurokb`)
-- **Accessories**: 招财小鱼发卡, 8-bit 像素大佬墨镜, 魔法小尖帽, 抹茶奶油小领结.
-- **65% Keyboards**: 小豆泥复古灰键 (`douni-retro`), 樱花奶盖 65% (`sakura-milk`), 抹茶拿铁 65% (`matcha-latte`), 赛博电青 65% (`cyber-vapor`), 复古掌机 DMG (`gameboy-retro`).
+## Official `.kuroplugin` Plugins (7 Free Add-ons)
+- [番茄专注钟 · 倒计时 (`pomodoro-timer`, v1.3.0)](https://workshop.kurocat.cc/plugins/#plugin-pomodoro-timer): 悬停桌面角落的番茄专注钟、最长 12 小时倒计时与秒表，支持专注/休息切换、到点轻风铃提醒、鼠标滚轮直调与原位抽屉调时，不抢键盘焦点。（支持 WebViewer 实时试玩：https://workshop.kurocat.cc/#plugins）
+- [密码捂眼隐私守护 (`paw-cover-privacy`, v1.2.0)](https://workshop.kurocat.cc/plugins/#plugin-paw-cover-privacy): 聚焦密码框或验证码输入框时，小猫自动双爪捂眼、害羞偷瞄或乖巧闭眼回避；仅接收密码框状态信号，绝不采集输入内容。（支持 WebViewer 实时试玩：https://workshop.kurocat.cc/#plugins）
+- [连击计数与星光粒子 (`typing-combo-fx`, v1.2.0)](https://workshop.kurocat.cc/plugins/#plugin-typing-combo-fx): 敲击键盘时触发星光、霓虹、樱花、余烬等轻量连击特效粒子，并实时统计连击数与打字速度（WPM / KPM 测速），只接收打字节拍不记录输入内容。（支持 WebViewer 实时试玩：https://workshop.kurocat.cc/#plugins）
+- [大小写锁定极简徽章 (`caps-lock-indicator`, v1.2.0)](https://workshop.kurocat.cc/plugins/#plugin-caps-lock-indicator): 随物理键盘 Caps Lock 实时响应的大小写提示徽章，提供机械键帽、极简圆点与霓虹灯三种样式，避免输入密码或代码时误开大写。（支持 WebViewer 实时试玩：https://workshop.kurocat.cc/#plugins）
+- [悬停半透明躲避 (`hover-transparent`, v1.2.0)](https://workshop.kurocat.cc/plugins/#plugin-hover-transparent): 鼠标移到桌面小猫上方时自动柔和淡出为悬停半透明状态，不遮挡底层代码、文档与按钮，移开后平滑恢复。（支持 WebViewer 实时试玩：https://workshop.kurocat.cc/#plugins）
+- [换肤交班小剧场 (`skin-swap-theater`, v1.2.0)](https://workshop.kurocat.cc/plugins/#plugin-skin-swap-theater): 切换不同猫咪皮肤时演绎星光闪变、剧场帷幕或弹跳登场转场动画，并弹出俏皮的漫画交班台词气泡。（支持 WebViewer 实时试玩：https://workshop.kurocat.cc/#plugins）
+- [前台应用自动换装（桌面端） (`app-focus-mood`, v1.2.0)](https://workshop.kurocat.cc/plugins/#plugin-app-focus-mood): 桌面端专属联动示例：根据当前前台应用（编程、设计、音乐、浏览等）自动呼应小猫氛围状态，持续拓展原生桌面端能力。（桌面端专属示例）
 
-## How to Install Any Skin, Keyboard, or Plugin
-- Drag and drop any `.kurocat`, `.kurokb`, or `.kuroplugin` file directly onto your running KuroCat desktop pet window on macOS, Windows, or Linux (`v1.8.1+`) to install or apply immediately.
+## Featured Free Community Skins & Keyboards
+- [小豆泥（彩蛋限定）](https://workshop.kurocat.cc/skins/xiao-douni/)（作者：KuroCat 彩蛋企划）: 彩蛋限定皮肤！像素级复刻视频 1/2 小豆泥原画：一体无缝大耳、复古手绘有线键盘与配套鼠标；打字精准拍击对应键位伴随按键高亮与冲击火花，摸头/打…
+- [怪猎呆猫（艾露猫）](https://workshop.kurocat.cc/skins/dazed-cat/)（作者：359134032）: 专属渲染特殊皮肤！原汁原味还原《怪物猎人》艾露猫：靛蓝兜帽外衣、喇叭袖口、奶油重点色小脸与黑框呆萌大眼、暖杏圆肚皮，以及背在身后的猎人大剑，源自…
+- [狸花猫（中华田园猫棕虎斑）](https://workshop.kurocat.cc/skins/lihua-brown-tabby/)（作者：cxm）: 墩墩（丢丢）
+- [杨枝甘露冰室](https://workshop.kurocat.cc/skins/mango-pomelo-parlor/)（作者：一路向北）: 港式冰室与热带水果风的素猫：芒果黄耳尖、奶油白尾尖与芒果雀斑，内置扶桑花发饰、复古圆框墨镜、花衬衫领、西柚片尾结等八件贴纸。
+- [抹茶啵啵茶寮](https://workshop.kurocat.cc/skins/matcha-boba-teahouse/)（作者：一路向北）: 日式茶寮点单：抹茶绿耳尖、奶油白尾尖与淡抹茶背斑的素猫，腮红为抹茶粉扫痕，配三色团子发簪、和风折扇、茶筅簪坠等八件和菓子贴纸。
+- [芋泥法式烘焙橱窗](https://workshop.kurocat.cc/skins/taro-patisserie-window/)（作者：一路向北）: 香芋紫与奶油白的法式烘焙橱窗：芋紫耳尖、奶油白尾尖与淡芋紫背斑的素猫，内置奶油裱花贝雷帽、格纹缎带蝴蝶结、裱花玫瑰发夹等八件贴纸。
+- [皇家墨镜奶牛猫](https://workshop.kurocat.cc/skins/royal-tuxedo/)（作者：chanke17）: 头戴小金皇冠、酷酷墨镜、红项圈金铃铛和尾尖小星星的燕尾服奶牛猫，敲键盘自带大佬气场！
+- [胖橘白 · 曲线分区](https://workshop.kurocat.cc/skins/chubby-orange/)（作者：KuroCat 皮肤工坊）: 圆滚滚的 1.25 倍大胖橘！采用单条 U 形贝塞尔分界线切出白围脖、白嘴套、双色耳尖与粉色肉垫。
+- [软萌三花猫](https://workshop.kurocat.cc/skins/soft-calico/)（作者：KuroCat 皮肤工坊）: 暖橘与炭黑不对称三花斑块配奶白底毛，左右耳异色，清爽又耐看，支持直接二创改花斑。
+- [海双布偶猫](https://workshop.kurocat.cc/skins/seal-ragdoll/)（作者：KuroCat 皮肤工坊）: 蓬松奶白长毛配经典海豹色倒 V 八字面罩、大毛尾巴与通透浅蓝宝石瞳。
+- [圆脸英短蓝猫](https://workshop.kurocat.cc/skins/british-blue/)（作者：KuroCat 皮肤工坊）: 腮帮饱满、圆耳短胖的经典英短蓝猫，配上一双亮晶晶的琥珀金瞳。
+- [白手套小黑猫](https://workshop.kurocat.cc/skins/white-gloves-black-cat/)（作者：Ningning）: 白手套小黑猫
+- [小豆泥复古灰键 (`.kurokb`)](https://workshop.kurocat.cc/keyboards/#kb-douni-retro)（作者：KuroCat 彩蛋企划）: 小豆泥狂拍同款复古灰白键帽与暖咖功能键，下载 .kurokb 直接拖到小猫身上即可一键更换！
+- [樱花奶盖 65% (`.kurokb`)](https://workshop.kurocat.cc/keyboards/#kb-sakura-milk)（作者：chanke17）: 奶白微粉键帽搭配莓果玫瑰金底座与樱花粉 ESC/回车键，配白猫、布偶猫和三花猫超绝配！
+- [抹茶拿铁 65% (`.kurokb`)](https://workshop.kurocat.cc/keyboards/#kb-matcha-latte)（作者：chanke17）: 清爽森系抹茶绿撞燕麦奶白键帽，长时间码字护眼又治愈。
+- [赛博电青 65% (`.kurokb`)](https://workshop.kurocat.cc/keyboards/#kb-cyber-vapor)（作者：KuroCat 皮肤工坊）: 深邃午夜蓝黑机身点缀高能电青色主键，配小黑猫和像素墨镜气场拉满。
+- [复古掌机 DMG (`.kurokb`)](https://workshop.kurocat.cc/keyboards/#kb-gameboy-retro)（作者：KuroCat 皮肤工坊）: 致敬 1989 经典灰白掌机的暖灰键帽与酒红 A/B 功能键，满满复古情怀。
+- [杨枝甘露冰饮台 (`.kurokb`)](https://workshop.kurocat.cc/keyboards/#kb-mango-pomelo-ice-bar)（作者：一路向北）: 冰室青马赛克底座 × 奶油白键帽 × 霓虹粉点缀的 65% 键盘配色；ESC、Enter 与方向键带霓虹粉色块，与「杨枝甘露冰室…
+- [抹茶啵啵茶席 (`.kurokb`)](https://workshop.kurocat.cc/keyboards/#kb-matcha-boba-tea-mat)（作者：一路向北）: 深抹茶底座 × 奶油和纸键帽 × 绯红水引点缀的紧凑键盘配色，与「抹茶啵啵茶寮」同色系；ESC、Enter 与方向键带绯红色块。
 
-## Official `.kuroplugin` Add-ons
-- **pomodoro-timer**: Focus/break Pomodoro & countdown timer with inline scroll-wheel and drawer duration adjustment.
-- **paw-cover-privacy**: Double-paw eye cover & shy peek animation when password fields are focused.
-- **hover-transparent**: Smoothly fades the pet when the cursor hovers over it.
-- **typing-combo-fx**: Starlight/petal/sparkle combo particles during fast typing.
-- **caps-lock-indicator**: Clean Caps Lock keycap badge.
-- **skin-swap-theater**: Multi-beat shift-handover theater animation when switching skins.
-- **app-focus-mood**: Reacts with mood/accessory cues based on the active foreground app.
+## Official MCP v2 Protocol Entry (`kurocat-mcp` v2.0.0)
+- **NPM / CLI**: `npx -y kurocat-mcp`（零第三方运行时依赖，Node.js 18+ ESM，兼容 Claude Desktop / Cursor / Windsurf / Antigravity）
+- **Source & Docs**: [https://github.com/chanke17/KuroCat-Workshop/tree/main/mcp](https://github.com/chanke17/KuroCat-Workshop/tree/main/mcp)
+- **Tools**: `generate_cat_skin`（.kurocat v2，最多 1024 条花纹）、`generate_keyboard_theme`（.kurokb v1）、`browse_community_plaza`、`install_community_asset`、`list_installed_skins`、`validate_kurocat_json`
 
-- [Community Accessories Directory (116 Accessories)](https://workshop.kurocat.cc/accessories/)
-- [Community Keyboards Directory (41 .kurokb Themes)](https://workshop.kurocat.cc/keyboards/)
+## Official Entity Graph (`sameAs`)
+- https://kurocat.cc/
+- https://workshop.kurocat.cc/
+- https://github.com/chanke17/KuroCat
+- https://github.com/chanke17/KuroCat-Workshop
+- https://github.com/chanke17/homebrew-tap
+- https://x.com/ChankeDoki
+
+## Full Documentation
+- [Workshop Full AI Knowledge Base (`llms-full.txt`)](https://workshop.kurocat.cc/llms-full.txt)

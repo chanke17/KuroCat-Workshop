@@ -2308,7 +2308,7 @@
           thumb.className = 'deco-item-thumb';
           const img = document.createElement('img');
           img.src = d.png.startsWith('data:') ? d.png : `data:image/png;base64,${d.png}`;
-          img.alt = d._label || '配饰';
+          img.alt = `${d._label || '自定义配饰'} — KuroCat 自定义猫咪桌宠 2.5D 配饰图层`;
           thumb.appendChild(img);
 
           const anchorName = (DecoLib.ANCHOR_META[d.anchor] && DecoLib.ANCHOR_META[d.anchor].label) || d.anchor;
@@ -2390,7 +2390,7 @@
         card.className = 'deco-card' + (wornIdx >= 0 ? ' worn' : '');
         const aLabel = (DecoLib.ANCHOR_META[b.anchor] && DecoLib.ANCHOR_META[b.anchor].short) || b.anchor;
         card.innerHTML = `
-          <div class="deco-card-thumb"><img src="${b.dataUrl}" alt="${b.name}" /></div>
+          <div class="deco-card-thumb"><img src="${b.dataUrl}" alt="${b.name} — KuroCat 内置 2.5D 自定义猫咪桌宠配饰" /></div>
           <span class="deco-card-name">${b.name}</span>
           <span class="deco-card-tag">${wornIdx >= 0 ? '✓ 已佩戴' : aLabel}</span>
         `;
