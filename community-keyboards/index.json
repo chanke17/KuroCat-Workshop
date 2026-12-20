@@ -1,7 +1,432 @@
 {
-  "generatedAt": "2026-11-28T08:43:20.196Z",
-  "count": 29,
+  "generatedAt": "2026-12-20T14:46:36.393Z",
+  "count": 45,
   "keyboards": [
+    {
+      "slug": "mint-nama-chocolate",
+      "title": "薄荷生巧",
+      "author": "chm",
+      "authorUrl": "https://github.com/chm-1997",
+      "description": "最喜欢的配色之一，恰好也是我家猫咪眼睛和身体的颜色。",
+      "tags": [
+        "薄荷绿",
+        "巧克力",
+        "冷灰棕"
+      ],
+      "createdAt": "2026-12-17",
+      "keyboardPath": "./community-keyboards/mint-nama-chocolate/keyboard.json",
+      "previewPath": null,
+      "colors": {
+        "mouseBody": "#E2EFE8",
+        "mouseBorder": "#B0C8BD",
+        "wheel": "#806B72",
+        "base": "#B0C8BD",
+        "deck": "#69575E",
+        "key": "#ECF6F0",
+        "keyBorder": "#B0C8BD",
+        "accent": "#806B72",
+        "darkText": true
+      },
+      "sizeBytes": 313
+    },
+    {
+      "slug": "mango-pomelo-ice-bar",
+      "title": "杨枝甘露冰饮台",
+      "author": "一路向北",
+      "authorUrl": "https://github.com/378406712",
+      "description": "冰室青马赛克底座 × 奶油白键帽 × 霓虹粉点缀的 65% 键盘配色；ESC、Enter 与方向键带霓虹粉色块，与「杨枝甘露冰室」同色系。",
+      "tags": [
+        "杨枝甘露",
+        "键盘",
+        "冰室青",
+        "霓虹粉"
+      ],
+      "createdAt": "2026-12-15",
+      "keyboardPath": "./community-keyboards/mango-pomelo-ice-bar/keyboard.json",
+      "previewPath": null,
+      "colors": {
+        "mouseBody": "#FFF6E8",
+        "mouseBorder": "#0E4744",
+        "wheel": "#FFD166",
+        "base": "#0F4A45",
+        "deck": "#1E6F63",
+        "key": "#FFF9EC",
+        "keyBorder": "#7FC7B5",
+        "accent": "#FF7A8A",
+        "darkText": true
+      },
+      "sizeBytes": 331
+    },
+    {
+      "slug": "matcha-boba-tea-mat",
+      "title": "抹茶啵啵茶席",
+      "author": "一路向北",
+      "authorUrl": "https://github.com/378406712",
+      "description": "深抹茶底座 × 奶油和纸键帽 × 绯红水引点缀的紧凑键盘配色，与「抹茶啵啵茶寮」同色系；ESC、Enter 与方向键带绯红色块。",
+      "tags": [
+        "抹茶啵啵",
+        "键盘",
+        "和风",
+        "水引"
+      ],
+      "createdAt": "2026-12-15",
+      "keyboardPath": "./community-keyboards/matcha-boba-tea-mat/keyboard.json",
+      "previewPath": null,
+      "colors": {
+        "mouseBody": "#F8F3E6",
+        "mouseBorder": "#2F3B2C",
+        "wheel": "#9CB86B",
+        "base": "#2F3B2C",
+        "deck": "#556B3F",
+        "key": "#F5EFDF",
+        "keyBorder": "#DDD5BC",
+        "accent": "#B5482F",
+        "darkText": true
+      },
+      "sizeBytes": 328
+    },
+    {
+      "slug": "taro-gingham-bakery",
+      "title": "芋泥格纹烘焙台",
+      "author": "一路向北",
+      "authorUrl": "https://github.com/378406712",
+      "description": "莓果紫底座 × 粉白格纹饰面 × 奶油白键帽的烘焙坊键盘配色，配奶油裱花点缀，与「芋泥法式烘焙橱窗」同色系；ESC、Enter 与方向键用香芋紫。",
+      "tags": [
+        "芋泥奶油",
+        "键盘",
+        "格纹",
+        "法式烘焙"
+      ],
+      "createdAt": "2026-12-15",
+      "keyboardPath": "./community-keyboards/taro-gingham-bakery/keyboard.json",
+      "previewPath": null,
+      "colors": {
+        "mouseBody": "#FFF7EC",
+        "mouseBorder": "#5C3E5A",
+        "wheel": "#D98CA0",
+        "base": "#5C3E5A",
+        "deck": "#C78EA3",
+        "key": "#FFFCF7",
+        "keyBorder": "#E8CDD8",
+        "accent": "#A588C9",
+        "darkText": true
+      },
+      "sizeBytes": 331
+    },
+    {
+      "slug": "taro-cake",
+      "title": "芋泥蛋糕",
+      "author": "chm",
+      "authorUrl": "https://github.com/chm-1997",
+      "description": "紫色很有韵味。",
+      "tags": [
+        "芋泥",
+        "雾紫",
+        "奶白",
+        "浅色键盘"
+      ],
+      "createdAt": "2026-12-13",
+      "keyboardPath": "./community-keyboards/taro-cake/keyboard.json",
+      "previewPath": null,
+      "colors": {
+        "mouseBody": "#F5F2EE",
+        "mouseBorder": "#BAACCA",
+        "wheel": "#B092AD",
+        "base": "#BAACCA",
+        "deck": "#E5DCEF",
+        "key": "#F5F2EE",
+        "keyBorder": "#BEB0CC",
+        "accent": "#B092AD",
+        "darkText": true
+      },
+      "sizeBytes": 313
+    },
+    {
+      "slug": "strawberry-apple-cream-65",
+      "title": "莓果苹果奶油 65%",
+      "author": "冯奕衡",
+      "authorUrl": "https://github.com/79821",
+      "description": "奶油奶白基底搭配晴空蓝边框，草莓红点缀键帽与滚轮，呼应格纹红苹果、草莓与小黑猫元素，软萌甜系 65% 配色。",
+      "tags": [
+        "草莓",
+        "苹果",
+        "奶油",
+        "晴空蓝",
+        "可爱"
+      ],
+      "createdAt": "2026-12-02",
+      "keyboardPath": "./community-keyboards/strawberry-apple-cream-65/keyboard.json",
+      "previewPath": null,
+      "colors": {
+        "mouseBody": "#FBF6EA",
+        "mouseBorder": "#BE313B",
+        "wheel": "#8DD3ED",
+        "base": "#7CC9E6",
+        "deck": "#FEF9E5",
+        "key": "#FFFCF4",
+        "keyBorder": "#E8DCC8",
+        "accent": "#E42735",
+        "darkText": true
+      },
+      "sizeBytes": 329
+    },
+    {
+      "slug": "mint-blue-green",
+      "title": "薄荷蓝绿",
+      "author": "xixi",
+      "authorUrl": "",
+      "description": "这是我最喜欢的颜色，每次都有人argue，这到底算蓝还是绿呢？",
+      "tags": [
+        "浅色键盘",
+        "薄荷",
+        "夏日",
+        "蓝绿"
+      ],
+      "createdAt": "2026-12-01",
+      "keyboardPath": "./community-keyboards/mint-blue-green/keyboard.json",
+      "previewPath": null,
+      "colors": {
+        "mouseBody": "#E3C7FF",
+        "mouseBorder": "#FFB3E7",
+        "wheel": "#5046D2",
+        "base": "#A8FFE9",
+        "deck": "#C7FFF4",
+        "key": "#FFFFF0",
+        "keyBorder": "#B1D5FB",
+        "accent": "#AF7AFF",
+        "darkText": true
+      },
+      "sizeBytes": 316
+    },
+    {
+      "slug": "strawberry-cream-65",
+      "title": "草莓奶油 65%",
+      "author": "一路向北",
+      "authorUrl": "https://github.com/378406712",
+      "description": "奶油白面板×草莓粉键帽×草莓红点缀×粉鼠的 65% 键盘配色，与「草莓奶油猫」同系列，甜度满分。",
+      "tags": [
+        "草莓",
+        "奶油",
+        "粉色",
+        "可爱"
+      ],
+      "createdAt": "2026-12-01",
+      "keyboardPath": "./community-keyboards/strawberry-cream-65/keyboard.json",
+      "previewPath": null,
+      "colors": {
+        "mouseBody": "#FF9EB5",
+        "mouseBorder": "#C94F6D",
+        "wheel": "#FFE3B8",
+        "base": "#E85D75",
+        "deck": "#FFF6F0",
+        "key": "#FFC2D4",
+        "keyBorder": "#FF9EB5",
+        "accent": "#FF6F91",
+        "darkText": true
+      },
+      "sizeBytes": 326
+    },
+    {
+      "slug": "black-gold-geek-65",
+      "title": "黑金极客 65",
+      "author": "LebronZz2361",
+      "authorUrl": "https://github.com/LebronZz2361",
+      "description": "黑金极客 65% 配色：哑光黑机身与黑键帽打底，ESC、Enter 采用金帽黑字，鼠标滚轮同色点亮；键缘走金线，冷峻克制，带一点赛博锋芒。",
+      "tags": [
+        "黑金",
+        "极客",
+        "65%",
+        "机械键盘",
+        "暗色"
+      ],
+      "createdAt": "2026-11-30",
+      "keyboardPath": "./community-keyboards/black-gold-geek-65/keyboard.json",
+      "previewPath": "./community-keyboards/black-gold-geek-65/preview.png",
+      "colors": {
+        "mouseBody": "#0A0A0C",
+        "mouseBorder": "#26262C",
+        "wheel": "#D4AF37",
+        "base": "#050506",
+        "deck": "#141418",
+        "key": "#0B0B0D",
+        "keyBorder": "#B08D2E",
+        "accent": "#D4AF37",
+        "darkText": false
+      },
+      "sizeBytes": 326
+    },
+    {
+      "slug": "dizzy-k98m-plus",
+      "title": "Dizzy-K98m-plus",
+      "author": "Dizzy",
+      "authorUrl": "https://github.com/ws5236791-cmyk",
+      "description": "灵感源自罗技 K98m-plus：浅透明磨砂质感壳体，搭配深炭黑主键帽与浅冷灰功能点缀键，还原通透克制的机械美学。",
+      "tags": [
+        "罗技",
+        "K98m",
+        "磨砂透明",
+        "黑白灰",
+        "65%"
+      ],
+      "createdAt": "2026-11-30",
+      "keyboardPath": "./community-keyboards/dizzy-k98m-plus/keyboard.json",
+      "previewPath": null,
+      "colors": {
+        "mouseBody": "#D6DADF",
+        "mouseBorder": "#3A3D42",
+        "wheel": "#25272A",
+        "base": "#969DA6",
+        "deck": "#D6DADF",
+        "key": "#25272A",
+        "keyBorder": "#15171A",
+        "accent": "#A2A6AC",
+        "darkText": false
+      },
+      "sizeBytes": 319
+    },
+    {
+      "slug": "dopamine-candy-65",
+      "title": "多巴胺糖果 65%",
+      "author": "一路向北",
+      "authorUrl": "https://github.com/378406712",
+      "description": "糖果白面板×亮粉键帽×柠檬黄点缀×紫底青鼠的 65% 键盘配色，与「多巴胺糖果猫」同系列。",
+      "tags": [
+        "多巴胺",
+        "糖果",
+        "亮粉",
+        "高饱和"
+      ],
+      "createdAt": "2026-11-30",
+      "keyboardPath": "./community-keyboards/dopamine-candy-65/keyboard.json",
+      "previewPath": null,
+      "colors": {
+        "mouseBody": "#3DD6D0",
+        "mouseBorder": "#A66CFF",
+        "wheel": "#FFD23F",
+        "base": "#A66CFF",
+        "deck": "#FFF8FC",
+        "key": "#FF4D8D",
+        "keyBorder": "#FF8AC2",
+        "accent": "#FFD23F",
+        "darkText": false
+      },
+      "sizeBytes": 330
+    },
+    {
+      "slug": "poinz-yellow-red-65",
+      "title": "POINZ 黄红经典 65%",
+      "author": "perper的小迷弟",
+      "authorUrl": "https://github.com/puGGbond",
+      "description": "致敬 POINZ 经典黄红配色：明黄机身、键帽与鼠标，酒红面板、ESC/Enter 与滚轮，暗金描边勾勒键缘；普通键帽深色字，复古撞色鲜明醒目。",
+      "tags": [
+        "POINZ",
+        "黄红",
+        "明黄",
+        "酒红",
+        "暗金",
+        "65%"
+      ],
+      "createdAt": "2026-11-30",
+      "keyboardPath": "./community-keyboards/poinz-yellow-red-65/keyboard.json",
+      "previewPath": null,
+      "colors": {
+        "mouseBody": "#FFD400",
+        "mouseBorder": "#8A6A2F",
+        "wheel": "#7A1F2C",
+        "base": "#E6B800",
+        "deck": "#7A1F2C",
+        "key": "#FFD400",
+        "keyBorder": "#8A6A2F",
+        "accent": "#922B3A",
+        "darkText": true
+      },
+      "sizeBytes": 338
+    },
+    {
+      "slug": "huacai-cute-keys",
+      "title": "花菜 · 米白彩糖",
+      "author": "花菜定制",
+      "authorUrl": "",
+      "description": "米白键帽配奶油暖灰底座，淡黄油小鼠与金黄滚轮点缀，和「花菜最可爱」猫皮肤同系列，暖调不刺眼。",
+      "tags": [
+        "米白",
+        "暖色",
+        "键鼠",
+        "花菜"
+      ],
+      "createdAt": "2026-11-29",
+      "keyboardPath": "./community-keyboards/huacai-cute-keys/keyboard.json",
+      "previewPath": null,
+      "colors": {
+        "mouseBody": "#F7E7BE",
+        "mouseBorder": "#C2B2A0E8",
+        "wheel": "#EFC77F",
+        "base": "#E6DBC7",
+        "deck": "#F2ECDF",
+        "key": "#FBF6EC",
+        "keyBorder": "#D5CAB6C0",
+        "accent": "#F3C583",
+        "darkText": true
+      },
+      "sizeBytes": 336
+    },
+    {
+      "slug": "piano-noir-65",
+      "title": "Piano Noir 65",
+      "author": "602tuan",
+      "authorUrl": "https://github.com/anggu2a100",
+      "description": "黑框黑白键的 65% 配色：白键为主体、黑色键作点缀，框体与定位板取哑光黑，像把一段钢琴琴键搬上桌面，安静而优雅。",
+      "tags": [
+        "黑白",
+        "钢琴",
+        "65%",
+        "极简",
+        "优雅"
+      ],
+      "createdAt": "2026-11-29",
+      "keyboardPath": "./community-keyboards/piano-noir-65/keyboard.json",
+      "previewPath": null,
+      "colors": {
+        "mouseBody": "#1A1A1A",
+        "mouseBorder": "#000000",
+        "wheel": "#FAFAFA",
+        "base": "#111111",
+        "deck": "#1E1E1E",
+        "key": "#F7F7F5",
+        "keyBorder": "#C9C9C9",
+        "accent": "#0A0A0A",
+        "darkText": true
+      },
+      "sizeBytes": 318
+    },
+    {
+      "slug": "togawa-sakicat-bw",
+      "title": "Togawa Sakicat 黑白",
+      "author": "602tuan",
+      "authorUrl": "https://github.com/anggu2a100",
+      "description": "黑框白键的 65% 键盘配色，呼应 Togawa Sakicat 的黑白配色。",
+      "tags": [
+        "黑白",
+        "极简",
+        "65%",
+        "钢琴"
+      ],
+      "createdAt": "2026-11-29",
+      "keyboardPath": "./community-keyboards/togawa-sakicat-bw/keyboard.json",
+      "previewPath": null,
+      "colors": {
+        "mouseBody": "#1C1C1C",
+        "mouseBorder": "#000000",
+        "wheel": "#FFFFFF",
+        "base": "#0D0D0D",
+        "deck": "#000000",
+        "key": "#FFFFFF",
+        "keyBorder": "#CFCFCF",
+        "accent": "#2B2B2B",
+        "darkText": true
+      },
+      "sizeBytes": 326
+    },
     {
       "slug": "punishment-gp68",
       "title": "神罚GP68",
@@ -27,6 +452,34 @@
         "darkText": false
       },
       "sizeBytes": 312
+    },
+    {
+      "slug": "zhongguo-weiqi",
+      "title": "中国围棋",
+      "author": "纯真路人小A",
+      "authorUrl": "",
+      "description": "木色系键盘配色，胡桃木键帽配暖金滚轮，像一盘温润的围棋。",
+      "tags": [
+        "键盘",
+        "木色",
+        "围棋",
+        "暖色"
+      ],
+      "createdAt": "2026-11-28",
+      "keyboardPath": "./community-keyboards/zhongguo-weiqi/keyboard.json",
+      "previewPath": null,
+      "colors": {
+        "mouseBody": "#1B1C20",
+        "mouseBorder": "#0C0C0E",
+        "wheel": "#C7A040",
+        "base": "#BD9660",
+        "deck": "#A68050",
+        "key": "#E2D3AE",
+        "keyBorder": "#8A6E48C0",
+        "accent": "#453D29",
+        "darkText": true
+      },
+      "sizeBytes": 325
     },
     {
       "slug": "angel-cloud-65",

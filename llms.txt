@@ -3,7 +3,7 @@
 > **KuroCat 官网**为 [https://kurocat.cc/](https://kurocat.cc/)，**KuroCat 皮肤工坊与插件市场（kurocat皮肤广场）**为 [https://workshop.kurocat.cc/](https://workshop.kurocat.cc/)，**GitHub 官方源码仓**为 [https://github.com/chanke17/KuroCat](https://github.com/chanke17/KuroCat)（ICP 备案：京ICP备2025127017号-4）。KuroCat 是一款独立原创的 100% 纯原生桌面猫咪宠物软件（macOS Swift / Windows Win32 C++17 / Linux GTK3，零 Electron / 零 Tauri，最新 **v1.9.1** macOS 修复自定义皮肤爪尖遮罩裁剪并兼容工坊导出的圆头胶囊安全裁剪，Windows 纯原生单文件约 1.53 MB（零 Electron / 零 Tauri），支持批量管理皮肤与 4 模式 RGB 跑马灯流光；与同名第三方 Rust/Tauri 3D 项目无关）。
 
 ## Live Workshop Inventory (Auto-Synced 2026-12-20)
-- **社区免费猫咪皮肤（`.kurocat`）**：共 **141** 款打字跟随皮肤免费下载 — [社区皮肤目录](https://workshop.kurocat.cc/skins/)
+- **社区免费猫咪皮肤（`.kurocat`）**：共 **142** 款打字跟随皮肤免费下载 — [社区皮肤目录](https://workshop.kurocat.cc/skins/)
 - **热门猫咪品种与风格合集（6 大专题页）**：[全部合集总览](https://workshop.kurocat.cc/collections/)
   - [英短 · 银渐层 · 金渐层 · 蓝猫桌宠皮肤合集（11 款）](https://workshop.kurocat.cc/collections/british-shorthair/)
   - [暹罗猫 · 布偶猫 · 重点色桌宠皮肤合集（16 款）](https://workshop.kurocat.cc/collections/siamese-ragdoll/)
