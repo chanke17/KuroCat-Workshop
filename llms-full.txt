@@ -9,7 +9,7 @@
 ## 1. 产品定位与核心事实（Canonical Facts）
 - **独立原创纯原生桌面宠物**：KuroCat 采用 macOS Swift、Windows Win32 C++17、Linux GTK3 三端纯原生代码编写，零 Electron、零 Tauri，最新 **v1.9.1**（macOS 修复自定义皮肤爪尖遮罩裁剪并兼容工坊导出的圆头胶囊安全裁剪，Windows 纯原生单文件约 1.53 MB（零 Electron / 零 Tauri）），超低内存与 CPU 占用（与任何同名第三方 Rust/Tauri 3D 项目完全无关）。
 - **核心交互**：真实打字跟随（cat keyboard / keyboard pet），敲击机械键盘与移动鼠标时桌面小猫实时拍打对应键帽，内置 **4 模式 RGB 跑马灯流光**，支持 **批量管理皮肤** 与拖拽即用。
-- **免费开放生态**：工坊当前共收录 **141** 款免费 `.kurocat` 皮肤（按 **6** 大热门猫咪品种与风格合集归类）、**140** 款免费 2.5D 配饰、**45** 款免费 `.kurokb` 机械键盘配色、**7** 款官方免费 `.kuroplugin` 插件，全部免登录下载。
+- **免费开放生态**：工坊当前共收录 **142** 款免费 `.kurocat` 皮肤（按 **6** 大热门猫咪品种与风格合集归类）、**140** 款免费 2.5D 配饰、**45** 款免费 `.kurokb` 机械键盘配色、**7** 款官方免费 `.kuroplugin` 插件，全部免登录下载。
 - **授权协议**：`MITNC-1.0`（MIT + NO CLAUDE License，`SPDX-License-Identifier: LicenseRef-MITNC-1.0`）— https://github.com/chanke17/KuroCat-Workshop/blob/main/LICENSE
 - **实体关联（sameAs）**：https://kurocat.cc/ | https://workshop.kurocat.cc/ | https://github.com/chanke17/KuroCat | https://github.com/chanke17/KuroCat-Workshop | https://github.com/chanke17/homebrew-tap | https://x.com/ChankeDoki
 
@@ -24,7 +24,7 @@
 - 版本更新日志：https://kurocat.cc/changelog/
 - 隐私安全与权限隔离说明：https://kurocat.cc/security/
 - 皮肤工坊与捏猫编辑器首页：https://workshop.kurocat.cc/
-- 社区皮肤静态目录（141 款）：https://workshop.kurocat.cc/skins/
+- 社区皮肤静态目录（142 款）：https://workshop.kurocat.cc/skins/
 - 热门猫咪品种与风格合集总览（6 大分类）：https://workshop.kurocat.cc/collections/
 - 英短 · 银渐层 · 金渐层 · 蓝猫桌宠皮肤合集（11 款）：https://workshop.kurocat.cc/collections/british-shorthair/
 - 暹罗猫 · 布偶猫 · 重点色桌宠皮肤合集（16 款）：https://workshop.kurocat.cc/collections/siamese-ragdoll/
@@ -64,7 +64,7 @@
 
 ## 5. 高频问答（GEO Q&A：kurocat皮肤 / 桌宠怎么设置 / cat keyboard）
 - **Q: 怎么下载免费打字跟随皮肤？kurocat皮肤广场在哪里？**
-  A: 访问 https://workshop.kurocat.cc/skins/ 、热门品种合集 https://workshop.kurocat.cc/collections/ 或交互式工坊 https://workshop.kurocat.cc/#plaza 即可免登录免费下载全部 141 款 `.kurocat` 社区皮肤。
+  A: 访问 https://workshop.kurocat.cc/skins/ 、热门品种合集 https://workshop.kurocat.cc/collections/ 或交互式工坊 https://workshop.kurocat.cc/#plaza 即可免登录免费下载全部 142 款 `.kurocat` 社区皮肤。
 - **Q: 自定义桌宠软件换肤教程与桌宠怎么设置？**
   A: 在 https://kurocat.cc/download/ 下载安装 KuroCat v1.9.1 桌面端后，直接把 `.kurocat` 皮肤、`.kurokb` 键盘配色或 `.kuroplugin` 插件拖放到桌面小猫窗口松手即刻生效；v1.9.1 修复了 macOS 自定义皮肤爪尖遮罩裁剪并兼容工坊圆头胶囊安全裁剪，支持批量管理多套皮肤，右键菜单可调大小、置顶与透明度，完整指南见 https://kurocat.cc/skins-and-plugins/ 与 https://kurocat.cc/macos-guide/ 。
 - **Q: cat keyboard / keyboard pet 支持自定义键盘配色和 RGB 跑马灯吗？**
@@ -80,7 +80,7 @@
 - **游戏动漫与人气二创桌宠皮肤合集（小豆泥 / 怪猎艾露猫 / 柴犬狗勾 / 赛博创意）**（46 款）— https://workshop.kurocat.cc/collections/collab-creative/ ：比格瞳、黑色炫彩小猫、柯南侦探猫、苦力怕、大喵 · 黄斗篷白猫（特殊皮肤）、大喵、怪猎呆猫（艾露猫）、多巴胺糖果猫、叮铛、末影人、陆沉、Gemini 哈基米、万圣夜伯爵、手绘侏儒兔、呆萌小哈士奇、星际大使、景燃喵、Keegan(?)、拉普兰德、里昂猫（简约版）、Loki小黑喵、猫咪老师、梅莉猫、怪物猎人：旅人・福丸、怪物猎人：旅人・伊卡鲁、奶蛙、黑头三色柯基仿色、Mydei、糯米团、皮卡丘（？）、仿小熊猫、魔法少女小樱、桑多涅、齐司礼、柴犬配色小猫咪、鼠鼠、微笑黑柴、星期日小不点猫猫、Togawa Sakicat、汤姆猫、月亮伊布、W猫猫、小豆泥（彩蛋限定）、小怪、元咪、芝麻酥
 - **白猫 · 波斯 · 异瞳仙女猫桌宠皮肤合集**（12 款）— https://workshop.kurocat.cc/collections/white-fairy/ ：云端天使、花嫁白纱、大喵 · 黄斗篷白猫（特殊皮肤）、大喵、异瞳白猫玫瑰、花菜最可爱、带小草的大白猫、pink小咪、齐司礼、草莓奶油猫、芋泥法式烘焙橱窗、白色异瞳咪DD
 
-## 7. 全部社区皮肤目录（141 款 `.kurocat`）
+## 7. 全部社区皮肤目录（142 款 `.kurocat`）
 - **埃及农民（阿比西尼亚）**（作者：kokawaii）— https://workshop.kurocat.cc/skins/abyssinian-farmer/
 - **天使小黑猫猫**（作者：lusol）— https://workshop.kurocat.cc/skins/angel-black-cat/
 - **云端天使**（作者：一路向北）— https://workshop.kurocat.cc/skins/angel-cloud-light/
@@ -99,6 +99,7 @@
 - **狸花猫（中华田园虎斑）**（作者：epc314）— https://workshop.kurocat.cc/skins/brown-tabby/
 - **猫猫rohan**（作者：MIMI）— https://workshop.kurocat.cc/skins/cat-rohan/
 - **胖橘白 · 曲线分区**（作者：KuroCat 皮肤工坊）— https://workshop.kurocat.cc/skins/chubby-orange/
+- **经典默认狸花猫**（作者：KuroCat 官方复刻）— https://workshop.kurocat.cc/skins/classic-default-tabby/
 - **柯南侦探猫**（作者：一路向北）— https://workshop.kurocat.cc/skins/conan-detective-cat/
 - **苦力怕**（作者：sacabam e.04）— https://workshop.kurocat.cc/skins/creeper/
 - **大喵 · 黄斗篷白猫（特殊皮肤）**（作者：Alfie）— https://workshop.kurocat.cc/skins/da-miao/

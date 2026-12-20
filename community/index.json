@@ -1,7 +1,1617 @@
 {
-  "generatedAt": "2026-11-28T08:43:20.196Z",
-  "count": 72,
+  "generatedAt": "2026-12-20T14:46:36.393Z",
+  "count": 142,
   "skins": [
+    {
+      "slug": "cat-rohan",
+      "title": "猫猫rohan",
+      "author": "MIMI",
+      "authorUrl": "https://github.com/fura-ops",
+      "description": "和露伴老师一起赶工/创作吧",
+      "tags": [
+        "绿色",
+        "jojo"
+      ],
+      "createdAt": "2026-12-20",
+      "skinPath": "./community/cat-rohan/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 5,
+      "regionCount": 0,
+      "sizeBytes": 531838,
+      "paletteSummary": [
+        "#EAFDE7",
+        "#35261F"
+      ]
+    },
+    {
+      "slug": "classic-default-tabby",
+      "title": "经典默认狸花猫",
+      "author": "KuroCat 官方复刻",
+      "authorUrl": "https://github.com/chanke17/KuroCat",
+      "description": "KuroCat 经典初代内置默认狸花猫官方 1:1 复刻版！完整还原旧版暖燕麦棕渐变底毛、额头 M 字虎斑与脸颊纹、柔羽奶白胸腹围脖、奶白小手套与环纹长尾，搭配柔和橄榄金瞳，献给一路相伴的老朋友。",
+      "tags": [
+        "狸花猫",
+        "默认狸花猫",
+        "经典复刻",
+        "虎斑猫",
+        "官方复刻",
+        "橄榄金瞳"
+      ],
+      "createdAt": "2026-12-20",
+      "skinPath": "./community/classic-default-tabby/skin.kurocat",
+      "previewPath": "./community/classic-default-tabby/preview.png",
+      "previewType": "png",
+      "decorationCount": 0,
+      "regionCount": 0,
+      "sizeBytes": 211931,
+      "paletteSummary": [
+        "#CAB495",
+        "#BFB366"
+      ]
+    },
+    {
+      "slug": "loki-black-cat",
+      "title": "Loki小黑喵",
+      "author": "白戮黧",
+      "authorUrl": "",
+      "description": "三公主猫の时候✨ 请支持我们九界第一法师！",
+      "tags": [
+        "Loki",
+        "洛基",
+        "黑猫"
+      ],
+      "createdAt": "2026-12-20",
+      "skinPath": "./community/loki-black-cat/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 1,
+      "regionCount": 0,
+      "sizeBytes": 83489,
+      "paletteSummary": [
+        "#000000",
+        "#96D35F"
+      ]
+    },
+    {
+      "slug": "pikachu-tayce",
+      "title": "皮卡丘（？）",
+      "author": "Tayce",
+      "authorUrl": "",
+      "description": "皮卡皮卡皮卡丘（应该不会被老任噶掉吧（））",
+      "tags": [
+        "皮卡丘"
+      ],
+      "createdAt": "2026-12-20",
+      "skinPath": "./community/pikachu-tayce/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 0,
+      "regionCount": 0,
+      "sizeBytes": 116720,
+      "paletteSummary": [
+        "#F8D581",
+        "#FFFDFA"
+      ]
+    },
+    {
+      "slug": "tantan-cowcat",
+      "title": "炭炭",
+      "author": "离谱",
+      "authorUrl": "",
+      "description": "奶奶家的奶牛小猫咪，很温顺很有灵气的咪。一双金瞳能轻松拥有猫生大片！",
+      "tags": [
+        "奶牛猫",
+        "可爱咪"
+      ],
+      "createdAt": "2026-12-20",
+      "skinPath": "./community/tantan-cowcat/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 0,
+      "regionCount": 3,
+      "sizeBytes": 105618,
+      "paletteSummary": [
+        "#040607",
+        "#1B1D14",
+        "#FAE61B"
+      ]
+    },
+    {
+      "slug": "black-colorful-cyber-cat",
+      "title": "黑色炫彩小猫",
+      "author": "不速之客",
+      "authorUrl": "https://github.com/2280017050-ai",
+      "description": "渐变耳，闪电花纹，大眼睛，发光胡须，紫粉肉垫，渐变身体/尾巴",
+      "tags": [
+        "小黑猫",
+        "科技",
+        "赛博"
+      ],
+      "createdAt": "2026-12-19",
+      "skinPath": "./community/black-colorful-cyber-cat/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 0,
+      "regionCount": 0,
+      "sizeBytes": 171565,
+      "paletteSummary": [
+        "#161618",
+        "#6BEEFF"
+      ]
+    },
+    {
+      "slug": "evil-silver-british-shorthair-yy",
+      "title": "邪恶银渐层英短小胖猫",
+      "author": "YY",
+      "authorUrl": "",
+      "description": "喵喵喵喵喵",
+      "tags": [
+        "英短",
+        "银渐层",
+        "胖猫"
+      ],
+      "createdAt": "2026-12-18",
+      "skinPath": "./community/evil-silver-british-shorthair-yy/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 0,
+      "regionCount": 0,
+      "sizeBytes": 98493,
+      "paletteSummary": [
+        "#FFFFFF",
+        "#F0E9DF",
+        "#90CB9A"
+      ]
+    },
+    {
+      "slug": "white-gloves-black-cat",
+      "title": "白手套小黑猫",
+      "author": "Ningning",
+      "authorUrl": "https://github.com/123556-eng",
+      "description": "白手套小黑猫",
+      "tags": [
+        "白手套",
+        "小黑猫"
+      ],
+      "createdAt": "2026-12-17",
+      "skinPath": "./community/white-gloves-black-cat/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 0,
+      "regionCount": 0,
+      "sizeBytes": 97232,
+      "paletteSummary": [
+        "#161618",
+        "#FFFFFF"
+      ]
+    },
+    {
+      "slug": "guapi-cat",
+      "title": "猫猫瓜皮",
+      "author": "吉栗大王",
+      "authorUrl": "https://github.com/yxhh233",
+      "description": "心爱的猫咪瓜皮，一只帅气的花纹小猫，很会抓老鼠，体贴",
+      "tags": [
+        "真猫还原"
+      ],
+      "createdAt": "2026-12-15",
+      "skinPath": "./community/guapi-cat/skin.kurocat",
+      "previewPath": "./community/guapi-cat/preview.png",
+      "previewType": "png",
+      "decorationCount": 0,
+      "regionCount": 0,
+      "sizeBytes": 548094,
+      "paletteSummary": [
+        "#6A6259",
+        "#C3BAAB",
+        "#F0CC55"
+      ]
+    },
+    {
+      "slug": "kurocat-tuxedo-cow",
+      "title": "罗小黑",
+      "author": "猫兔",
+      "authorUrl": "",
+      "description": "经典黑白燕尾服配色：墨黑背毛搭配奶白胸腹与白手套，粉色鼻头与肉垫点睛，一双白色瞳眸更显灵动，一只安静又绅士的奶牛猫。",
+      "tags": [
+        "奶牛猫",
+        "燕尾服",
+        "黑白",
+        "白手套"
+      ],
+      "createdAt": "2026-12-15",
+      "skinPath": "./community/kurocat-tuxedo-cow/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 0,
+      "regionCount": 0,
+      "sizeBytes": 132865,
+      "paletteSummary": [
+        "#1F2024",
+        "#FAF7F1",
+        "#FFFFFF"
+      ]
+    },
+    {
+      "slug": "maine-coon-11",
+      "title": "缅因猫11",
+      "author": "钟三万",
+      "authorUrl": "",
+      "description": "虎斑缅因",
+      "tags": [
+        "虎斑",
+        "缅因猫"
+      ],
+      "createdAt": "2026-12-15",
+      "skinPath": "./community/maine-coon-11/skin.kurocat",
+      "previewPath": "./community/maine-coon-11/preview.png",
+      "previewType": "png",
+      "decorationCount": 2,
+      "regionCount": 2,
+      "sizeBytes": 71717,
+      "paletteSummary": [
+        "#999A97",
+        "#F0E9D6",
+        "#B6AE65"
+      ]
+    },
+    {
+      "slug": "mango-pomelo-parlor",
+      "title": "杨枝甘露冰室",
+      "author": "一路向北",
+      "authorUrl": "https://github.com/378406712",
+      "description": "港式冰室与热带水果风的素猫：芒果黄耳尖、奶油白尾尖与芒果雀斑，内置扶桑花发饰、复古圆框墨镜、花衬衫领、西柚片尾结等八件贴纸。",
+      "tags": [
+        "杨枝甘露",
+        "港式冰室",
+        "热带水果",
+        "墨镜",
+        "贴纸"
+      ],
+      "createdAt": "2026-12-15",
+      "skinPath": "./community/mango-pomelo-parlor/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 8,
+      "regionCount": 4,
+      "sizeBytes": 352133,
+      "paletteSummary": [
+        "#fbf4e6",
+        "#fffaf0",
+        "#2e8c7e"
+      ]
+    },
+    {
+      "slug": "matcha-boba-teahouse",
+      "title": "抹茶啵啵茶寮",
+      "author": "一路向北",
+      "authorUrl": "https://github.com/378406712",
+      "description": "日式茶寮点单：抹茶绿耳尖、奶油白尾尖与淡抹茶背斑的素猫，腮红为抹茶粉扫痕，配三色团子发簪、和风折扇、茶筅簪坠等八件和菓子贴纸。",
+      "tags": [
+        "抹茶啵啵",
+        "和风",
+        "茶寮",
+        "和菓子",
+        "贴纸"
+      ],
+      "createdAt": "2026-12-15",
+      "skinPath": "./community/matcha-boba-teahouse/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 8,
+      "regionCount": 4,
+      "sizeBytes": 281535,
+      "paletteSummary": [
+        "#faf6ea",
+        "#fffcf3",
+        "#5f7c3c"
+      ]
+    },
+    {
+      "slug": "taro-patisserie-window",
+      "title": "芋泥法式烘焙橱窗",
+      "author": "一路向北",
+      "authorUrl": "https://github.com/378406712",
+      "description": "香芋紫与奶油白的法式烘焙橱窗：芋紫耳尖、奶油白尾尖与淡芋紫背斑的素猫，内置奶油裱花贝雷帽、格纹缎带蝴蝶结、裱花玫瑰发夹等八件贴纸。",
+      "tags": [
+        "芋泥奶油",
+        "法式烘焙",
+        "香芋紫",
+        "奶油白",
+        "贴纸"
+      ],
+      "createdAt": "2026-12-15",
+      "skinPath": "./community/taro-patisserie-window/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 8,
+      "regionCount": 4,
+      "sizeBytes": 370058,
+      "paletteSummary": [
+        "#f8f1e8",
+        "#fff9f0",
+        "#8b63b8"
+      ]
+    },
+    {
+      "slug": "longhair-tabby",
+      "title": "长毛大狸花",
+      "author": "chm",
+      "authorUrl": "https://github.com/chm-1997",
+      "description": "想把头埋在小团圆的胸脯里",
+      "tags": [
+        "长毛",
+        "狸白",
+        "森林猫",
+        "领养代替购买"
+      ],
+      "createdAt": "2026-12-13",
+      "skinPath": "./community/longhair-tabby/skin.kurocat",
+      "previewPath": "./community/longhair-tabby/preview.png",
+      "previewType": "png",
+      "decorationCount": 0,
+      "regionCount": 0,
+      "sizeBytes": 84793,
+      "paletteSummary": [
+        "#F3F0E7",
+        "#BBB05A"
+      ]
+    },
+    {
+      "slug": "red-point-siamese",
+      "title": "红重点暹罗",
+      "author": "deanuspro",
+      "authorUrl": "https://github.com/deanuspro",
+      "description": "照着一张窗边午后的红重点暹罗取色：奶油底毛、焦糖色耳尖与四肢、尾巴三道虎斑环纹，钢蓝色眼睛配浅咖鼻梁，看着总像在微笑。",
+      "tags": [
+        "暹罗",
+        "红重点",
+        "奶油",
+        "照片取色",
+        "蓝眼",
+        "虎斑尾"
+      ],
+      "createdAt": "2026-12-13",
+      "skinPath": "./community/red-point-siamese/skin.kurocat",
+      "previewPath": "./community/red-point-siamese/preview.png",
+      "previewType": "png",
+      "decorationCount": 0,
+      "regionCount": 0,
+      "sizeBytes": 934,
+      "paletteSummary": [
+        "#F4ECE1",
+        "#FBF6EE",
+        "#C0895F",
+        "#7C8298"
+      ]
+    },
+    {
+      "slug": "blue-lynx-ragdoll",
+      "title": "蓝山双布偶猫",
+      "author": "干饭小猫",
+      "authorUrl": "https://github.com/1031836987",
+      "description": "小蛋糕是世界上最可爱的猫猫",
+      "tags": [
+        "布偶猫",
+        "山猫纹",
+        "蓝双"
+      ],
+      "createdAt": "2026-12-12",
+      "skinPath": "./community/blue-lynx-ragdoll/skin.kurocat",
+      "previewPath": "./community/blue-lynx-ragdoll/preview.png",
+      "previewType": "png",
+      "decorationCount": 1,
+      "regionCount": 0,
+      "sizeBytes": 255195,
+      "paletteSummary": [
+        "#F7F1E7",
+        "#FCF9F3",
+        "#8BAED0"
+      ]
+    },
+    {
+      "slug": "heartbeat-cow-cat",
+      "title": "心动奶牛猫",
+      "author": "LLL0419",
+      "authorUrl": "https://github.com/LLL0419",
+      "description": "仿佛回到了第一次遇见你的时候",
+      "tags": [
+        "奶牛猫",
+        "带配饰"
+      ],
+      "createdAt": "2026-12-11",
+      "skinPath": "./community/heartbeat-cow-cat/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 3,
+      "regionCount": 0,
+      "sizeBytes": 135857,
+      "paletteSummary": [
+        "#1F2024",
+        "#FAF7F1",
+        "#D6B74E"
+      ]
+    },
+    {
+      "slug": "milk-frog",
+      "title": "奶蛙",
+      "author": "hh",
+      "authorUrl": "https://github.com/voowooa-code",
+      "description": "哈哈哈哈哈哈哈哈哈哈",
+      "tags": [
+        "奶蛙"
+      ],
+      "createdAt": "2026-12-11",
+      "skinPath": "./community/milk-frog/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 0,
+      "regionCount": 0,
+      "sizeBytes": 98487,
+      "paletteSummary": [
+        "#F8D63E",
+        "#FFFFFF",
+        "#7EE04A"
+      ]
+    },
+    {
+      "slug": "pink-xiaomi",
+      "title": "pink小咪",
+      "author": "绻绻",
+      "authorUrl": "https://github.com/talialulu86",
+      "description": "粉色可爱小咪",
+      "tags": [
+        "粉色猫咪",
+        "可爱"
+      ],
+      "createdAt": "2026-12-11",
+      "skinPath": "./community/pink-xiaomi/skin.kurocat",
+      "previewPath": "./community/pink-xiaomi/preview.png",
+      "previewType": "png",
+      "decorationCount": 5,
+      "regionCount": 0,
+      "sizeBytes": 180028,
+      "paletteSummary": [
+        "#F39BA3",
+        "#FAF7F1",
+        "#ABBADE"
+      ]
+    },
+    {
+      "slug": "husky-puppy",
+      "title": "呆萌小哈士奇",
+      "author": "zstkr",
+      "authorUrl": "https://github.com/zstkr",
+      "description": "银灰配雪白三把火脸谱的呆萌哈士奇幼犬，拥有闪亮冰蓝大圆眼、蓬松大尾巴和治愈微笑小舌头。",
+      "tags": [
+        "小狗",
+        "哈士奇",
+        "二哈",
+        "冰蓝眼"
+      ],
+      "createdAt": "2026-12-07",
+      "skinPath": "./community/husky-puppy/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 0,
+      "regionCount": 4,
+      "sizeBytes": 11069,
+      "paletteSummary": [
+        "#8A96A6",
+        "#FCFDFF",
+        "#6EBAF2"
+      ]
+    },
+    {
+      "slug": "mho-fukumaru",
+      "title": "怪物猎人：旅人・福丸",
+      "author": "ichenpipi",
+      "authorUrl": "https://github.com/ichenpipi",
+      "description": "《怪物猎人：旅人》商城招财猫「福丸」：软萌橘白八字脸与蓬松白颈毛、深棕琥珀大眼、朱红竖棱织纹锦鲤猫耳帽（米金尖猫耳檐、四角星大金币鱼眼、外展鱼鳍护耳与金尾鳍）、三连金铃寿桃挂饰、金边红肚兜与金白短尾。",
+      "tags": [
+        "怪物猎人：旅人",
+        "MHO",
+        "福丸",
+        "橘白猫",
+        "招财猫"
+      ],
+      "createdAt": "2026-12-07",
+      "skinPath": "./community/mho-fukumaru/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 2,
+      "regionCount": 0,
+      "sizeBytes": 1071947,
+      "paletteSummary": [
+        "#FFFBF4",
+        "#5C301C"
+      ]
+    },
+    {
+      "slug": "mho-ikaru",
+      "title": "怪物猎人：旅人・伊卡鲁",
+      "author": "ichenpipi",
+      "authorUrl": "https://github.com/ichenpipi",
+      "description": "《怪物猎人：旅人》随从艾露猫伊卡鲁：暖沙米色底毛与巧克力棕口鼻、青蓝猫眼、左卷檐暖棕蓝羽双层护目镜探险帽、米白亚麻翻领红衬斗篷与猫头金环扣、炭蓝猫爪铆钉手套及渐变棕尖短尾。",
+      "tags": [
+        "怪物猎人：旅人",
+        "MHO",
+        "伊卡鲁",
+        "艾露猫",
+        "随从"
+      ],
+      "createdAt": "2026-12-07",
+      "skinPath": "./community/mho-ikaru/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 2,
+      "regionCount": 0,
+      "sizeBytes": 1139506,
+      "paletteSummary": [
+        "#E8D3AC",
+        "#EFE0C2",
+        "#2DBAC6"
+      ]
+    },
+    {
+      "slug": "smiling-black-shiba",
+      "title": "微笑黑柴",
+      "author": "zstkr",
+      "authorUrl": "https://github.com/zstkr",
+      "description": "圆润软糯的炭黑微笑柴犬，带有标志性焦糖豆豆眉（麻吕眉）、暖奶白脸颊胸毛、水灵大圆眼与俏皮小舌头。",
+      "tags": [
+        "小狗",
+        "黑柴",
+        "柴犬",
+        "可爱"
+      ],
+      "createdAt": "2026-12-07",
+      "skinPath": "./community/smiling-black-shiba/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 0,
+      "regionCount": 7,
+      "sizeBytes": 12153,
+      "paletteSummary": [
+        "#3A383E",
+        "#FCF2E2",
+        "#341E16"
+      ]
+    },
+    {
+      "slug": "damiao",
+      "title": "大喵",
+      "author": "白夜",
+      "authorUrl": "https://github.com/hokoli042",
+      "description": "大喵不是猫，大喵是暖暖最好的伙伴，最爱吃的食物是五花肉",
+      "tags": [
+        "大喵",
+        "白猫",
+        "黄斗篷"
+      ],
+      "createdAt": "2026-12-06",
+      "skinPath": "./community/damiao/skin.kurocat",
+      "previewPath": "./community/damiao/preview.png",
+      "previewType": "png",
+      "decorationCount": 1,
+      "regionCount": 0,
+      "sizeBytes": 313541,
+      "paletteSummary": [
+        "#FAF7F1",
+        "#FFFFFF",
+        "#E8B84B"
+      ]
+    },
+    {
+      "slug": "lappland",
+      "title": "拉普兰德",
+      "author": "章鱼猫",
+      "authorUrl": "https://github.com/Cacia-123",
+      "description": "伤疤和发卡为鼠绘，扎罗为123罗德岛，身体部分为黑白奶牛猫原皮。",
+      "tags": [
+        "拉普兰德",
+        "同人",
+        "黑白"
+      ],
+      "createdAt": "2026-12-06",
+      "skinPath": "./community/lappland/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 2,
+      "regionCount": 0,
+      "sizeBytes": 152112,
+      "paletteSummary": [
+        "#1F2024",
+        "#FAF7F1",
+        "#BACCCC"
+      ]
+    },
+    {
+      "slug": "oc-buzhi",
+      "title": "oc 不知",
+      "author": "不知沐",
+      "authorUrl": "https://github.com/buzhi3120-cell",
+      "description": "是oc眼镜猫娘。人形是八字刘海长卷发，萌之😊",
+      "tags": [
+        "蓝眼"
+      ],
+      "createdAt": "2026-12-06",
+      "skinPath": "./community/oc-buzhi/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 1,
+      "regionCount": 0,
+      "sizeBytes": 160224,
+      "paletteSummary": [
+        "#1F2024",
+        "#FAF7F1",
+        "#4DCCD5"
+      ]
+    },
+    {
+      "slug": "creeper",
+      "title": "苦力怕",
+      "author": "sacabam e.04",
+      "authorUrl": "https://github.com/abaaba031",
+      "description": "後院主子，有爆炸可能",
+      "tags": [
+        "我的世界",
+        "綠貓",
+        "綠色",
+        "爬行者",
+        "minecraft",
+        "遊戲"
+      ],
+      "createdAt": "2026-12-05",
+      "skinPath": "./community/creeper/skin.kurocat",
+      "previewPath": "./community/creeper/preview.png",
+      "previewType": "png",
+      "decorationCount": 0,
+      "regionCount": 22,
+      "sizeBytes": 5459,
+      "paletteSummary": [
+        "#74B85B",
+        "#88C46D",
+        "#162314"
+      ]
+    },
+    {
+      "slug": "enderman",
+      "title": "末影人",
+      "author": "sacabam e.04",
+      "authorUrl": "https://github.com/abaaba031",
+      "description": "後院主子的朋友，性格溫和",
+      "tags": [
+        "我的世界",
+        "黑貓",
+        "安德人",
+        "終界使者",
+        "minecraft"
+      ],
+      "createdAt": "2026-12-05",
+      "skinPath": "./community/enderman/skin.kurocat",
+      "previewPath": "./community/enderman/preview.png",
+      "previewType": "png",
+      "decorationCount": 0,
+      "regionCount": 21,
+      "sizeBytes": 17839,
+      "paletteSummary": [
+        "#18161C",
+        "#232029",
+        "#5C4369"
+      ]
+    },
+    {
+      "slug": "patchwork-linen-cat",
+      "title": "補丁亞麻貓貓",
+      "author": "sacabam e.04",
+      "authorUrl": "https://github.com/abaaba031",
+      "description": "聞起來像稻草",
+      "tags": [
+        "拼接",
+        "異瞳",
+        "低飽和"
+      ],
+      "createdAt": "2026-12-05",
+      "skinPath": "./community/patchwork-linen-cat/skin.kurocat",
+      "previewPath": "./community/patchwork-linen-cat/preview.png",
+      "previewType": "png",
+      "decorationCount": 0,
+      "regionCount": 11,
+      "sizeBytes": 7865,
+      "paletteSummary": [
+        "#F9E9CD",
+        "#CB523E"
+      ]
+    },
+    {
+      "slug": "w-arknights-cat",
+      "title": "W猫猫",
+      "author": "Exxxlf-594",
+      "authorUrl": "https://github.com/exxxlf-594",
+      "description": "明日方舟W猫猫",
+      "tags": [
+        "白猫",
+        "明日方舟",
+        "W",
+        "维什戴尔"
+      ],
+      "createdAt": "2026-12-05",
+      "skinPath": "./community/w-arknights-cat/skin.kurocat",
+      "previewPath": "./community/w-arknights-cat/preview.png",
+      "previewType": "png",
+      "decorationCount": 0,
+      "regionCount": 0,
+      "sizeBytes": 34933,
+      "paletteSummary": [
+        "#ECEAEA",
+        "#DFB162"
+      ]
+    },
+    {
+      "slug": "leon-cat-minimal",
+      "title": "里昂猫（简约版）",
+      "author": "安走",
+      "authorUrl": "",
+      "description": "是9昂！",
+      "tags": [
+        "生化危机",
+        "里昂"
+      ],
+      "createdAt": "2026-12-04",
+      "skinPath": "./community/leon-cat-minimal/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 1,
+      "regionCount": 0,
+      "sizeBytes": 295245,
+      "paletteSummary": [
+        "#3B3430"
+      ]
+    },
+    {
+      "slug": "duanwu-golden-shaded",
+      "title": "金渐层小猫端午",
+      "author": "KK",
+      "authorUrl": "https://github.com/2zfcvj97jg-bit",
+      "description": "带俺家端午前来展示，我的画工不及它万分之一的容颜~",
+      "tags": [
+        "金渐层",
+        "可爱",
+        "呆萌",
+        "软萌",
+        "好萌"
+      ],
+      "createdAt": "2026-12-03",
+      "skinPath": "./community/duanwu-golden-shaded/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 1,
+      "regionCount": 0,
+      "sizeBytes": 1341107,
+      "paletteSummary": [
+        "#DDB788",
+        "#B2A08A",
+        "#B0E3A5"
+      ]
+    },
+    {
+      "slug": "evan-lu",
+      "title": "陆沉",
+      "author": "兔子小姐",
+      "authorUrl": "https://github.com/hzy1611",
+      "description": "光与夜之恋 陆沉",
+      "tags": [
+        "棕猫",
+        "红眼"
+      ],
+      "createdAt": "2026-12-03",
+      "skinPath": "./community/evan-lu/skin.kurocat",
+      "previewPath": "./community/evan-lu/preview.png",
+      "previewType": "png",
+      "decorationCount": 3,
+      "regionCount": 0,
+      "sizeBytes": 738353,
+      "paletteSummary": [
+        "#CEBBA1",
+        "#FAF7F1",
+        "#BDEBF5"
+      ]
+    },
+    {
+      "slug": "garfield",
+      "title": "加菲",
+      "author": "sacabam fm e.04",
+      "authorUrl": "https://github.com/abaaba031",
+      "description": "俺老母的最愛",
+      "tags": [
+        "橘貓",
+        "印象派",
+        "卡通"
+      ],
+      "createdAt": "2026-12-03",
+      "skinPath": "./community/garfield/skin.kurocat",
+      "previewPath": "./community/garfield/preview.png",
+      "previewType": "png",
+      "decorationCount": 0,
+      "regionCount": 4,
+      "sizeBytes": 38460,
+      "paletteSummary": [
+        "#FFA922",
+        "#FFBE45",
+        "#FFFFFF"
+      ]
+    },
+    {
+      "slug": "garfield-style",
+      "title": "加菲style",
+      "author": "sacabam fr e.04",
+      "authorUrl": "https://github.com/abaaba031",
+      "description": "乾淨版加菲",
+      "tags": [
+        "橘貓",
+        "潔癖",
+        "寫實",
+        "卡通"
+      ],
+      "createdAt": "2026-12-03",
+      "skinPath": "./community/garfield-style/skin.kurocat",
+      "previewPath": "./community/garfield-style/preview.png",
+      "previewType": "png",
+      "decorationCount": 0,
+      "regionCount": 0,
+      "sizeBytes": 737920,
+      "paletteSummary": [
+        "#FFA922",
+        "#FFFFFF"
+      ]
+    },
+    {
+      "slug": "pang-zhu-mi",
+      "title": "胖猪咪",
+      "author": "江河",
+      "authorUrl": "https://github.com/jianghe1203-png",
+      "description": "团成一团的青柠绿胖猫，粉衬衫配小领带，头顶光环、尾巴挑着星星魔杖，坐在键盘前守着工位——名叫胖猪咪，其实只是毛多了一圈。",
+      "tags": [
+        "胖猪咪",
+        "绿猫",
+        "领带",
+        "光环",
+        "键盘"
+      ],
+      "createdAt": "2026-12-03",
+      "skinPath": "./community/pang-zhu-mi/skin.kurocat",
+      "previewPath": "./community/pang-zhu-mi/preview.png",
+      "previewType": "png",
+      "decorationCount": 3,
+      "regionCount": 0,
+      "sizeBytes": 139862,
+      "paletteSummary": [
+        "#7BC47F",
+        "#FAF7F1",
+        "#D6B74E"
+      ]
+    },
+    {
+      "slug": "sariel-qi",
+      "title": "齐司礼",
+      "author": "笨鸟小姐",
+      "authorUrl": "https://github.com/hzy1611",
+      "description": "光与夜之恋齐猫猫",
+      "tags": [
+        "白狐",
+        "金眼"
+      ],
+      "createdAt": "2026-12-03",
+      "skinPath": "./community/sariel-qi/skin.kurocat",
+      "previewPath": "./community/sariel-qi/preview.png",
+      "previewType": "png",
+      "decorationCount": 1,
+      "regionCount": 0,
+      "sizeBytes": 248577,
+      "paletteSummary": [
+        "#CEBBA1",
+        "#FAF7F1",
+        "#BDEBF5"
+      ]
+    },
+    {
+      "slug": "yuanmi",
+      "title": "元咪",
+      "author": "木木鸟木",
+      "authorUrl": "https://github.com/rowlet1416",
+      "description": "大白馒头元咪咪（配饰可在皮肤工坊内拆卸）",
+      "tags": [
+        "崩铁",
+        "景元"
+      ],
+      "createdAt": "2026-12-03",
+      "skinPath": "./community/yuanmi/skin.kurocat",
+      "previewPath": "./community/yuanmi/preview.png",
+      "previewType": "png",
+      "decorationCount": 2,
+      "regionCount": 0,
+      "sizeBytes": 195258,
+      "paletteSummary": [
+        "#F7F3EC",
+        "#495679",
+        "#ECCC66"
+      ]
+    },
+    {
+      "slug": "blue-point-siamese-miea",
+      "title": "蓝重点暹罗猫",
+      "author": "咩啊",
+      "authorUrl": "",
+      "description": "大灰耗子蓝重点暹罗",
+      "tags": [
+        "暹罗猫",
+        "蓝重点"
+      ],
+      "createdAt": "2026-12-02",
+      "skinPath": "./community/blue-point-siamese-miea/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 0,
+      "regionCount": 0,
+      "sizeBytes": 515391,
+      "paletteSummary": [
+        "#F4EFE6",
+        "#FAF7F1",
+        "#C6EBFB"
+      ]
+    },
+    {
+      "slug": "hushang-lvbaoshi-mengmeng",
+      "title": "沪上绿宝石萌萌",
+      "author": "迷路宫人",
+      "authorUrl": "",
+      "description": "瓜皮的id酱家的知名奶牛猫一位",
+      "tags": [
+        "奶牛猫",
+        "奶多牛少"
+      ],
+      "createdAt": "2026-12-02",
+      "skinPath": "./community/hushang-lvbaoshi-mengmeng/skin.kurocat",
+      "previewPath": "./community/hushang-lvbaoshi-mengmeng/preview.png",
+      "previewType": "png",
+      "decorationCount": 1,
+      "regionCount": 0,
+      "sizeBytes": 253621,
+      "paletteSummary": [
+        "#FAF7F1",
+        "#D6B74E"
+      ]
+    },
+    {
+      "slug": "interstellar-ambassador",
+      "title": "星际大使",
+      "author": "肥鱼干",
+      "authorUrl": "",
+      "description": "星际大使驾到！",
+      "tags": [
+        "外星猫",
+        "绿猫",
+        "虚拟主播"
+      ],
+      "createdAt": "2026-12-02",
+      "skinPath": "./community/interstellar-ambassador/skin.kurocat",
+      "previewPath": "./community/interstellar-ambassador/preview.png",
+      "previewType": "png",
+      "decorationCount": 2,
+      "regionCount": 0,
+      "sizeBytes": 97049,
+      "paletteSummary": [
+        "#97D7A2",
+        "#32AC73"
+      ]
+    },
+    {
+      "slug": "shushu",
+      "title": "鼠鼠",
+      "author": "肥鱼干",
+      "authorUrl": "",
+      "description": "混世魔王鼠鼠来到你电脑里了！",
+      "tags": [
+        "玄猫",
+        "黑猫",
+        "虚拟主播"
+      ],
+      "createdAt": "2026-12-02",
+      "skinPath": "./community/shushu/skin.kurocat",
+      "previewPath": "./community/shushu/preview.png",
+      "previewType": "png",
+      "decorationCount": 1,
+      "regionCount": 0,
+      "sizeBytes": 80565,
+      "paletteSummary": [
+        "#161618",
+        "#F79B0A"
+      ]
+    },
+    {
+      "slug": "tuxedo-cow-cat",
+      "title": "燕尾服奶牛猫",
+      "author": "江河",
+      "authorUrl": "https://github.com/jianghe1203-png",
+      "description": "墨黑背毛配奶白胸腹与白手套，金色瞳孔，胸前那撮白毛像枚小领结——一只安静坐姿的绅士奶牛猫。",
+      "tags": [
+        "奶牛猫",
+        "燕尾服",
+        "白手套",
+        "金瞳"
+      ],
+      "createdAt": "2026-12-02",
+      "skinPath": "./community/tuxedo-cow-cat/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 0,
+      "regionCount": 0,
+      "sizeBytes": 69124,
+      "paletteSummary": [
+        "#1F2024",
+        "#FAF7F1",
+        "#D6B74E"
+      ]
+    },
+    {
+      "slug": "ditan-xiao-ju-mao",
+      "title": "地坛小橘猫",
+      "author": "Eleven",
+      "authorUrl": "",
+      "description": "在地坛遇到的小橘白猫，很亲人很可爱，但是总有小孩子欺负它，我很想念它，我祝愿它能一直在地坛幸福生活，有吃有喝的，有人类陪它玩，希望还有机会见面",
+      "tags": [
+        "橘白猫",
+        "小配饰",
+        "小流浪"
+      ],
+      "createdAt": "2026-12-01",
+      "skinPath": "./community/ditan-xiao-ju-mao/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 2,
+      "regionCount": 0,
+      "sizeBytes": 155826,
+      "paletteSummary": [
+        "#F2EEE4",
+        "#E5F09E"
+      ]
+    },
+    {
+      "slug": "doraemon",
+      "title": "叮铛",
+      "author": "W4VEF",
+      "authorUrl": "https://github.com/WaveF",
+      "description": "蓝胖子",
+      "tags": [
+        "doraemon"
+      ],
+      "createdAt": "2026-12-01",
+      "skinPath": "./community/doraemon/skin.kurocat",
+      "previewPath": "./community/doraemon/preview.png",
+      "previewType": "png",
+      "decorationCount": 0,
+      "regionCount": 0,
+      "sizeBytes": 472256,
+      "paletteSummary": [
+        "#1F2024",
+        "#FAF7F1",
+        "#000000"
+      ]
+    },
+    {
+      "slug": "huang-wuyi-black-white-devon",
+      "title": "黄婷婷的黄五一",
+      "author": "笑颜一番kotete",
+      "authorUrl": "https://github.com/521wawa0",
+      "description": "黄婷婷的北京户籍黑白德文小坏猫",
+      "tags": [
+        "黑白德文"
+      ],
+      "createdAt": "2026-12-01",
+      "skinPath": "./community/huang-wuyi-black-white-devon/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 1,
+      "regionCount": 0,
+      "sizeBytes": 213042,
+      "paletteSummary": [
+        "#000000",
+        "#FFFFFF",
+        "#949B8E"
+      ]
+    },
+    {
+      "slug": "jingran-miao",
+      "title": "景燃喵",
+      "author": "困糕",
+      "authorUrl": "https://xhslink.cn/o/APkKHBwUCo0",
+      "description": "喵途大开",
+      "tags": [
+        "奶牛猫",
+        "鸣潮",
+        "正太"
+      ],
+      "createdAt": "2026-12-01",
+      "skinPath": "./community/jingran-miao/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 0,
+      "regionCount": 0,
+      "sizeBytes": 114029,
+      "paletteSummary": [
+        "#000000",
+        "#FAF7F1",
+        "#D6B74E"
+      ]
+    },
+    {
+      "slug": "mihao-nihao-cat",
+      "title": "哈基仙",
+      "author": "瓦西铜",
+      "authorUrl": "",
+      "description": "Mihao",
+      "tags": [
+        "橘猫"
+      ],
+      "createdAt": "2026-12-01",
+      "skinPath": "./community/mihao-nihao-cat/skin.kurocat",
+      "previewPath": "./community/mihao-nihao-cat/preview.png",
+      "previewType": "png",
+      "decorationCount": 1,
+      "regionCount": 4,
+      "sizeBytes": 19683,
+      "paletteSummary": [
+        "#D8B48F",
+        "#EFEAE0",
+        "#B3A28C"
+      ]
+    },
+    {
+      "slug": "nuomituan",
+      "title": "糯米团",
+      "author": "枪破层云",
+      "authorUrl": "https://github.com/phaethon613",
+      "description": "洞天幻化，长梦一觉！\n（只做了本体，毕竟有三个形态嘛，饰品什么的直接到饰品广场找吧？）",
+      "tags": [
+        "黑猫",
+        "崩铁"
+      ],
+      "createdAt": "2026-12-01",
+      "skinPath": "./community/nuomituan/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 0,
+      "regionCount": 0,
+      "sizeBytes": 302241,
+      "paletteSummary": [
+        "#1E1E1E",
+        "#495679",
+        "#1E8778"
+      ]
+    },
+    {
+      "slug": "point-mitt-ragdoll",
+      "title": "重点色手套布偶猫",
+      "author": "pastell",
+      "authorUrl": "",
+      "description": "重点色手套布偶猫",
+      "tags": [
+        "布偶猫",
+        "重点色",
+        "手套布偶"
+      ],
+      "createdAt": "2026-12-01",
+      "skinPath": "./community/point-mitt-ragdoll/skin.kurocat",
+      "previewPath": "./community/point-mitt-ragdoll/preview.png",
+      "previewType": "png",
+      "decorationCount": 0,
+      "regionCount": 0,
+      "sizeBytes": 715854,
+      "paletteSummary": [
+        "#F7F1E7",
+        "#FCF9F3",
+        "#89C8F0"
+      ]
+    },
+    {
+      "slug": "sleek-black-cat",
+      "title": "修长小黑猫",
+      "author": "zpj80231",
+      "authorUrl": "https://github.com/zpj80231",
+      "description": "经典小黑猫的修长版：收腰、尖耳、细长尾，脖子最细处戴一条红项圈挂金铃铛，转头时项圈会跟着头走。眼睛沿用荧光黄绿，纯黑毛色不变。",
+      "tags": [
+        "黑猫",
+        "修长",
+        "红项圈",
+        "金铃铛",
+        "带配饰"
+      ],
+      "createdAt": "2026-12-01",
+      "skinPath": "./community/sleek-black-cat/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 1,
+      "regionCount": 0,
+      "sizeBytes": 71983,
+      "paletteSummary": [
+        "#161618"
+      ]
+    },
+    {
+      "slug": "strawberry-cream-cat",
+      "title": "草莓奶油猫",
+      "author": "一路向北",
+      "authorUrl": "https://github.com/378406712",
+      "description": "软乎乎的草莓奶油小猫：奶油白毛配草莓红眼睛，肚皮一颗草莓爱心，头顶草莓帽、奶油裱花、粉蝴蝶结、草莓牛奶，胸前草莓颈链，尾尖爱心肉垫，满脸爱心腮红。",
+      "tags": [
+        "草莓",
+        "奶油",
+        "可爱",
+        "粉色"
+      ],
+      "createdAt": "2026-12-01",
+      "skinPath": "./community/strawberry-cream-cat/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 8,
+      "regionCount": 3,
+      "sizeBytes": 114554,
+      "paletteSummary": [
+        "#FFF4F0",
+        "#FFFFFF",
+        "#E85D75"
+      ]
+    },
+    {
+      "slug": "umbreon",
+      "title": "月亮伊布",
+      "author": "Bianlius",
+      "authorUrl": "https://github.com/bianlius",
+      "description": "深蓝绒毛、红眼和金色环纹，像从月光下走来的夜行伙伴。耳朵、尾巴和四肢都带着金纹，陪你敲键盘，也陪你打个盹。",
+      "tags": [
+        "月亮伊布",
+        "夜色",
+        "深蓝",
+        "红眼",
+        "金环"
+      ],
+      "createdAt": "2026-12-01",
+      "skinPath": "./community/umbreon/skin.kurocat",
+      "previewPath": "./community/umbreon/preview.png",
+      "previewType": "png",
+      "decorationCount": 0,
+      "regionCount": 8,
+      "sizeBytes": 18544,
+      "paletteSummary": [
+        "#1F2E45",
+        "#CC3038"
+      ]
+    },
+    {
+      "slug": "xiao-yang",
+      "title": "小杨",
+      "author": "LAN",
+      "authorUrl": "",
+      "description": "照着我家小杨做的，灰褐白三花配色，橘色小鼻头配一点粉肉垫，眼睛是暖金色的。",
+      "tags": [
+        "三花猫",
+        "真猫还原",
+        "橘鼻头",
+        "我家咪"
+      ],
+      "createdAt": "2026-12-01",
+      "skinPath": "./community/xiao-yang/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 1,
+      "regionCount": 0,
+      "sizeBytes": 92026,
+      "paletteSummary": [
+        "#F3F3F2",
+        "#97BEAD"
+      ]
+    },
+    {
+      "slug": "zui-diao-jiojio",
+      "title": "最屌的jiojio",
+      "author": "嗨海苔",
+      "authorUrl": "",
+      "description": "jiojio世一萌",
+      "tags": [
+        "喵喵喵"
+      ],
+      "createdAt": "2026-12-01",
+      "skinPath": "./community/zui-diao-jiojio/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 2,
+      "regionCount": 0,
+      "sizeBytes": 560427,
+      "paletteSummary": [
+        "#FFFFFF",
+        "#E5E17B"
+      ]
+    },
+    {
+      "slug": "dizzy-blue-siamese-erguotou",
+      "title": "Dizzy的蓝暹罗-二锅头",
+      "author": "Dizzy",
+      "authorUrl": "https://github.com/ws5236791-cmyk",
+      "description": "一只蓝暹罗",
+      "tags": [
+        "蓝重点色暹罗猫"
+      ],
+      "createdAt": "2026-11-30",
+      "skinPath": "./community/dizzy-blue-siamese-erguotou/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 0,
+      "regionCount": 0,
+      "sizeBytes": 920309,
+      "paletteSummary": [
+        "#1F2024",
+        "#FAF7F1",
+        "#3B3B3B"
+      ]
+    },
+    {
+      "slug": "dopamine-candy-cat",
+      "title": "多巴胺糖果猫",
+      "author": "一路向北",
+      "authorUrl": "https://github.com/378406712",
+      "description": "高饱和糖果色的快乐多巴胺猫：彩虹肚皮配电光蓝眼，头顶彩虹、棒棒糖、冰淇淋、樱桃、星星，胸前糖果，尾尖闪电，满脸星星腮红。",
+      "tags": [
+        "多巴胺",
+        "糖果",
+        "彩虹",
+        "高饱和"
+      ],
+      "createdAt": "2026-11-30",
+      "skinPath": "./community/dopamine-candy-cat/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 8,
+      "regionCount": 5,
+      "sizeBytes": 141622,
+      "paletteSummary": [
+        "#FFF6FA",
+        "#FFFFFF",
+        "#2D7DFF"
+      ]
+    },
+    {
+      "slug": "lili",
+      "title": "利利",
+      "author": "梅利",
+      "authorUrl": "",
+      "description": "无",
+      "tags": [
+        "无"
+      ],
+      "createdAt": "2026-11-30",
+      "skinPath": "./community/lili/skin.kurocat",
+      "previewPath": "./community/lili/preview.png",
+      "previewType": "png",
+      "decorationCount": 2,
+      "regionCount": 0,
+      "sizeBytes": 334963,
+      "paletteSummary": [
+        "#403845",
+        "#a3c6dd"
+      ]
+    },
+    {
+      "slug": "meimei",
+      "title": "梅梅",
+      "author": "梅利",
+      "authorUrl": "",
+      "description": "无",
+      "tags": [
+        "无"
+      ],
+      "createdAt": "2026-11-30",
+      "skinPath": "./community/meimei/skin.kurocat",
+      "previewPath": "./community/meimei/preview.png",
+      "previewType": "png",
+      "decorationCount": 1,
+      "regionCount": 0,
+      "sizeBytes": 276679,
+      "paletteSummary": [
+        "#f5aa70",
+        "#93bcad"
+      ]
+    },
+    {
+      "slug": "sunday-little-cat",
+      "title": "星期日小不点猫猫",
+      "author": "youmeng",
+      "authorUrl": "https://github.com/Umonyoumeng",
+      "description": "受广场的芝麻酥启发而做的星期日猫猫，饰品实在无能为力求大佬们做更漂亮的饰品让我更新猫猫谢谢我爱你们，祝大家早日实现七休日！！！",
+      "tags": [
+        "崩铁",
+        "星期日",
+        "支持七休日"
+      ],
+      "createdAt": "2026-11-30",
+      "skinPath": "./community/sunday-little-cat/skin.kurocat",
+      "previewPath": "./community/sunday-little-cat/preview.png",
+      "previewType": "png",
+      "decorationCount": 2,
+      "regionCount": 0,
+      "sizeBytes": 427009,
+      "paletteSummary": [
+        "#B7C7DC",
+        "#F7F8FC"
+      ]
+    },
+    {
+      "slug": "tuo-meimei-coal-siamese",
+      "title": "坨女士的煤妹妹",
+      "author": "坨女士",
+      "authorUrl": "",
+      "description": "坨女士自己还没有小猫咪捏，但是云吸猫真的很开心遇到了理想型~",
+      "tags": [
+        "暹罗猫",
+        "糊猫",
+        "女孩子",
+        "猫咪",
+        "挖煤工",
+        "招财"
+      ],
+      "createdAt": "2026-11-30",
+      "skinPath": "./community/tuo-meimei-coal-siamese/skin.kurocat",
+      "previewPath": "./community/tuo-meimei-coal-siamese/preview.png",
+      "previewType": "png",
+      "decorationCount": 0,
+      "regionCount": 0,
+      "sizeBytes": 1371,
+      "paletteSummary": [
+        "#C6AF9A",
+        "#E9DCCB",
+        "#3B2B24",
+        "#6FA9C9"
+      ]
+    },
+    {
+      "slug": "huacai-cute",
+      "title": "花菜最可爱",
+      "author": "花菜定制",
+      "authorUrl": "",
+      "description": "纯白花菜猫，左蓝右金异瞳，粉耳圆钝只占耳内一半，淡淡的短眉做皱眉；全身统一 #F9F5EF，暖灰细描边，不挂白色贴纸外描边。",
+      "tags": [
+        "白猫",
+        "异瞳",
+        "花菜",
+        "米白",
+        "可爱"
+      ],
+      "createdAt": "2026-11-29",
+      "skinPath": "./community/huacai-cute/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 0,
+      "regionCount": 2,
+      "sizeBytes": 5578,
+      "paletteSummary": [
+        "#F9F5EF"
+      ]
+    },
+    {
+      "slug": "jiahao-cat",
+      "title": "嘉豪小猫",
+      "author": "圭土土",
+      "authorUrl": "https://github.com/zyfgg-666",
+      "description": "豪到你了吗小妹妹。一只喜欢DJ和Alan Walker，自称擅长编程，对股票有着自己独到的见解，网名华尔街之狼，来到学校的第一天就问学校能不能用美金和visa。",
+      "tags": [
+        "嘉豪",
+        "黑猫",
+        "异瞳"
+      ],
+      "createdAt": "2026-11-29",
+      "skinPath": "./community/jiahao-cat/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 2,
+      "regionCount": 0,
+      "sizeBytes": 1169026,
+      "paletteSummary": [
+        "#161618",
+        "#A0A09C"
+      ]
+    },
+    {
+      "slug": "strawberry-meow",
+      "title": "草莓喵",
+      "author": "William Louise",
+      "authorUrl": "https://github.com/William-Louise",
+      "description": "草莓红和紫夜蓝的撞色有没有惊艳到你",
+      "tags": [
+        "撞色",
+        "草莓",
+        "紫夜蓝"
+      ],
+      "createdAt": "2026-11-29",
+      "skinPath": "./community/strawberry-meow/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 2,
+      "regionCount": 2,
+      "sizeBytes": 128589,
+      "paletteSummary": [
+        "#0F00E0",
+        "#4C00FF"
+      ]
+    },
+    {
+      "slug": "togawa-sakicat",
+      "title": "Togawa Sakicat",
+      "author": "602tuan",
+      "authorUrl": "https://github.com/anggu2a100",
+      "description": "一只会弹钢琴的小猫desuwa",
+      "tags": [
+        "治愈",
+        "mujica",
+        "丰川祥子"
+      ],
+      "createdAt": "2026-11-29",
+      "skinPath": "./community/togawa-sakicat/skin.kurocat",
+      "previewPath": "./community/togawa-sakicat/preview.png",
+      "previewType": "png",
+      "decorationCount": 0,
+      "regionCount": 0,
+      "sizeBytes": 243244,
+      "paletteSummary": [
+        "#AAC6DC",
+        "#FFE047"
+      ]
+    },
+    {
+      "slug": "tom-cat",
+      "title": "汤姆猫",
+      "author": "汤姆猫",
+      "authorUrl": "https://github.com/nickjonas2026",
+      "description": "汤姆猫",
+      "tags": [
+        "汤姆猫"
+      ],
+      "createdAt": "2026-11-29",
+      "skinPath": "./community/tom-cat/skin.kurocat",
+      "previewPath": "./community/tom-cat/preview.png",
+      "previewType": "png",
+      "decorationCount": 3,
+      "regionCount": 3,
+      "sizeBytes": 27654,
+      "paletteSummary": [
+        "#93B8D0",
+        "#F5EAEC",
+        "#E0DB52"
+      ]
+    },
+    {
+      "slug": "zhima-su",
+      "title": "芝麻酥",
+      "author": "刀剑领域大神",
+      "authorUrl": "https://github.com/phaethon613",
+      "description": "我的猫不月半",
+      "tags": [
+        "崩铁",
+        "不肥猫"
+      ],
+      "createdAt": "2026-11-29",
+      "skinPath": "./community/zhima-su/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 0,
+      "regionCount": 0,
+      "sizeBytes": 399531,
+      "paletteSummary": [
+        "#2D3752",
+        "#495679",
+        "#F05724"
+      ]
+    },
     {
       "slug": "angel-black-cat",
       "title": "天使小黑猫猫",
@@ -24,6 +1634,30 @@
         "#696969",
         "#FFFFFF",
         "#D70F0F"
+      ]
+    },
+    {
+      "slug": "dibao-blue-point-siamese",
+      "title": "蓝重点迪宝",
+      "author": "小曹",
+      "authorUrl": "https://github.com/Wagner-Cao",
+      "description": "以我们家的蓝重点暹罗猫迪宝为原型。",
+      "tags": [
+        "蓝重点",
+        "暹罗",
+        "苗条"
+      ],
+      "createdAt": "2026-11-28",
+      "skinPath": "./community/dibao-blue-point-siamese/skin.kurocat",
+      "previewPath": "./community/dibao-blue-point-siamese/preview.png",
+      "previewType": "png",
+      "decorationCount": 0,
+      "regionCount": 0,
+      "sizeBytes": 45944,
+      "paletteSummary": [
+        "#EAE4D4",
+        "#796857",
+        "#8BB3D0"
       ]
     },
     {
@@ -69,6 +1703,30 @@
         "#1F2024",
         "#FAF7F1",
         "#7BA375"
+      ]
+    },
+    {
+      "slug": "yunshou-qihe",
+      "title": "云兽棋盒",
+      "author": "纯真路人小A",
+      "authorUrl": "",
+      "description": "一只陪下棋帮暖手的爵士豪猫。",
+      "tags": [
+        "猫",
+        "爵士",
+        "棋盘",
+        "暖色"
+      ],
+      "createdAt": "2026-11-28",
+      "skinPath": "./community/yunshou-qihe/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 1,
+      "regionCount": 7,
+      "sizeBytes": 99659,
+      "paletteSummary": [
+        "#2E2F34",
+        "#EEEBE2"
       ]
     },
     {
@@ -256,7 +1914,7 @@
       "previewType": null,
       "decorationCount": 2,
       "regionCount": 0,
-      "sizeBytes": 123682,
+      "sizeBytes": 94865,
       "paletteSummary": [
         "#E8DBC6",
         "#F6EDDF",
@@ -375,8 +2033,8 @@
       "previewPath": null,
       "previewType": null,
       "decorationCount": 1,
-      "regionCount": 3,
-      "sizeBytes": 87997,
+      "regionCount": 0,
+      "sizeBytes": 1036322,
       "paletteSummary": [
         "#C5AA82",
         "#FAF4EA"
@@ -635,7 +2293,7 @@
       "previewType": null,
       "decorationCount": 1,
       "regionCount": 0,
-      "sizeBytes": 233975,
+      "sizeBytes": 130388,
       "paletteSummary": [
         "#9D8676",
         "#F3EDE4",
