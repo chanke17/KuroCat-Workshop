@@ -19,9 +19,6 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-User-agent: ClaudeBot
-Allow: /
-
 User-agent: Bytespider
 Allow: /
 
@@ -36,6 +33,21 @@ Allow: /
 
 User-agent: Baiduspider
 Allow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: Claude-User
+Disallow: /
+
+User-agent: Claude-SearchBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
 
 Sitemap: https://workshop.kurocat.cc/sitemap.xml
 Sitemap: https://workshop.kurocat.cc/sitemap-main.xml

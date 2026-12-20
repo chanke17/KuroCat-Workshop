@@ -14,7 +14,8 @@
   "files": [
     "server.mjs",
     "spec.js",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "engines": {
     "node": ">=18.0.0"
@@ -41,5 +42,5 @@
     "url": "https://github.com/chanke17/KuroCat-Workshop/issues"
   },
   "author": "chanke17",
-  "license": "MIT"
+  "license": "SEE LICENSE IN LICENSE"
 }

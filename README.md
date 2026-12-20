@@ -130,6 +130,8 @@ python3 -m http.server 8765
 
 ---
 
-## 开源协议
+## 授权协议 / License
 
-[MIT License](./LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](./LICENSE)
+
+[MITNC-1.0 (MIT + NO CLAUDE License)](./LICENSE) — `SPDX-License-Identifier: LicenseRef-MITNC-1.0`
