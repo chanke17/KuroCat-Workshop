@@ -10,4 +10,4 @@
 - [ ] 包含合法的 `skin.kurocat`（≤ 2 MB，工坊导出且通过 v1 规范校验）
 - [ ] 包含 `meta.json`（含 `title`、`author`、`description`、`tags`）
 - [ ] （可选）包含自定义预览图或动图 `preview.gif` / `preview.png` / `preview.webp`（≤ 5 MB）
-- [ ] 确认该皮肤与贴纸为本人原创或拥有可开源分发授权，同意以 MIT 协议在皮肤广场展示供大家下载
+- [ ] 确认该皮肤与贴纸为本人原创或拥有可开源分发授权，同意以 MITNC-1.0（MIT + NO CLAUDE License）协议在皮肤广场展示供大家下载

@@ -85,3 +85,7 @@ npm test
 - 皮肤工坊与社区广场 / Workshop & Plaza: https://workshop.kurocat.cc/
 - 官网 / Official Website: https://kurocat.cc/
 - 仓库 / Repository: https://github.com/chanke17/KuroCat-Workshop
+
+## 协议 / License
+
+[MITNC-1.0 (MIT + NO CLAUDE License)](./LICENSE) — `SPDX-License-Identifier: LicenseRef-MITNC-1.0`

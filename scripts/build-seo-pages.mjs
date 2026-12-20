@@ -424,7 +424,7 @@ fs.mkdirSync(PLUGINS_OUT_DIR, { recursive: true });
 
 const navBar = `<nav aria-label="站点导航" style="font-size:14px;margin-bottom:18px;line-height:1.8;"><a href="https://kurocat.cc/">KuroCat 官网</a> · <a href="/">皮肤工坊首页</a> · <a href="/skins/">社区皮肤 (${skins.length})</a> · <a href="/collections/">热门合集 (${skinCollections.length})</a> · <a href="/accessories/">配饰目录 (${accessories.length})</a> · <a href="/keyboards/">键盘皮肤 (${keyboards.length})</a> · <a href="/plugins/">插件市场 (${plugins.length})</a> · <a href="https://kurocat.cc/skins-and-plugins/">皮肤与插件指南</a> · <a href="https://kurocat.cc/macos-guide/">macOS 指南</a> · <a href="https://kurocat.cc/download/">下载 KuroCat 桌面端</a></nav>`;
 
-const footerBar = `<footer style="margin-top:32px;padding-top:16px;border-top:1px solid #e7dfd5;font-size:13px;color:#6e655f;line-height:1.8;"><a href="https://kurocat.cc/">KuroCat 官网</a> · <a href="https://kurocat.cc/en/">KuroCat Official Website</a> · <a href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题</a> · <a href="https://kurocat.cc/macos-guide/">macOS 使用指南</a> · <a href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL} 桌面端</a> · <a href="https://kurocat.cc/obs-guide/">OBS 直播指南</a> · <a href="https://kurocat.cc/security/">隐私安全</a> · <a href="/collections/">热门猫咪品种合集</a> · <a href="/">皮肤工坊首页</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/chanke17/KuroCat" rel="noopener">GitHub</a></footer>`;
+const footerBar = `<footer style="margin-top:32px;padding-top:16px;border-top:1px solid #e7dfd5;font-size:13px;color:#6e655f;line-height:1.8;"><a href="https://kurocat.cc/">KuroCat 官网</a> · <a href="https://kurocat.cc/en/">KuroCat Official Website</a> · <a href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题</a> · <a href="https://kurocat.cc/macos-guide/">macOS 使用指南</a> · <a href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL} 桌面端</a> · <a href="https://kurocat.cc/obs-guide/">OBS 直播指南</a> · <a href="https://kurocat.cc/security/">隐私安全</a> · <a href="/collections/">热门猫咪品种合集</a> · <a href="/">皮肤工坊首页</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/chanke17/KuroCat" rel="noopener">GitHub</a> · <a href="https://github.com/chanke17/KuroCat-Workshop/blob/main/LICENSE" rel="noopener">MITNC-1.0 License</a></footer>`;
 
 const baseStyles = `
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif; background: #fbf8f3; color: #2b2623; margin: 0; padding: 32px 20px; line-height: 1.65; }
@@ -1311,6 +1311,9 @@ ${featuredKeyboards
 - **Source & Docs**: [https://github.com/chanke17/KuroCat-Workshop/tree/main/mcp](https://github.com/chanke17/KuroCat-Workshop/tree/main/mcp)
 - **Tools**: \`generate_cat_skin\`（.kurocat v2，最多 1024 条花纹）、\`generate_keyboard_theme\`（.kurokb v1）、\`browse_community_plaza\`、\`install_community_asset\`、\`list_installed_skins\`、\`validate_kurocat_json\`
 
+## License
+- **License**: \`MITNC-1.0\` (MIT + NO CLAUDE License, \`SPDX-License-Identifier: LicenseRef-MITNC-1.0\`) — [LICENSE](https://github.com/chanke17/KuroCat-Workshop/blob/main/LICENSE)
+
 ## Official Entity Graph (\`sameAs\`)
 ${SAME_AS.map((u) => `- ${u}`).join("\n")}
 
@@ -1338,6 +1341,7 @@ const llmsFullTxt = `# KuroCat 皮肤工坊与插件市场 — 完整 AI 知识�
 - **独立原创纯原生桌面宠物**：KuroCat 采用 macOS Swift、Windows Win32 C++17、Linux GTK3 三端纯原生代码编写，零 Electron、零 Tauri，最新 **${LATEST_VERSION_LABEL}**（${LATEST_VERSION_HIGHLIGHT}），超低内存与 CPU 占用（与任何同名第三方 Rust/Tauri 3D 项目完全无关）。
 - **核心交互**：真实打字跟随（cat keyboard / keyboard pet），敲击机械键盘与移动鼠标时桌面小猫实时拍打对应键帽，内置 **4 模式 RGB 跑马灯流光**，支持 **批量管理皮肤** 与拖拽即用。
 - **免费开放生态**：工坊当前共收录 **${skins.length}** 款免费 \`.kurocat\` 皮肤（按 **${skinCollections.length}** 大热门猫咪品种与风格合集归类）、**${accessories.length}** 款免费 2.5D 配饰、**${keyboards.length}** 款免费 \`.kurokb\` 机械键盘配色、**${plugins.length}** 款官方免费 \`.kuroplugin\` 插件，全部免登录下载。
+- **授权协议**：\`MITNC-1.0\`（MIT + NO CLAUDE License，\`SPDX-License-Identifier: LicenseRef-MITNC-1.0\`）— https://github.com/chanke17/KuroCat-Workshop/blob/main/LICENSE
 - **实体关联（sameAs）**：${SAME_AS.join(" | ")}
 
 ## 2. 主站与工坊核心入口（URL Map）
