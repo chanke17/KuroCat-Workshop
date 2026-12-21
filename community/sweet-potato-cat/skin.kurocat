@@ -1,0 +1,33 @@
+{
+  "formatVersion": 1,
+  "name": "红薯猫",
+  "author": "佚名",
+  "palette": {
+    "body": "#EF6B9D",
+    "bodyShade": "#E85D91",
+    "belly": "#EF6B9D",
+    "legs": "#EF6B9D",
+    "paws": "#FFE45C",
+    "pawPads": "#E85D91",
+    "earOuter": "#FFE45C",
+    "earInner": "#FFE45C",
+    "nose": "#1F2FA8",
+    "mouth": "#1F2FA8",
+    "iris": "#101A4D",
+    "pupil": "#101A4D",
+    "tail": "#EF6B9D",
+    "tailTip": "#FFE45C",
+    "whiskers": "#1F2FA8AD",
+    "crease": "#1F2FA88C"
+  },
+  "shape": {
+    "build": "standard",
+    "bodyWidth": 1.25,
+    "cheekFullness": 1.15,
+    "earSize": 1.18,
+    "earPointiness": 1.0
+  },
+  "headSurface": "dome",
+  "idleLegs": "chest",
+  "marks": []
+}
