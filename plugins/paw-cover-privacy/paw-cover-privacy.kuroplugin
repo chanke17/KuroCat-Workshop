@@ -1,0 +1,126 @@
+{
+  "format": "kuroplugin",
+  "formatVersion": 1,
+  "packageType": "web-and-desktop",
+  "manifest": {
+    "formatVersion": 1,
+    "id": "paw-cover-privacy",
+    "name": "密码捂眼隐私守护",
+    "nameEn": "Paw-Cover Privacy Shield",
+    "version": "1.2.0",
+    "author": "KuroCat 社区",
+    "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+    "category": "privacy",
+    "description": "当使用密码框时，小猫立刻抬起双爪捂眼、害羞偷瞄或乖巧闭眼回避，仅接收密码框状态信号，不发送输入内容。",
+    "descriptionEn": "When a password field is active, KuroCat lifts its paws to cover its eyes, peeks shyly, or closes its eyes — receiving only a boolean status signal with no text sent.",
+    "tags": [
+      "隐私守护",
+      "捂眼",
+      "密码安全"
+    ],
+    "tagsEn": [
+      "Privacy",
+      "Paw Cover",
+      "Password"
+    ],
+    "permissions": [
+      "events:password-state",
+      "cat:visual-state",
+      "overlay:render"
+    ],
+    "interactiveOverlay": false,
+    "defaultConfig": {
+      "coverStyle": "paws",
+      "badgePosition": "bottom-center",
+      "badgeColor": "#1E5631",
+      "hideWhenIdle": true,
+      "showShieldRipple": true
+    },
+    "settingsSchema": [
+      {
+        "key": "coverStyle",
+        "type": "select",
+        "label": "小猫回避动作",
+        "labelEn": "Cat Cover Pose",
+        "group": "main",
+        "options": [
+          {
+            "value": "paws",
+            "label": "双爪捂眼",
+            "labelEn": "Both Paws Cover"
+          },
+          {
+            "value": "peek",
+            "label": "害羞偷瞄",
+            "labelEn": "Shy Peek"
+          },
+          {
+            "value": "closedEyes",
+            "label": "乖巧闭眼",
+            "labelEn": "Eyes Closed"
+          }
+        ]
+      },
+      {
+        "key": "badgePosition",
+        "type": "select",
+        "label": "徽章位置",
+        "labelEn": "Badge Position",
+        "group": "main",
+        "options": [
+          {
+            "value": "top-center",
+            "label": "顶部居中",
+            "labelEn": "Top Center"
+          },
+          {
+            "value": "top-left",
+            "label": "左上角",
+            "labelEn": "Top Left"
+          },
+          {
+            "value": "top-right",
+            "label": "右上角",
+            "labelEn": "Top Right"
+          },
+          {
+            "value": "bottom-center",
+            "label": "底部居中",
+            "labelEn": "Bottom Center"
+          }
+        ]
+      },
+      {
+        "key": "badgeColor",
+        "type": "color",
+        "label": "守护徽章色",
+        "labelEn": "Shield Color",
+        "group": "appearance"
+      },
+      {
+        "key": "hideWhenIdle",
+        "type": "boolean",
+        "label": "非密码态自动隐藏徽章",
+        "labelEn": "Hide Badge When Idle",
+        "group": "appearance"
+      },
+      {
+        "key": "showShieldRipple",
+        "type": "boolean",
+        "label": "保护态光环波纹",
+        "labelEn": "Active Shield Ripple",
+        "group": "appearance"
+      }
+    ],
+    "webPreview": {
+      "supported": true
+    },
+    "entry": "plugin.html",
+    "createdAt": "2026-12-12"
+  },
+  "pluginHtml": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <style>\n    :root { --shield: #1E5631; }\n    * { box-sizing: border-box; margin: 0; padding: 0; }\n    html, body {\n      width: 100%;\n      height: 100%;\n      overflow: hidden;\n      background: transparent;\n      font-family: -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Segoe UI\", sans-serif;\n      pointer-events: none;\n    }\n    .stage {\n      position: fixed;\n      inset: 14px;\n      display: flex;\n      z-index: 10;\n    }\n    .stage.top-left { align-items: flex-start; justify-content: flex-start; }\n    .stage.top-center { align-items: flex-start; justify-content: center; }\n    .stage.top-right { align-items: flex-start; justify-content: flex-end; }\n    .stage.bottom-center { align-items: flex-end; justify-content: center; }\n\n    .badge {\n      position: relative;\n      display: inline-flex;\n      align-items: center;\n      gap: 6px;\n      max-width: calc(100vw - 28px);\n      padding: 4.5px 10px 4.5px 7px;\n      border-radius: 999px;\n      background: rgba(255, 253, 249, 0.92);\n      backdrop-filter: blur(10px);\n      -webkit-backdrop-filter: blur(10px);\n      border: 1px solid rgba(23, 25, 30, 0.12);\n      color: #434956;\n      font-size: 11px;\n      font-weight: 600;\n      box-shadow: 0 6px 16px rgba(23, 25, 30, 0.08);\n      transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;\n      opacity: 1;\n      transform: translateY(0) scale(1);\n      white-space: nowrap;\n    }\n    .badge.ready-toast {\n      background: rgba(255, 253, 249, 0.90);\n      border-color: color-mix(in srgb, var(--shield) 28%, rgba(23, 25, 30, 0.12));\n      color: #363C47;\n    }\n    .badge.hidden {\n      opacity: 0;\n      transform: translateY(-5px) scale(0.94);\n    }\n    .badge.active {\n      padding: 4.5px 11px 4.5px 7px;\n      background: var(--shield);\n      border-color: rgba(255, 255, 255, 0.24);\n      color: #FFFFFF;\n      box-shadow: 0 8px 20px color-mix(in srgb, var(--shield) 38%, transparent);\n    }\n    .badge.active.ripple::after {\n      content: \"\";\n      position: absolute;\n      inset: -4px;\n      border-radius: 999px;\n      border: 2px solid var(--shield);\n      opacity: 0;\n      animation: shieldPulse 1.8s ease-out infinite;\n    }\n    @keyframes shieldPulse {\n      0% { transform: scale(0.98); opacity: 0.65; }\n      100% { transform: scale(1.12, 1.32); opacity: 0; }\n    }\n    .icon {\n      display: inline-flex;\n      align-items: center;\n      justify-content: center;\n      width: 17px;\n      height: 17px;\n      border-radius: 50%;\n      background: rgba(23, 25, 30, 0.07);\n      font-size: 10.5px;\n      flex-shrink: 0;\n    }\n    .badge.active .icon { background: rgba(255, 255, 255, 0.22); }\n    .badge-text {\n      overflow: hidden;\n      text-overflow: ellipsis;\n    }\n\n    @media (max-width: 480px) {\n      .stage { inset: 10px; }\n      /* On narrow <=480px stages, reserve a dedicated vertical band above bottom-center theater bubble (<=74px) & corner pills */\n      .stage.bottom-center { padding-bottom: 92px; }\n      .badge,\n      .badge.active {\n        padding: 4px 9px 4px 6px;\n        font-size: 10.5px;\n        gap: 5px;\n      }\n      .icon {\n        width: 15px;\n        height: 15px;\n        font-size: 9.5px;\n      }\n    }\n    @media (prefers-reduced-motion: reduce) {\n      .badge { transition: opacity 0.01ms !important; }\n      .badge.hidden { transform: none; }\n      .badge.active.ripple::after { animation: none; }\n    }\n  </style>\n</head>\n<body>\n  <div class=\"stage bottom-center\" id=\"stage\">\n    <div class=\"badge hidden\" id=\"badge\">\n      <span class=\"icon\" id=\"icon\">🛡️</span>\n      <span class=\"badge-text\" id=\"text\">隐私守护已就绪</span>\n    </div>\n  </div>\n\n  <script>\n    (function () {\n      const api = window.KuroPlugin;\n      let locale = 'zh';\n      let cfg = {\n        coverStyle: 'paws',\n        badgePosition: 'bottom-center',\n        badgeColor: '#1E5631',\n        hideWhenIdle: true,\n        showShieldRipple: true\n      };\n      let passwordActive = false;\n      let readyToastActive = false;\n      let readyToastTimer = 0;\n\n      const stage = document.getElementById('stage');\n      const badge = document.getElementById('badge');\n      const icon = document.getElementById('icon');\n      const text = document.getElementById('text');\n\n      function isEn() { return locale === 'en'; }\n\n      function clearReadyToast() {\n        clearTimeout(readyToastTimer);\n        readyToastTimer = 0;\n        readyToastActive = false;\n      }\n\n      function renderUiOnly() {\n        document.documentElement.style.setProperty('--shield', cfg.badgeColor || '#1E5631');\n        stage.className = 'stage ' + (cfg.badgePosition || 'bottom-center');\n        const shouldHide = !passwordActive && Boolean(cfg.hideWhenIdle) && !readyToastActive;\n        badge.classList.toggle('active', passwordActive);\n        badge.classList.toggle('ripple', passwordActive && Boolean(cfg.showShieldRipple));\n        badge.classList.toggle('ready-toast', !passwordActive && readyToastActive);\n        badge.classList.toggle('hidden', shouldHide);\n\n        if (passwordActive) {\n          icon.textContent = '🙈';\n          if (cfg.coverStyle === 'peek') {\n            text.textContent = isEn() ? 'Shy Peek · Shielded' : '害羞偷瞄 · 隐私保护中';\n          } else if (cfg.coverStyle === 'closedEyes') {\n            text.textContent = isEn() ? 'Eyes Closed · Shielded' : '乖巧闭眼 · 隐私保护中';\n          } else {\n            text.textContent = isEn() ? 'Paws Covered · Shielded' : '双爪捂眼 · 隐私保护中';\n          }\n        } else {\n          icon.textContent = '🛡️';\n          text.textContent = isEn()\n            ? 'Shield Ready'\n            : '隐私守护已就绪';\n        }\n      }\n\n      function syncCatAndUi() {\n        renderUiOnly();\n        if (passwordActive) {\n          api.setCatState({\n            privacyCover: true,\n            privacyStyle: cfg.coverStyle || 'paws',\n            earFold: cfg.coverStyle === 'closedEyes' ? 0.22 : 0.42,\n            mood: 'shy'\n          });\n        } else {\n          api.setCatState({\n            privacyCover: false,\n            privacyStyle: cfg.coverStyle || 'paws',\n            earFold: 0,\n            mood: 'normal'\n          });\n        }\n      }\n\n      api.onInit((ctx) => {\n        locale = ctx.locale || 'zh';\n        cfg = Object.assign({}, cfg, ctx.config || {});\n        if (Boolean(cfg.hideWhenIdle) && !passwordActive) {\n          readyToastActive = true;\n          clearTimeout(readyToastTimer);\n          readyToastTimer = setTimeout(() => {\n            readyToastActive = false;\n            readyToastTimer = 0;\n            renderUiOnly();\n          }, 2200);\n        }\n        syncCatAndUi();\n      });\n\n      api.onConfigChange((next) => {\n        cfg = Object.assign({}, cfg, next);\n        if (!cfg.hideWhenIdle) clearReadyToast();\n        syncCatAndUi();\n      });\n\n      api.onLocaleChange((nextLocale) => {\n        locale = nextLocale === 'en' ? 'en' : 'zh';\n        renderUiOnly();\n      });\n\n      api.onEvent('passwordFocus', (ev) => {\n        passwordActive = Boolean(ev && ev.active);\n        if (passwordActive) clearReadyToast();\n        syncCatAndUi();\n      });\n    })();\n  </script>\n</body>\n</html>\n",
+  "files": {
+    "plugin.html": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <style>\n    :root { --shield: #1E5631; }\n    * { box-sizing: border-box; margin: 0; padding: 0; }\n    html, body {\n      width: 100%;\n      height: 100%;\n      overflow: hidden;\n      background: transparent;\n      font-family: -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Segoe UI\", sans-serif;\n      pointer-events: none;\n    }\n    .stage {\n      position: fixed;\n      inset: 14px;\n      display: flex;\n      z-index: 10;\n    }\n    .stage.top-left { align-items: flex-start; justify-content: flex-start; }\n    .stage.top-center { align-items: flex-start; justify-content: center; }\n    .stage.top-right { align-items: flex-start; justify-content: flex-end; }\n    .stage.bottom-center { align-items: flex-end; justify-content: center; }\n\n    .badge {\n      position: relative;\n      display: inline-flex;\n      align-items: center;\n      gap: 6px;\n      max-width: calc(100vw - 28px);\n      padding: 4.5px 10px 4.5px 7px;\n      border-radius: 999px;\n      background: rgba(255, 253, 249, 0.92);\n      backdrop-filter: blur(10px);\n      -webkit-backdrop-filter: blur(10px);\n      border: 1px solid rgba(23, 25, 30, 0.12);\n      color: #434956;\n      font-size: 11px;\n      font-weight: 600;\n      box-shadow: 0 6px 16px rgba(23, 25, 30, 0.08);\n      transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;\n      opacity: 1;\n      transform: translateY(0) scale(1);\n      white-space: nowrap;\n    }\n    .badge.ready-toast {\n      background: rgba(255, 253, 249, 0.90);\n      border-color: color-mix(in srgb, var(--shield) 28%, rgba(23, 25, 30, 0.12));\n      color: #363C47;\n    }\n    .badge.hidden {\n      opacity: 0;\n      transform: translateY(-5px) scale(0.94);\n    }\n    .badge.active {\n      padding: 4.5px 11px 4.5px 7px;\n      background: var(--shield);\n      border-color: rgba(255, 255, 255, 0.24);\n      color: #FFFFFF;\n      box-shadow: 0 8px 20px color-mix(in srgb, var(--shield) 38%, transparent);\n    }\n    .badge.active.ripple::after {\n      content: \"\";\n      position: absolute;\n      inset: -4px;\n      border-radius: 999px;\n      border: 2px solid var(--shield);\n      opacity: 0;\n      animation: shieldPulse 1.8s ease-out infinite;\n    }\n    @keyframes shieldPulse {\n      0% { transform: scale(0.98); opacity: 0.65; }\n      100% { transform: scale(1.12, 1.32); opacity: 0; }\n    }\n    .icon {\n      display: inline-flex;\n      align-items: center;\n      justify-content: center;\n      width: 17px;\n      height: 17px;\n      border-radius: 50%;\n      background: rgba(23, 25, 30, 0.07);\n      font-size: 10.5px;\n      flex-shrink: 0;\n    }\n    .badge.active .icon { background: rgba(255, 255, 255, 0.22); }\n    .badge-text {\n      overflow: hidden;\n      text-overflow: ellipsis;\n    }\n\n    @media (max-width: 480px) {\n      .stage { inset: 10px; }\n      /* On narrow <=480px stages, reserve a dedicated vertical band above bottom-center theater bubble (<=74px) & corner pills */\n      .stage.bottom-center { padding-bottom: 92px; }\n      .badge,\n      .badge.active {\n        padding: 4px 9px 4px 6px;\n        font-size: 10.5px;\n        gap: 5px;\n      }\n      .icon {\n        width: 15px;\n        height: 15px;\n        font-size: 9.5px;\n      }\n    }\n    @media (prefers-reduced-motion: reduce) {\n      .badge { transition: opacity 0.01ms !important; }\n      .badge.hidden { transform: none; }\n      .badge.active.ripple::after { animation: none; }\n    }\n  </style>\n</head>\n<body>\n  <div class=\"stage bottom-center\" id=\"stage\">\n    <div class=\"badge hidden\" id=\"badge\">\n      <span class=\"icon\" id=\"icon\">🛡️</span>\n      <span class=\"badge-text\" id=\"text\">隐私守护已就绪</span>\n    </div>\n  </div>\n\n  <script>\n    (function () {\n      const api = window.KuroPlugin;\n      let locale = 'zh';\n      let cfg = {\n        coverStyle: 'paws',\n        badgePosition: 'bottom-center',\n        badgeColor: '#1E5631',\n        hideWhenIdle: true,\n        showShieldRipple: true\n      };\n      let passwordActive = false;\n      let readyToastActive = false;\n      let readyToastTimer = 0;\n\n      const stage = document.getElementById('stage');\n      const badge = document.getElementById('badge');\n      const icon = document.getElementById('icon');\n      const text = document.getElementById('text');\n\n      function isEn() { return locale === 'en'; }\n\n      function clearReadyToast() {\n        clearTimeout(readyToastTimer);\n        readyToastTimer = 0;\n        readyToastActive = false;\n      }\n\n      function renderUiOnly() {\n        document.documentElement.style.setProperty('--shield', cfg.badgeColor || '#1E5631');\n        stage.className = 'stage ' + (cfg.badgePosition || 'bottom-center');\n        const shouldHide = !passwordActive && Boolean(cfg.hideWhenIdle) && !readyToastActive;\n        badge.classList.toggle('active', passwordActive);\n        badge.classList.toggle('ripple', passwordActive && Boolean(cfg.showShieldRipple));\n        badge.classList.toggle('ready-toast', !passwordActive && readyToastActive);\n        badge.classList.toggle('hidden', shouldHide);\n\n        if (passwordActive) {\n          icon.textContent = '🙈';\n          if (cfg.coverStyle === 'peek') {\n            text.textContent = isEn() ? 'Shy Peek · Shielded' : '害羞偷瞄 · 隐私保护中';\n          } else if (cfg.coverStyle === 'closedEyes') {\n            text.textContent = isEn() ? 'Eyes Closed · Shielded' : '乖巧闭眼 · 隐私保护中';\n          } else {\n            text.textContent = isEn() ? 'Paws Covered · Shielded' : '双爪捂眼 · 隐私保护中';\n          }\n        } else {\n          icon.textContent = '🛡️';\n          text.textContent = isEn()\n            ? 'Shield Ready'\n            : '隐私守护已就绪';\n        }\n      }\n\n      function syncCatAndUi() {\n        renderUiOnly();\n        if (passwordActive) {\n          api.setCatState({\n            privacyCover: true,\n            privacyStyle: cfg.coverStyle || 'paws',\n            earFold: cfg.coverStyle === 'closedEyes' ? 0.22 : 0.42,\n            mood: 'shy'\n          });\n        } else {\n          api.setCatState({\n            privacyCover: false,\n            privacyStyle: cfg.coverStyle || 'paws',\n            earFold: 0,\n            mood: 'normal'\n          });\n        }\n      }\n\n      api.onInit((ctx) => {\n        locale = ctx.locale || 'zh';\n        cfg = Object.assign({}, cfg, ctx.config || {});\n        if (Boolean(cfg.hideWhenIdle) && !passwordActive) {\n          readyToastActive = true;\n          clearTimeout(readyToastTimer);\n          readyToastTimer = setTimeout(() => {\n            readyToastActive = false;\n            readyToastTimer = 0;\n            renderUiOnly();\n          }, 2200);\n        }\n        syncCatAndUi();\n      });\n\n      api.onConfigChange((next) => {\n        cfg = Object.assign({}, cfg, next);\n        if (!cfg.hideWhenIdle) clearReadyToast();\n        syncCatAndUi();\n      });\n\n      api.onLocaleChange((nextLocale) => {\n        locale = nextLocale === 'en' ? 'en' : 'zh';\n        renderUiOnly();\n      });\n\n      api.onEvent('passwordFocus', (ev) => {\n        passwordActive = Boolean(ev && ev.active);\n        if (passwordActive) clearReadyToast();\n        syncCatAndUi();\n      });\n    })();\n  </script>\n</body>\n</html>\n"
+  },
+  "exportedAt": "2026-12-12T00:00:00.000Z"
+}

@@ -1,0 +1,129 @@
+{
+  "format": "kuroplugin",
+  "formatVersion": 1,
+  "packageType": "web-and-desktop",
+  "manifest": {
+    "formatVersion": 1,
+    "id": "caps-lock-indicator",
+    "name": "大小写锁定极简徽章",
+    "nameEn": "CapsLock Status Indicator",
+    "version": "1.2.0",
+    "author": "KuroCat 社区",
+    "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+    "category": "productivity",
+    "description": "在小猫角落显示清晰的大小写锁定状态徽章，随物理键盘 CapsLock 实时响应，提供机械键帽、极简圆点与霓虹灯三种样式。",
+    "descriptionEn": "Minimalist CapsLock indicator badge beside KuroCat that tracks your keyboard CapsLock state with keycap, minimal pill, and neon LED styles.",
+    "tags": [
+      "CapsLock",
+      "效率",
+      "状态徽章"
+    ],
+    "tagsEn": [
+      "CapsLock",
+      "Productivity",
+      "Badge"
+    ],
+    "permissions": [
+      "events:capslock",
+      "overlay:render"
+    ],
+    "interactiveOverlay": false,
+    "defaultConfig": {
+      "style": "keycap",
+      "position": "bottom-left",
+      "accentColor": "#D97706",
+      "scale": 1,
+      "showWhenOff": false
+    },
+    "settingsSchema": [
+      {
+        "key": "style",
+        "type": "select",
+        "label": "徽章风格",
+        "labelEn": "Badge Style",
+        "group": "main",
+        "options": [
+          {
+            "value": "keycap",
+            "label": "机械键帽",
+            "labelEn": "Keycap"
+          },
+          {
+            "value": "minimal",
+            "label": "极简圆点",
+            "labelEn": "Minimal"
+          },
+          {
+            "value": "neon",
+            "label": "霓虹指示灯",
+            "labelEn": "Neon LED"
+          }
+        ]
+      },
+      {
+        "key": "position",
+        "type": "select",
+        "label": "显示位置",
+        "labelEn": "Position",
+        "group": "main",
+        "options": [
+          {
+            "value": "top-left",
+            "label": "左上角",
+            "labelEn": "Top Left"
+          },
+          {
+            "value": "top-right",
+            "label": "右上角",
+            "labelEn": "Top Right"
+          },
+          {
+            "value": "bottom-left",
+            "label": "左下角",
+            "labelEn": "Bottom Left"
+          },
+          {
+            "value": "bottom-right",
+            "label": "右下角",
+            "labelEn": "Bottom Right"
+          }
+        ]
+      },
+      {
+        "key": "accentColor",
+        "type": "color",
+        "label": "点亮强调色",
+        "labelEn": "Active Color",
+        "group": "appearance"
+      },
+      {
+        "key": "scale",
+        "type": "number",
+        "label": "缩放比例",
+        "labelEn": "Scale",
+        "group": "appearance",
+        "min": 0.8,
+        "max": 1.5,
+        "step": 0.05,
+        "unit": "x"
+      },
+      {
+        "key": "showWhenOff",
+        "type": "boolean",
+        "label": "关闭时保留柔和待机态",
+        "labelEn": "Show Dim Pill When Off",
+        "group": "appearance"
+      }
+    ],
+    "webPreview": {
+      "supported": true
+    },
+    "entry": "plugin.html",
+    "createdAt": "2026-12-12"
+  },
+  "pluginHtml": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <style>\n    :root { --accent: #D97706; }\n    * { box-sizing: border-box; margin: 0; padding: 0; }\n    html, body {\n      width: 100%;\n      height: 100%;\n      overflow: hidden;\n      background: transparent;\n      font-family: -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Segoe UI\", sans-serif;\n      pointer-events: none;\n    }\n    .anchor {\n      position: fixed;\n      inset: 14px;\n      display: flex;\n    }\n    .anchor.top-left { align-items: flex-start; justify-content: flex-start; }\n    .anchor.top-right { align-items: flex-start; justify-content: flex-end; }\n    .anchor.bottom-left { align-items: flex-end; justify-content: flex-start; }\n    .anchor.bottom-right { align-items: flex-end; justify-content: flex-end; }\n\n    .cap-wrap {\n      transform-origin: bottom left;\n      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;\n    }\n    .anchor.top-left .cap-wrap { transform-origin: top left; }\n    .anchor.top-right .cap-wrap { transform-origin: top right; }\n    .anchor.bottom-left .cap-wrap { transform-origin: bottom left; }\n    .anchor.bottom-right .cap-wrap { transform-origin: bottom right; }\n    .cap-wrap.hidden {\n      opacity: 0;\n      transform: translateY(4px) scale(0.92) !important;\n    }\n\n    /* Sculpted 3D mechanical keycap harmonizing with KuroCat's keyboard */\n    .badge.style-keycap {\n      position: relative;\n      display: inline-flex;\n      align-items: center;\n      gap: 7px;\n      padding: 6px 11px 7px;\n      border-radius: 10px;\n      background: linear-gradient(180deg, #FFFEFC 0%, #F4F1EA 62%, #E9E4D9 100%);\n      border: 1px solid rgba(23, 25, 30, 0.16);\n      box-shadow:\n        inset 0 1px 0 rgba(255, 255, 255, 0.94),\n        inset 0 -1px 1px rgba(23, 25, 30, 0.06),\n        0 3px 0 #CFC8BA,\n        0 4px 0 rgba(23, 25, 30, 0.15),\n        0 8px 16px rgba(23, 25, 30, 0.09);\n      color: #596070;\n      font-size: 11.5px;\n      font-weight: 700;\n      letter-spacing: 0.02em;\n      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease, background 0.16s ease, border-color 0.16s ease, color 0.16s ease;\n      white-space: nowrap;\n    }\n    .badge.style-keycap.compact-idle {\n      padding: 4px 8px 5px;\n      gap: 5px;\n      opacity: 0.84;\n    }\n    .badge.style-keycap.on {\n      background: linear-gradient(\n        180deg,\n        color-mix(in srgb, var(--accent) 16%, #FFFFFF) 0%,\n        color-mix(in srgb, var(--accent) 26%, #FFF8EE) 100%\n      );\n      border-color: var(--accent);\n      color: #17191E;\n      transform: translateY(1.5px);\n      box-shadow:\n        inset 0 1px 0 rgba(255, 255, 255, 0.72),\n        0 1.5px 0 color-mix(in srgb, var(--accent) 82%, #17191E),\n        0 2.5px 0 rgba(23, 25, 30, 0.14),\n        0 0 18px color-mix(in srgb, var(--accent) 34%, transparent);\n    }\n\n    .badge.style-minimal {\n      display: inline-flex;\n      align-items: center;\n      gap: 6px;\n      padding: 5px 10px;\n      border-radius: 999px;\n      background: rgba(255, 253, 249, 0.90);\n      backdrop-filter: blur(8px);\n      -webkit-backdrop-filter: blur(8px);\n      border: 1px solid rgba(23, 25, 30, 0.12);\n      color: #596070;\n      font-size: 11.5px;\n      font-weight: 600;\n      box-shadow: 0 4px 12px rgba(23, 25, 30, 0.07);\n      transition: all 0.18s ease;\n      white-space: nowrap;\n    }\n    .badge.style-minimal.compact-idle {\n      padding: 3.5px 8px;\n      gap: 5px;\n      opacity: 0.82;\n    }\n    .badge.style-minimal.on {\n      background: rgba(23, 25, 30, 0.88);\n      border-color: var(--accent);\n      color: #FFFFFF;\n    }\n\n    .badge.style-neon {\n      display: inline-flex;\n      align-items: center;\n      gap: 7px;\n      padding: 5px 11px;\n      border-radius: 10px;\n      background: rgba(20, 22, 28, 0.86);\n      border: 1px solid rgba(255, 255, 255, 0.16);\n      color: rgba(255, 255, 255, 0.68);\n      font-size: 11.5px;\n      font-weight: 700;\n      letter-spacing: 0.04em;\n      transition: all 0.18s ease;\n      white-space: nowrap;\n    }\n    .badge.style-neon.compact-idle {\n      padding: 3.5px 8px;\n      gap: 5px;\n      opacity: 0.82;\n    }\n    .badge.style-neon.on {\n      border-color: var(--accent);\n      color: #FFFFFF;\n      box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 55%, transparent), inset 0 0 10px color-mix(in srgb, var(--accent) 26%, transparent);\n    }\n\n    .led {\n      width: 7px;\n      height: 7px;\n      border-radius: 50%;\n      background: #9CA3AF;\n      transition: all 0.16s ease;\n      flex-shrink: 0;\n    }\n    .badge.on .led {\n      background: var(--accent);\n      box-shadow: 0 0 9px var(--accent);\n    }\n    .glyph {\n      font-family: ui-monospace, \"SF Mono\", Menlo, Consolas, monospace;\n      font-size: 11px;\n      font-weight: 800;\n      padding: 1px 5px;\n      border-radius: 5px;\n      background: rgba(23, 25, 30, 0.075);\n      line-height: 1.25;\n    }\n    .badge.style-neon .glyph,\n    .badge.style-minimal.on .glyph {\n      background: rgba(255, 255, 255, 0.16);\n    }\n    .badge.style-keycap.on .glyph {\n      background: var(--accent);\n      color: #FFFFFF;\n    }\n    .label[hidden] { display: none; }\n\n    @media (prefers-reduced-motion: reduce) {\n      .cap-wrap, .badge { transition: opacity 0.01ms !important; }\n      .cap-wrap.hidden { transform: none !important; }\n    }\n  </style>\n</head>\n<body>\n  <div class=\"anchor bottom-left\" id=\"anchor\">\n    <div class=\"cap-wrap hidden\" id=\"cap-wrap\">\n      <div class=\"badge style-keycap compact-idle\" id=\"badge\">\n        <span class=\"led\"></span>\n        <span class=\"glyph\" id=\"glyph\">⇪ --</span>\n        <span class=\"label\" id=\"label\" hidden></span>\n      </div>\n    </div>\n  </div>\n\n  <script>\n    (function () {\n      const api = window.KuroPlugin;\n      let locale = 'zh';\n      let cfg = {\n        style: 'keycap',\n        position: 'bottom-left',\n        accentColor: '#D97706',\n        scale: 1.0,\n        showWhenOff: false\n      };\n      // 'unknown' | 'on' | 'off'\n      let capsState = 'unknown';\n\n      const anchor = document.getElementById('anchor');\n      const wrap = document.getElementById('cap-wrap');\n      const badge = document.getElementById('badge');\n      const glyph = document.getElementById('glyph');\n      const label = document.getElementById('label');\n\n      function isEn() { return locale === 'en'; }\n\n      function render() {\n        document.documentElement.style.setProperty('--accent', cfg.accentColor || '#D97706');\n        anchor.className = 'anchor ' + (cfg.position || 'bottom-left');\n        const scale = Math.max(0.8, Math.min(1.5, Number(cfg.scale) || 1));\n        wrap.style.transform = 'scale(' + scale.toFixed(2) + ')';\n\n        const isOn = capsState === 'on';\n        // Zero clutter during idle/unknown/lowercase unless showWhenOff is explicitly enabled\n        wrap.classList.toggle('hidden', !isOn && !cfg.showWhenOff);\n        badge.className = 'badge style-' + (cfg.style || 'keycap') + (isOn ? ' on' : ' compact-idle');\n\n        if (isOn) {\n          glyph.textContent = '⇪ AA';\n          label.textContent = isEn() ? 'CAPS ON' : '大写锁定';\n          label.hidden = false;\n        } else if (capsState === 'off') {\n          glyph.textContent = 'aa';\n          label.textContent = '';\n          label.hidden = true;\n        } else {\n          glyph.textContent = '⇪ --';\n          label.textContent = '';\n          label.hidden = true;\n        }\n      }\n\n      api.onInit((ctx) => {\n        locale = ctx.locale || 'zh';\n        cfg = Object.assign({}, cfg, ctx.config || {});\n        render();\n      });\n\n      api.onConfigChange((next) => {\n        cfg = Object.assign({}, cfg, next);\n        render();\n      });\n\n      api.onLocaleChange((nextLocale) => {\n        locale = nextLocale === 'en' ? 'en' : 'zh';\n        render();\n      });\n\n      api.onEvent('capsLock', (ev) => {\n        if (!ev || ev.state === 'unknown') {\n          capsState = 'unknown';\n        } else {\n          capsState = ev.active ? 'on' : 'off';\n        }\n        render();\n      });\n    })();\n  </script>\n</body>\n</html>\n",
+  "files": {
+    "plugin.html": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <style>\n    :root { --accent: #D97706; }\n    * { box-sizing: border-box; margin: 0; padding: 0; }\n    html, body {\n      width: 100%;\n      height: 100%;\n      overflow: hidden;\n      background: transparent;\n      font-family: -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Segoe UI\", sans-serif;\n      pointer-events: none;\n    }\n    .anchor {\n      position: fixed;\n      inset: 14px;\n      display: flex;\n    }\n    .anchor.top-left { align-items: flex-start; justify-content: flex-start; }\n    .anchor.top-right { align-items: flex-start; justify-content: flex-end; }\n    .anchor.bottom-left { align-items: flex-end; justify-content: flex-start; }\n    .anchor.bottom-right { align-items: flex-end; justify-content: flex-end; }\n\n    .cap-wrap {\n      transform-origin: bottom left;\n      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;\n    }\n    .anchor.top-left .cap-wrap { transform-origin: top left; }\n    .anchor.top-right .cap-wrap { transform-origin: top right; }\n    .anchor.bottom-left .cap-wrap { transform-origin: bottom left; }\n    .anchor.bottom-right .cap-wrap { transform-origin: bottom right; }\n    .cap-wrap.hidden {\n      opacity: 0;\n      transform: translateY(4px) scale(0.92) !important;\n    }\n\n    /* Sculpted 3D mechanical keycap harmonizing with KuroCat's keyboard */\n    .badge.style-keycap {\n      position: relative;\n      display: inline-flex;\n      align-items: center;\n      gap: 7px;\n      padding: 6px 11px 7px;\n      border-radius: 10px;\n      background: linear-gradient(180deg, #FFFEFC 0%, #F4F1EA 62%, #E9E4D9 100%);\n      border: 1px solid rgba(23, 25, 30, 0.16);\n      box-shadow:\n        inset 0 1px 0 rgba(255, 255, 255, 0.94),\n        inset 0 -1px 1px rgba(23, 25, 30, 0.06),\n        0 3px 0 #CFC8BA,\n        0 4px 0 rgba(23, 25, 30, 0.15),\n        0 8px 16px rgba(23, 25, 30, 0.09);\n      color: #596070;\n      font-size: 11.5px;\n      font-weight: 700;\n      letter-spacing: 0.02em;\n      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease, background 0.16s ease, border-color 0.16s ease, color 0.16s ease;\n      white-space: nowrap;\n    }\n    .badge.style-keycap.compact-idle {\n      padding: 4px 8px 5px;\n      gap: 5px;\n      opacity: 0.84;\n    }\n    .badge.style-keycap.on {\n      background: linear-gradient(\n        180deg,\n        color-mix(in srgb, var(--accent) 16%, #FFFFFF) 0%,\n        color-mix(in srgb, var(--accent) 26%, #FFF8EE) 100%\n      );\n      border-color: var(--accent);\n      color: #17191E;\n      transform: translateY(1.5px);\n      box-shadow:\n        inset 0 1px 0 rgba(255, 255, 255, 0.72),\n        0 1.5px 0 color-mix(in srgb, var(--accent) 82%, #17191E),\n        0 2.5px 0 rgba(23, 25, 30, 0.14),\n        0 0 18px color-mix(in srgb, var(--accent) 34%, transparent);\n    }\n\n    .badge.style-minimal {\n      display: inline-flex;\n      align-items: center;\n      gap: 6px;\n      padding: 5px 10px;\n      border-radius: 999px;\n      background: rgba(255, 253, 249, 0.90);\n      backdrop-filter: blur(8px);\n      -webkit-backdrop-filter: blur(8px);\n      border: 1px solid rgba(23, 25, 30, 0.12);\n      color: #596070;\n      font-size: 11.5px;\n      font-weight: 600;\n      box-shadow: 0 4px 12px rgba(23, 25, 30, 0.07);\n      transition: all 0.18s ease;\n      white-space: nowrap;\n    }\n    .badge.style-minimal.compact-idle {\n      padding: 3.5px 8px;\n      gap: 5px;\n      opacity: 0.82;\n    }\n    .badge.style-minimal.on {\n      background: rgba(23, 25, 30, 0.88);\n      border-color: var(--accent);\n      color: #FFFFFF;\n    }\n\n    .badge.style-neon {\n      display: inline-flex;\n      align-items: center;\n      gap: 7px;\n      padding: 5px 11px;\n      border-radius: 10px;\n      background: rgba(20, 22, 28, 0.86);\n      border: 1px solid rgba(255, 255, 255, 0.16);\n      color: rgba(255, 255, 255, 0.68);\n      font-size: 11.5px;\n      font-weight: 700;\n      letter-spacing: 0.04em;\n      transition: all 0.18s ease;\n      white-space: nowrap;\n    }\n    .badge.style-neon.compact-idle {\n      padding: 3.5px 8px;\n      gap: 5px;\n      opacity: 0.82;\n    }\n    .badge.style-neon.on {\n      border-color: var(--accent);\n      color: #FFFFFF;\n      box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 55%, transparent), inset 0 0 10px color-mix(in srgb, var(--accent) 26%, transparent);\n    }\n\n    .led {\n      width: 7px;\n      height: 7px;\n      border-radius: 50%;\n      background: #9CA3AF;\n      transition: all 0.16s ease;\n      flex-shrink: 0;\n    }\n    .badge.on .led {\n      background: var(--accent);\n      box-shadow: 0 0 9px var(--accent);\n    }\n    .glyph {\n      font-family: ui-monospace, \"SF Mono\", Menlo, Consolas, monospace;\n      font-size: 11px;\n      font-weight: 800;\n      padding: 1px 5px;\n      border-radius: 5px;\n      background: rgba(23, 25, 30, 0.075);\n      line-height: 1.25;\n    }\n    .badge.style-neon .glyph,\n    .badge.style-minimal.on .glyph {\n      background: rgba(255, 255, 255, 0.16);\n    }\n    .badge.style-keycap.on .glyph {\n      background: var(--accent);\n      color: #FFFFFF;\n    }\n    .label[hidden] { display: none; }\n\n    @media (prefers-reduced-motion: reduce) {\n      .cap-wrap, .badge { transition: opacity 0.01ms !important; }\n      .cap-wrap.hidden { transform: none !important; }\n    }\n  </style>\n</head>\n<body>\n  <div class=\"anchor bottom-left\" id=\"anchor\">\n    <div class=\"cap-wrap hidden\" id=\"cap-wrap\">\n      <div class=\"badge style-keycap compact-idle\" id=\"badge\">\n        <span class=\"led\"></span>\n        <span class=\"glyph\" id=\"glyph\">⇪ --</span>\n        <span class=\"label\" id=\"label\" hidden></span>\n      </div>\n    </div>\n  </div>\n\n  <script>\n    (function () {\n      const api = window.KuroPlugin;\n      let locale = 'zh';\n      let cfg = {\n        style: 'keycap',\n        position: 'bottom-left',\n        accentColor: '#D97706',\n        scale: 1.0,\n        showWhenOff: false\n      };\n      // 'unknown' | 'on' | 'off'\n      let capsState = 'unknown';\n\n      const anchor = document.getElementById('anchor');\n      const wrap = document.getElementById('cap-wrap');\n      const badge = document.getElementById('badge');\n      const glyph = document.getElementById('glyph');\n      const label = document.getElementById('label');\n\n      function isEn() { return locale === 'en'; }\n\n      function render() {\n        document.documentElement.style.setProperty('--accent', cfg.accentColor || '#D97706');\n        anchor.className = 'anchor ' + (cfg.position || 'bottom-left');\n        const scale = Math.max(0.8, Math.min(1.5, Number(cfg.scale) || 1));\n        wrap.style.transform = 'scale(' + scale.toFixed(2) + ')';\n\n        const isOn = capsState === 'on';\n        // Zero clutter during idle/unknown/lowercase unless showWhenOff is explicitly enabled\n        wrap.classList.toggle('hidden', !isOn && !cfg.showWhenOff);\n        badge.className = 'badge style-' + (cfg.style || 'keycap') + (isOn ? ' on' : ' compact-idle');\n\n        if (isOn) {\n          glyph.textContent = '⇪ AA';\n          label.textContent = isEn() ? 'CAPS ON' : '大写锁定';\n          label.hidden = false;\n        } else if (capsState === 'off') {\n          glyph.textContent = 'aa';\n          label.textContent = '';\n          label.hidden = true;\n        } else {\n          glyph.textContent = '⇪ --';\n          label.textContent = '';\n          label.hidden = true;\n        }\n      }\n\n      api.onInit((ctx) => {\n        locale = ctx.locale || 'zh';\n        cfg = Object.assign({}, cfg, ctx.config || {});\n        render();\n      });\n\n      api.onConfigChange((next) => {\n        cfg = Object.assign({}, cfg, next);\n        render();\n      });\n\n      api.onLocaleChange((nextLocale) => {\n        locale = nextLocale === 'en' ? 'en' : 'zh';\n        render();\n      });\n\n      api.onEvent('capsLock', (ev) => {\n        if (!ev || ev.state === 'unknown') {\n          capsState = 'unknown';\n        } else {\n          capsState = ev.active ? 'on' : 'off';\n        }\n        render();\n      });\n    })();\n  </script>\n</body>\n</html>\n"
+  },
+  "exportedAt": "2026-12-12T00:00:00.000Z"
+}
