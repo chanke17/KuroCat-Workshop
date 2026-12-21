@@ -1,0 +1,98 @@
+{
+  "format": "kuroplugin",
+  "formatVersion": 1,
+  "packageType": "web-and-desktop",
+  "manifest": {
+    "formatVersion": 1,
+    "id": "hover-transparent",
+    "name": "悬停半透明躲避",
+    "nameEn": "Hover Ghost Transparency",
+    "version": "1.2.0",
+    "author": "KuroCat 社区",
+    "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+    "category": "visual",
+    "description": "当鼠标移到小猫身上时自动柔和淡出为半透明，不挡视线与下方窗口；移开后平滑恢复。",
+    "descriptionEn": "Gently fades the desktop cat semi-transparent when your pointer hovers over the cat body, and smoothly restores when you move away.",
+    "tags": [
+      "半透明",
+      "防遮挡",
+      "视觉"
+    ],
+    "tagsEn": [
+      "Ghost Mode",
+      "Transparent",
+      "Visual"
+    ],
+    "permissions": [
+      "events:hover",
+      "cat:visual-state",
+      "overlay:render"
+    ],
+    "interactiveOverlay": false,
+    "defaultConfig": {
+      "hoverOpacity": 0.3,
+      "transitionMs": 220,
+      "restoreDelayMs": 150,
+      "includeKeyboard": false,
+      "showIndicator": true
+    },
+    "settingsSchema": [
+      {
+        "key": "hoverOpacity",
+        "type": "number",
+        "label": "悬停透明度",
+        "labelEn": "Hover Opacity",
+        "group": "main",
+        "min": 0.15,
+        "max": 0.85,
+        "step": 0.01
+      },
+      {
+        "key": "transitionMs",
+        "type": "number",
+        "label": "淡入淡出时长",
+        "labelEn": "Transition Duration",
+        "group": "main",
+        "min": 60,
+        "max": 800,
+        "step": 20,
+        "unit": "ms"
+      },
+      {
+        "key": "restoreDelayMs",
+        "type": "number",
+        "label": "移开恢复延迟",
+        "labelEn": "Restore Delay",
+        "group": "main",
+        "min": 0,
+        "max": 800,
+        "step": 50,
+        "unit": "ms"
+      },
+      {
+        "key": "includeKeyboard",
+        "type": "boolean",
+        "label": "包含键盘与鼠标区域",
+        "labelEn": "Include Keyboard & Mouse Area",
+        "group": "main"
+      },
+      {
+        "key": "showIndicator",
+        "type": "boolean",
+        "label": "半透明时显示状态胶囊",
+        "labelEn": "Show Pill While Fading",
+        "group": "appearance"
+      }
+    ],
+    "webPreview": {
+      "supported": true
+    },
+    "entry": "plugin.html",
+    "createdAt": "2026-12-12"
+  },
+  "pluginHtml": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <style>\n    * { box-sizing: border-box; margin: 0; padding: 0; }\n    html, body {\n      width: 100%;\n      height: 100%;\n      overflow: hidden;\n      background: transparent;\n      font-family: -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Segoe UI\", sans-serif;\n      pointer-events: none;\n    }\n    .hud {\n      position: fixed;\n      bottom: 12px;\n      right: 12px;\n      transform: translateY(4px) scale(0.96);\n      display: inline-flex;\n      align-items: center;\n      gap: 6px;\n      padding: 4px 10px;\n      border-radius: 999px;\n      background: rgba(23, 25, 30, 0.80);\n      backdrop-filter: blur(8px);\n      -webkit-backdrop-filter: blur(8px);\n      border: 1px solid rgba(255, 255, 255, 0.16);\n      box-shadow: 0 4px 14px rgba(23, 25, 30, 0.14);\n      color: rgba(255, 252, 248, 0.94);\n      font-size: 11px;\n      font-weight: 600;\n      opacity: 0;\n      transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);\n      white-space: nowrap;\n    }\n    /* Keep the active indicator itself translucent so it never obscures content underneath */\n    .hud.visible {\n      opacity: 0.72;\n      transform: translateY(0) scale(1);\n    }\n    .dot {\n      width: 6px;\n      height: 6px;\n      border-radius: 50%;\n      background: #F59E0B;\n      box-shadow: 0 0 6px rgba(245, 158, 11, 0.75);\n      flex-shrink: 0;\n    }\n    .meter {\n      font-variant-numeric: tabular-nums;\n      color: #FDE68A;\n      font-weight: 700;\n    }\n    @media (prefers-reduced-motion: reduce) {\n      .hud { transition: opacity 0.01ms !important; }\n      .hud:not(.visible) { transform: none; }\n    }\n  </style>\n</head>\n<body>\n  <div class=\"hud\" id=\"hud\">\n    <span class=\"dot\"></span>\n    <span id=\"label\">半透明</span>\n    <span class=\"meter\" id=\"meter\">30%</span>\n  </div>\n\n  <script>\n    (function () {\n      const api = window.KuroPlugin;\n      let locale = 'zh';\n      let cfg = {\n        hoverOpacity: 0.30,\n        transitionMs: 220,\n        restoreDelayMs: 150,\n        includeKeyboard: false,\n        showIndicator: true\n      };\n      let catHit = false;\n      let currentZone = 'none';\n      let restoreTimer = 0;\n      let activeGhost = false;\n\n      const hud = document.getElementById('hud');\n      const label = document.getElementById('label');\n      const meter = document.getElementById('meter');\n\n      function isEn() { return locale === 'en'; }\n\n      function renderHud() {\n        const pct = Math.round(Math.max(0.15, Math.min(0.85, Number(cfg.hoverOpacity) || 0.30)) * 100);\n        // Zero clutter at rest: only fade in the subtle translucent pill while actively ghosting\n        hud.classList.toggle('visible', activeGhost && Boolean(cfg.showIndicator));\n        label.textContent = isEn() ? 'Ghost' : '半透明';\n        meter.textContent = pct + '%';\n      }\n\n      function applyState(ghost) {\n        activeGhost = ghost;\n        const opacity = ghost ? Number(cfg.hoverOpacity) : 1.0;\n        const transitionMs = Number(cfg.transitionMs) || 220;\n        api.setCatState({ opacity, transitionMs });\n        renderHud();\n      }\n\n      function evaluateHover() {\n        const isCatSilhouette = catHit && (currentZone === 'head' || currentZone === 'body');\n        const isDeskZone = Boolean(cfg.includeKeyboard) && (currentZone === 'keyboard' || currentZone === 'mouse');\n        const shouldGhost = isCatSilhouette || isDeskZone;\n        clearTimeout(restoreTimer);\n        if (shouldGhost) {\n          applyState(true);\n        } else {\n          const delay = Math.max(0, Number(cfg.restoreDelayMs) || 0);\n          if (delay > 0 && activeGhost) {\n            restoreTimer = setTimeout(() => applyState(false), delay);\n          } else {\n            applyState(false);\n          }\n        }\n      }\n\n      api.onInit((ctx) => {\n        locale = ctx.locale || 'zh';\n        cfg = Object.assign({}, cfg, ctx.config || {});\n        applyState(false);\n      });\n\n      api.onConfigChange((next) => {\n        cfg = Object.assign({}, cfg, next);\n        evaluateHover();\n      });\n\n      api.onLocaleChange((nextLocale) => {\n        locale = nextLocale === 'en' ? 'en' : 'zh';\n        renderHud();\n      });\n\n      api.onEvent('mouseHover', (ev) => {\n        catHit = Boolean(ev && ev.catHit);\n        currentZone = (ev && typeof ev.zone === 'string') ? ev.zone : 'none';\n        evaluateHover();\n      });\n    })();\n  </script>\n</body>\n</html>\n",
+  "files": {
+    "plugin.html": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <style>\n    * { box-sizing: border-box; margin: 0; padding: 0; }\n    html, body {\n      width: 100%;\n      height: 100%;\n      overflow: hidden;\n      background: transparent;\n      font-family: -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Segoe UI\", sans-serif;\n      pointer-events: none;\n    }\n    .hud {\n      position: fixed;\n      bottom: 12px;\n      right: 12px;\n      transform: translateY(4px) scale(0.96);\n      display: inline-flex;\n      align-items: center;\n      gap: 6px;\n      padding: 4px 10px;\n      border-radius: 999px;\n      background: rgba(23, 25, 30, 0.80);\n      backdrop-filter: blur(8px);\n      -webkit-backdrop-filter: blur(8px);\n      border: 1px solid rgba(255, 255, 255, 0.16);\n      box-shadow: 0 4px 14px rgba(23, 25, 30, 0.14);\n      color: rgba(255, 252, 248, 0.94);\n      font-size: 11px;\n      font-weight: 600;\n      opacity: 0;\n      transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);\n      white-space: nowrap;\n    }\n    /* Keep the active indicator itself translucent so it never obscures content underneath */\n    .hud.visible {\n      opacity: 0.72;\n      transform: translateY(0) scale(1);\n    }\n    .dot {\n      width: 6px;\n      height: 6px;\n      border-radius: 50%;\n      background: #F59E0B;\n      box-shadow: 0 0 6px rgba(245, 158, 11, 0.75);\n      flex-shrink: 0;\n    }\n    .meter {\n      font-variant-numeric: tabular-nums;\n      color: #FDE68A;\n      font-weight: 700;\n    }\n    @media (prefers-reduced-motion: reduce) {\n      .hud { transition: opacity 0.01ms !important; }\n      .hud:not(.visible) { transform: none; }\n    }\n  </style>\n</head>\n<body>\n  <div class=\"hud\" id=\"hud\">\n    <span class=\"dot\"></span>\n    <span id=\"label\">半透明</span>\n    <span class=\"meter\" id=\"meter\">30%</span>\n  </div>\n\n  <script>\n    (function () {\n      const api = window.KuroPlugin;\n      let locale = 'zh';\n      let cfg = {\n        hoverOpacity: 0.30,\n        transitionMs: 220,\n        restoreDelayMs: 150,\n        includeKeyboard: false,\n        showIndicator: true\n      };\n      let catHit = false;\n      let currentZone = 'none';\n      let restoreTimer = 0;\n      let activeGhost = false;\n\n      const hud = document.getElementById('hud');\n      const label = document.getElementById('label');\n      const meter = document.getElementById('meter');\n\n      function isEn() { return locale === 'en'; }\n\n      function renderHud() {\n        const pct = Math.round(Math.max(0.15, Math.min(0.85, Number(cfg.hoverOpacity) || 0.30)) * 100);\n        // Zero clutter at rest: only fade in the subtle translucent pill while actively ghosting\n        hud.classList.toggle('visible', activeGhost && Boolean(cfg.showIndicator));\n        label.textContent = isEn() ? 'Ghost' : '半透明';\n        meter.textContent = pct + '%';\n      }\n\n      function applyState(ghost) {\n        activeGhost = ghost;\n        const opacity = ghost ? Number(cfg.hoverOpacity) : 1.0;\n        const transitionMs = Number(cfg.transitionMs) || 220;\n        api.setCatState({ opacity, transitionMs });\n        renderHud();\n      }\n\n      function evaluateHover() {\n        const isCatSilhouette = catHit && (currentZone === 'head' || currentZone === 'body');\n        const isDeskZone = Boolean(cfg.includeKeyboard) && (currentZone === 'keyboard' || currentZone === 'mouse');\n        const shouldGhost = isCatSilhouette || isDeskZone;\n        clearTimeout(restoreTimer);\n        if (shouldGhost) {\n          applyState(true);\n        } else {\n          const delay = Math.max(0, Number(cfg.restoreDelayMs) || 0);\n          if (delay > 0 && activeGhost) {\n            restoreTimer = setTimeout(() => applyState(false), delay);\n          } else {\n            applyState(false);\n          }\n        }\n      }\n\n      api.onInit((ctx) => {\n        locale = ctx.locale || 'zh';\n        cfg = Object.assign({}, cfg, ctx.config || {});\n        applyState(false);\n      });\n\n      api.onConfigChange((next) => {\n        cfg = Object.assign({}, cfg, next);\n        evaluateHover();\n      });\n\n      api.onLocaleChange((nextLocale) => {\n        locale = nextLocale === 'en' ? 'en' : 'zh';\n        renderHud();\n      });\n\n      api.onEvent('mouseHover', (ev) => {\n        catHit = Boolean(ev && ev.catHit);\n        currentZone = (ev && typeof ev.zone === 'string') ? ev.zone : 'none';\n        evaluateHover();\n      });\n    })();\n  </script>\n</body>\n</html>\n"
+  },
+  "exportedAt": "2026-12-12T00:00:00.000Z"
+}

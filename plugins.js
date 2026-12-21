@@ -1805,7 +1805,7 @@
             <li>SDK v1.1 exposes <code>onInit</code>, <code>onConfigChange</code>, <code>onStateSync</code>, <code>onLocaleChange</code>, <code>onEvent</code>, <code>patchConfig</code>, <code>sendCommand</code>, <code>setCatState</code>, <code>requestResize</code>, and <code>toast</code>.</li>
           </ul>
           <div class="pspec-dev-links">
-            <a class="btn btn-secondary btn-sm" href="./community-plugins/README.md" target="_blank" rel="noopener">Read Full Developer Docs (README.md)</a>
+            <a class="btn btn-secondary btn-sm" href="https://github.com/chanke17/KuroCat-Workshop/blob/main/community-plugins/README.md" target="_blank" rel="noopener">Read Full Developer Docs (README.md)</a>
             <button type="button" class="btn btn-primary btn-sm" id="btn-spec-open-submit">Open Package Builder</button>
           </div>
         `;
@@ -1820,7 +1820,7 @@
             <li>SDK v1.1 提供 <code>onInit</code>、<code>onConfigChange</code>、<code>onStateSync</code>、<code>onLocaleChange</code>、<code>onEvent</code>、<code>patchConfig</code>、<code>sendCommand</code>、<code>setCatState</code>、<code>requestResize</code> 与 <code>toast</code>。</li>
           </ul>
           <div class="pspec-dev-links">
-            <a class="btn btn-secondary btn-sm" href="./community-plugins/README.md" target="_blank" rel="noopener">查看完整开发文档 (README.md)</a>
+            <a class="btn btn-secondary btn-sm" href="https://github.com/chanke17/KuroCat-Workshop/blob/main/community-plugins/README.md" target="_blank" rel="noopener">查看完整开发文档 (README.md)</a>
             <button type="button" class="btn btn-primary btn-sm" id="btn-spec-open-submit">打开制作插件包</button>
           </div>
         `;

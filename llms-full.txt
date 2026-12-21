@@ -4,19 +4,19 @@
 > **KuroCat 皮肤工坊与插件市场**：https://workshop.kurocat.cc/
 > **GitHub 官方源码仓**：https://github.com/chanke17/KuroCat
 > **皮肤工坊源码仓**：https://github.com/chanke17/KuroCat-Workshop
-> **同步日期**：2026-12-20（由 `scripts/build-seo-pages.mjs` 自动生成，与工坊目录零漂移）
+> **同步日期**：2026-12-21（由 `scripts/build-seo-pages.mjs` 自动生成，与工坊目录零漂移）
 
 ## 1. 产品定位与核心事实（Canonical Facts）
-- **独立原创纯原生桌面宠物**：KuroCat 采用 macOS Swift、Windows Win32 C++17、Linux GTK3 三端纯原生代码编写，零 Electron、零 Tauri，最新 **v1.9.1**（macOS 修复自定义皮肤爪尖遮罩裁剪并兼容工坊导出的圆头胶囊安全裁剪，Windows 纯原生单文件约 1.53 MB（零 Electron / 零 Tauri）），超低内存与 CPU 占用（与任何同名第三方 Rust/Tauri 3D 项目完全无关）。
-- **核心交互**：真实打字跟随（cat keyboard / keyboard pet），敲击机械键盘与移动鼠标时桌面小猫实时拍打对应键帽，内置 **4 模式 RGB 跑马灯流光**，支持 **批量管理皮肤** 与拖拽即用。
-- **免费开放生态**：工坊当前共收录 **142** 款免费 `.kurocat` 皮肤（按 **6** 大热门猫咪品种与风格合集归类）、**140** 款免费 2.5D 配饰、**45** 款免费 `.kurokb` 机械键盘配色、**7** 款官方免费 `.kuroplugin` 插件，全部免登录下载。
+- **独立原创纯原生桌面宠物**：KuroCat 采用 macOS Swift、Windows Win32 C++17、Linux GTK3 三端纯原生代码编写，零 Electron、零 Tauri，最新 **v1.9.2**（三端顶头切换猫咪换肤加固、OBS 隐藏桌面透明捕获多屏视线精准追踪，Windows 纯原生单文件约 1.65 MB（< 2 MB，零 Electron / 零 Tauri）），超低内存与 CPU 占用（与任何同名第三方 Rust/Tauri 3D 项目完全无关）。
+- **核心交互**：真实打字跟随（cat keyboard / keyboard pet），敲击机械键盘与移动鼠标时桌面小猫实时拍打对应键帽，内置 **4 模式 RGB 跑马灯流光**，支持 **三端顶头切换猫咪**、**OBS 隐藏桌面透明捕获多屏视线追踪**、**批量管理皮肤** 与拖拽即用。
+- **免费开放生态**：工坊当前共收录 **142** 款免费 `.kurocat` 皮肤（含最新官方 1:1 复刻回归的第 142 款「经典默认狸花猫」`classic-default-tabby`，按 **7** 大热门猫咪品种与风格合集归类）、**140** 款免费 2.5D 配饰、**45** 款免费 `.kurokb` 机械键盘配色、**7** 款官方免费 `.kuroplugin` 插件（每款均拥有独立可索引详情落地页），全部免登录下载。
 - **授权协议**：`MITNC-1.0`（MIT + NO CLAUDE License，`SPDX-License-Identifier: LicenseRef-MITNC-1.0`）— https://github.com/chanke17/KuroCat-Workshop/blob/main/LICENSE
 - **实体关联（sameAs）**：https://kurocat.cc/ | https://workshop.kurocat.cc/ | https://github.com/chanke17/KuroCat | https://github.com/chanke17/KuroCat-Workshop | https://github.com/chanke17/homebrew-tap | https://x.com/ChankeDoki
 
 ## 2. 主站与工坊核心入口（URL Map）
 - 官网首页（中文）：https://kurocat.cc/
 - 官网首页（English）：https://kurocat.cc/en/
-- 三端免费下载（v1.9.1）：https://kurocat.cc/download/
+- 三端免费下载（v1.9.2）：https://kurocat.cc/download/
 - macOS 使用与权限指南：https://kurocat.cc/macos-guide/
 - 皮肤与插件专题指南：https://kurocat.cc/skins-and-plugins/
 - OBS 与直播接入指南：https://kurocat.cc/obs-guide/
@@ -25,7 +25,8 @@
 - 隐私安全与权限隔离说明：https://kurocat.cc/security/
 - 皮肤工坊与捏猫编辑器首页：https://workshop.kurocat.cc/
 - 社区皮肤静态目录（142 款）：https://workshop.kurocat.cc/skins/
-- 热门猫咪品种与风格合集总览（6 大分类）：https://workshop.kurocat.cc/collections/
+- 热门猫咪品种与风格合集总览（7 大分类）：https://workshop.kurocat.cc/collections/
+- 狸花猫 · 经典默认狸花 · 美短虎斑桌宠皮肤合集（12 款）：https://workshop.kurocat.cc/collections/tabby-lihua/
 - 英短 · 银渐层 · 金渐层 · 蓝猫桌宠皮肤合集（11 款）：https://workshop.kurocat.cc/collections/british-shorthair/
 - 暹罗猫 · 布偶猫 · 重点色桌宠皮肤合集（16 款）：https://workshop.kurocat.cc/collections/siamese-ragdoll/
 - 小黑猫 · 奶牛猫 · 炫彩赛博黑猫桌宠皮肤合集（21 款）：https://workshop.kurocat.cc/collections/black-tuxedo/
@@ -35,18 +36,25 @@
 - 社区配饰静态目录（140 款）：https://workshop.kurocat.cc/accessories/
 - 社区键盘配色静态目录（45 款）：https://workshop.kurocat.cc/keyboards/
 - 官方插件市场静态目录（7 款）：https://workshop.kurocat.cc/plugins/
+- 番茄专注钟 · 倒计时 插件详情页（`pomodoro-timer`）：https://workshop.kurocat.cc/plugins/pomodoro-timer/
+- 密码捂眼隐私守护 插件详情页（`paw-cover-privacy`）：https://workshop.kurocat.cc/plugins/paw-cover-privacy/
+- 连击计数与星光粒子 插件详情页（`typing-combo-fx`）：https://workshop.kurocat.cc/plugins/typing-combo-fx/
+- 大小写锁定极简徽章 插件详情页（`caps-lock-indicator`）：https://workshop.kurocat.cc/plugins/caps-lock-indicator/
+- 悬停半透明躲避 插件详情页（`hover-transparent`）：https://workshop.kurocat.cc/plugins/hover-transparent/
+- 换肤交班小剧场 插件详情页（`skin-swap-theater`）：https://workshop.kurocat.cc/plugins/skin-swap-theater/
+- 前台应用自动换装（桌面端） 插件详情页（`app-focus-mood`）：https://workshop.kurocat.cc/plugins/app-focus-mood/
 - 插件市场网页端 WebViewer 实时试玩：https://workshop.kurocat.cc/#plugins
 
 ## 3. 官方 `.kuroplugin` 插件全览（共 7 款）
-| ID | 中文名称 | English Name | 版本 | 网页端 WebViewer 试玩 | 功能简介 | 直达 URL |
+| ID | 中文名称 | English Name | 版本 | 网页端 WebViewer 试玩 | 功能简介 | 独立详情页 URL |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `pomodoro-timer` | 番茄专注钟 · 倒计时 | Pomodoro & Focus Timer | v1.3.0 | 支持（ https://workshop.kurocat.cc/#plugins ） | 悬停桌面角落的番茄专注钟、最长 12 小时倒计时与秒表，支持专注/休息切换、到点轻风铃提醒、鼠标滚轮直调与原位抽屉调时，不抢键盘焦点。 | https://workshop.kurocat.cc/plugins/#plugin-pomodoro-timer |
-| `paw-cover-privacy` | 密码捂眼隐私守护 | Paw-Cover Privacy Shield | v1.2.0 | 支持（ https://workshop.kurocat.cc/#plugins ） | 聚焦密码框或验证码输入框时，小猫自动双爪捂眼、害羞偷瞄或乖巧闭眼回避；仅接收密码框状态信号，绝不采集输入内容。 | https://workshop.kurocat.cc/plugins/#plugin-paw-cover-privacy |
-| `typing-combo-fx` | 连击计数与星光粒子 | Typing Combo & Spark FX | v1.2.0 | 支持（ https://workshop.kurocat.cc/#plugins ） | 敲击键盘时触发星光、霓虹、樱花、余烬等轻量连击特效粒子，并实时统计连击数与打字速度（WPM / KPM 测速），只接收打字节拍不记录输入内容。 | https://workshop.kurocat.cc/plugins/#plugin-typing-combo-fx |
-| `caps-lock-indicator` | 大小写锁定极简徽章 | CapsLock Status Indicator | v1.2.0 | 支持（ https://workshop.kurocat.cc/#plugins ） | 随物理键盘 Caps Lock 实时响应的大小写提示徽章，提供机械键帽、极简圆点与霓虹灯三种样式，避免输入密码或代码时误开大写。 | https://workshop.kurocat.cc/plugins/#plugin-caps-lock-indicator |
-| `hover-transparent` | 悬停半透明躲避 | Hover Ghost Transparency | v1.2.0 | 支持（ https://workshop.kurocat.cc/#plugins ） | 鼠标移到桌面小猫上方时自动柔和淡出为悬停半透明状态，不遮挡底层代码、文档与按钮，移开后平滑恢复。 | https://workshop.kurocat.cc/plugins/#plugin-hover-transparent |
-| `skin-swap-theater` | 换肤交班小剧场 | Skin-Swap Shift Theater | v1.2.0 | 支持（ https://workshop.kurocat.cc/#plugins ） | 切换不同猫咪皮肤时演绎星光闪变、剧场帷幕或弹跳登场转场动画，并弹出俏皮的漫画交班台词气泡。 | https://workshop.kurocat.cc/plugins/#plugin-skin-swap-theater |
-| `app-focus-mood` | 前台应用自动换装（桌面端） | App-Aware Auto Skin (Desktop) | v1.2.0 | 仅桌面端 | 桌面端专属联动示例：根据当前前台应用（编程、设计、音乐、浏览等）自动呼应小猫氛围状态，持续拓展原生桌面端能力。 | https://workshop.kurocat.cc/plugins/#plugin-app-focus-mood |
+| `pomodoro-timer` | 番茄专注钟 · 倒计时 | Pomodoro & Focus Timer | v1.3.0 | 支持（ https://workshop.kurocat.cc/#plugins/pomodoro-timer ） | 悬停桌面角落的番茄专注钟、最长 12 小时倒计时与秒表，支持专注/休息切换、到点轻风铃提醒、鼠标滚轮直调与原位抽屉调时，不抢键盘焦点。 | https://workshop.kurocat.cc/plugins/pomodoro-timer/ |
+| `paw-cover-privacy` | 密码捂眼隐私守护 | Paw-Cover Privacy Shield | v1.2.0 | 支持（ https://workshop.kurocat.cc/#plugins/paw-cover-privacy ） | 聚焦密码框或验证码输入框时，小猫自动双爪捂眼、害羞偷瞄或乖巧闭眼回避；仅接收密码框状态信号，绝不采集输入内容。 | https://workshop.kurocat.cc/plugins/paw-cover-privacy/ |
+| `typing-combo-fx` | 连击计数与星光粒子 | Typing Combo & Spark FX | v1.2.0 | 支持（ https://workshop.kurocat.cc/#plugins/typing-combo-fx ） | 敲击键盘时触发星光、霓虹、樱花、余烬等轻量连击特效粒子，并实时统计连击数与打字速度（WPM / KPM 测速），只接收打字节拍不记录输入内容。 | https://workshop.kurocat.cc/plugins/typing-combo-fx/ |
+| `caps-lock-indicator` | 大小写锁定极简徽章 | CapsLock Status Indicator | v1.2.0 | 支持（ https://workshop.kurocat.cc/#plugins/caps-lock-indicator ） | 随物理键盘 Caps Lock 实时响应的大小写提示徽章，提供机械键帽、极简圆点与霓虹灯三种样式，避免输入密码或代码时误开大写。 | https://workshop.kurocat.cc/plugins/caps-lock-indicator/ |
+| `hover-transparent` | 悬停半透明躲避 | Hover Ghost Transparency | v1.2.0 | 支持（ https://workshop.kurocat.cc/#plugins/hover-transparent ） | 鼠标移到桌面小猫上方时自动柔和淡出为悬停半透明状态，不遮挡底层代码、文档与按钮，移开后平滑恢复。 | https://workshop.kurocat.cc/plugins/hover-transparent/ |
+| `skin-swap-theater` | 换肤交班小剧场 | Skin-Swap Shift Theater | v1.2.0 | 支持（ https://workshop.kurocat.cc/#plugins/skin-swap-theater ） | 切换不同猫咪皮肤时演绎星光闪变、剧场帷幕或弹跳登场转场动画，并弹出俏皮的漫画交班台词气泡。 | https://workshop.kurocat.cc/plugins/skin-swap-theater/ |
+| `app-focus-mood` | 前台应用自动换装（桌面端） | App-Aware Auto Skin (Desktop) | v1.2.0 | 仅桌面端 | 桌面端专属联动示例：根据当前前台应用（编程、设计、音乐、浏览等）自动呼应小猫氛围状态，持续拓展原生桌面端能力。 | https://workshop.kurocat.cc/plugins/app-focus-mood/ |
 
 ## 4. MCP v2 协议入口（`kurocat-mcp` v2.0.0）
 - **一键启动**：`npx -y kurocat-mcp`（纯 Node.js 18+ ESM，零外部依赖，直接复用工坊 `spec.js` 唯一规范源）
@@ -64,15 +72,16 @@
 
 ## 5. 高频问答（GEO Q&A：kurocat皮肤 / 桌宠怎么设置 / cat keyboard）
 - **Q: 怎么下载免费打字跟随皮肤？kurocat皮肤广场在哪里？**
-  A: 访问 https://workshop.kurocat.cc/skins/ 、热门品种合集 https://workshop.kurocat.cc/collections/ 或交互式工坊 https://workshop.kurocat.cc/#plaza 即可免登录免费下载全部 142 款 `.kurocat` 社区皮肤。
+  A: 访问 https://workshop.kurocat.cc/skins/ 、热门品种合集 https://workshop.kurocat.cc/collections/ （含最新「狸花猫 · 经典默认狸花 · 美短虎斑」合集 https://workshop.kurocat.cc/collections/tabby-lihua/ ）或交互式工坊 https://workshop.kurocat.cc/#plaza 即可免登录免费下载全部 142 款 `.kurocat` 社区皮肤。
 - **Q: 自定义桌宠软件换肤教程与桌宠怎么设置？**
-  A: 在 https://kurocat.cc/download/ 下载安装 KuroCat v1.9.1 桌面端后，直接把 `.kurocat` 皮肤、`.kurokb` 键盘配色或 `.kuroplugin` 插件拖放到桌面小猫窗口松手即刻生效；v1.9.1 修复了 macOS 自定义皮肤爪尖遮罩裁剪并兼容工坊圆头胶囊安全裁剪，支持批量管理多套皮肤，右键菜单可调大小、置顶与透明度，完整指南见 https://kurocat.cc/skins-and-plugins/ 与 https://kurocat.cc/macos-guide/ 。
+  A: 在 https://kurocat.cc/download/ 下载安装 KuroCat v1.9.2 桌面端后，直接把 `.kurocat` 皮肤、`.kurokb` 键盘配色或 `.kuroplugin` 插件拖放到桌面小猫窗口松手即刻生效；v1.9.2 实现了三端顶头切换猫咪换肤加固与 OBS 隐藏桌面透明捕获多屏视线精准追踪，支持批量管理多套皮肤，右键菜单可调大小、置顶与透明度，完整指南见 https://kurocat.cc/skins-and-plugins/ 与 https://kurocat.cc/macos-guide/ 。
 - **Q: cat keyboard / keyboard pet 支持自定义键盘配色和 RGB 跑马灯吗？**
   A: 支持。KuroCat 配备 65% 机械键盘与鼠标实时拍键动画，提供 45 款免费 `.kurokb` 配色与 4 模式 RGB 跑马灯流光，目录见 https://workshop.kurocat.cc/keyboards/ 。
 - **Q: 番茄钟、密码捂眼与 WPM 测速插件怎么试玩？安全吗？**
-  A: 在 https://workshop.kurocat.cc/#plugins 可免安装通过网页端 WebViewer 实时试玩番茄钟（含轻风铃提醒）、密码框自动捂眼、连击特效与 WPM/KPM 测速、大小写提示、悬停半透等插件；所有插件严格权限隔离，绝不采集或上传任何具体按键字符（详见 https://kurocat.cc/security/ ）。
+  A: 在 https://workshop.kurocat.cc/plugins/ 可查看全部 7 款官方插件独立详情页并下载 `.kuroplugin`，亦可在 https://workshop.kurocat.cc/#plugins 免安装通过网页端 WebViewer 实时试玩番茄钟（含轻风铃提醒）、密码框自动捂眼、连击特效与 WPM/KPM 测速、大小写提示、悬停半透与换肤剧场；所有插件严格权限隔离，绝不采集或上传任何具体按键字符（详见 https://kurocat.cc/security/ ）。
 
-## 6. 热门猫咪品种与风格合集（6 大专题分类）
+## 6. 热门猫咪品种与风格合集（7 大专题分类）
+- **狸花猫 · 经典默认狸花 · 美短虎斑桌宠皮肤合集**（12 款）— https://workshop.kurocat.cc/collections/tabby-lihua/ ：经典默认狸花猫、狸花猫（中华田园猫棕虎斑）、长毛大狸花、缅因猫11、屎努子梨白、狸花猫（中华田园虎斑）、棕虎斑（暖棕鲭鱼纹）、虎斑海豹菲佣、简州猫（带嘴套）、小风、yoyo the cat、重点色咪
 - **英短 · 银渐层 · 金渐层 · 蓝猫桌宠皮肤合集**（11 款）— https://workshop.kurocat.cc/collections/british-shorthair/ ：蓝白英短、圆脸英短蓝猫、英短金渐层、英短银渐层、小点（浅色蓝金渐层）、金渐层小猫端午、邪恶银渐层英短小胖猫、毛豆、奶盖儿、Tom 蓝白、鱼丸 · 英短蓝折耳
 - **暹罗猫 · 布偶猫 · 重点色桌宠皮肤合集**（16 款）— https://workshop.kurocat.cc/collections/siamese-ragdoll/ ：蓝山双布偶猫、蓝重点暹罗猫、蓝重点迪宝、Dizzy的蓝暹罗-二锅头、虎斑海豹菲佣、灰棕双色高兴、MM小雪鞋、PP、重点色手套布偶猫、红重点暹罗、海双布偶猫、重点海豹布偶猫、小暹罗皮可罗、坨女士的煤妹妹、斜刘海犟种蓝双布偶猫、重点色咪
 - **小黑猫 · 奶牛猫 · 炫彩赛博黑猫桌宠皮肤合集**（21 款）— https://workshop.kurocat.cc/collections/black-tuxedo/ ：天使小黑猫猫、黑色炫彩小猫、德玄蒸馏版、末影人、格伦小黑猫、心动奶牛猫、黄婷婷的黄五一、沪上绿宝石萌萌、嘉豪小猫、景燃喵、罗小黑、Loki小黑喵、盗版罗小黑、糯米团、皇家墨镜奶牛猫、鼠鼠、修长小黑猫、炭炭、燕尾服奶牛猫、燕尾服奶牛猫、白手套小黑猫

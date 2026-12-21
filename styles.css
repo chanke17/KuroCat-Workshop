@@ -9302,3 +9302,65 @@ html.sky-dismissed .sky-bar {
     text-overflow: ellipsis;
   }
 }
+
+/* === Static Crawl-Friendly Directory Footer === */
+.seo-directory-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 20px 24px 24px;
+  font-size: 12.5px;
+  color: var(--ink-muted, #6e655f);
+}
+
+.seo-footer-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px 24px;
+}
+
+.seo-footer-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink, #2b2623);
+  margin: 0 0 8px;
+  letter-spacing: 0.01em;
+}
+
+.seo-footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  line-height: 1.55;
+}
+
+.seo-footer-links a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.seo-footer-links a:hover {
+  color: var(--ink, #2b2623);
+  text-decoration: underline;
+}
+
+@media (max-width: 1024px) {
+  .seo-footer-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .seo-directory-footer {
+    padding: 18px 16px 22px;
+  }
+  .seo-footer-inner {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}

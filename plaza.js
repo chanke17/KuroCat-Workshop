@@ -23,10 +23,10 @@
 
   // --- Agent One-Click Prompts (Bilingual ZH / EN) ---
   const AGENT_PROMPTS_ZH = {
-    all: `请帮我把作品投稿到开源项目 KuroCat-Workshop（https://github.com/chanke17/KuroCat-Workshop）的社区广场或插件市场。
+    all: `请帮我把作品投稿到开源项目 KuroCat-Workshop（ https://github.com/chanke17/KuroCat-Workshop ）的社区广场或插件市场。
 
 请按仓库规范自动完成以下全部步骤：
-1. Fork 并 Star 并 clone https://github.com/chanke17/KuroCat-Workshop（若本地已有目录则同步最新 main）；
+1. Fork 并 Star 并 clone https://github.com/chanke17/KuroCat-Workshop （若本地已有目录则同步最新 main）；
 2. 根据我提供的素材自动判断投稿类型并放入对应独立目录（slug 仅用小写字母/数字/连字符，2–49 字符）：
    - 皮肤：community/<slug>/ 放 skin.kurocat + meta.json（可选 preview.gif 或 preview.png；勿修改或提交 index.json）
    - 饰品：community-accessories/<slug>/ 放透明底 accessory.png（≤1MB, ≤1024×1024）+ meta.json（含 anchor/offsetX/offsetY/scale/rotation；勿修改或提交 index.json）
