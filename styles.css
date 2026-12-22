@@ -8602,7 +8602,7 @@ html.sky-dismissed .sky-bar {
   align-items: center;
   width: max-content;
   will-change: transform;
-  animation: skyFly 26s linear infinite;
+  animation: skyFly 30s linear infinite;
 }
 
 .sky-bar:hover .sky-flight,
@@ -8933,6 +8933,71 @@ html.sky-dismissed .sky-bar {
   scrollbar-color: #C7C2B4 transparent;
 }
 
+.memorial-status-card {
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #F5F1E6;
+  border: 1px solid rgba(200, 146, 22, 0.36);
+}
+
+.memorial-status-head {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.memorial-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #8A6410;
+}
+
+.memorial-status-lead {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #161618;
+}
+
+.memorial-status-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 7px;
+}
+
+.memorial-status-list li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: #2D2C28;
+}
+
+.memorial-status-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8.5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #C89216;
+}
+
+.memorial-status-list strong {
+  font-weight: 700;
+  color: #141416;
+}
+
 .memorial-letter p {
   margin: 0 0 14px;
   font-size: 15.5px;
@@ -9058,6 +9123,54 @@ html.sky-dismissed .sky-bar {
   white-space: nowrap;
 }
 
+.memorial-quick-trackers {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.memorial-quick-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  padding: 9px 12px;
+  border-radius: 11px;
+  background: #FFFFFF;
+  border: 1px solid #E5E1D6;
+  text-decoration: none;
+  color: #18181B;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.memorial-quick-link:hover {
+  border-color: #C89216;
+  background: #FAF7EE;
+}
+
+.memorial-quick-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.memorial-quick-copy strong {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #161618;
+  overflow-wrap: anywhere;
+}
+
+.memorial-quick-copy small {
+  font-size: 11.8px;
+  line-height: 1.42;
+  color: #5E5C52;
+}
+
 .memorial-steps {
   list-style: none;
   margin: 10px 0 0;
@@ -9141,6 +9254,20 @@ html.sky-dismissed .sky-bar {
 .memorial-link:hover {
   border-color: #161618;
   background: #F3F0E6;
+}
+
+.memorial-link.is-muted {
+  background: #F6F4EE;
+  border-color: #E7E3D9;
+}
+
+.memorial-link.is-muted .memorial-link-copy strong {
+  color: #3D3B35;
+}
+
+.memorial-link.is-muted:hover {
+  border-color: #8A867A;
+  background: #EFECE3;
 }
 
 .memorial-link-copy {
@@ -9241,6 +9368,14 @@ html.sky-dismissed .sky-bar {
   .memorial-body {
     padding: 16px 16px 22px;
   }
+  .memorial-status-card {
+    padding: 13px 14px;
+    margin-bottom: 15px;
+  }
+  .memorial-status-list li {
+    font-size: 13px;
+    line-height: 1.58;
+  }
   .memorial-letter p {
     font-size: 14.5px;
     line-height: 1.8;
@@ -9253,6 +9388,9 @@ html.sky-dismissed .sky-bar {
   }
   .memorial-tracker-cta {
     align-self: flex-start;
+  }
+  .memorial-quick-trackers {
+    grid-template-columns: 1fr;
   }
   .memorial-step {
     padding: 13px 14px;
@@ -9272,6 +9410,7 @@ html.sky-dismissed .sky-bar {
   .memorial-lang-btn,
   .memorial-lang-opt,
   .memorial-tracker,
+  .memorial-quick-link,
   .memorial-link {
     transition: none !important;
   }
