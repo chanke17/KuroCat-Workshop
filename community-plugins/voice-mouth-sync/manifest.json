@@ -1,0 +1,95 @@
+{
+  "formatVersion": 1,
+  "id": "voice-mouth-sync",
+  "name": "麦克风说话张嘴同步",
+  "nameEn": "Voice Mouth Sync",
+  "version": "1.0.0",
+  "author": "KuroCat 社区",
+  "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+  "category": "stream",
+  "description": "语音通话或直播时按说话音量实时开合小猫嘴巴，安静时自然闭嘴待机；网页端提供模拟滑块与自动演示（不自动弹窗申请权限），桌面端需 audio:input-device-select 与 audio:mic-level。",
+  "descriptionEn": "Syncs an expressive cat mouth to voice volume during calls or streams. Web preview offers a slider, auto demo, and opt-in mic test; desktop requires audio:input-device-select & audio:mic-level.",
+  "tags": ["语音同步", "张嘴动画", "直播", "麦克风"],
+  "tagsEn": ["Voice Sync", "Lip Sync", "Stream", "Microphone"],
+  "permissions": [
+    "overlay:render",
+    "cat:visual-state"
+  ],
+  "interactiveOverlay": true,
+  "defaultConfig": {
+    "threshold": 0.2,
+    "mouthStyle": "cute",
+    "smoothing": 0.45,
+    "showMeter": true,
+    "accentColor": "#EC4899",
+    "position": "bottom-right"
+  },
+  "settingsSchema": [
+    {
+      "key": "threshold",
+      "type": "number",
+      "label": "张嘴触发阈值",
+      "labelEn": "Voice Trigger Threshold",
+      "group": "main",
+      "min": 0.05,
+      "max": 0.8,
+      "step": 0.05
+    },
+    {
+      "key": "mouthStyle",
+      "type": "select",
+      "label": "猫嘴造型风格",
+      "labelEn": "Mouth Style",
+      "group": "main",
+      "options": [
+        { "value": "cute", "label": "元气甜萌", "labelEn": "Cute" },
+        { "value": "cat-w", "label": "经典猫嘴 w", "labelEn": "Cat-W" },
+        { "value": "round", "label": "圆圆啊嘴", "labelEn": "Round" }
+      ]
+    },
+    {
+      "key": "smoothing",
+      "type": "number",
+      "label": "口型平滑系数",
+      "labelEn": "Mouth Smoothing",
+      "group": "main",
+      "min": 0.1,
+      "max": 0.9,
+      "step": 0.05
+    },
+    {
+      "key": "showMeter",
+      "type": "boolean",
+      "label": "显示实时音量条",
+      "labelEn": "Show Level Meter",
+      "group": "main"
+    },
+    {
+      "key": "accentColor",
+      "type": "color",
+      "label": "主题强调色",
+      "labelEn": "Accent Color",
+      "group": "appearance"
+    },
+    {
+      "key": "position",
+      "type": "select",
+      "label": "停靠角落",
+      "labelEn": "Corner Position",
+      "group": "appearance",
+      "options": [
+        { "value": "bottom-right", "label": "右下角", "labelEn": "Bottom Right" },
+        { "value": "bottom-left", "label": "左下角", "labelEn": "Bottom Left" },
+        { "value": "top-right", "label": "右上角", "labelEn": "Top Right" },
+        { "value": "top-left", "label": "左上角", "labelEn": "Top Left" }
+      ]
+    }
+  ],
+  "webPreview": {
+    "supported": true,
+    "reason": "网页端支持模拟说话滑块、自动语音演示与用户主动点击触发的可选本地麦克风试用（加载时绝不自动弹窗申请权限）；桌面端选择输入设备与低延迟音量采集需 audio:input-device-select 与 audio:mic-level 原生能力。",
+    "reasonEn": "Web preview includes a voice slider, auto-speech demo, and an opt-in local mic test (never auto-requested on load). Desktop device picker and low-latency metering require audio:input-device-select and audio:mic-level."
+  },
+  "entry": "plugin.html",
+  "createdAt": "2026-12-22"
+}
