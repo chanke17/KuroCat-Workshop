@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    :root {
+      --accent: #D97706;
+      --ink: #17191E;
+      --muted: #5C6270;
+      --surface: rgba(255, 253, 249, 0.96);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+      user-select: none;
+    }
+    .wrap {
+      width: 100%;
+      height: 100%;
+      padding: 8px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+    }
+    .card {
+      width: 256px;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(23, 25, 30, 0.12);
+      border-radius: 16px;
+      padding: 10px 11px 11px;
+      box-shadow: 0 8px 22px rgba(23, 25, 30, 0.12);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Top peeking stage */
+    .peek-stage {
+      position: relative;
+      height: 102px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--accent) 16%, #FFFBF2), #F5EFE4 75%);
+      border: 1px solid rgba(23, 25, 30, 0.08);
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 8px;
+    }
+    .peek-rim {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 36%, rgba(23, 25, 30, 0.14)), transparent);
+    }
+
+    /* Peeking Cat Head */
+    .cat-peek {
+      position: absolute;
+      top: -22px;
+      left: 14px;
+      width: 72px;
+      height: 66px;
+      transform: translateY(-20px) rotate(-4deg);
+      opacity: 0.72;
+      transition: transform 0.36s cubic-bezier(0.22, 1.28, 0.36, 1), opacity 0.24s ease;
+      pointer-events: none;
+    }
+    .peek-stage.chiming .cat-peek {
+      transform: translateY(18px) rotate(0deg);
+      opacity: 1;
+    }
+    .cat-ear-l, .cat-ear-r {
+      transform-origin: center;
+      transition: transform 0.25s ease;
+    }
+    .peek-stage.chiming .cat-ear-l {
+      animation: earWiggleL 0.65s ease-in-out 2;
+    }
+    .peek-stage.chiming .cat-ear-r {
+      animation: earWiggleR 0.65s ease-in-out 2;
+    }
+    @keyframes earWiggleL {
+      0%, 100% { transform: rotate(0deg); }
+      40% { transform: rotate(-9deg); }
+    }
+    @keyframes earWiggleR {
+      0%, 100% { transform: rotate(0deg); }
+      40% { transform: rotate(9deg); }
+    }
+    .cat-eyes-open { opacity: 1; transition: opacity 0.16s ease; }
+    .cat-eyes-happy { opacity: 0; transition: opacity 0.16s ease; }
+    .peek-stage.chiming .cat-eyes-open { opacity: 0; }
+    .peek-stage.chiming .cat-eyes-happy { opacity: 1; }
+
+    /* Sparkles during chime */
+    .spark {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .spark.s1 { top: 10px; left: 84px; }
+    .spark.s2 { top: 24px; right: 12px; }
+    .spark.s3 { bottom: 14px; left: 22px; }
+    .peek-stage.chiming .spark {
+      animation: sparkPop 0.9s ease-out forwards;
+    }
+    .peek-stage.chiming .spark.s2 { animation-delay: 0.12s; }
+    .peek-stage.chiming .spark.s3 { animation-delay: 0.22s; }
+    @keyframes sparkPop {
+      0% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+      40% { opacity: 1; transform: scale(1.15) rotate(25deg); }
+      100% { opacity: 0; transform: scale(0.6) translateY(-8px) rotate(60deg); }
+    }
+
+    /* Speech Bubble Styles: soft / pixel / minimal */
+    .bubble {
+      position: relative;
+      margin-left: 62px;
+      max-width: 162px;
+      padding: 7px 10px;
+      text-align: left;
+      transform: translateY(4px) scale(0.95);
+      transition: transform 0.28s cubic-bezier(0.22, 1.25, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .peek-stage.chiming .bubble {
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .bubble.style-soft {
+      background: #FFFFFF;
+      border: 1.5px solid color-mix(in srgb, var(--accent) 45%, #E7DDD0);
+      border-radius: 14px 14px 14px 5px;
+      box-shadow: 0 6px 14px color-mix(in srgb, var(--accent) 16%, rgba(23, 25, 30, 0.08));
+      color: var(--ink);
+    }
+    .bubble.style-pixel {
+      background: #FFFBEB;
+      border: 2px solid var(--ink);
+      border-radius: 2px;
+      box-shadow: 3px 3px 0 var(--accent);
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      color: var(--ink);
+    }
+    .bubble.style-minimal {
+      background: rgba(23, 25, 30, 0.90);
+      border: 1px solid color-mix(in srgb, var(--accent) 70%, rgba(255, 255, 255, 0.18));
+      border-radius: 999px;
+      padding: 6px 12px;
+      color: #FFFDF9;
+      box-shadow: 0 6px 14px rgba(23, 25, 30, 0.18);
+    }
+
+    .bubble-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .bubble-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .bubble.style-pixel .bubble-dot { border-radius: 0; }
+    .bubble-msg {
+      margin-top: 2px;
+      font-size: 10.5px;
+      line-height: 1.32;
+      color: var(--muted);
+    }
+    .bubble.style-minimal .bubble-msg {
+      color: rgba(255, 253, 249, 0.78);
+    }
+    .bubble-msg[hidden] { display: none; }
+
+    /* Live Clock & Status Row */
+    .clock-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 2px 0;
+    }
+    .clock-now {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 18px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .clock-next {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Quiet Hours Badge */
+    .status-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 9px;
+      border-radius: 9px;
+      background: rgba(23, 25, 30, 0.05);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .status-pill.is-quiet {
+      background: rgba(71, 85, 105, 0.13);
+      color: #334155;
+    }
+    .status-pill.is-active {
+      background: color-mix(in srgb, var(--accent) 12%, #FFFFFF);
+      color: color-mix(in srgb, var(--accent) 85%, #17191E);
+    }
+    .status-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10B981;
+      flex-shrink: 0;
+    }
+    .status-pill.is-quiet .status-dot { background: #64748B; }
+    .status-range {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 10px;
+      opacity: 0.85;
+      white-space: nowrap;
+    }
+
+    /* Action Button & Footnote */
+    .btn-preview {
+      width: 100%;
+      height: 30px;
+      border: 1px solid var(--accent);
+      border-radius: 9px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: filter 0.14s ease, transform 0.08s ease;
+    }
+    .btn-preview:hover { filter: brightness(0.93); }
+    .btn-preview:active { transform: scale(0.98); }
+    .btn-preview:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 1px;
+    }
+
+    .foot-note {
+      font-size: 10px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cat-peek, .bubble, .cat-ear-l, .cat-ear-r, .spark {
+        transition-duration: 0.01ms !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" id="card">
+      <div class="peek-stage" id="peek-stage">
+        <div class="peek-rim" aria-hidden="true"></div>
+
+        <!-- Cute Peeking KuroCat Head SVG -->
+        <svg class="cat-peek" viewBox="0 0 80 72" fill="none" aria-hidden="true">
+          <g class="cat-ear-l">
+            <path d="M16 30 L12 8 L30 22 Z" fill="#1F2229"/>
+            <path d="M17 26 L15 13 L26 22 Z" fill="#F4A29E"/>
+          </g>
+          <g class="cat-ear-r">
+            <path d="M64 30 L68 8 L50 22 Z" fill="#1F2229"/>
+            <path d="M63 26 L65 13 L54 22 Z" fill="#F4A29E"/>
+          </g>
+          <ellipse cx="40" cy="40" rx="26" ry="22" fill="#1F2229"/>
+          <!-- Eyes open -->
+          <g class="cat-eyes-open">
+            <circle cx="30" cy="39" r="4.4" fill="#FDE047"/>
+            <circle cx="50" cy="39" r="4.4" fill="#FDE047"/>
+            <ellipse cx="30" cy="39" rx="1.7" ry="3.2" fill="#17191E"/>
+            <ellipse cx="50" cy="39" rx="1.7" ry="3.2" fill="#17191E"/>
+            <circle cx="28.8" cy="37.5" r="1.1" fill="#FFFFFF"/>
+            <circle cx="48.8" cy="37.5" r="1.1" fill="#FFFFFF"/>
+          </g>
+          <!-- Happy eyes during chime -->
+          <g class="cat-eyes-happy">
+            <path d="M25.5 40 Q30 34.5 34.5 40" stroke="#FDE047" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M45.5 40 Q50 34.5 54.5 40" stroke="#FDE047" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+          <!-- Nose & mouth -->
+          <polygon points="38,44 42,44 40,46.6" fill="#F9A8D4"/>
+          <path d="M35.5 48.2 Q38 50.6 40 48 Q42 50.6 44.5 48.2" stroke="#E5E7EB" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+          <!-- Tiny paws gripping edge -->
+          <ellipse cx="22" cy="59" rx="6.5" ry="4.5" fill="#2B303A"/>
+          <ellipse cx="58" cy="59" rx="6.5" ry="4.5" fill="#2B303A"/>
+        </svg>
+
+        <svg class="spark s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2Z" fill="#F59E0B"/></svg>
+        <svg class="spark s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2Z" fill="#FBBF24"/></svg>
+        <svg class="spark s3" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2Z" fill="#F97316"/></svg>
+
+        <div class="bubble style-soft" id="bubble">
+          <div class="bubble-title">
+            <span class="bubble-dot" aria-hidden="true"></span>
+            <span id="bubble-headline">15:00 喵～</span>
+          </div>
+          <div class="bubble-msg" id="bubble-msg">午后喝口水，伸个懒腰吧</div>
+        </div>
+      </div>
+
+      <div class="clock-row">
+        <div class="clock-now" id="clock-now">15:00:00</div>
+        <div class="clock-next" id="clock-next">距整点 00:00</div>
+      </div>
+
+      <div class="status-pill" id="status-pill">
+        <span class="status-left">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="status-text">整点报时就绪</span>
+        </span>
+        <span class="status-range" id="status-range">23:00–08:00</span>
+      </div>
+
+      <button type="button" class="btn-preview" id="btn-preview">🐾 立即预览整点报时</button>
+      <div class="foot-note" id="foot-note">v1.9.0 经典迁出 · 纯视觉气泡，绝不自动发声</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const api = window.KuroPlugin || {
+        onInit(cb) { cb({ locale: 'zh', config: {} }); },
+        onConfigChange() {},
+        onLocaleChange() {},
+        setCatState() {},
+        requestResize() {},
+        toast() {}
+      };
+
+      let locale = 'zh';
+      let cfg = {
+        hourFormat: '24h',
+        quietHoursStart: '23:00',
+        quietHoursEnd: '08:00',
+        bubbleStyle: 'soft',
+        showCustomMessage: true,
+        accentColor: '#D97706'
+      };
+
+      let chimeTimer = 0;
+      let lastAutoChimeHourKey = '';
+      let previewNoteTimer = 0;
+      let manualQuietNote = false;
+
+      const card = document.getElementById('card');
+      const peekStage = document.getElementById('peek-stage');
+      const bubble = document.getElementById('bubble');
+      const bubbleHeadline = document.getElementById('bubble-headline');
+      const bubbleMsg = document.getElementById('bubble-msg');
+      const clockNow = document.getElementById('clock-now');
+      const clockNext = document.getElementById('clock-next');
+      const statusPill = document.getElementById('status-pill');
+      const statusText = document.getElementById('status-text');
+      const statusRange = document.getElementById('status-range');
+      const btnPreview = document.getElementById('btn-preview');
+      const footNote = document.getElementById('foot-note');
+
+      function isEn() { return locale === 'en'; }
+      function pad2(n) { return String(n).padStart(2, '0'); }
+
+      function parseMinutes(hhmm) {
+        if (!hhmm || hhmm === 'off') return -1;
+        const parts = String(hhmm).split(':');
+        if (parts.length !== 2) return -1;
+        const h = Number(parts[0]);
+        const m = Number(parts[1]);
+        if (!Number.isFinite(h) || !Number.isFinite(m)) return -1;
+        return h * 60 + m;
+      }
+
+      function isInQuietHours(now) {
+        const startMin = parseMinutes(cfg.quietHoursStart);
+        const endMin = parseMinutes(cfg.quietHoursEnd);
+        if (startMin < 0 || endMin < 0) return false;
+        const curMin = now.getHours() * 60 + now.getMinutes();
+        if (startMin === endMin) return false;
+        if (startMin < endMin) {
+          return curMin >= startMin && curMin < endMin;
+        }
+        return curMin >= startMin || curMin < endMin;
+      }
+
+      function formatHourLabel(hour24) {
+        if (cfg.hourFormat === '12h') {
+          const period = hour24 >= 12 ? 'PM' : 'AM';
+          const h12 = hour24 % 12 || 12;
+          return h12 + ':00 ' + period;
+        }
+        return pad2(hour24) + ':00';
+      }
+
+      function formatClock(now) {
+        const h24 = now.getHours();
+        const m = pad2(now.getMinutes());
+        const s = pad2(now.getSeconds());
+        if (cfg.hourFormat === '12h') {
+          const period = h24 >= 12 ? 'PM' : 'AM';
+          const h12 = h24 % 12 || 12;
+          return h12 + ':' + m + ':' + s + ' ' + period;
+        }
+        return pad2(h24) + ':' + m + ':' + s;
+      }
+
+      function getHourlyGreeting(hour24) {
+        if (isEn()) {
+          if (hour24 >= 6 && hour24 < 11) return 'Good morning! Fresh paws ready.';
+          if (hour24 >= 11 && hour24 < 14) return 'Lunch break time — grab a bite!';
+          if (hour24 >= 14 && hour24 < 18) return 'Afternoon stretch & sip some water.';
+          if (hour24 >= 18 && hour24 < 22) return 'Evening cozy mode — wrap up gently.';
+          return 'Late night owl — rest your eyes soon.';
+        }
+        if (hour24 >= 6 && hour24 < 11) return '早安打工人，伸个懒腰元气开工';
+        if (hour24 >= 11 && hour24 < 14) return '午间干饭时间，记得好好休息呀';
+        if (hour24 >= 14 && hour24 < 18) return '午后喝口水，活动一下肩颈吧';
+        if (hour24 >= 18 && hour24 < 22) return '傍晚时光，慢慢收尾准备放松';
+        return '夜深啦，别忘了早点休息护眼哦';
+      }
+
+      function reportBounds() {
+        const rect = card.getBoundingClientRect();
+        const w = Math.min(280, Math.max(220, Math.ceil(rect.width + 18)));
+        const h = Math.min(340, Math.max(200, Math.ceil(rect.height + 18)));
+        api.requestResize({ width: w, height: h });
+      }
+
+      function renderBubble(targetHour) {
+        const style = cfg.bubbleStyle === 'pixel' || cfg.bubbleStyle === 'minimal' ? cfg.bubbleStyle : 'soft';
+        bubble.className = 'bubble style-' + style;
+        const timeStr = formatHourLabel(targetHour);
+        bubbleHeadline.textContent = isEn() ? (timeStr + ' Meow~') : (timeStr + ' 喵～');
+        if (cfg.showCustomMessage) {
+          bubbleMsg.textContent = getHourlyGreeting(targetHour);
+          bubbleMsg.hidden = false;
+        } else {
+          bubbleMsg.hidden = true;
+        }
+      }
+
+      function triggerChime(hour24, isManual) {
+        const now = new Date();
+        const quiet = isInQuietHours(now);
+        renderBubble(hour24);
+        peekStage.classList.remove('chiming');
+        void peekStage.offsetWidth;
+        peekStage.classList.add('chiming');
+
+        api.setCatState({ mood: 'happy', bounce: true });
+
+        if (isManual && quiet) {
+          manualQuietNote = true;
+          clearTimeout(previewNoteTimer);
+          previewNoteTimer = setTimeout(() => {
+            manualQuietNote = false;
+            renderClock();
+          }, 3400);
+        }
+
+        clearTimeout(chimeTimer);
+        chimeTimer = setTimeout(() => {
+          peekStage.classList.remove('chiming');
+          api.setCatState({ mood: 'normal' });
+        }, 3200);
+      }
+
+      function renderClock() {
+        const now = new Date();
+        document.documentElement.style.setProperty('--accent', cfg.accentColor || '#D97706');
+        clockNow.textContent = formatClock(now);
+
+        const secsLeft = (59 - now.getMinutes()) * 60 + (60 - now.getSeconds());
+        const remMin = Math.floor((secsLeft % 3600) / 60);
+        const remSec = secsLeft % 60;
+        clockNext.textContent = isEn()
+          ? ('Next: ' + pad2(remMin) + ':' + pad2(remSec))
+          : ('距整点 ' + pad2(remMin) + ':' + pad2(remSec));
+
+        const quiet = isInQuietHours(now);
+        const quietOff = !cfg.quietHoursStart || cfg.quietHoursStart === 'off';
+        statusPill.className = 'status-pill ' + (quiet ? 'is-quiet' : 'is-active');
+
+        if (manualQuietNote) {
+          statusText.textContent = isEn() ? 'Quiet hours — manual demo' : '免打扰中 · 已手动演示';
+        } else if (quiet) {
+          statusText.textContent = isEn() ? 'Quiet Hours Active' : '免打扰时段 · 静默守候';
+        } else {
+          statusText.textContent = isEn() ? 'Hourly Chime Ready' : '整点报时就绪';
+        }
+        statusRange.textContent = quietOff
+          ? (isEn() ? 'All Day' : '全天候')
+          : (cfg.quietHoursStart + '–' + cfg.quietHoursEnd);
+
+        btnPreview.textContent = isEn() ? '🐾 Preview Hourly Chime' : '🐾 立即预览整点报时';
+        footNote.textContent = isEn()
+          ? 'Migrated from v1.9.0 · Visual only, zero auto-audio'
+          : 'v1.9.0 经典迁出 · 纯视觉气泡，绝不自动发声';
+
+        if (!peekStage.classList.contains('chiming')) {
+          renderBubble(now.getHours());
+        }
+
+        // Silent visual chime on real top-of-hour when outside quiet hours
+        if (now.getMinutes() === 0 && now.getSeconds() === 0 && !quiet) {
+          const hourKey = now.getFullYear() + '-' + now.getMonth() + '-' + now.getDate() + '-' + now.getHours();
+          if (hourKey !== lastAutoChimeHourKey) {
+            lastAutoChimeHourKey = hourKey;
+            triggerChime(now.getHours(), false);
+          }
+        }
+      }
+
+      btnPreview.addEventListener('click', () => {
+        const now = new Date();
+        triggerChime(now.getHours(), true);
+        renderClock();
+      });
+
+      api.onInit((ctx) => {
+        locale = ctx && ctx.locale === 'en' ? 'en' : 'zh';
+        cfg = Object.assign({}, cfg, (ctx && ctx.config) || {});
+        renderClock();
+        reportBounds();
+        setTimeout(() => triggerChime(new Date().getHours(), false), 260);
+      });
+
+      api.onConfigChange((next) => {
+        cfg = Object.assign({}, cfg, next || {});
+        renderClock();
+        reportBounds();
+      });
+
+      api.onLocaleChange((nextLocale) => {
+        locale = nextLocale === 'en' ? 'en' : 'zh';
+        renderClock();
+        reportBounds();
+      });
+
+      setInterval(renderClock, 1000);
+    })();
+  </script>
+</body>
+</html>

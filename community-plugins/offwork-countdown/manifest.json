@@ -1,0 +1,131 @@
+{
+  "formatVersion": 1,
+  "id": "offwork-countdown",
+  "name": "下班倒计时小牌",
+  "nameEn": "Off-Work Countdown Sign",
+  "version": "1.0.0",
+  "author": "KuroCat 社区",
+  "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+  "category": "productivity",
+  "description": "独立于番茄钟的每日下班/放学固定时间倒计时小挂牌，按本地实时时钟走字，支持午休参考与快下班温柔提醒，准点放彩带庆祝并可一键预览下班时刻。",
+  "descriptionEn": "Daily fixed-time off-work or school-out countdown sign running on your local clock with optional lunch marker, gentle wrap-up cue, and confetti celebration preview.",
+  "tags": ["下班倒计时", "小挂牌", "彩带庆祝", "效率"],
+  "tagsEn": ["Off-Work", "Countdown", "Confetti", "Productivity"],
+  "permissions": [
+    "overlay:render",
+    "cat:visual-state"
+  ],
+  "interactiveOverlay": true,
+  "defaultConfig": {
+    "targetTime": "18:00",
+    "lunchTime": "12:00",
+    "style": "capsule",
+    "label": "距离下班",
+    "celebrateConfetti": true,
+    "showSeconds": true,
+    "accentColor": "#D97706",
+    "position": "top-right"
+  },
+  "settingsSchema": [
+    {
+      "key": "targetTime",
+      "type": "select",
+      "label": "目标下班时间",
+      "labelEn": "Target Off-Work Time",
+      "group": "main",
+      "options": [
+        { "value": "16:30", "label": "16:30", "labelEn": "16:30" },
+        { "value": "17:00", "label": "17:00", "labelEn": "17:00" },
+        { "value": "17:30", "label": "17:30", "labelEn": "17:30" },
+        { "value": "18:00", "label": "18:00", "labelEn": "18:00" },
+        { "value": "18:30", "label": "18:30", "labelEn": "18:30" },
+        { "value": "19:00", "label": "19:00", "labelEn": "19:00" },
+        { "value": "19:30", "label": "19:30", "labelEn": "19:30" },
+        { "value": "20:00", "label": "20:00", "labelEn": "20:00" },
+        { "value": "21:00", "label": "21:00", "labelEn": "21:00" },
+        { "value": "22:00", "label": "22:00", "labelEn": "22:00" }
+      ]
+    },
+    {
+      "key": "lunchTime",
+      "type": "select",
+      "label": "午休时间（可选）",
+      "labelEn": "Lunch Time (Optional)",
+      "group": "main",
+      "options": [
+        { "value": "off", "label": "不显示", "labelEn": "Off" },
+        { "value": "11:30", "label": "11:30", "labelEn": "11:30" },
+        { "value": "12:00", "label": "12:00", "labelEn": "12:00" },
+        { "value": "12:30", "label": "12:30", "labelEn": "12:30" },
+        { "value": "13:00", "label": "13:00", "labelEn": "13:00" }
+      ]
+    },
+    {
+      "key": "label",
+      "type": "select",
+      "label": "挂牌标题文案",
+      "labelEn": "Sign Label",
+      "group": "main",
+      "options": [
+        { "value": "距离下班", "label": "距离下班", "labelEn": "Until Off-Work" },
+        { "value": "距离放学", "label": "距离放学", "labelEn": "Until School's Out" },
+        { "value": "下班倒计时", "label": "下班倒计时", "labelEn": "Off-Work Timer" },
+        { "value": "收工倒计时", "label": "收工倒计时", "labelEn": "Wrap-Up Timer" },
+        { "value": "自由倒计时", "label": "自由倒计时", "labelEn": "Freedom Timer" }
+      ]
+    },
+    {
+      "key": "showSeconds",
+      "type": "boolean",
+      "label": "显示秒数",
+      "labelEn": "Show Seconds",
+      "group": "main"
+    },
+    {
+      "key": "style",
+      "type": "select",
+      "label": "小牌外观样式",
+      "labelEn": "Sign Style",
+      "group": "appearance",
+      "options": [
+        { "value": "capsule", "label": "磨砂胶囊", "labelEn": "Capsule" },
+        { "value": "badge", "label": "工牌挂签", "labelEn": "Badge" },
+        { "value": "sticky", "label": "暖黄便签", "labelEn": "Sticky Note" }
+      ]
+    },
+    {
+      "key": "celebrateConfetti",
+      "type": "boolean",
+      "label": "准点彩带庆祝",
+      "labelEn": "Confetti Celebration",
+      "group": "appearance"
+    },
+    {
+      "key": "accentColor",
+      "type": "color",
+      "label": "主题强调色",
+      "labelEn": "Accent Color",
+      "group": "appearance"
+    },
+    {
+      "key": "position",
+      "type": "select",
+      "label": "停靠角落",
+      "labelEn": "Corner Position",
+      "group": "appearance",
+      "options": [
+        { "value": "top-right", "label": "右上角", "labelEn": "Top Right" },
+        { "value": "top-left", "label": "左上角", "labelEn": "Top Left" },
+        { "value": "bottom-right", "label": "右下角", "labelEn": "Bottom Right" },
+        { "value": "bottom-left", "label": "左下角", "labelEn": "Bottom Left" }
+      ]
+    }
+  ],
+  "webPreview": {
+    "supported": true,
+    "reason": "纯前端按当前本地系统时间实时运行，并支持点击「预览下班时刻」一键演示彩带庆祝状态，网页与桌面端均可完整使用。",
+    "reasonEn": "Runs purely client-side using your local system clock with one-click off-work confetti preview — fully functional in both web and desktop."
+  },
+  "entry": "plugin.html",
+  "createdAt": "2026-12-22"
+}

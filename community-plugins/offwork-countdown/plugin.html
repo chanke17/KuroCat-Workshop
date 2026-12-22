@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    :root {
+      --accent: #D97706;
+      --ink: #17191E;
+      --muted: #5C6270;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+      user-select: none;
+    }
+    .wrap {
+      width: 100%;
+      height: 100%;
+      padding: 10px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+    }
+    .wrap.top-right { align-items: flex-start; justify-content: flex-end; }
+    .wrap.top-left { align-items: flex-start; justify-content: flex-start; }
+    .wrap.bottom-right { align-items: flex-end; justify-content: flex-end; }
+    .wrap.bottom-left { align-items: flex-end; justify-content: flex-start; }
+
+    .sign {
+      position: relative;
+      width: 236px;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    /* Style 1: Frosted Capsule */
+    .sign.style-capsule {
+      border-radius: 20px;
+      padding: 11px 13px;
+      background: rgba(255, 253, 249, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid color-mix(in srgb, var(--accent) 26%, rgba(23, 25, 30, 0.12));
+      box-shadow: 0 8px 20px rgba(23, 25, 30, 0.11);
+    }
+    .sign.style-capsule::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 14px;
+      bottom: 14px;
+      width: 4px;
+      border-radius: 0 4px 4px 0;
+      background: var(--accent);
+    }
+
+    /* Style 2: ID Badge */
+    .sign.style-badge {
+      border-radius: 14px;
+      padding: 0 0 10px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid rgba(23, 25, 30, 0.14);
+      box-shadow: 0 9px 22px rgba(23, 25, 30, 0.13);
+    }
+    .sign.style-badge .badge-lanyard {
+      display: flex;
+    }
+    .sign.style-badge .sign-body {
+      padding: 2px 12px 0;
+    }
+
+    /* Style 3: Warm Sticky Note */
+    .sign.style-sticky {
+      border-radius: 6px 6px 14px 6px;
+      padding: 13px 13px 11px;
+      background: linear-gradient(180deg, #FEF9C3 0%, #FEF08A 100%);
+      border: 1px solid color-mix(in srgb, var(--accent) 32%, rgba(161, 98, 7, 0.22));
+      box-shadow: 0 8px 18px rgba(120, 82, 12, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transform: rotate(-0.8deg);
+    }
+    .sign.style-sticky .sticky-tape {
+      display: block;
+    }
+
+    .sign.is-soon {
+      box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 26%, rgba(23, 25, 30, 0.12)), 0 0 0 1.5px color-mix(in srgb, var(--accent) 44%, transparent);
+    }
+    .sign.is-celebrating {
+      border-color: var(--accent);
+      box-shadow: 0 10px 26px color-mix(in srgb, var(--accent) 32%, rgba(23, 25, 30, 0.14)), 0 0 0 2px color-mix(in srgb, var(--accent) 52%, transparent);
+    }
+
+    .badge-lanyard {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      height: 20px;
+      background: var(--accent);
+      position: relative;
+    }
+    .badge-slot {
+      width: 34px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.86);
+    }
+
+    .sticky-tape {
+      display: none;
+      position: absolute;
+      top: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 52px;
+      height: 9px;
+      border-radius: 0 0 4px 4px;
+      background: color-mix(in srgb, var(--accent) 30%, rgba(255, 255, 255, 0.65));
+    }
+
+    .confetti-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .sign-body {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .label-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      min-width: 0;
+    }
+    .label-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .sign.is-soon .label-dot,
+    .sign.is-celebrating .label-dot {
+      animation: softPulse 1.1s ease-in-out infinite;
+    }
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.42); opacity: 0.55; }
+    }
+    .label-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .target-pill {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 14%, rgba(255, 255, 255, 0.72));
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .clock-main {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 27px;
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .clock-main.celebrate {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+      font-size: 18px;
+      color: var(--accent);
+      letter-spacing: 0;
+      padding: 4px 0;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(23, 25, 30, 0.09);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 68%, #FBBF24), var(--accent));
+      transition: width 0.35s ease;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .status-note {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sign.is-soon .status-note,
+    .sign.is-celebrating .status-note {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .lunch-pill {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding: 1.5px 6px;
+      border-radius: 999px;
+      background: rgba(23, 25, 30, 0.06);
+      color: var(--ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .lunch-pill[hidden] { display: none; }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 1px;
+    }
+    .btn-preview {
+      flex: 1;
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 8px;
+      border: 1px solid color-mix(in srgb, var(--accent) 36%, rgba(23, 25, 30, 0.14));
+      background: color-mix(in srgb, var(--accent) 12%, #FFFFFF);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s ease, color 0.14s ease, transform 0.08s ease;
+    }
+    .btn-preview:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-preview:active { transform: scale(0.97); }
+    .btn-preview:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .btn-preview.active {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sign, .progress-fill, .btn-preview { transition-duration: 0.01ms !important; }
+      .sign.is-soon .label-dot, .sign.is-celebrating .label-dot { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap top-right" id="wrap">
+    <div class="sign style-capsule" id="sign">
+      <div class="badge-lanyard" aria-hidden="true"><span class="badge-slot"></span></div>
+      <div class="sticky-tape" aria-hidden="true"></div>
+      <canvas class="confetti-canvas" id="confetti-canvas"></canvas>
+
+      <div class="sign-body">
+        <div class="top-row">
+          <span class="label-chip">
+            <span class="label-dot"></span>
+            <span class="label-text" id="label-text">距离下班</span>
+          </span>
+          <span class="target-pill" id="target-pill">18:00</span>
+        </div>
+
+        <div class="clock-main" id="clock-main">00:00:00</div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <div class="meta-row">
+          <span class="status-note" id="status-note">今日进度 0%</span>
+          <span class="lunch-pill" id="lunch-pill" hidden>🍱 12:00</span>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn-preview" id="btn-preview">🎉 预览下班时刻</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const api = window.KuroPlugin || null;
+      const reducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+      let locale = 'zh';
+      let cfg = {
+        targetTime: '18:00',
+        lunchTime: '12:00',
+        style: 'capsule',
+        label: '距离下班',
+        celebrateConfetti: true,
+        showSeconds: true,
+        accentColor: '#D97706',
+        position: 'top-right'
+      };
+
+      const LABEL_EN_MAP = {
+        '距离下班': 'Until Off-Work',
+        '距离放学': 'Until School Out',
+        '下班倒计时': 'Off-Work Timer',
+        '收工倒计时': 'Wrap-Up Timer',
+        '自由倒计时': 'Freedom Timer'
+      };
+
+      const wrap = document.getElementById('wrap');
+      const sign = document.getElementById('sign');
+      const labelText = document.getElementById('label-text');
+      const targetPill = document.getElementById('target-pill');
+      const clockMain = document.getElementById('clock-main');
+      const progressFill = document.getElementById('progress-fill');
+      const statusNote = document.getElementById('status-note');
+      const lunchPill = document.getElementById('lunch-pill');
+      const btnPreview = document.getElementById('btn-preview');
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+
+      let previewCelebrate = false;
+      let previewTimer = 0;
+      let realCelebratedDayKey = '';
+      let lastMood = 'normal';
+      let clockInterval = 0;
+
+      const confetti = [];
+      const MAX_CONFETTI = 56;
+      let rafId = 0;
+      let lastFrameMs = 0;
+      let lastReportedW = 0;
+      let lastReportedH = 0;
+
+      function isEn() { return locale === 'en'; }
+
+      function parseHm(str, fallbackH, fallbackM) {
+        const m = /^(\d{1,2}):(\d{2})$/.exec(String(str || '').trim());
+        if (!m) return { h: fallbackH, m: fallbackM };
+        const h = Math.max(0, Math.min(23, Number(m[1])));
+        const min = Math.max(0, Math.min(59, Number(m[2])));
+        return { h, m: min };
+      }
+
+      function pad2(n) {
+        return String(Math.max(0, Math.floor(n))).padStart(2, '0');
+      }
+
+      function formatCountdown(totalSec, showSec) {
+        const s = Math.max(0, Math.ceil(totalSec));
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const r = s % 60;
+        if (showSec) {
+          return pad2(h) + ':' + pad2(m) + ':' + pad2(r);
+        }
+        return pad2(h) + 'h ' + pad2(m) + 'm';
+      }
+
+      function resolveDisplayLabel() {
+        const raw = String(cfg.label || '距离下班').trim() || '距离下班';
+        if (isEn()) {
+          return LABEL_EN_MAP[raw] || raw;
+        }
+        return raw;
+      }
+
+      function resizeCanvas() {
+        const rect = sign.getBoundingClientRect();
+        const w = Math.max(200, Math.round(rect.width || 236));
+        const h = Math.max(120, Math.round(rect.height || 168));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function reportBounds() {
+        if (!api || typeof api.requestResize !== 'function') return;
+        const rect = sign.getBoundingClientRect();
+        const w = Math.ceil(rect.width + 20);
+        const h = Math.ceil(rect.height + 20);
+        if (Math.abs(w - lastReportedW) >= 2 || Math.abs(h - lastReportedH) >= 2) {
+          lastReportedW = w;
+          lastReportedH = h;
+          api.requestResize({ width: w, height: h });
+        }
+      }
+
+      function syncCatMood(mood, bounce) {
+        if (!api || typeof api.setCatState !== 'function') return;
+        if (mood === lastMood && !bounce) return;
+        lastMood = mood;
+        const patch = { mood };
+        if (bounce) patch.bounce = true;
+        api.setCatState(patch);
+      }
+
+      function spawnConfettiBurst() {
+        if (!cfg.celebrateConfetti || reducedMotion) return;
+        resizeCanvas();
+        const rect = sign.getBoundingClientRect();
+        const w = rect.width || 236;
+        const h = rect.height || 168;
+        const palette = [
+          cfg.accentColor || '#D97706',
+          '#F59E0B',
+          '#EC4899',
+          '#10B981',
+          '#3B82F6',
+          '#FACC15'
+        ];
+        for (let i = 0; i < 38; i++) {
+          const fromLeft = i % 2 === 0;
+          const angle = fromLeft
+            ? (-Math.PI * (0.18 + Math.random() * 0.28))
+            : (-Math.PI * (0.54 + Math.random() * 0.28));
+          const speed = 95 + Math.random() * 145;
+          confetti.push({
+            x: fromLeft ? w * 0.16 : w * 0.84,
+            y: h * 0.72,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 30,
+            w: 4 + Math.random() * 4.5,
+            h: 2.5 + Math.random() * 3,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 12,
+            life: 1,
+            decay: 0.34 + Math.random() * 0.24,
+            color: palette[i % palette.length]
+          });
+        }
+        if (confetti.length > MAX_CONFETTI) {
+          confetti.splice(0, confetti.length - MAX_CONFETTI);
+        }
+        ensureConfettiLoop();
+      }
+
+      function tickConfetti(now) {
+        rafId = 0;
+        if (document.hidden) return;
+        const dt = lastFrameMs ? Math.min(0.05, Math.max(0.001, (now - lastFrameMs) / 1000)) : 0.016;
+        lastFrameMs = now;
+
+        const rect = sign.getBoundingClientRect();
+        const w = rect.width || 236;
+        const h = rect.height || 168;
+        ctx.clearRect(0, 0, w, h);
+
+        const drag = Math.pow(0.55, dt);
+        for (let i = confetti.length - 1; i >= 0; i--) {
+          const p = confetti[i];
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += 260 * dt;
+          p.vx *= drag;
+          p.rot += p.vrot * dt;
+          p.life -= p.decay * dt;
+          if (p.life <= 0 || p.y > h + 16) {
+            confetti.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, Math.min(1, p.life * 1.25));
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w * 0.5, -p.h * 0.5, p.w, p.h);
+          ctx.restore();
+        }
+
+        if (confetti.length > 0) {
+          rafId = requestAnimationFrame(tickConfetti);
+        }
+      }
+
+      function ensureConfettiLoop() {
+        if (rafId || document.hidden || confetti.length === 0) return;
+        lastFrameMs = performance.now();
+        rafId = requestAnimationFrame(tickConfetti);
+      }
+
+      function triggerPreviewCelebration() {
+        clearTimeout(previewTimer);
+        if (previewCelebrate) {
+          previewCelebrate = false;
+          syncCatMood('normal', false);
+          renderClock();
+          return;
+        }
+        previewCelebrate = true;
+        spawnConfettiBurst();
+        syncCatMood('happy', true);
+        if (api && typeof api.toast === 'function') {
+          api.toast(isEn() ? 'Off-work preview! Time to unwind!' : '下班时刻到！和小猫一起收工啦~');
+        }
+        renderClock();
+        previewTimer = setTimeout(() => {
+          previewCelebrate = false;
+          syncCatMood('normal', false);
+          renderClock();
+        }, 5600);
+      }
+
+      function applyStyleAndLabels() {
+        const accent = cfg.accentColor || '#D97706';
+        const st = ['capsule', 'badge', 'sticky'].includes(cfg.style) ? cfg.style : 'capsule';
+
+        document.documentElement.style.setProperty('--accent', accent);
+        wrap.className = 'wrap ' + (cfg.position || 'top-right');
+        sign.classList.remove('style-capsule', 'style-badge', 'style-sticky');
+        sign.classList.add('style-' + st);
+
+        labelText.textContent = resolveDisplayLabel();
+        targetPill.textContent = String(cfg.targetTime || '18:00');
+        btnPreview.textContent = previewCelebrate
+          ? (isEn() ? '↩ Back to Live' : '↩ 返回实时倒计时')
+          : (isEn() ? '🎉 Preview Off-Work' : '🎉 预览下班时刻');
+        btnPreview.classList.toggle('active', previewCelebrate);
+      }
+
+      function renderClock() {
+        applyStyleAndLabels();
+
+        if (previewCelebrate) {
+          sign.classList.remove('is-soon');
+          sign.classList.add('is-celebrating');
+          clockMain.className = 'clock-main celebrate';
+          clockMain.textContent = isEn() ? '🎉 Off-Work Time!' : '🎉 下班啦！辛苦了';
+          progressFill.style.width = '100%';
+          statusNote.textContent = isEn() ? 'Celebration preview active' : '下班彩带庆祝预览中';
+          lunchPill.hidden = true;
+          reportBounds();
+          return;
+        }
+
+        const now = new Date();
+        const target = parseHm(cfg.targetTime, 18, 0);
+        const targetDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), target.h, target.m, 0, 0);
+        const diffSec = Math.floor((targetDate.getTime() - now.getTime()) / 1000);
+
+        // Typical workday baseline: 9 hours before target (clamped at 08:00)
+        const startHour = Math.max(0, target.h - 9);
+        const startDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), startHour, target.m, 0, 0);
+        const spanMs = Math.max(60 * 60 * 1000, targetDate.getTime() - startDate.getTime());
+        const elapsedRatio = Math.max(0, Math.min(1, (now.getTime() - startDate.getTime()) / spanMs));
+        const pct = Math.round(elapsedRatio * 100);
+
+        const dayKey = now.getFullYear() + '-' + (now.getMonth() + 1) + '-' + now.getDate() + '@' + cfg.targetTime;
+
+        if (diffSec <= 0) {
+          sign.classList.remove('is-soon');
+          sign.classList.add('is-celebrating');
+          clockMain.className = 'clock-main celebrate';
+          clockMain.textContent = isEn() ? '✨ Clocked Out!' : '✨ 今日已下班啦';
+          progressFill.style.width = '100%';
+          const pastMin = Math.floor(Math.abs(diffSec) / 60);
+          statusNote.textContent = pastMin < 1
+            ? (isEn() ? 'Right on the dot!' : '准点收工，好好休息！')
+            : (isEn() ? ('Past target by ' + pastMin + 'm') : ('已过目标时间 ' + pastMin + ' 分钟'));
+          lunchPill.hidden = true;
+
+          // Trigger real-time confetti once if crossing right around targetTime (within 10s)
+          if (Math.abs(diffSec) <= 10 && realCelebratedDayKey !== dayKey) {
+            realCelebratedDayKey = dayKey;
+            spawnConfettiBurst();
+            syncCatMood('happy', true);
+          }
+        } else {
+          const isSoon = diffSec <= 15 * 60;
+          sign.classList.toggle('is-soon', isSoon);
+          sign.classList.remove('is-celebrating');
+          clockMain.className = 'clock-main';
+          clockMain.textContent = formatCountdown(diffSec, Boolean(cfg.showSeconds));
+          progressFill.style.width = pct + '%';
+
+          if (isSoon) {
+            statusNote.textContent = isEn() ? 'Almost time — wrap up gently!' : '快下班啦，准备收尾~';
+          } else {
+            statusNote.textContent = isEn() ? ('Today ' + pct + '% done') : ('今日进度 ' + pct + '%');
+          }
+
+          // Optional lunch reference marker
+          if (cfg.lunchTime && cfg.lunchTime !== 'off') {
+            const lunch = parseHm(cfg.lunchTime, 12, 0);
+            const lunchStart = new Date(now.getFullYear(), now.getMonth(), now.getDate(), lunch.h, lunch.m, 0, 0);
+            const lunchEnd = new Date(lunchStart.getTime() + 60 * 60 * 1000);
+            if (now < lunchStart) {
+              const lSec = Math.ceil((lunchStart.getTime() - now.getTime()) / 1000);
+              const lh = Math.floor(lSec / 3600);
+              const lm = Math.floor((lSec % 3600) / 60);
+              lunchPill.textContent = (isEn() ? '🍱 ' : '🍱 午休 ') + pad2(lh) + ':' + pad2(lm);
+              lunchPill.hidden = false;
+            } else if (now >= lunchStart && now < lunchEnd) {
+              lunchPill.textContent = isEn() ? '🍱 Lunch Break' : '🍱 午休中';
+              lunchPill.hidden = false;
+            } else {
+              lunchPill.hidden = true;
+            }
+          } else {
+            lunchPill.hidden = true;
+          }
+        }
+
+        reportBounds();
+      }
+
+      btnPreview.addEventListener('click', triggerPreviewCelebration);
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        } else if (!document.hidden) {
+          renderClock();
+          if (confetti.length > 0) ensureConfettiLoop();
+        }
+      });
+
+      if (api) {
+        api.onInit((ctxInfo) => {
+          locale = ctxInfo.locale === 'en' ? 'en' : 'zh';
+          cfg = Object.assign({}, cfg, ctxInfo.config || {});
+          renderClock();
+          resizeCanvas();
+        });
+
+        api.onStateSync((packet) => {
+          if (packet && packet.config) {
+            cfg = Object.assign({}, cfg, packet.config);
+            renderClock();
+          }
+        });
+
+        api.onConfigChange((next) => {
+          cfg = Object.assign({}, cfg, next || {});
+          renderClock();
+        });
+
+        api.onLocaleChange((nextLocale) => {
+          locale = nextLocale === 'en' ? 'en' : 'zh';
+          renderClock();
+        });
+      }
+
+      renderClock();
+      resizeCanvas();
+      clockInterval = setInterval(renderClock, 250);
+    })();
+  </script>
+</body>
+</html>

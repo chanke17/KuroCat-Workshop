@@ -1,0 +1,71 @@
+{
+  "formatVersion": 1,
+  "id": "cat-facing-flip-keys",
+  "name": "键帽与鼠标朝猫翻转",
+  "nameEn": "Cat-Facing Flip Keys & Mouse",
+  "version": "1.0.0",
+  "author": "KuroCat 社区",
+  "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+  "category": "visual",
+  "description": "将键帽字符 180° 翻转与鼠标上下左右位移映射切换为「面向小猫视角」，网页预览可交互对比朝向；桌面端实际生效需宿主渲染与输入轴向接口配合。",
+  "descriptionEn": "Flips keycap legends 180° and remaps mouse axes to face KuroCat's perspective with an interactive web comparison preview. Desktop integration requires host rendering and mouse-axis remap interfaces.",
+  "tags": ["朝猫视角", "键帽翻转", "鼠标轴向", "视觉"],
+  "tagsEn": ["Cat Facing", "Flip Keys", "Mouse Axis", "Visual"],
+  "permissions": [
+    "overlay:render",
+    "events:typing-rhythm"
+  ],
+  "interactiveOverlay": true,
+  "defaultConfig": {
+    "flipKeyLegends": true,
+    "flipMouseDirection": true,
+    "highlightActiveKey": true,
+    "theme": "cream"
+  },
+  "settingsSchema": [
+    {
+      "key": "flipKeyLegends",
+      "type": "boolean",
+      "label": "键帽字符朝小猫翻转 (180°)",
+      "labelEn": "Flip Keycap Legends (180°)",
+      "group": "main"
+    },
+    {
+      "key": "flipMouseDirection",
+      "type": "boolean",
+      "label": "鼠标移动方向朝猫翻转",
+      "labelEn": "Flip Mouse Movement Axis",
+      "group": "main"
+    },
+    {
+      "key": "highlightActiveKey",
+      "type": "boolean",
+      "label": "高亮当前按下键帽",
+      "labelEn": "Highlight Active Keycap",
+      "group": "appearance"
+    },
+    {
+      "key": "theme",
+      "type": "select",
+      "label": "预览桌垫配色",
+      "labelEn": "Preview Desk Theme",
+      "group": "appearance",
+      "options": [
+        { "value": "cream", "label": "奶白桌垫", "labelEn": "Cream Desk" },
+        { "value": "slate", "label": "静谧石板", "labelEn": "Slate Studio" },
+        { "value": "warm", "label": "暖木拿铁", "labelEn": "Warm Latte" }
+      ]
+    }
+  ],
+  "webPreview": {
+    "supported": true,
+    "reason": "网页预览可实时交互对比「默认朝用户 ↔ 翻转朝小猫」的键帽与鼠标位移映射；桌面端全局生效需宿主提供 input:mouse-axis-remap 与 render:keyboard-legend-orientation 接口。",
+    "reasonEn": "Web preview provides an interactive comparison between user-facing and cat-facing layouts; desktop host integration requires input:mouse-axis-remap and render:keyboard-legend-orientation capabilities.",
+    "requiredNativeCapabilities": [
+      "input:mouse-axis-remap",
+      "render:keyboard-legend-orientation"
+    ]
+  },
+  "entry": "plugin.html",
+  "createdAt": "2026-12-22"
+}
