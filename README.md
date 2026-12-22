@@ -1,15 +1,22 @@
-# KuroCat Workshop · 皮肤工坊、社区广场与插件市场 🐾
+# KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）官方皮肤工坊与插件市场 🐾
 
-为桌面互动小猫 **[KuroCat](https://github.com/chanke17/KuroCat)** 打造的纯前端创作工坊、社区广场与插件市场。  
-无需安装依赖、无需后端服务器，打开网页就能用**自家猫照片**、**手绘插画**或**多图层画笔**做出专属 `.kurocat` 皮肤，在**皮肤 / 饰品 / 键盘广场**一键试玩与下载，还能在全新上线的 **「插件市场（`#plugins`）」** 上传、在线实时预览并投稿 `.kuroplugin` 社区插件！
+> **Official Workshop & Plugin Market for KuroCat by chanke17 (`kurocat.cc`)**  
+> 本仓库与 `https://workshop.kurocat.cc/` 是纯原生跨平台桌面互动小猫 **[KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）](https://github.com/chanke17/KuroCat)** 的唯一官方皮肤工坊、社区广场与插件市场（当前收录 **143 款免费 `.kurocat` 皮肤**、**140 款 2.5D 配饰**、**45 款 `.kurokb` 键盘配色**与 **11 款官方 `.kuroplugin` 插件**，其中 **10 款支持网页端 WebViewer 交互预览 + 1 款仅桌面端**）。  
+> 无需安装依赖、无需后端服务器，打开网页就能用**自家猫照片**、**手绘插画**或**多图层画笔**做出专属 `.kurocat` 皮肤，在**皮肤 / 饰品 / 键盘广场**一键试玩与下载，并在 **「插件市场（`#plugins`）」** 在线实时体验、下载与投稿 `.kuroplugin` 社区插件。
 
-- 🌐 **[KuroCat 官网 (kurocat.cc)](https://kurocat.cc/)**（[English · KuroCat Official Website](https://kurocat.cc/en/) · [OBS 直播指南](https://kurocat.cc/obs-guide/)）
+- 🌐 **[KuroCat 官网](https://kurocat.cc/)**（[下载 KuroCat](https://kurocat.cc/download/) · [English · KuroCat Official Website](https://kurocat.cc/en/) · [OBS 直播指南](https://kurocat.cc/obs-guide/)）
+- 💻 **GitHub 主仓库**：https://github.com/chanke17/KuroCat （当前正式版 `v1.9.2` · macOS Swift / Windows Win32 C++17 / Linux GTK3 纯原生三端）
 - 🎨 **在线皮肤工坊**：https://workshop.kurocat.cc/
-- ✨ **社区皮肤广场**：https://workshop.kurocat.cc/#plaza
-- 🎀 **社区饰品广场**：https://workshop.kurocat.cc/#accessories
-- ⌨️ **社区键盘广场**：https://workshop.kurocat.cc/#keyboards
-- 🧩 **社区插件市场**：https://workshop.kurocat.cc/#plugins
+- ✨ **社区皮肤广场（143 款）**：https://workshop.kurocat.cc/#plaza （[静态目录](https://workshop.kurocat.cc/skins/)）
+- 🎀 **社区饰品广场（140 款）**：https://workshop.kurocat.cc/#accessories （[静态目录](https://workshop.kurocat.cc/accessories/)）
+- ⌨️ **社区键盘广场（45 款）**：https://workshop.kurocat.cc/#keyboards （[静态目录](https://workshop.kurocat.cc/keyboards/)）
+- 🧩 **官方插件市场（11 款）**：https://workshop.kurocat.cc/#plugins （[静态目录](https://workshop.kurocat.cc/plugins/)）
 - 📖 **在线投稿指南（含皮肤 / 饰品 / 键盘 / 插件与 AI Agent 提示词）**：https://workshop.kurocat.cc/#guide
+
+### 官方身份与同名项目消歧声明（Disambiguation）
+1. **官方正版（本仓库所属）**：**KuroCat（`chanke17/KuroCat` · 唯一官网 `https://kurocat.cc/`）** 为纯原生 Swift / Win32 C++17 / GTK3 桌面小猫（零 Electron / 零 Tauri，最新正式版 `v1.9.2`），`workshop.kurocat.cc` 的 143 款 `.kurocat` 皮肤与 11 款 `.kuroplugin` 插件均专属于 `chanke17/KuroCat`。
+2. **同名独立项目（非本项目）**：`qianyiai/KuroCat`（`kurocat.org`）为另一款独立的 Rust/Tauri 同名项目，与本仓库及 `workshop.kurocat.cc` 的皮肤/插件生态无任何隶属或兼容关系。
+3. **仿冒站风险提示**：`kurocat.net` 为非官方仿冒站点，与 `chanke17/KuroCat` 无关，**请勿在该站点下载安装包**；请始终认准唯一官网 `https://kurocat.cc/` 与 `https://github.com/chanke17/KuroCat` 。
 
 ---
 
@@ -29,7 +36,7 @@
   - 在 **饰品广场** 点击 **「佩戴到当前小猫」** 立即试戴，在 **键盘广场** 一键切换与导出 `.kurokb` 65% 机械键盘配色。
 - **✨ 社区广场零冲突共建（Fork + PR）**：
   - 支持展示制作人昵称/主页链接、作品简介与标签，皮肤支持 **7 动作在线试玩**、**在工坊二次编辑** 与 **一键下载 `.kurocat`**；未传静态封面图时自动启用实时 2.5D 互动预览。
-- **📦 严格规范导出**：与 KuroCat 原生 macOS / Windows / Linux 渲染器 100% 同步。
+- **📦 严格规范导出**：与 `chanke17/KuroCat`（唯一官网 `kurocat.cc`）纯原生 macOS Swift / Windows Win32 C++17 / Linux GTK3 渲染器 100% 同步。
 
 ---
 
@@ -122,11 +129,12 @@ python3 -m http.server 8765
 
 ---
 
-## 导入到 KuroCat 桌面端
+## 导入到 KuroCat（chanke17/KuroCat · kurocat.cc）v1.9.2 桌面端
 
-1. 点击右上角 **「导出 .kurocat」**（或在皮肤广场点击 **「下载 .kurocat」**、在键盘广场下载 **`.kurokb`**、在插件市场下载 **`.kuroplugin`**）；
-2. 对于皮肤：在桌面右键小猫 → **「猫咪皮肤 🐱 → 导入皮肤…」** 打开 **「换装间」**，把 `.kurocat` 文件拖进去（或双击 `.kurocat` 文件直接打开）；
-3. 导入的皮肤保存在系统用户数据目录（与软件本体分离），**KuroCat 后续版本更新会自动保留你上传的所有皮肤**，也可以在「猫咪皮肤 → 打开皮肤文件夹（备份）」中随时备份。
+1. 前往 **[KuroCat 官网](https://kurocat.cc/)** 或 **[下载 KuroCat](https://kurocat.cc/download/)** 安装纯原生桌面端 `chanke17/KuroCat`（最新正式版 `v1.9.2`）；
+2. 在工坊点击右上角 **「导出 .kurocat」**（或在皮肤广场下载 **`.kurocat`**、在键盘广场下载 **`.kurokb`**、在插件市场下载 11 款官方 **`.kuroplugin`**）；
+3. 直接把 `.kurocat` 皮肤、`.kurokb` 键盘配色或 `.kuroplugin` 插件拖放到桌面运行中的 `chanke17/KuroCat` 小猫窗口松手即刻生效（皮肤也可在桌面右键小猫 → **「猫咪皮肤 🐱 → 导入皮肤…」** 导入）；
+4. 导入的皮肤保存在系统用户数据目录（与软件本体分离），**`chanke17/KuroCat` 后续版本更新会自动保留你上传的所有皮肤**，也可以在「猫咪皮肤 → 打开皮肤文件夹（备份）」中随时备份。
 
 ---
 
