@@ -9488,6 +9488,66 @@ html.sky-dismissed .sky-bar {
   text-decoration: underline;
 }
 
+.seo-entity-bar {
+  max-width: 1320px;
+  margin: 0 auto 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--bg-canvas, #fbf8f3);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  line-height: 1.55;
+}
+
+.seo-entity-title {
+  color: var(--ink, #2b2623);
+  font-size: 12.5px;
+}
+
+.seo-entity-en {
+  color: var(--ink-muted, #6e655f);
+  font-size: 12px;
+}
+
+.seo-entity-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.seo-entity-actions a {
+  color: var(--ink, #2b2623);
+  text-decoration: none;
+}
+
+.seo-entity-actions a:hover {
+  text-decoration: underline;
+}
+
+.seo-disambiguation {
+  max-width: 1320px;
+  margin: 16px auto 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-muted, #6e655f);
+}
+
+.seo-disambiguation p {
+  margin: 2px 0;
+}
+
+.seo-disambiguation a {
+  color: var(--ink, #2b2623);
+  text-decoration: underline;
+}
+
 @media (max-width: 1024px) {
   .seo-footer-inner {
     grid-template-columns: repeat(2, minmax(0, 1fr));
