@@ -7,8 +7,8 @@
   "author": "KuroCat 社区",
   "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
   "category": "productivity",
-  "description": "源自 KuroCat v1.9.0 极简瘦身迁出的经典整点报时：每逢整点小猫头从顶部角落探出气泡「15:00 喵～」，支持 12/24 小时制、夜间免打扰时段与三种气泡样式，零自动发声不扰人。",
-  "descriptionEn": "Classic hourly chime migrated from KuroCat v1.9.0: a peeking cat head pops out on the hour with a friendly meow bubble, supporting 12/24h time, quiet hours, and three bubble styles with zero auto-audio.",
+  "description": "源自 KuroCat 桌面端极简瘦身迁出的经典整点报时：每逢整点小猫头从顶部角落探出气泡「15:00 喵～」，支持 12/24 小时制、夜间免打扰时段与三种气泡样式，零自动发声不扰人。",
+  "descriptionEn": "Classic hourly chime as an optional plugin: a peeking cat head pops out on the hour with a friendly meow bubble, supporting 12/24h time, quiet hours, and three bubble styles with zero auto-audio.",
   "tags": ["整点报时", "经典迁出", "免打扰", "气泡"],
   "tagsEn": ["Hourly Chime", "Classic", "Quiet Hours", "Bubble"],
   "permissions": [

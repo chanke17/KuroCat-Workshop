@@ -363,7 +363,7 @@
       </div>
 
       <button type="button" class="btn-preview" id="btn-preview">🐾 立即预览整点报时</button>
-      <div class="foot-note" id="foot-note">v1.9.0 经典迁出 · 纯视觉气泡，绝不自动发声</div>
+      <div class="foot-note" id="foot-note">经典内置迁出 · 纯视觉气泡，绝不自动发声</div>
     </div>
   </div>
 
@@ -542,8 +542,8 @@
 
         btnPreview.textContent = isEn() ? '🐾 Preview Hourly Chime' : '🐾 立即预览整点报时';
         footNote.textContent = isEn()
-          ? 'Migrated from v1.9.0 · Visual only, zero auto-audio'
-          : 'v1.9.0 经典迁出 · 纯视觉气泡，绝不自动发声';
+          ? 'Classic plugin edition · Visual only, zero auto-audio'
+          : '经典内置迁出 · 纯视觉气泡，绝不自动发声';
 
         if (!peekStage.classList.contains('chiming')) {
           renderBubble(now.getHours());

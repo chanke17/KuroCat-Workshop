@@ -14,7 +14,7 @@
   - [白猫 · 波斯 · 异瞳仙女猫桌宠皮肤合集（12 款）](https://workshop.kurocat.cc/collections/white-fairy/)
 - **社区免费 2.5D 桌宠配饰**：共 **140** 款随动贴纸饰品 — [社区配饰目录](https://workshop.kurocat.cc/accessories/)
 - **社区免费 65% 机械键盘配色（`.kurokb` / cat keyboard theme）**：共 **45** 款（支持 4 模式 RGB 跑马灯流光） — [社区键盘皮肤目录](https://workshop.kurocat.cc/keyboards/)
-- **官方免费扩展插件（`.kuroplugin`）**：共 **7** 款（每款均含独立静态详情页与一键下载直链，支持网页端 WebViewer 实时试玩） — [官方插件市场目录](https://workshop.kurocat.cc/plugins/) · [WebViewer 交互试玩](https://workshop.kurocat.cc/#plugins)
+- **官方免费扩展插件（`.kuroplugin`）**：共 **16** 款（每款均含独立静态详情页与一键下载直链，支持网页端 WebViewer 实时试玩） — [官方插件市场目录](https://workshop.kurocat.cc/plugins/) · [WebViewer 交互试玩](https://workshop.kurocat.cc/#plugins)
 
 ## Official Main-Site Guides & Links (kurocat.cc)
 - [KuroCat 官网首页（中文）](https://kurocat.cc/): 纯原生跨平台自定义猫咪桌宠软件官方主页
@@ -28,7 +28,7 @@
 - [隐私安全与架构说明](https://kurocat.cc/security/): 零按键内容采集、离线本地运行与插件权限隔离说明
 - [官网完整技术语料（llms-full.txt）](https://kurocat.cc/llms-full.txt)
 
-## Official `.kuroplugin` Plugins (7 Free Add-ons)
+## Official `.kuroplugin` Plugins (16 Free Add-ons)
 - [番茄专注钟 · 倒计时 (`pomodoro-timer`, v1.3.0)](https://workshop.kurocat.cc/plugins/pomodoro-timer/) : 悬停桌面角落的番茄专注钟、最长 12 小时倒计时与秒表，支持专注/休息切换、到点轻风铃提醒、鼠标滚轮直调与原位抽屉调时，不抢键盘焦点。（支持 WebViewer 实时试玩： https://workshop.kurocat.cc/#plugins/pomodoro-timer ）
 - [密码捂眼隐私守护 (`paw-cover-privacy`, v1.2.0)](https://workshop.kurocat.cc/plugins/paw-cover-privacy/) : 聚焦密码框或验证码输入框时，小猫自动双爪捂眼、害羞偷瞄或乖巧闭眼回避；仅接收密码框状态信号，绝不采集输入内容。（支持 WebViewer 实时试玩： https://workshop.kurocat.cc/#plugins/paw-cover-privacy ）
 - [连击计数与星光粒子 (`typing-combo-fx`, v1.2.0)](https://workshop.kurocat.cc/plugins/typing-combo-fx/) : 敲击键盘时触发星光、霓虹、樱花、余烬等轻量连击特效粒子，并实时统计连击数与打字速度（WPM / KPM 测速），只接收打字节拍不记录输入内容。（支持 WebViewer 实时试玩： https://workshop.kurocat.cc/#plugins/typing-combo-fx ）
@@ -36,6 +36,15 @@
 - [悬停半透明躲避 (`hover-transparent`, v1.2.0)](https://workshop.kurocat.cc/plugins/hover-transparent/) : 鼠标移到桌面小猫上方时自动柔和淡出为悬停半透明状态，不遮挡底层代码、文档与按钮，移开后平滑恢复。（支持 WebViewer 实时试玩： https://workshop.kurocat.cc/#plugins/hover-transparent ）
 - [换肤交班小剧场 (`skin-swap-theater`, v1.2.0)](https://workshop.kurocat.cc/plugins/skin-swap-theater/) : 切换不同猫咪皮肤时演绎星光闪变、剧场帷幕或弹跳登场转场动画，并弹出俏皮的漫画交班台词气泡。（支持 WebViewer 实时试玩： https://workshop.kurocat.cc/#plugins/skin-swap-theater ）
 - [前台应用自动换装（桌面端） (`app-focus-mood`, v1.2.0)](https://workshop.kurocat.cc/plugins/app-focus-mood/) : 桌面端专属联动示例：根据当前前台应用（编程、设计、音乐、浏览等）自动呼应小猫氛围状态，持续拓展原生桌面端能力。（桌面端专属联动示例）
+- [键帽与鼠标朝猫翻转 (`cat-facing-flip-keys`, v1.0.0)](https://workshop.kurocat.cc/plugins/cat-facing-flip-keys/) : 将键帽字符 180° 翻转与鼠标上下左右位移映射切换为「面向小猫视角」，网页预览可交互对比朝向；桌面端实际生效需宿主渲染与输入轴向接口配合。（支持 WebViewer 实时试玩： https://workshop.kurocat.cc/#plugins/cat-facing-flip-keys ）
+- [摸耳朵弹弹弹 (`ear-boing-pet`, v1.0.0)](https://workshop.kurocat.cc/plugins/ear-boing-pet/) : 鼠标轻扫或点击小猫左右耳时触发 Q 弹弹簧阻尼摇晃回弹，并绽放爱心、星光或音符粒子，支持调节弹力强度、触发方式与视觉波纹提示。（支持 WebViewer 实时试玩： https://workshop.kurocat.cc/#plugins/ear-boing-pet ）
+- [热键缩边探头 (`edge-peek-hide`, v1.0.0)](https://workshop.kurocat.cc/plugins/edge-peek-hide/) : 按快捷键一键将小猫收起键鼠尾巴，缩小半透明贴在屏幕左/右边缘扒边探头，避免遮挡最大化软件 UI；网页端支持交互预览，桌面全局热键与贴边隐藏待宿主接口接入。（支持 WebViewer 实时试玩： https://workshop.kurocat.cc/#plugins/edge-peek-hide ）
+- [整点喵呜报时 (`hourly-chime-meow`, v1.0.0)](https://workshop.kurocat.cc/plugins/hourly-chime-meow/) : 源自 KuroCat 桌面端极简瘦身迁出的经典整点报时：每逢整点小猫头从顶部角落探出气泡「15:00 喵～」，支持 12/24 小时制、夜间免打扰时段与三种气泡样式，零自动发声不扰人。（支持 WebViewer 实时试玩： https://workshop.kurocat.cc/#plugins/hourly-chime-meow ）
+- [音乐节拍音符与耳机律动 (`music-beat-pulse`, v1.0.0)](https://workshop.kurocat.cc/plugins/music-beat-pulse/) : 戴耳机听歌时耳边漂浮律动音符与低音脉冲环；网页端内置 BPM 节拍模拟可视化预览，桌面端随真实系统音乐低音律动需 audio:system-loopback-fft 能力。（支持 WebViewer 实时试玩： https://workshop.kurocat.cc/#plugins/music-beat-pulse ）
+- [下班倒计时小牌 (`offwork-countdown`, v1.0.0)](https://workshop.kurocat.cc/plugins/offwork-countdown/) : 独立于番茄钟的每日下班/放学固定时间倒计时小挂牌，按本地实时时钟走字，支持午休参考与快下班温柔提醒，准点放彩带庆祝并可一键预览下班时刻。（支持 WebViewer 实时试玩： https://workshop.kurocat.cc/#plugins/offwork-countdown ）
+- [打字爪子起落回胸 (`paw-retract-bounce`, v1.0.0)](https://workshop.kurocat.cc/plugins/paw-retract-bounce/) : 模拟小猫试探性敲键盘的萌态：按完键帽后双爪自然抬起并沿弧线收回胸前，而非平铺停在键盘上，支持抬爪高度、回胸延迟、弹回曲线与轨迹线调节。（支持 WebViewer 实时试玩： https://workshop.kurocat.cc/#plugins/paw-retract-bounce ）
+- [尾巴按键自定义触发 (`tail-key-trigger`, v1.0.0)](https://workshop.kurocat.cc/plugins/tail-key-trigger/) : 自定义任意键、指定键组合或修饰键触发小猫开心甩尾、弹跳抖尾与节拍摇尾动画；网页端支持预览区按键与快捷测试键，桌面端全局触发需 events:keyboard-global 宿主支持。（支持 WebViewer 实时试玩： https://workshop.kurocat.cc/#plugins/tail-key-trigger ）
+- [麦克风说话张嘴同步 (`voice-mouth-sync`, v1.0.0)](https://workshop.kurocat.cc/plugins/voice-mouth-sync/) : 语音通话或直播时按说话音量实时开合小猫嘴巴，安静时自然闭嘴待机；网页端提供模拟滑块与自动演示（不自动弹窗申请权限），桌面端需 audio:input-device-select 与 audio:mic-level。（支持 WebViewer 实时试玩： https://workshop.kurocat.cc/#plugins/voice-mouth-sync ）
 
 ## Featured Free Community Skins & Keyboards
 - [红薯猫](https://workshop.kurocat.cc/skins/sweet-potato-cat/) （作者：佚名）: 红薯猫
