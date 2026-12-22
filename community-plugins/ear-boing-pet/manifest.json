@@ -1,16 +1,16 @@
 {
   "formatVersion": 1,
   "id": "ear-boing-pet",
-  "name": "摸耳朵弹弹弹",
-  "nameEn": "Bouncy Ear Petting",
+  "name": "摸耳弹跳",
+  "nameEn": "Ear Boing",
   "version": "1.0.0",
   "author": "KuroCat 社区",
   "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
   "category": "fx",
-  "description": "鼠标轻扫或点击舞台真猫左右耳时触发独立弹簧阻尼回弹，并从耳尖绽放爱心、星光或音符粒子，支持调节弹力强度、触发方式与视觉波纹提示。",
-  "descriptionEn": "Hover or click KuroCat's real left or right ear to trigger independent spring-damped boing physics with hearts, sparkles, or notes, plus tunable strength and visual ripples.",
-  "tags": ["摸耳朵", "物理回弹", "互动特效", "粒子"],
-  "tagsEn": ["Ear Boing", "Spring Physics", "Petting", "Particles"],
+  "description": "轻抚或点击真猫左右耳，触发柔软折耳回弹、细腻动效弧线与淡粉小爱心，保留完整 65% 键盘与橙框鼠标，支持调节弹力强度与触发方式。",
+  "descriptionEn": "Hover or click KuroCat's real left or right ear for a soft springy ear bend with crisp motion arcs and gentle pastel pink hearts, keeping the full desk scene intact.",
+  "tags": ["摸耳弹跳", "折耳回弹", "淡粉爱心", "互动特效"],
+  "tagsEn": ["Ear Boing", "Spring Physics", "Hearts", "Petting"],
   "permissions": [
     "events:hover",
     "overlay:render",
@@ -18,11 +18,10 @@
   ],
   "interactiveOverlay": false,
   "defaultConfig": {
-    "bounceStrength": 1.0,
+    "bounceStrength": 1.1,
     "particleStyle": "hearts",
     "sensitivity": "hover",
-    "enableSoundHint": false,
-    "accentColor": "#EC4899"
+    "accentColor": "#F79BB0"
   },
   "settingsSchema": [
     {
@@ -31,47 +30,40 @@
       "label": "耳尖弹力强度",
       "labelEn": "Bounce Strength",
       "group": "main",
-      "min": 0.4,
-      "max": 1.8,
+      "min": 0.5,
+      "max": 1.6,
       "step": 0.1,
       "unit": "x"
     },
     {
       "key": "particleStyle",
       "type": "select",
-      "label": "粒子反馈样式",
-      "labelEn": "Particle Style",
+      "label": "耳畔特效样式",
+      "labelEn": "Accent Style",
       "group": "main",
       "options": [
-        { "value": "hearts", "label": "爱心泡泡", "labelEn": "Floating Hearts" },
-        { "value": "sparkles", "label": "星光闪烁", "labelEn": "Twinkle Sparkles" },
+        { "value": "hearts", "label": "淡粉小爱心", "labelEn": "Soft Pink Hearts" },
+        { "value": "sparkles", "label": "暖金星芒", "labelEn": "Warm Sparkles" },
         { "value": "notes", "label": "俏皮音符", "labelEn": "Playful Notes" },
-        { "value": "none", "label": "关闭粒子", "labelEn": "None" }
+        { "value": "none", "label": "仅折耳动效线", "labelEn": "Motion Arcs Only" }
       ]
     },
     {
       "key": "sensitivity",
       "type": "select",
-      "label": "触发灵敏度",
+      "label": "触发方式",
       "labelEn": "Trigger Mode",
       "group": "main",
       "options": [
-        { "value": "hover", "label": "轻触悬停 / 点击", "labelEn": "Hover & Click" },
+        { "value": "hover", "label": "悬停 / 点击触发", "labelEn": "Hover & Click" },
         { "value": "click", "label": "仅点击触发", "labelEn": "Click Only" }
       ]
     },
     {
-      "key": "enableSoundHint",
-      "type": "boolean",
-      "label": "视觉音波涟漪提示",
-      "labelEn": "Visual Boing Ripple Hint",
-      "group": "appearance"
-    },
-    {
       "key": "accentColor",
       "type": "color",
-      "label": "主题强调色",
-      "labelEn": "Accent Color",
+      "label": "爱心配色",
+      "labelEn": "Heart Color",
       "group": "appearance"
     }
   ],

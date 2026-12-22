@@ -1,16 +1,16 @@
 {
   "formatVersion": 1,
   "id": "voice-mouth-sync",
-  "name": "麦克风说话张嘴同步",
-  "nameEn": "Voice Mouth Sync",
+  "name": "说话张嘴",
+  "nameEn": "Voice Sync",
   "version": "1.0.0",
   "author": "KuroCat 社区",
   "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
   "category": "stream",
-  "description": "随说话音量实时驱动舞台真猫嘴巴张合，并在嘴畔绽放柔和声波涟漪，绝不自动弹窗申请麦克风权限；网页端支持底部滑块与自动演示，桌面实麦采集待宿主接口接入。",
-  "descriptionEn": "Drives KuroCat's real mouth open/close in sync with voice level plus subtle sound-wave arcs, never auto-prompting for microphone permission. Web preview uses slider/demo; desktop mic capture awaits host APIs.",
-  "tags": ["直播互动", "说话张嘴", "声波", "口型同步"],
-  "tagsEn": ["Stream", "Mouth Sync", "Voice", "Lip Sync"],
+  "description": "随说话音量在胡须间实时张合粉嫩小嘴，并在脸颊旁绽放 3 道珊瑚橙轻声波，绝不自动申请麦克风权限；网页端支持滑块与模拟说话演示，桌面实麦采集待宿主接入。",
+  "descriptionEn": "Syncs a cute tiny pink open mouth between KuroCat's whiskers with voice level plus 3 gentle coral sound-wave arcs, never auto-prompting for microphone access. Web uses slider/demo; desktop mic capture awaits host APIs.",
+  "tags": ["说话张嘴", "口型同步", "声波", "直播互动"],
+  "tagsEn": ["Voice Sync", "Mouth Sync", "Sound Waves", "Stream"],
   "permissions": [
     "overlay:render",
     "cat:visual-state"
@@ -20,7 +20,7 @@
     "sensitivity": 1.1,
     "threshold": 0.12,
     "showWaves": true,
-    "accentColor": "#10B981"
+    "accentColor": "#EA735E"
   },
   "settingsSchema": [
     {
@@ -47,22 +47,22 @@
     {
       "key": "showWaves",
       "type": "boolean",
-      "label": "显示嘴畔声波涟漪",
-      "labelEn": "Show Voice Wave Arcs",
+      "label": "显示右侧轻声波",
+      "labelEn": "Show Sound-Wave Arcs",
       "group": "appearance"
     },
     {
       "key": "accentColor",
       "type": "color",
-      "label": "电平与声波主题色",
-      "labelEn": "Meter Accent Color",
+      "label": "声波配色",
+      "labelEn": "Wave Color",
       "group": "appearance"
     }
   ],
   "webPreview": {
     "supported": true,
-    "reason": "网页端默认通过底部滑块或自动语音演示实时驱动真猫嘴型，绝不自动申请麦克风；桌面端低延迟系统麦克风电平采集待桌面宿主接口接入。",
-    "reasonEn": "Web preview drives the real cat's mouth via slider or auto-demo without auto-prompting mic access; native low-latency microphone capture awaits desktop host APIs.",
+    "reason": "网页端通过音量滑块或内置模拟说话动画实时驱动真猫张嘴与声波，绝不自动弹窗申请麦克风权限；桌面端实时麦克风采集待桌面宿主接口接入。",
+    "reasonEn": "Web preview uses a volume slider or simulated speech without ever requesting microphone permission; native microphone capture awaits desktop host APIs.",
     "requiredNativeCapabilities": [
       "os:media-session"
     ]

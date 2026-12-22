@@ -9364,3 +9364,668 @@ html.sky-dismissed .sky-bar {
     gap: 16px;
   }
 }
+
+
+/* ==========================================================================
+ * Plugin Marketplace v3 — Clean Flat Card Grid + Sleek Split Detail Modal
+ * ========================================================================== */
+.pmarket-shell {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 24px 28px;
+  background: var(--bg-canvas, #F6F1E9);
+}
+
+.pmarket-shell[hidden] {
+  display: none !important;
+}
+
+.pmarket-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.pmarket-filters {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.pmarket-pill {
+  border: 1px solid rgba(43, 38, 35, 0.11);
+  background: rgba(255, 253, 249, 0.78);
+  color: #5C534A;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.pmarket-pill:hover {
+  background: #FFFDF9;
+  color: #2B2623;
+  border-color: rgba(43, 38, 35, 0.22);
+}
+
+.pmarket-pill.active {
+  background: #2B2623;
+  color: #FFFDF9;
+  border-color: #2B2623;
+}
+
+.pmarket-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pmarket-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 11px;
+  height: 34px;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.9);
+  border: 1px solid rgba(43, 38, 35, 0.12);
+  color: #7A6F64;
+}
+
+.pmarket-search input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 12.5px;
+  color: #2B2623;
+  width: 148px;
+}
+
+.pmarket-link-btn {
+  border: none;
+  background: transparent;
+  color: #6B6157;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.pmarket-link-btn:hover {
+  color: #2B2623;
+  background: rgba(43, 38, 35, 0.06);
+}
+
+.pmarket-body {
+  flex: 1 0 auto;
+}
+
+.pmarket-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 1180px) {
+  .pmarket-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .pmarket-shell {
+    padding: 16px 16px 32px;
+  }
+  .pmarket-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (max-width: 520px) {
+  .pmarket-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pmarket-card {
+  appearance: none;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 1px solid rgba(43, 38, 35, 0.09);
+  border-radius: 16px;
+  background: #FFFDF9;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(43, 38, 35, 0.04);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.pmarket-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(43, 38, 35, 0.09);
+  border-color: rgba(43, 38, 35, 0.18);
+}
+
+.pmarket-card:focus-visible {
+  outline: 2px solid #B45309;
+  outline-offset: 2px;
+}
+
+.pmarket-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  background: #F4EEE3;
+  overflow: hidden;
+}
+
+.pmarket-cover-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.pmarket-card-body {
+  padding: 9px 12px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.pmarket-card-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pmarket-card-title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #231F1C;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pmarket-desktop-tag {
+  font-size: 11px;
+  font-weight: 500;
+  color: #8C8277;
+  flex-shrink: 0;
+}
+
+.pmarket-card-desc {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #7A6F64;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pmarket-state {
+  padding: 48px 16px;
+  text-align: center;
+  color: #7A6F64;
+  font-size: 13.5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* --- Sleek Split Detail Modal --- */
+.pmodal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(29, 25, 22, 0.42);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.pmodal-backdrop[hidden] {
+  display: none !important;
+}
+
+.pmodal-dialog {
+  width: min(94vw, 960px);
+  height: min(86vh, 610px);
+  display: grid;
+  grid-template-columns: 58% 42%;
+  background: #FFFDF9;
+  border-radius: 22px;
+  border: 1px solid rgba(43, 38, 35, 0.10);
+  box-shadow: 0 28px 72px rgba(23, 19, 16, 0.24);
+  overflow: hidden;
+}
+
+.pmodal-stage-pane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 22px 16px;
+  background: #F4EEE3;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.pmodal-cat-slot {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pmodal-stage-pane .pstage-cat-box {
+  position: relative;
+  width: 450px;
+  height: 400px;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.pmodal-stage-pane #plugins-stage-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  outline: none;
+}
+
+.pmodal-desktop-only-card {
+  width: 100%;
+  max-width: 440px;
+  margin-top: 8px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255, 253, 249, 0.94);
+  border: 1px solid rgba(43, 38, 35, 0.11);
+  box-shadow: 0 6px 20px rgba(43, 38, 35, 0.06);
+  text-align: left;
+}
+
+.pmodal-desktop-only-head {
+  font-size: 13px;
+  font-weight: 700;
+  color: #2B2623;
+  margin-bottom: 5px;
+}
+
+.pmodal-desktop-only-reason {
+  margin: 0 0 8px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #6B6157;
+}
+
+.pmodal-desktop-only-caps {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: #524A42;
+}
+
+.pmodal-controls {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding-top: 10px;
+  flex-shrink: 0;
+}
+
+.pmodal-ctrl-bar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.88);
+  border: 1px solid rgba(43, 38, 35, 0.10);
+  box-shadow: 0 4px 14px rgba(43, 38, 35, 0.06);
+}
+
+.pmodal-ctrl-bar[hidden] {
+  display: none !important;
+}
+
+.pmodal-ctrl-hint {
+  font-size: 12px;
+  color: #6B6157;
+  font-weight: 500;
+}
+
+.pmodal-seg-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pmodal-seg-btn {
+  border: none;
+  background: transparent;
+  color: #5C534A;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.pmodal-seg-btn:hover {
+  background: rgba(43, 38, 35, 0.07);
+  color: #231F1C;
+}
+
+.pmodal-seg-btn.active {
+  background: #2B2623;
+  color: #FFFDF9;
+}
+
+.pmodal-btn-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pmodal-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(43, 38, 35, 0.14);
+  background: #FFFDF9;
+  color: #2B2623;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.pmodal-ctrl-btn:hover {
+  background: #F4EEE3;
+  border-color: rgba(43, 38, 35, 0.24);
+}
+
+.pmodal-ctrl-btn.is-active,
+.pmodal-ctrl-btn[aria-pressed="true"] {
+  background: #2B2623;
+  color: #FFFDF9;
+  border-color: #2B2623;
+}
+
+.pmodal-slider-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.pmodal-slider-wrap input[type="range"] {
+  width: 112px;
+  accent-color: #EA735E;
+  cursor: pointer;
+}
+
+.pmodal-slider-val {
+  font-size: 12px;
+  font-weight: 700;
+  color: #2B2623;
+  min-width: 34px;
+}
+
+.pmodal-pw-bar {
+  border-radius: 12px;
+  padding: 6px 8px;
+}
+
+.pmodal-pw-input {
+  width: 240px;
+  border: 1px solid rgba(43, 38, 35, 0.14);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  background: #FFFFFF;
+  color: #231F1C;
+  outline: none;
+}
+
+.pmodal-pw-input:focus {
+  border-color: #1E5631;
+}
+
+/* Right Info Pane */
+.pmodal-info-pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #FFFDF9;
+  border-left: 1px solid rgba(43, 38, 35, 0.08);
+}
+
+.pmodal-info-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 20px 14px 22px;
+  border-bottom: 1px solid rgba(43, 38, 35, 0.07);
+  flex-shrink: 0;
+}
+
+.pmodal-title-wrap {
+  min-width: 0;
+}
+
+.pmodal-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: #231F1C;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.pmodal-meta {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #8A8177;
+}
+
+.pmodal-close-btn {
+  flex-shrink: 0;
+}
+
+.pmodal-info-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pmodal-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #3E3731;
+}
+
+.pmodal-block {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #F7F3EC;
+  border: 1px solid rgba(43, 38, 35, 0.06);
+}
+
+.pmodal-block-title {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #2B2623;
+}
+
+.pmodal-steps {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12.2px;
+  line-height: 1.65;
+  color: #5C534A;
+}
+
+.pmodal-steps code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  background: rgba(43, 38, 35, 0.07);
+  padding: 1px 5px;
+  border-radius: 5px;
+  color: #2B2623;
+}
+
+.pmodal-cap-text {
+  margin: 0;
+  font-size: 12.2px;
+  line-height: 1.6;
+  color: #5C534A;
+}
+
+.pmodal-cap-list {
+  margin: 7px 0 0;
+  padding-left: 16px;
+  font-size: 11.8px;
+  line-height: 1.55;
+  color: #6B6157;
+}
+
+.pmodal-settings-details {
+  border: 1px solid rgba(43, 38, 35, 0.09);
+  border-radius: 12px;
+  background: #FFFDF9;
+  padding: 10px 13px;
+}
+
+.pmodal-settings-details summary {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #4A423B;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pmodal-settings-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.pmodal-settings-details summary::after {
+  content: '▾';
+  font-size: 12px;
+  color: #8A8177;
+  transition: transform 0.15s ease;
+}
+
+.pmodal-settings-details[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.pmodal-settings-body {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pmodal-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: #4A423B;
+}
+
+.pmodal-setting-row select,
+.pmodal-setting-row input[type="color"] {
+  border: 1px solid rgba(43, 38, 35, 0.14);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 12px;
+  background: #FFFDF9;
+  color: #231F1C;
+}
+
+.pmodal-setting-range-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.pmodal-setting-range-wrap input[type="range"] {
+  width: 92px;
+  accent-color: #B45309;
+}
+
+.pmodal-setting-val {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #2B2623;
+  min-width: 38px;
+  text-align: right;
+}
+
+.pmodal-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  padding: 14px 22px 18px;
+  border-top: 1px solid rgba(43, 38, 35, 0.08);
+  background: #FFFDF9;
+  flex-shrink: 0;
+}
+
+@media (max-width: 860px) {
+  .pmodal-dialog {
+    grid-template-columns: 1fr;
+    grid-template-rows: 52% 48%;
+    height: 92vh;
+  }
+  .pmodal-info-pane {
+    border-left: none;
+    border-top: 1px solid rgba(43, 38, 35, 0.08);
+  }
+}

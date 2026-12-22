@@ -9,111 +9,51 @@
       height: 100%;
       overflow: hidden;
       background: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
       pointer-events: none;
-    }
-    .hud {
-      position: fixed;
-      top: 12px;
-      left: 12px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(23, 25, 30, 0.80);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 4px 14px rgba(23, 25, 30, 0.12);
-      color: rgba(255, 252, 248, 0.94);
-      font-size: 11px;
-      font-weight: 600;
-      opacity: 0;
-      transform: translateY(-4px) scale(0.96);
-      transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-      white-space: nowrap;
-    }
-    .hud.visible {
-      opacity: 0.92;
-      transform: translateY(0) scale(1);
-    }
-    .hud.align-right {
-      left: auto;
-      right: 12px;
-    }
-    .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #F59E0B;
-      box-shadow: 0 0 7px rgba(245, 158, 11, 0.8);
-      flex-shrink: 0;
-    }
-    .key {
-      font-family: ui-monospace, "SF Mono", Menlo, monospace;
-      font-size: 10px;
-      font-weight: 700;
-      color: #FDE68A;
-      padding: 1px 5px;
-      border-radius: 5px;
-      background: rgba(255, 255, 255, 0.12);
     }
   </style>
 </head>
 <body>
-  <div class="hud" id="hud">
-    <span class="dot"></span>
-    <span id="label">缩边探头中</span>
-    <span class="key" id="hotkey">Ctrl+Shift+H</span>
-  </div>
   <script>
     (function () {
       'use strict';
       const api = window.KuroPlugin;
-      let locale = 'zh';
-      let peeking = false;
+      const VALID_SIDES = ['right', 'bottom', 'left', 'top'];
+      let peeking = true;
       let cfg = {
         side: 'right',
-        peekScale: 0.65,
-        peekOpacity: 0.75,
+        peekScale: 0.78,
+        peekOpacity: 0.96,
         hotkeyHint: 'Ctrl+Shift+H',
         showPaws: true,
         animateBounce: true
       };
 
-      const hud = document.getElementById('hud');
-      const label = document.getElementById('label');
-      const hotkey = document.getElementById('hotkey');
-
-      function isEn() { return locale === 'en'; }
+      function normalizeSide(s) {
+        return VALID_SIDES.includes(s) ? s : 'right';
+      }
 
       function syncCat() {
-        const scale = Math.max(0.45, Math.min(0.9, Number(cfg.peekScale) || 0.65));
-        const opacity = Math.max(0.4, Math.min(1.0, Number(cfg.peekOpacity) || 0.75));
+        const scale = Math.max(0.45, Math.min(0.95, Number(cfg.peekScale) || 0.78));
+        const opacity = Math.max(0.4, Math.min(1.0, Number(cfg.peekOpacity) || 0.96));
         api.setCatState({
           opacity: peeking ? opacity : 1.0,
-          transitionMs: cfg.animateBounce ? 200 : 280,
-          mood: peeking ? 'shy' : 'normal',
+          transitionMs: cfg.animateBounce ? 180 : 260,
+          mood: 'normal',
           edgePeek: {
             active: peeking,
-            side: cfg.side === 'left' ? 'left' : 'right',
+            side: normalizeSide(cfg.side),
             scale,
             opacity,
-            showPaws: Boolean(cfg.showPaws),
-            animateBounce: Boolean(cfg.animateBounce)
+            showPaws: cfg.showPaws !== false,
+            animateBounce: cfg.animateBounce !== false
           }
         });
-        hud.classList.toggle('visible', peeking);
-        hud.classList.toggle('align-right', cfg.side === 'left');
-        const sideTxt = cfg.side === 'left' ? (isEn() ? 'Left Edge' : '贴左探头') : (isEn() ? 'Right Edge' : '贴右探头');
-        label.textContent = sideTxt + ' · ' + Math.round(opacity * 100) + '%';
-        hotkey.textContent = cfg.hotkeyHint || 'Ctrl+Shift+H';
       }
 
       api.onInit((ctx) => {
-        locale = ctx.locale === 'en' ? 'en' : 'zh';
         cfg = Object.assign({}, cfg, ctx.config || {});
+        peeking = true;
         syncCat();
       });
       api.onConfigChange((next) => {
@@ -126,17 +66,22 @@
           syncCat();
         }
       });
-      api.onLocaleChange((nextLocale) => {
-        locale = nextLocale === 'en' ? 'en' : 'zh';
-        syncCat();
-      });
       api.onEvent('edgeToggle', () => {
         peeking = !peeking;
         syncCat();
       });
       api.onEvent('demoAction', (ev) => {
-        if (ev && ev.action === 'edgeToggle') {
+        if (!ev) return;
+        if (ev.action === 'edgeToggle') {
           peeking = !peeking;
+          syncCat();
+        } else if (ev.action === 'edgeSide') {
+          if (ev.side === 'off' || ev.side === 'normal') {
+            peeking = false;
+          } else if (VALID_SIDES.includes(ev.side)) {
+            cfg.side = ev.side;
+            peeking = true;
+          }
           syncCat();
         }
       });

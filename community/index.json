@@ -1,7 +1,95 @@
 {
-  "generatedAt": "2026-12-20T14:46:36.393Z",
-  "count": 142,
+  "generatedAt": "2026-12-22T11:22:35.066Z",
+  "count": 143,
   "skins": [
+    {
+      "slug": "loki-black-cat",
+      "title": "Loki小黑喵",
+      "author": "白戮黧",
+      "authorUrl": "",
+      "description": "三公主猫の时候✨ 请支持我们九界第一法师！",
+      "tags": [
+        "Loki",
+        "洛基",
+        "黑猫"
+      ],
+      "createdAt": "2026-12-22",
+      "skinPath": "./community/loki-black-cat/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 1,
+      "regionCount": 0,
+      "sizeBytes": 83489,
+      "paletteSummary": [
+        "#000000",
+        "#96D35F"
+      ]
+    },
+    {
+      "slug": "pikachu-tayce",
+      "title": "皮卡丘（？）",
+      "author": "Tayce",
+      "authorUrl": "",
+      "description": "皮卡皮卡皮卡丘（应该不会被老任噶掉吧（））",
+      "tags": [
+        "皮卡丘"
+      ],
+      "createdAt": "2026-12-22",
+      "skinPath": "./community/pikachu-tayce/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 0,
+      "regionCount": 0,
+      "sizeBytes": 116720,
+      "paletteSummary": [
+        "#F8D581",
+        "#FFFDFA"
+      ]
+    },
+    {
+      "slug": "tantan-cowcat",
+      "title": "炭炭",
+      "author": "离谱",
+      "authorUrl": "",
+      "description": "奶奶家的奶牛小猫咪，很温顺很有灵气的咪。一双金瞳能轻松拥有猫生大片！",
+      "tags": [
+        "奶牛猫",
+        "可爱咪"
+      ],
+      "createdAt": "2026-12-22",
+      "skinPath": "./community/tantan-cowcat/skin.kurocat",
+      "previewPath": null,
+      "previewType": null,
+      "decorationCount": 0,
+      "regionCount": 3,
+      "sizeBytes": 105618,
+      "paletteSummary": [
+        "#040607",
+        "#1B1D14",
+        "#FAE61B"
+      ]
+    },
+    {
+      "slug": "sweet-potato-cat",
+      "title": "红薯猫",
+      "author": "佚名",
+      "authorUrl": "",
+      "description": "红薯猫",
+      "tags": [
+        "猫"
+      ],
+      "createdAt": "2026-12-21",
+      "skinPath": "./community/sweet-potato-cat/skin.kurocat",
+      "previewPath": "./community/sweet-potato-cat/preview.png",
+      "previewType": "png",
+      "decorationCount": 0,
+      "regionCount": 0,
+      "sizeBytes": 691,
+      "paletteSummary": [
+        "#EF6B9D",
+        "#101A4D"
+      ]
+    },
     {
       "slug": "cat-rohan",
       "title": "猫猫rohan",
@@ -48,73 +136,6 @@
       "paletteSummary": [
         "#CAB495",
         "#BFB366"
-      ]
-    },
-    {
-      "slug": "loki-black-cat",
-      "title": "Loki小黑喵",
-      "author": "白戮黧",
-      "authorUrl": "",
-      "description": "三公主猫の时候✨ 请支持我们九界第一法师！",
-      "tags": [
-        "Loki",
-        "洛基",
-        "黑猫"
-      ],
-      "createdAt": "2026-12-20",
-      "skinPath": "./community/loki-black-cat/skin.kurocat",
-      "previewPath": null,
-      "previewType": null,
-      "decorationCount": 1,
-      "regionCount": 0,
-      "sizeBytes": 83489,
-      "paletteSummary": [
-        "#000000",
-        "#96D35F"
-      ]
-    },
-    {
-      "slug": "pikachu-tayce",
-      "title": "皮卡丘（？）",
-      "author": "Tayce",
-      "authorUrl": "",
-      "description": "皮卡皮卡皮卡丘（应该不会被老任噶掉吧（））",
-      "tags": [
-        "皮卡丘"
-      ],
-      "createdAt": "2026-12-20",
-      "skinPath": "./community/pikachu-tayce/skin.kurocat",
-      "previewPath": null,
-      "previewType": null,
-      "decorationCount": 0,
-      "regionCount": 0,
-      "sizeBytes": 116720,
-      "paletteSummary": [
-        "#F8D581",
-        "#FFFDFA"
-      ]
-    },
-    {
-      "slug": "tantan-cowcat",
-      "title": "炭炭",
-      "author": "离谱",
-      "authorUrl": "",
-      "description": "奶奶家的奶牛小猫咪，很温顺很有灵气的咪。一双金瞳能轻松拥有猫生大片！",
-      "tags": [
-        "奶牛猫",
-        "可爱咪"
-      ],
-      "createdAt": "2026-12-20",
-      "skinPath": "./community/tantan-cowcat/skin.kurocat",
-      "previewPath": null,
-      "previewType": null,
-      "decorationCount": 0,
-      "regionCount": 3,
-      "sizeBytes": 105618,
-      "paletteSummary": [
-        "#040607",
-        "#1B1D14",
-        "#FAE61B"
       ]
     },
     {

@@ -268,7 +268,7 @@ const PLUGIN_HIGHLIGHTS = {
       },
       {
         q: "哪些官方插件支持在网页端 WebViewer 直接免费试玩？",
-        a: "除本插件外，番茄专注钟（pomodoro-timer）、密码捂眼（paw-cover-privacy）、连击星光（typing-combo-fx）、大小写提示（caps-lock-indicator）、悬停半透（hover-transparent）、换肤剧场（skin-swap-theater）以及热键缩边探头、摸耳朵弹弹弹、打字爪子回胸、音乐节拍耳机律动、说话张嘴同步、下班倒计时、整点喵呜报时、键鼠朝猫翻转与尾巴按键触发共 15 款官方插件均支持免安装网页实时试玩。",
+        a: "除本插件外，贴边探头（edge-peek-hide）、摸耳弹跳（ear-boing-pet）、音乐律动（music-beat-pulse）、说话张嘴（voice-mouth-sync）、番茄专注（pomodoro-timer）、隐私捂眼（paw-cover-privacy）、连击特效（typing-combo-fx）、大小写徽章（caps-lock-indicator）、悬停透明（hover-transparent）与换肤剧场（skin-swap-theater）共 10 款官方插件均支持免安装网页实时体验。",
       },
     ],
   },

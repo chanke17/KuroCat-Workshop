@@ -455,10 +455,15 @@ My plugin files or idea:
     else if (activeRoute === 'plugins') {
       const cnt = window.KuroPlugins && typeof window.KuroPlugins.getCount === 'function' ? window.KuroPlugins.getCount() : 0;
       const playable = window.KuroPlugins && typeof window.KuroPlugins.getPlayableCount === 'function' ? window.KuroPlugins.getPlayableCount() : 0;
+      const desktopOnly = Math.max(0, cnt - playable);
       const isEnLang = window.KuroI18n && window.KuroI18n.lang === 'en';
-      topbarPageMeta.textContent = isEnLang
-        ? `${cnt} plugins · ${playable} playable online`
-        : `${cnt} 款插件 · ${playable} 款可在线体验`;
+      topbarPageMeta.textContent = desktopOnly > 0
+        ? (isEnLang
+            ? `${cnt} plugins · ${playable} playable online · ${desktopOnly} desktop-only`
+            : `${cnt} 款插件 · ${playable} 款可在线体验 · ${desktopOnly} 款仅桌面端`)
+        : (isEnLang
+            ? `${cnt} plugins · ${playable} playable online`
+            : `${cnt} 款插件 · ${playable} 款可在线体验`);
     }
     else if (activeRoute === 'guide') topbarPageMeta.textContent = 'AI Agent 一键投稿 · Fork PR 规范 · 无代码 Issue';
     else topbarPageMeta.textContent = '';
@@ -583,11 +588,7 @@ My plugin files or idea:
       const [skinsRes, accRes, kbRes] = await Promise.all([
         fetch(`./community/index.json${bust}`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : { skins: [] })),
         fetch(`./community-accessories/index.json${bust}`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : { accessories: [] })),
-        fetch(`./community-keyboards/index.json${bust}`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : { keyboards: [] })),
-        fetchDownloadCounts(),
-        window.KuroComments && typeof window.KuroComments.fetchCounts === 'function'
-          ? window.KuroComments.fetchCounts('skin')
-          : Promise.resolve()
+        fetch(`./community-keyboards/index.json${bust}`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : { keyboards: [] }))
       ]);
       skinsData = Array.isArray(skinsRes.skins) ? skinsRes.skins : [];
       accessoriesData = Array.isArray(accRes.accessories) ? accRes.accessories : [];
@@ -604,6 +605,16 @@ My plugin files or idea:
     document.getElementById('plaza-skins-count').textContent = String(skinsData.length);
     document.getElementById('plaza-accessories-count').textContent = String(accessoriesData.length);
     document.getElementById('plaza-keyboards-count').textContent = String(keyboardsData.length);
+
+    // Fetch remote download/comment counters asynchronously so sidebar counts never block
+    Promise.all([
+      fetchDownloadCounts().catch(() => {}),
+      window.KuroComments && typeof window.KuroComments.fetchCounts === 'function'
+        ? window.KuroComments.fetchCounts('skin').catch(() => {})
+        : Promise.resolve()
+    ]).then(() => {
+      if (activeRoute.startsWith('plaza-')) renderActivePlazaGrid();
+    });
     const pts = document.getElementById('plugins-tab-skins-count');
     const pta = document.getElementById('plugins-tab-accessories-count');
     const ptk = document.getElementById('plugins-tab-keyboards-count');

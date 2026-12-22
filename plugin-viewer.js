@@ -1218,6 +1218,7 @@
       catState.headphonesActive = false;
       catState.beatPulse = 0;
       catState.yawnAmount = 0;
+      catState.voiceMouth = 0;
       catState.tailTyping = 0;
       catState.tailFlickX = 0;
       catState.pawTrails = [];
@@ -1318,12 +1319,12 @@
     if (prefersReducedMotion()) return;
     const str = Math.max(0.4, Math.min(1.8, Number(strength) || 1.0));
     if (side === 'left' || side === 'both') {
-      leftEarVel -= 8.4 * str;
-      if (side === 'left') rightEarVel += 1.8 * str;
+      leftEarAngle = Math.min(leftEarAngle, -0.56 * str);
+      leftEarVel -= 3.2 * str;
     }
     if (side === 'right' || side === 'both') {
-      rightEarVel += 8.4 * str;
-      if (side === 'right') leftEarVel -= 1.8 * str;
+      rightEarAngle = Math.max(rightEarAngle, 0.56 * str);
+      rightEarVel += 3.2 * str;
     }
   }
 
@@ -1336,14 +1337,14 @@
     let maxEarFold = 0;
     let bestMood = 'normal';
     let bestMoodPrio = 0;
-    let edgePeek = { active: false, side: 'right', scale: 0.65, opacity: 0.75, showPaws: true, animateBounce: true };
+    let edgePeek = { active: false, side: 'right', scale: 0.78, opacity: 0.96, showPaws: true, animateBounce: true };
     let pawRetract = { active: false, liftHeight: 28, retractDelayMs: 140, curve: 'playful', showTrail: true };
     let maxMouthOpen = 0;
     let tailWag = { active: false, style: 'swish', speed: 1.0 };
     let flipKeysToCat = false;
     let flipMouseToCat = false;
     let headphonesActive = false;
-    let headphonesColor = '#F59E0B';
+    let headphonesColor = '#EA6B4E';
     let maxBeatPulse = 0;
 
     for (const s of sessionsBySlug.values()) {
@@ -1529,21 +1530,29 @@
       if (patch.skinSwapAnim === 'sparkle' && !prefersReducedMotion() && catState) {
         spawnStageSparkles(8);
       }
-      // v2 real-stage cat hooks (strictly whitelisted & clamped)
+      // v3 real-stage cat hooks (strictly whitelisted & clamped)
       if (patch.edgePeek && typeof patch.edgePeek === 'object') {
         const ep = patch.edgePeek;
-        const prevActive = Boolean(session.visualPatch.edgePeek && session.visualPatch.edgePeek.active);
+        const prev = session.visualPatch.edgePeek;
+        const prevActive = Boolean(prev && prev.active);
+        const prevSide = prev && prev.side ? prev.side : 'right';
         const nextActive = Boolean(ep.active);
+        const nextSide = ['right', 'bottom', 'left', 'top'].includes(ep.side) ? ep.side : 'right';
         session.visualPatch.edgePeek = {
           active: nextActive,
-          side: ep.side === 'left' ? 'left' : 'right',
-          scale: Math.max(0.45, Math.min(0.9, Number(ep.scale) || 0.65)),
-          opacity: Math.max(0.4, Math.min(1.0, Number(ep.opacity) || 0.75)),
+          side: nextSide,
+          scale: Math.max(0.45, Math.min(0.95, Number(ep.scale) || 0.78)),
+          opacity: Math.max(0.4, Math.min(1.0, Number(ep.opacity) || 0.96)),
           showPaws: ep.showPaws !== false,
           animateBounce: ep.animateBounce !== false
         };
-        if (nextActive !== prevActive && session.visualPatch.edgePeek.animateBounce && !prefersReducedMotion()) {
-          edgePeekVel += nextActive ? 3.2 : -2.8;
+        if (session.visualPatch.edgePeek.animateBounce && !prefersReducedMotion()) {
+          if (nextActive !== prevActive) {
+            edgePeekVel += nextActive ? 3.2 : -2.8;
+          } else if (nextActive && prevSide !== nextSide) {
+            edgePeekPos = 0.28;
+            edgePeekVel = 3.6;
+          }
         }
       }
       if (patch.earBoing && typeof patch.earBoing === 'object') {
@@ -1553,7 +1562,6 @@
           session._lastEarBoingTrigger = trig;
           const side = eb.side === 'left' || eb.side === 'right' ? eb.side : 'both';
           triggerEarSpring(side, Number(eb.strength) || 1.0);
-          petHeadHold = Math.max(petHeadHold, 0.75);
         }
       }
       if (patch.pawRetract && typeof patch.pawRetract === 'object') {
@@ -2211,21 +2219,21 @@
       }
       catState.edgePeekProgress = Math.max(0, Math.min(1.08, edgePeekPos));
       catState.edgePeekSide = (epCfg && epCfg.side) || 'right';
-      catState.edgePeekScale = (epCfg && epCfg.scale) || 0.65;
+      catState.edgePeekScale = (epCfg && epCfg.scale) || 0.78;
       catState.edgePeekShowPaws = epCfg ? epCfg.showPaws !== false : true;
 
-      // Independent left & right ear damped springs (for ear-boing-pet)
-      leftEarVel += (-210 * leftEarAngle - 9.2 * leftEarVel) * dt;
-      leftEarAngle = Math.max(-0.72, Math.min(0.72, leftEarAngle + leftEarVel * dt));
-      rightEarVel += (-210 * rightEarAngle - 9.2 * rightEarVel) * dt;
-      rightEarAngle = Math.max(-0.72, Math.min(0.72, rightEarAngle + rightEarVel * dt));
+      // Independent left & right ear damped springs (soft elastic bounce for ear-boing-pet)
+      leftEarVel += (-68 * leftEarAngle - 5.2 * leftEarVel) * dt;
+      leftEarAngle = Math.max(-0.95, Math.min(0.95, leftEarAngle + leftEarVel * dt));
+      rightEarVel += (-68 * rightEarAngle - 5.2 * rightEarVel) * dt;
+      rightEarAngle = Math.max(-0.95, Math.min(0.95, rightEarAngle + rightEarVel * dt));
       catState.leftEarBoing = leftEarAngle;
       catState.rightEarBoing = rightEarAngle;
 
-      // Real-cat mouth sync (reuses renderer.js open mouth channel)
-      const targetMouth = Math.max(0, Math.min(0.92, mergedVisual.mouthOpen || 0));
+      // Real-cat voice speaking mouth sync (dedicated cute flat-vector pink mouth, zero fangs!)
+      const targetMouth = Math.max(0, Math.min(1.0, mergedVisual.mouthOpen || 0));
       mouthOpenCur += (targetMouth - mouthOpenCur) * (1 - Math.exp(-dt * 18));
-      catState.yawnAmount = mouthOpenCur > 0.01 ? mouthOpenCur : 0;
+      catState.voiceMouth = mouthOpenCur > 0.01 ? mouthOpenCur : 0;
 
       // Real-cat tail wag trigger
       const twCfg = mergedVisual.tailWag;
@@ -2255,7 +2263,7 @@
       catState.flipKeysToCat = Boolean(mergedVisual.flipKeysToCat);
       catState.flipMouseToCat = Boolean(mergedVisual.flipMouseToCat);
       catState.headphonesActive = Boolean(mergedVisual.headphonesActive);
-      catState.headphonesColor = mergedVisual.headphonesColor || '#F59E0B';
+      catState.headphonesColor = mergedVisual.headphonesColor || '#EA6B4E';
       catState.beatPulse = mergedVisual.beatPulse || 0;
 
       // Mood & petting feedback
@@ -2300,8 +2308,8 @@
         Renderer.stepPhysicsExtras(catState, activeResolvedSkin, 'idle', dt);
       }
 
-      // Apply plugin-driven mouthOpen & tailWag AFTER stepPhysicsExtras so idle physics never overwrites them!
-      catState.yawnAmount = mouthOpenCur > 0.01 ? mouthOpenCur : 0;
+      // Apply plugin-driven voiceMouth AFTER stepPhysicsExtras so idle physics never overwrites it!
+      catState.voiceMouth = mouthOpenCur > 0.01 ? mouthOpenCur : 0;
       if (tailWagEnergy > 0.01 || (mergedVisual.tailWag && mergedVisual.tailWag.active)) {
         catState.tailTyping = Math.max(catState.tailTyping || 0, Math.min(1, tailWagEnergy * 1.15));
         const st = (mergedVisual.tailWag && mergedVisual.tailWag.style) || 'swish';
@@ -2471,38 +2479,15 @@
       st.frontPawPose = 'cover';
       st.frontPawCoverProgress = 1.0;
       st.earFold = 0.36;
-      const liftedRect = { x: catRect.x, y: catRect.y - 12, w: catRect.w, h: catRect.h };
+      const liftedRect = { x: catRect.x, y: catRect.y - 6, w: catRect.w, h: catRect.h };
       drawProportionalCatInCover(ctx, blackSkin, st, liftedRect, 1);
 
-      const barW = 204;
-      const barH = 28;
-      const bx = (W - barW) * 0.5;
-      const by = H - barH - 12;
+      // Subtle minimal password dots (no boxed pill frame!)
       ctx.save();
-      ctx.shadowColor = 'rgba(23,25,30,0.14)';
-      ctx.shadowBlur = 10;
-      ctx.shadowOffsetY = 3;
-      ctx.fillStyle = 'rgba(255,253,249,0.96)';
-      roundRect(ctx, bx, by, barW, barH, 9);
-      ctx.fill();
-      ctx.shadowColor = 'transparent';
-      ctx.strokeStyle = '#1E5631';
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-
-      ctx.fillStyle = '#1E5631';
-      roundRect(ctx, bx + 11, by + 11, 10, 8, 2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(bx + 16, by + 11, 3.5, Math.PI, 0);
-      ctx.strokeStyle = '#1E5631';
-      ctx.lineWidth = 1.6;
-      ctx.stroke();
-
-      ctx.fillStyle = '#17191E';
+      ctx.fillStyle = 'rgba(30, 86, 49, 0.72)';
       for (let i = 0; i < 6; i++) {
         ctx.beginPath();
-        ctx.arc(bx + 36 + i * 16, by + barH * 0.5, 3.1, 0, Math.PI * 2);
+        ctx.arc(W * 0.5 - 35 + i * 14, 24, 3.2, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.restore();
@@ -2523,9 +2508,9 @@
       ctx.setLineDash([]);
 
       const cx = W * 0.56, cy = H * 0.44;
-      ctx.shadowColor = 'rgba(0,0,0,0.22)';
-      ctx.shadowBlur = 7;
-      ctx.shadowOffsetY = 3;
+      ctx.shadowColor = 'rgba(0,0,0,0.20)';
+      ctx.shadowBlur = 6;
+      ctx.shadowOffsetY = 2;
       ctx.fillStyle = '#17191E';
       ctx.strokeStyle = '#FFFFFF';
       ctx.lineWidth = 2.0;
@@ -2540,92 +2525,66 @@
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
-
-      // Top-left 30% ghost pill (leaves top-right clear for selection checkmark!)
-      ctx.shadowColor = 'transparent';
-      ctx.fillStyle = 'rgba(23,25,30,0.84)';
-      roundRect(ctx, 14, 14, 58, 24, 12);
-      ctx.fill();
-      ctx.fillStyle = '#FDE68A';
-      ctx.font = '700 11px -apple-system, BlinkMacSystemFont, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('30%', 43, 26.5);
       ctx.restore();
       ctx.restore();
       return;
     }
 
     if (slug === 'pomodoro-timer') {
-      st.headYaw = -0.20;
-      drawProportionalCatInCover(ctx, blackSkin, st, { x: catRect.x + 22, y: catRect.y, w: catRect.w, h: catRect.h }, 1);
+      st.headYaw = -0.18;
+      drawProportionalCatInCover(ctx, blackSkin, st, { x: catRect.x + 14, y: catRect.y, w: catRect.w, h: catRect.h }, 1);
 
-      // Crisp miniature Pomodoro ring widget floating top-left (leaves top-right checkmark 100% unobstructed!)
-      const cw = 108, ch = 52, cx = 14, cy = 14;
+      // Minimal open progress ring icon floating cleanly beside cat (ZERO boxed pill cards!)
+      const rx = 56, ry = 56, rr = 22;
       ctx.save();
-      ctx.shadowColor = 'rgba(23,25,30,0.14)';
-      ctx.shadowBlur = 12;
-      ctx.shadowOffsetY = 4;
-      ctx.fillStyle = 'rgba(255,253,249,0.96)';
-      roundRect(ctx, cx, cy, cw, ch, 12);
-      ctx.fill();
-      ctx.shadowColor = 'transparent';
-      ctx.strokeStyle = 'rgba(180,83,9,0.28)';
-      ctx.lineWidth = 1.4;
-      ctx.stroke();
-
-      const rx = cx + 22, ry = cy + ch * 0.5, rr = 13;
-      ctx.strokeStyle = 'rgba(23,25,30,0.10)';
-      ctx.lineWidth = 3.2;
+      ctx.strokeStyle = 'rgba(43,38,35,0.12)';
+      ctx.lineWidth = 4.2;
       ctx.beginPath();
       ctx.arc(rx, ry, rr, 0, Math.PI * 2);
       ctx.stroke();
-      ctx.strokeStyle = '#B45309';
+      ctx.strokeStyle = '#D97706';
       ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.arc(rx, ry, rr, -Math.PI * 0.5, Math.PI * 0.92);
       ctx.stroke();
-
-      ctx.fillStyle = '#17191E';
-      ctx.font = '800 15px -apple-system, BlinkMacSystemFont, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('25:00', cx + 43, cy + 22);
-      ctx.fillStyle = '#B45309';
-      ctx.font = '700 9.5px -apple-system, BlinkMacSystemFont, sans-serif';
-      ctx.fillText(isEn() ? 'FOCUS' : '专注中', cx + 43, cy + 38);
+      ctx.strokeStyle = '#2B2623';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(rx, ry);
+      ctx.lineTo(rx, ry - 11);
+      ctx.moveTo(rx, ry);
+      ctx.lineTo(rx + 8, ry + 3);
+      ctx.stroke();
       ctx.restore();
       ctx.restore();
       return;
     }
 
     if (slug === 'caps-lock-indicator') {
-      st.headYaw = -0.18;
-      drawProportionalCatInCover(ctx, blackSkin, st, { x: catRect.x + 12, y: catRect.y, w: catRect.w, h: catRect.h }, 1);
+      st.headYaw = -0.16;
+      st.keyGlow = { Caps: 0.95, A: 0.55 };
+      drawProportionalCatInCover(ctx, blackSkin, st, catRect, 1);
 
-      const kx = 14, ky = 14, kw = 92, kh = 32;
+      // Minimal floating Caps Lock upward-arrow glyph in warm amber (ZERO pill frame!)
       ctx.save();
-      ctx.shadowColor = 'rgba(217,119,6,0.32)';
-      ctx.shadowBlur = 14;
-      ctx.shadowOffsetY = 3;
-      ctx.fillStyle = '#FFF7ED';
-      roundRect(ctx, kx, ky, kw, kh, 10);
-      ctx.fill();
-      ctx.shadowColor = 'transparent';
+      const gx = 54, gy = 54;
       ctx.strokeStyle = '#D97706';
-      ctx.lineWidth = 1.8;
-      ctx.stroke();
-
-      ctx.fillStyle = '#D97706';
+      ctx.lineWidth = 2.8;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
       ctx.beginPath();
-      ctx.arc(kx + 15, ky + kh * 0.5, 4.0, 0, Math.PI * 2);
+      ctx.moveTo(gx, gy - 14);
+      ctx.lineTo(gx - 12, gy);
+      ctx.lineTo(gx - 5, gy);
+      ctx.lineTo(gx - 5, gy + 8);
+      ctx.lineTo(gx + 5, gy + 8);
+      ctx.lineTo(gx + 5, gy);
+      ctx.lineTo(gx + 12, gy);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.fillStyle = '#D97706';
+      roundRect(ctx, gx - 6, gy + 13, 12, 3.2, 1.6);
       ctx.fill();
-
-      ctx.fillStyle = '#17191E';
-      ctx.font = '800 12.5px -apple-system, BlinkMacSystemFont, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('⇪ CAPS', kx + 26, ky + kh * 0.5 + 0.5);
       ctx.restore();
       ctx.restore();
       return;
@@ -2640,12 +2599,12 @@
 
       ctx.save();
       const sparks = [
-        [W * 0.34, H * 0.64, 7.2, '#F59E0B'],
-        [W * 0.44, H * 0.52, 5.6, '#FDE047'],
-        [W * 0.56, H * 0.58, 8.0, '#F59E0B'],
-        [W * 0.67, H * 0.65, 5.2, '#FB923C'],
-        [W * 0.39, H * 0.72, 4.4, '#FEF08A'],
-        [W * 0.62, H * 0.50, 4.8, '#FDE047']
+        [W * 0.30, H * 0.58, 7.6, '#F59E0B'],
+        [W * 0.40, H * 0.44, 5.8, '#FDE047'],
+        [W * 0.58, H * 0.50, 8.2, '#F59E0B'],
+        [W * 0.70, H * 0.58, 5.6, '#FB923C'],
+        [W * 0.36, H * 0.68, 4.6, '#FBBF24'],
+        [W * 0.64, H * 0.42, 5.0, '#F59E0B']
       ];
       for (const [sx, sy, r, col] of sparks) {
         ctx.fillStyle = col;
@@ -2657,95 +2616,66 @@
         ctx.quadraticCurveTo(sx, sy, sx, sy - r);
         ctx.fill();
       }
-      // Sleek combo pill top-left (leaves top-right checkmark clear!)
-      const pw = 92, ph = 32, px = 14, py = 14;
-      ctx.fillStyle = 'rgba(23,25,30,0.88)';
-      roundRect(ctx, px, py, pw, ph, 11);
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(251,191,36,0.7)';
-      ctx.lineWidth = 1.4;
-      ctx.stroke();
-      ctx.fillStyle = '#FDE047';
-      ctx.font = '900 15px -apple-system, BlinkMacSystemFont, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('24', px + 11, py + ph * 0.5 + 0.5);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '800 9.5px -apple-system, BlinkMacSystemFont, sans-serif';
-      ctx.fillText(isEn() ? 'COMBO' : '连击', px + 36, py + ph * 0.5 + 0.5);
       ctx.restore();
       ctx.restore();
       return;
     }
 
     if (slug === 'edge-peek-hide') {
+      // 1:1 clean cover matching 01-right-peek.png: warm cream screen, crisp thin charcoal border, KuroCat peeking from right with pink toe beans (ZERO pills!)
       st.edgePeekProgress = 1.0;
       st.edgePeekSide = 'right';
-      st.edgePeekScale = 0.72;
+      st.edgePeekScale = 0.80;
       st.edgePeekShowPaws = true;
-      drawProportionalCatInCover(ctx, blackSkin, st, catRect, 0.82);
-
-      // Clean faux desktop window outline showing freed workspace + hotkey pill
-      ctx.save();
-      ctx.fillStyle = 'rgba(255,253,249,0.78)';
-      roundRect(ctx, 18, 22, 224, 194, 12);
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(23,25,30,0.14)';
-      ctx.lineWidth = 1.4;
-      ctx.stroke();
-      for (let i = 0; i < 3; i++) {
-        ctx.fillStyle = ['#F87171', '#FBBF24', '#34D399'][i];
-        ctx.beginPath();
-        ctx.arc(34 + i * 13, 36, 3.8, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.fillStyle = 'rgba(23,25,30,0.08)';
-      roundRect(ctx, 30, 54, 146, 12, 4); ctx.fill();
-      roundRect(ctx, 30, 74, 190, 9, 4); ctx.fill();
-      roundRect(ctx, 30, 90, 165, 9, 4); ctx.fill();
-      ctx.fillStyle = 'rgba(245,158,11,0.16)';
-      roundRect(ctx, 30, 110, 190, 86, 8); ctx.fill();
-
-      // Hotkey pill top-left
-      ctx.fillStyle = '#17191E';
-      roundRect(ctx, 30, 162, 108, 24, 7);
-      ctx.fill();
-      ctx.fillStyle = '#FEF08A';
-      ctx.font = '800 10px ui-monospace, monospace';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('Ctrl+Shift+H', 84, 174);
-      ctx.restore();
+      st.edgePeekHideFrame = true;
+      ctx.fillStyle = '#F4EEE3';
+      ctx.fillRect(0, 0, W, H);
+      // Draw full-frame 360x320 into cover with clean aspect fit aligned to right edge
+      const off = document.createElement('canvas');
+      off.width = 360;
+      off.height = 320;
+      const octx = off.getContext('2d');
+      Renderer.drawScene(octx, blackSkin, st, {
+        kbTheme: 'classicMilk',
+        eyeTheme: 'neonChartreuse'
+      });
+      const drawW = H * (360 / 320);
+      ctx.drawImage(off, W - drawW + 2, 0, drawW, H);
+      // Crisp thin dark charcoal outer frame matching 01-right-peek.png
+      ctx.strokeStyle = '#2B2623';
+      ctx.lineWidth = 2.6;
+      ctx.strokeRect(2.5, 2.5, W - 5, H - 5);
       ctx.restore();
       return;
     }
 
     if (slug === 'ear-boing-pet') {
-      st.rightEarBoing = 0.42;
-      st.leftEarBoing = -0.16;
-      st.petHead = 0.72;
+      // 1:1 clean cover matching 05-ear-boing-pet-v2.png: real KuroCat + keyboard + mouse + softly bent right ear + 2 crisp dark arcs + 2 tiny soft pink hearts!
+      st.rightEarBoing = 0.65;
       drawProportionalCatInCover(ctx, blackSkin, st, catRect, 1);
 
       ctx.save();
-      // Springy motion arcs around right ear
-      ctx.strokeStyle = '#EC4899';
-      ctx.lineWidth = 2.0;
+      // 2 crisp thin dark motion arcs beside the bent right ear
+      ctx.strokeStyle = '#2B2623';
+      ctx.lineWidth = 1.9;
+      ctx.lineCap = 'round';
       ctx.beginPath();
-      ctx.arc(W * 0.63, H * 0.25, 18, -0.9, 0.5);
+      ctx.arc(W * 0.625, H * 0.255, 13, -0.92, 0.35);
       ctx.stroke();
       ctx.beginPath();
-      ctx.arc(W * 0.63, H * 0.25, 27, -0.8, 0.35);
+      ctx.arc(W * 0.625, H * 0.255, 20, -0.82, 0.25);
       ctx.stroke();
-      // Floating pink hearts
-      const hearts = [[W * 0.69, H * 0.19, 9], [W * 0.75, H * 0.30, 6.5], [W * 0.31, H * 0.21, 7]];
-      ctx.fillStyle = '#EC4899';
-      for (const [hx, hy, hs] of hearts) {
+      // 2 tiny soft pastel pink hearts
+      const hearts = [[W * 0.695, H * 0.325, 9.5, 0.14], [W * 0.74, H * 0.285, 6.5, 0.24]];
+      ctx.fillStyle = '#F79BB0';
+      for (const [hx, hy, hs, rot] of hearts) {
         ctx.save();
         ctx.translate(hx, hy);
+        ctx.rotate(rot);
         ctx.beginPath();
         ctx.moveTo(0, hs * 0.45);
-        ctx.bezierCurveTo(-hs * 0.85, -hs * 0.1, -hs * 0.65, -hs * 0.8, 0, -hs * 0.25);
-        ctx.bezierCurveTo(hs * 0.65, -hs * 0.8, hs * 0.85, -hs * 0.1, 0, hs * 0.45);
+        ctx.bezierCurveTo(-hs * 0.85, -hs * 0.08, -hs * 0.65, -hs * 0.8, 0, -hs * 0.24);
+        ctx.bezierCurveTo(hs * 0.65, -hs * 0.8, hs * 0.85, -hs * 0.08, 0, hs * 0.45);
         ctx.fill();
         ctx.restore();
       }
@@ -2754,219 +2684,45 @@
       return;
     }
 
-    if (slug === 'paw-retract-bounce') {
-      st.leftPaw = { x: 158, y: 192 };
-      st.rightPaw = { x: 208, y: 204 };
-      st.leftPawActive = true;
-      st.keyGlow = { D: 0.85, F: 0.55 };
-      st.pawTrails = [
-        { x1: 150, y1: 248, x2: 152, y2: 222, life: 0.55 },
-        { x1: 152, y1: 222, x2: 158, y2: 192, life: 0.95 },
-        { x1: 214, y1: 248, x2: 212, y2: 226, life: 0.5 },
-        { x1: 212, y1: 226, x2: 208, y2: 204, life: 0.85 }
-      ];
-      drawProportionalCatInCover(ctx, blackSkin, st, catRect, 1);
-
-      ctx.save();
-      ctx.fillStyle = 'rgba(255,253,249,0.94)';
-      roundRect(ctx, 14, 14, 104, 28, 10);
-      ctx.fill();
-      ctx.strokeStyle = '#D97706';
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-      ctx.fillStyle = '#B45309';
-      ctx.font = '800 11px -apple-system, BlinkMacSystemFont, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(isEn() ? '↩ Paw Tuck' : '↩ 起爪回胸', 66, 28.5);
-      ctx.restore();
-      ctx.restore();
-      return;
-    }
-
     if (slug === 'music-beat-pulse') {
+      // 1:1 clean cover matching 07-music-beat-pulse-v2.png: coral-orange & charcoal headphones + soft side bass arcs + 3 floating notes (ZERO BPM pills!)
       st.headphonesActive = true;
-      st.headphonesColor = '#F59E0B';
-      st.beatPulse = 0.85;
-      st.headTilt = 0.08;
-      st.petHead = 0.5;
+      st.headphonesColor = '#EA6B4E';
+      st.beatPulse = 0.72;
       drawProportionalCatInCover(ctx, blackSkin, st, catRect, 1);
 
       ctx.save();
-      // Concentric beat wave arcs + floating notes
-      ctx.strokeStyle = 'rgba(245,158,11,0.55)';
-      ctx.lineWidth = 2.0;
-      ctx.beginPath(); ctx.arc(W * 0.5, H * 0.36, 74, -0.5, 0.5); ctx.stroke();
-      ctx.beginPath(); ctx.arc(W * 0.5, H * 0.36, 74, Math.PI - 0.5, Math.PI + 0.5); ctx.stroke();
-      ctx.fillStyle = '#D97706';
-      ctx.font = '800 19px -apple-system, sans-serif';
-      ctx.fillText('♪', W * 0.24, H * 0.26);
-      ctx.fillStyle = '#EC4899';
-      ctx.font = '800 16px -apple-system, sans-serif';
-      ctx.fillText('♫', W * 0.72, H * 0.22);
-      // BPM pill
-      ctx.fillStyle = 'rgba(23,25,30,0.86)';
-      roundRect(ctx, 14, 14, 82, 26, 9);
-      ctx.fill();
-      ctx.fillStyle = '#FDE047';
-      ctx.font = '800 11px ui-monospace, monospace';
+      ctx.font = '700 18px -apple-system, BlinkMacSystemFont, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('♪ 118 BPM', 55, 27.5);
+      ctx.fillStyle = '#4A3E3B';
+      ctx.fillText('♪', W * 0.30, H * 0.24);
+      ctx.fillStyle = '#EA6B4E';
+      ctx.font = '700 20px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.fillText('♫', W * 0.69, H * 0.18);
+      ctx.fillStyle = '#4A3E3B';
+      ctx.font = '700 15px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.fillText('♪', W * 0.75, H * 0.29);
       ctx.restore();
       ctx.restore();
       return;
     }
 
     if (slug === 'voice-mouth-sync') {
-      st.yawnAmount = 0.72;
-      st.headTilt = -0.05;
+      // 1:1 clean cover matching 08-voice-mouth-sync-v2.png: cute tiny pink open mouth + 3 coral sound-wave arcs next to right cheek (ZERO VU pills!)
+      st.voiceMouth = 0.78;
       drawProportionalCatInCover(ctx, blackSkin, st, catRect, 1);
 
       ctx.save();
-      // Sound wave arcs radiating from cat's mouth
-      ctx.strokeStyle = '#10B981';
-      ctx.lineWidth = 2.2;
+      ctx.strokeStyle = '#EA735E';
+      ctx.lineCap = 'round';
       for (let r = 0; r < 3; r++) {
-        ctx.globalAlpha = 0.85 - r * 0.22;
+        ctx.globalAlpha = 0.94 - r * 0.14;
+        ctx.lineWidth = 2.6 - r * 0.2;
         ctx.beginPath();
-        ctx.arc(W * 0.56, H * 0.44, 16 + r * 9, -0.55, 0.55);
+        ctx.arc(W * 0.61, H * 0.43, 12 + r * 8.5, -0.56, 0.56);
         ctx.stroke();
       }
-      ctx.globalAlpha = 1;
-      // Compact VU badge top-left
-      ctx.fillStyle = 'rgba(23,25,30,0.88)';
-      roundRect(ctx, 14, 14, 96, 28, 10);
-      ctx.fill();
-      const bars = [8, 15, 19, 13, 17];
-      for (let i = 0; i < bars.length; i++) {
-        ctx.fillStyle = i >= 3 ? '#F59E0B' : '#34D399';
-        roundRect(ctx, 25 + i * 7, 37 - bars[i], 4, bars[i], 2);
-        ctx.fill();
-      }
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '800 10.5px ui-monospace, monospace';
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('76%', 66, 28.5);
-      ctx.restore();
-      ctx.restore();
-      return;
-    }
-
-    if (slug === 'offwork-countdown') {
-      st.petHead = 0.65;
-      drawProportionalCatInCover(ctx, blackSkin, st, { x: catRect.x - 16, y: catRect.y, w: catRect.w, h: catRect.h }, 1);
-
-      ctx.save();
-      // Festive confetti dots
-      const conf = [[42, 40, '#F59E0B'], [74, 28, '#EC4899'], [118, 46, '#38BDF8'], [216, 36, '#34D399'], [286, 102, '#F59E0B']];
-      for (const [cx, cy, col] of conf) {
-        ctx.fillStyle = col;
-        ctx.beginPath();
-        ctx.arc(cx, cy, 4, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      // Sleek countdown sign top-right
-      const sx = W - 126, sy = 14, sw = 112, sh = 54;
-      ctx.shadowColor = 'rgba(23,25,30,0.14)';
-      ctx.shadowBlur = 12;
-      ctx.shadowOffsetY = 3;
-      ctx.fillStyle = 'rgba(255,253,249,0.96)';
-      roundRect(ctx, sx, sy, sw, sh, 12);
-      ctx.fill();
-      ctx.shadowColor = 'transparent';
-      ctx.strokeStyle = '#D97706';
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-      ctx.fillStyle = '#B45309';
-      ctx.font = '700 9.5px -apple-system, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText(isEn() ? 'OFF-WORK 18:00' : '距离下班 18:00', sx + 11, sy + 18);
-      ctx.fillStyle = '#17191E';
-      ctx.font = '900 16px ui-monospace, monospace';
-      ctx.fillText('01:24:08', sx + 11, sy + 39);
-      ctx.restore();
-      ctx.restore();
-      return;
-    }
-
-    if (slug === 'hourly-chime-meow') {
-      st.petHead = 0.62;
-      st.headOffsetY = -5;
-      drawProportionalCatInCover(ctx, blackSkin, st, catRect, 1);
-
-      ctx.save();
-      // Cute comic chime speech bubble above cat's head
-      const bx = 22, by = 14, bw = 136, bh = 42;
-      ctx.shadowColor = 'rgba(23,25,30,0.12)';
-      ctx.shadowBlur = 10;
-      ctx.shadowOffsetY = 3;
-      ctx.fillStyle = 'rgba(255,252,246,0.98)';
-      roundRect(ctx, bx, by, bw, bh, 12);
-      ctx.fill();
-      ctx.shadowColor = 'transparent';
-      ctx.strokeStyle = '#D97706';
-      ctx.lineWidth = 1.6;
-      ctx.stroke();
-      ctx.fillStyle = '#B45309';
-      ctx.font = '800 13px -apple-system, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(isEn() ? '🐾 15:00 Meow~' : '🐾 15:00 喵～', bx + bw * 0.5, by + bh * 0.5);
-      ctx.restore();
-      ctx.restore();
-      return;
-    }
-
-    if (slug === 'cat-facing-flip-keys') {
-      st.flipKeysToCat = true;
-      st.flipMouseToCat = true;
-      st.keyGlow = { Q: 0.7, W: 0.7, E: 0.7 };
-      drawProportionalCatInCover(ctx, blackSkin, st, catRect, 1);
-
-      ctx.save();
-      ctx.fillStyle = 'rgba(23,25,30,0.88)';
-      roundRect(ctx, 14, 14, 108, 28, 10);
-      ctx.fill();
-      ctx.strokeStyle = '#F59E0B';
-      ctx.lineWidth = 1.4;
-      ctx.stroke();
-      ctx.fillStyle = '#FEF08A';
-      ctx.font = '800 11px -apple-system, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(isEn() ? '↻ 180° Flipped' : '↻ 键鼠 180° 翻转', 68, 28.5);
-      ctx.restore();
-      ctx.restore();
-      return;
-    }
-
-    if (slug === 'tail-key-trigger') {
-      st.tailTyping = 1.0;
-      st.tailFlickX = 1.35;
-      st.tailPhase = 2.6;
-      st.keyGlow = { Space: 0.9 };
-      drawProportionalCatInCover(ctx, blackSkin, st, catRect, 1);
-
-      ctx.save();
-      // Tail motion arc sparks
-      ctx.strokeStyle = '#F59E0B';
-      ctx.lineWidth = 2.2;
-      ctx.beginPath(); ctx.arc(W * 0.74, H * 0.62, 18, -0.7, 0.7); ctx.stroke();
-      ctx.beginPath(); ctx.arc(W * 0.74, H * 0.62, 26, -0.5, 0.5); ctx.stroke();
-      // Space keycap pill top-left
-      ctx.fillStyle = '#FFF7ED';
-      roundRect(ctx, 14, 14, 96, 28, 9);
-      ctx.fill();
-      ctx.strokeStyle = '#D97706';
-      ctx.lineWidth = 1.6;
-      ctx.stroke();
-      ctx.fillStyle = '#17191E';
-      ctx.font = '800 11px ui-monospace, monospace';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('Space ✦ 摆尾', 62, 28.5);
       ctx.restore();
       ctx.restore();
       return;
@@ -2976,33 +2732,17 @@
     drawProportionalCatInCover(ctx, blackSkin, st, catRect, isDesktopOnly ? 0.88 : 1);
 
     if (isDesktopOnly) {
+      // Subtle floating app glyphs without any dark corner pill boxes!
       ctx.save();
-      const icons = [
-        { x: 14, y: 14, bg: '#1E293B', fg: '#38BDF8', txt: '</>' },
-        { x: 46, y: 14, bg: '#3B1D38', fg: '#F472B6', txt: '✦' },
-        { x: 78, y: 14, bg: '#143326', fg: '#34D399', txt: '♪' }
-      ];
-      for (const ic of icons) {
-        ctx.fillStyle = ic.bg;
-        roundRect(ctx, ic.x, ic.y, 26, 26, 7);
-        ctx.fill();
-        ctx.fillStyle = ic.fg;
-        ctx.font = '800 10px -apple-system, BlinkMacSystemFont, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(ic.txt, ic.x + 13, ic.y + 13.5);
-      }
-      // Desktop-only pill at bottom-right (leaves top-right checkmark clear!)
-      const tagText = isEn() ? 'Desktop Only' : '仅桌面端';
-      ctx.font = '700 10.5px -apple-system, BlinkMacSystemFont, sans-serif';
-      const tw = ctx.measureText(tagText).width + 18;
-      ctx.fillStyle = 'rgba(23,25,30,0.80)';
-      roundRect(ctx, W - tw - 12, H - 34, tw, 22, 11);
-      ctx.fill();
-      ctx.fillStyle = '#F8FAFC';
+      ctx.font = '700 13px -apple-system, BlinkMacSystemFont, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(tagText, W - tw * 0.5 - 12, H - 22.5);
+      ctx.fillStyle = 'rgba(59,130,246,0.72)';
+      ctx.fillText('</>', W * 0.28, H * 0.24);
+      ctx.fillStyle = 'rgba(139,92,246,0.72)';
+      ctx.fillText('✦', W * 0.72, H * 0.22);
+      ctx.fillStyle = 'rgba(217,119,6,0.72)';
+      ctx.fillText('♪', W * 0.75, H * 0.36);
       ctx.restore();
     }
     ctx.restore();
@@ -3122,8 +2862,7 @@
       }
     }
     if (e.isComposing || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
-    const isTabTail = e.key === 'Tab' && sessionsBySlug.has('tail-key-trigger') && !isEditableTarget(e.target);
-    if (IGNORED_TYPING_KEYS.has(e.key) && !isTabTail) return;
+    if (IGNORED_TYPING_KEYS.has(e.key)) return;
 
     // Privacy guarantee: never dispatch typingBeat to plugins while password experience box is focused
     if (passwordBoxActive || (e.target && e.target.id === 'pstage-password-input')) {
