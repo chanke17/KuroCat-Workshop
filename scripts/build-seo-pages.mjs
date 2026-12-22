@@ -268,7 +268,7 @@ const PLUGIN_HIGHLIGHTS = {
       },
       {
         q: "哪些官方插件支持在网页端 WebViewer 直接免费试玩？",
-        a: "番茄专注钟（pomodoro-timer）、密码捂眼隐私守护（paw-cover-privacy）、连击计数与 WPM 测速（typing-combo-fx）、大小写提示（caps-lock-indicator）、悬停半透明（hover-transparent）与换肤交班小剧场（skin-swap-theater）共 6 款均支持免安装网页实时试玩。",
+        a: "除本插件外，贴边探头（edge-peek-hide）、摸耳弹跳（ear-boing-pet）、音乐律动（music-beat-pulse）、说话张嘴（voice-mouth-sync）、番茄专注（pomodoro-timer）、隐私捂眼（paw-cover-privacy）、连击特效（typing-combo-fx）、大小写徽章（caps-lock-indicator）、悬停透明（hover-transparent）与换肤剧场（skin-swap-theater）共 10 款官方插件均支持免安装网页实时体验。",
       },
     ],
   },
@@ -345,6 +345,19 @@ function readPlugins() {
     const pluginHtml = fs.existsSync(entryPath) ? fs.readFileSync(entryPath, "utf8") : "";
     const highlight = PLUGIN_HIGHLIGHTS[slug] || {};
     const webPreview = manifest.webPreview || { supported: true };
+    const defaultFaqs = [
+      {
+        q: `${manifest.name || slug}（${slug}）支持网页端免安装试玩吗？`,
+        a:
+          webPreview.supported !== false
+            ? `支持。前往 https://workshop.kurocat.cc/#plugins/${slug} 即可在浏览器隔离沙箱（WebViewer）中直接驱动 2.5D 小猫实时体验「${manifest.name || slug}」并动态调节全部 ${Array.isArray(manifest.settingsSchema) ? manifest.settingsSchema.length : 0} 项参数，无需下载或注册。`
+            : `${webPreview.reason || "该插件依赖桌面端原生系统能力，仅限在 KuroCat 桌面客户端使用。"}`,
+      },
+      {
+        q: `如何将 ${slug}.kuroplugin 安装到 KuroCat ${LATEST_VERSION_LABEL} 桌面端？`,
+        a: `点击本页下载按钮保存 ${slug}.kuroplugin 后，直接拖放到桌面正在运行的 KuroCat ${LATEST_VERSION_LABEL} 小猫窗口松手即可启用；支持 Windows、macOS 与 Linux 三端，全部插件遵循最小权限白名单，绝不采集具体按键字符。`,
+      },
+    ];
     return {
       slug,
       id: manifest.id || slug,
@@ -374,7 +387,7 @@ function readPlugins() {
       metaDesc: highlight.metaDesc || highlight.zh || manifest.description || "",
       keywords: highlight.keywords || `${manifest.name || slug},${slug},KuroCat插件,.kuroplugin`,
       features: Array.isArray(highlight.features) ? highlight.features : [],
-      faqs: Array.isArray(highlight.faqs) ? highlight.faqs : [],
+      faqs: Array.isArray(highlight.faqs) && highlight.faqs.length ? highlight.faqs : defaultFaqs,
       previewFile,
       hasPreview: Boolean(previewFile),
     };
@@ -1527,7 +1540,7 @@ fs.writeFileSync(
 const pluginsFaqs = [
   {
     q: "KuroCat 官方插件市场有哪些免费 .kuroplugin 插件？支持网页端试玩吗？",
-    a: `目前提供 ${plugins.length} 款官方免费 .kuroplugin 插件：番茄专注钟（支持到点轻风铃提醒与倒计时）、密码框自动捂眼隐私守护、连击特效与实时 WPM/KPM 打字测速、大小写锁定提示徽章、鼠标悬停半透明躲避、换肤交班小剧场与前台应用联动；支持浏览器预览的插件均可在 https://workshop.kurocat.cc/#plugins 网页端 WebViewer 实时试玩。`,
+    a: `目前提供 ${plugins.length} 款官方免费 .kuroplugin 插件：涵盖番茄专注钟、密码框自动捂眼、连击特效与实时 WPM 测速、大小写提示、悬停半透、换肤剧场、热键缩边探头、摸耳朵弹弹弹、打字爪子回胸、音乐节拍耳机律动、麦克风说话张嘴、下班倒计时、整点喵呜报时、键鼠朝猫翻转、尾巴按键触发与前台应用联动；其中 ${plugins.filter((o) => o.webPreviewSupported).length} 款均可在 https://workshop.kurocat.cc/#plugins 网页端 WebViewer 直接驱动 2.5D 真猫实时试玩。`,
   },
   {
     q: ".kuroplugin 插件在桌面端怎么安装与设置？会让软件变重吗？",
@@ -1755,7 +1768,7 @@ for (let idx = 0; idx < plugins.length; idx++) {
               .join(" · ")}</p>`
           : ""
       }
-      <p style="margin:10px 0 0;"><a class="sub" href="/#plugins">去 WebViewer 体验其他 6 款支持网页试玩的官方插件 →</a></p>
+      <p style="margin:10px 0 0;"><a class="sub" href="/#plugins">去 WebViewer 体验其他 ${plugins.filter((o) => o.webPreviewSupported).length} 款支持网页试玩的官方插件 →</a></p>
     </section>`;
 
   const settingsHtml = p.settingsSchema.length

@@ -1,0 +1,86 @@
+{
+  "formatVersion": 1,
+  "id": "music-beat-pulse",
+  "name": "音乐律动",
+  "nameEn": "Music Pulse",
+  "version": "1.0.0",
+  "author": "KuroCat 社区",
+  "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+  "category": "fx",
+  "description": "为真猫戴上珊瑚橙与深灰头戴耳机，随低音节拍在耳罩两侧泛起柔和同心圆波纹与漂浮小音符；网页端使用内置节拍演示，真实系统音频采集待桌面宿主接入。",
+  "descriptionEn": "Equips KuroCat with matte coral-orange & charcoal headphones, gentle side bass arcs, and floating music notes synced to the beat. Web uses simulated BPM; system audio capture awaits desktop host APIs.",
+  "tags": ["音乐律动", "头戴耳机", "低音波纹", "音符"],
+  "tagsEn": ["Music Pulse", "Headphones", "Bass Arcs", "Notes"],
+  "permissions": [
+    "overlay:render",
+    "cat:visual-state"
+  ],
+  "interactiveOverlay": false,
+  "defaultConfig": {
+    "bpm": 116,
+    "theme": "coral",
+    "pulseIntensity": 1.0,
+    "showNotes": true,
+    "headBob": true
+  },
+  "settingsSchema": [
+    {
+      "key": "bpm",
+      "type": "number",
+      "label": "节拍速度 (BPM)",
+      "labelEn": "Tempo (BPM)",
+      "group": "main",
+      "min": 70,
+      "max": 170,
+      "step": 2,
+      "unit": "BPM"
+    },
+    {
+      "key": "theme",
+      "type": "select",
+      "label": "耳机配色",
+      "labelEn": "Headphone Palette",
+      "group": "main",
+      "options": [
+        { "value": "coral", "label": "珊瑚暖橙", "labelEn": "Warm Coral" },
+        { "value": "amber", "label": "琥珀暖金", "labelEn": "Warm Amber" },
+        { "value": "cyber", "label": "雾蓝电青", "labelEn": "Mist Cyan" }
+      ]
+    },
+    {
+      "key": "pulseIntensity",
+      "type": "number",
+      "label": "低音波纹强度",
+      "labelEn": "Bass Arc Strength",
+      "group": "main",
+      "min": 0.4,
+      "max": 1.6,
+      "step": 0.1,
+      "unit": "x"
+    },
+    {
+      "key": "showNotes",
+      "type": "boolean",
+      "label": "漂浮小音符",
+      "labelEn": "Floating Notes",
+      "group": "appearance"
+    },
+    {
+      "key": "headBob",
+      "type": "boolean",
+      "label": "随节拍轻点点头",
+      "labelEn": "Beat Head Bob",
+      "group": "appearance"
+    }
+  ],
+  "webPreview": {
+    "supported": true,
+    "reason": "网页端通过内置模拟节拍实时驱动耳机、低音波纹与漂浮音符；真实桌面系统音频实时低音采集待桌面宿主接口接入。",
+    "reasonEn": "Web preview uses simulated BPM to drive headphones, bass arcs, and notes; live system audio FFT capture awaits desktop host APIs.",
+    "requiredNativeCapabilities": [
+      "os:media-session"
+    ]
+  },
+  "entry": "plugin.html",
+  "createdAt": "2026-12-22"
+}

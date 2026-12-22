@@ -1,0 +1,119 @@
+{
+  "format": "kuroplugin",
+  "formatVersion": 1,
+  "packageType": "web-and-desktop",
+  "manifest": {
+    "formatVersion": 1,
+    "id": "ear-boing-pet",
+    "name": "摸耳弹跳",
+    "nameEn": "Ear Boing",
+    "version": "1.0.0",
+    "author": "KuroCat 社区",
+    "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+    "category": "fx",
+    "description": "轻抚或点击真猫左右耳，触发柔软折耳回弹、细腻动效弧线与淡粉小爱心，保留完整 65% 键盘与橙框鼠标，支持调节弹力强度与触发方式。",
+    "descriptionEn": "Hover or click KuroCat's real left or right ear for a soft springy ear bend with crisp motion arcs and gentle pastel pink hearts, keeping the full desk scene intact.",
+    "tags": [
+      "摸耳弹跳",
+      "折耳回弹",
+      "淡粉爱心",
+      "互动特效"
+    ],
+    "tagsEn": [
+      "Ear Boing",
+      "Spring Physics",
+      "Hearts",
+      "Petting"
+    ],
+    "permissions": [
+      "events:hover",
+      "overlay:render",
+      "cat:visual-state"
+    ],
+    "interactiveOverlay": false,
+    "defaultConfig": {
+      "bounceStrength": 1.1,
+      "particleStyle": "hearts",
+      "sensitivity": "hover",
+      "accentColor": "#F79BB0"
+    },
+    "settingsSchema": [
+      {
+        "key": "bounceStrength",
+        "type": "number",
+        "label": "耳尖弹力强度",
+        "labelEn": "Bounce Strength",
+        "group": "main",
+        "min": 0.5,
+        "max": 1.6,
+        "step": 0.1,
+        "unit": "x"
+      },
+      {
+        "key": "particleStyle",
+        "type": "select",
+        "label": "耳畔特效样式",
+        "labelEn": "Accent Style",
+        "group": "main",
+        "options": [
+          {
+            "value": "hearts",
+            "label": "淡粉小爱心",
+            "labelEn": "Soft Pink Hearts"
+          },
+          {
+            "value": "sparkles",
+            "label": "暖金星芒",
+            "labelEn": "Warm Sparkles"
+          },
+          {
+            "value": "notes",
+            "label": "俏皮音符",
+            "labelEn": "Playful Notes"
+          },
+          {
+            "value": "none",
+            "label": "仅折耳动效线",
+            "labelEn": "Motion Arcs Only"
+          }
+        ]
+      },
+      {
+        "key": "sensitivity",
+        "type": "select",
+        "label": "触发方式",
+        "labelEn": "Trigger Mode",
+        "group": "main",
+        "options": [
+          {
+            "value": "hover",
+            "label": "悬停 / 点击触发",
+            "labelEn": "Hover & Click"
+          },
+          {
+            "value": "click",
+            "label": "仅点击触发",
+            "labelEn": "Click Only"
+          }
+        ]
+      },
+      {
+        "key": "accentColor",
+        "type": "color",
+        "label": "爱心配色",
+        "labelEn": "Heart Color",
+        "group": "appearance"
+      }
+    ],
+    "webPreview": {
+      "supported": true
+    },
+    "entry": "plugin.html",
+    "createdAt": "2026-12-22"
+  },
+  "pluginHtml": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <style>\n    * { box-sizing: border-box; margin: 0; padding: 0; }\n    html, body {\n      width: 100%;\n      height: 100%;\n      overflow: hidden;\n      background: transparent;\n      pointer-events: none;\n    }\n    canvas {\n      position: fixed;\n      inset: 0;\n      width: 100%;\n      height: 100%;\n      display: block;\n    }\n  </style>\n</head>\n<body>\n  <canvas id=\"fx\"></canvas>\n  <script>\n    (function () {\n      'use strict';\n      const api = window.KuroPlugin;\n      const reducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);\n      let cfg = {\n        bounceStrength: 1.05,\n        particleStyle: 'hearts',\n        sensitivity: 'hover',\n        enableSoundHint: false,\n        accentColor: '#F79BB0'\n      };\n\n      const canvas = document.getElementById('fx');\n      const ctx = canvas.getContext('2d');\n\n      let seq = 0;\n      let rafId = 0;\n      let lastMs = 0;\n      const motionBursts = [];\n      const particles = [];\n\n      function resize() {\n        const dpr = Math.min(window.devicePixelRatio || 1, 2);\n        canvas.width = Math.max(1, Math.floor(window.innerWidth * dpr));\n        canvas.height = Math.max(1, Math.floor(window.innerHeight * dpr));\n        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n      }\n      window.addEventListener('resize', resize);\n      resize();\n\n      function earTipPos(side) {\n        const w = window.innerWidth || 540;\n        const h = window.innerHeight || 480;\n        // Aligned to KuroCat's real 360x320 ear tips\n        return {\n          x: w * (side === 'left' ? 0.375 : 0.625),\n          y: h * 0.255\n        };\n      }\n\n      function spawnBoingVisuals(side) {\n        const origin = earTipPos(side);\n        const dir = side === 'left' ? -1 : 1;\n        const accent = cfg.accentColor || '#F79BB0';\n        const w = window.innerWidth || 540;\n        const scale = Math.max(0.7, Math.min(1.3, w / 460));\n\n        // 2 crisp thin dark curved motion arcs right beside the bouncing ear tip (matching 05-ear-boing-pet-v2)\n        motionBursts.push({\n          x: origin.x + dir * (16 * scale),\n          y: origin.y - 6 * scale,\n          dir,\n          scale,\n          age: 0,\n          maxAge: 0.95\n        });\n        if (motionBursts.length > 4) motionBursts.shift();\n\n        // 2-3 soft pastel pink hearts gently floating out near the ear tip\n        if (!reducedMotion && cfg.particleStyle !== 'none') {\n          const offsets = [\n            { dx: dir * 22 * scale, dy: 24 * scale, sz: 16.5 * scale, vx: dir * 10, vy: -12, rot: dir * 0.14 },\n            { dx: dir * 44 * scale, dy: 12 * scale, sz: 11.5 * scale, vx: dir * 15, vy: -16, rot: dir * 0.22 }\n          ];\n          for (const o of offsets) {\n            particles.push({\n              x: origin.x + o.dx,\n              y: origin.y + o.dy,\n              vx: o.vx,\n              vy: o.vy,\n              size: o.sz,\n              rot: o.rot,\n              life: 1,\n              decay: 0.55,\n              color: accent,\n              style: cfg.particleStyle\n            });\n          }\n          if (particles.length > 18) particles.splice(0, particles.length - 18);\n        }\n        ensureLoop();\n      }\n\n      function triggerBoing(side) {\n        const s = side === 'left' ? 'left' : 'right';\n        const str = Math.max(0.5, Math.min(1.6, Number(cfg.bounceStrength) || 1.05));\n        seq += 1;\n        api.setCatState({\n          mood: 'normal',\n          earBoing: { trigger: seq, side: s, strength: str }\n        });\n        spawnBoingVisuals(s);\n      }\n\n      function drawHeart(sz) {\n        const s = sz * 0.54;\n        ctx.beginPath();\n        ctx.moveTo(0, s * 0.88);\n        ctx.bezierCurveTo(-s * 1.38, -s * 0.08, -s * 1.08, -s * 1.32, 0, -s * 0.42);\n        ctx.bezierCurveTo(s * 1.08, -s * 1.32, s * 1.38, -s * 0.08, 0, s * 0.88);\n        ctx.closePath();\n        ctx.fill();\n      }\n\n      function drawStar(sz) {\n        ctx.beginPath();\n        for (let i = 0; i < 8; i++) {\n          const r = i % 2 === 0 ? sz * 0.7 : sz * 0.26;\n          const a = (i * Math.PI) / 4;\n          if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);\n          else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);\n        }\n        ctx.closePath();\n        ctx.fill();\n      }\n\n      function drawNote(sz) {\n        ctx.beginPath();\n        ctx.ellipse(-sz * 0.22, sz * 0.3, sz * 0.36, sz * 0.26, -0.35, 0, Math.PI * 2);\n        ctx.fill();\n        ctx.lineWidth = Math.max(1.6, sz * 0.16);\n        ctx.lineCap = 'round';\n        ctx.beginPath();\n        ctx.moveTo(sz * 0.08, sz * 0.22);\n        ctx.lineTo(sz * 0.08, -sz * 0.68);\n        ctx.quadraticCurveTo(sz * 0.64, -sz * 0.48, sz * 0.58, -sz * 0.1);\n        ctx.stroke();\n      }\n\n      function tick(now) {\n        rafId = 0;\n        const dt = lastMs ? Math.min(0.05, Math.max(0.001, (now - lastMs) / 1000)) : 0.016;\n        lastMs = now;\n        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);\n\n        for (let i = motionBursts.length - 1; i >= 0; i--) {\n          const b = motionBursts[i];\n          b.age += dt;\n          if (b.age >= b.maxAge) { motionBursts.splice(i, 1); continue; }\n          const p = b.age / b.maxAge;\n          const alpha = p < 0.15 ? (p / 0.15) : Math.max(0, 1 - (p - 0.15) / 0.85);\n          ctx.save();\n          ctx.globalAlpha = alpha * 0.82;\n          ctx.strokeStyle = '#2B2623';\n          ctx.lineWidth = 2.0 * b.scale;\n          ctx.lineCap = 'round';\n          for (let k = 0; k < 2; k++) {\n            const r = (14 + k * 7.5 + p * 4) * b.scale;\n            const sA = b.dir > 0 ? -0.95 : Math.PI - 0.35;\n            const eA = b.dir > 0 ? 0.35 : Math.PI + 0.95;\n            ctx.beginPath();\n            ctx.arc(b.x - b.dir * 8 * b.scale, b.y + 8 * b.scale, r, sA, eA);\n            ctx.stroke();\n          }\n          ctx.restore();\n        }\n\n        for (let i = particles.length - 1; i >= 0; i--) {\n          const pt = particles[i];\n          pt.x += pt.vx * dt;\n          pt.y += pt.vy * dt;\n          pt.vx *= Math.pow(0.4, dt);\n          pt.vy *= Math.pow(0.55, dt);\n          pt.life -= pt.decay * dt;\n          if (pt.life <= 0) { particles.splice(i, 1); continue; }\n          const alpha = pt.life > 0.82 ? (1 - pt.life) / 0.18 : Math.min(1, pt.life * 1.25);\n          ctx.save();\n          ctx.globalAlpha = Math.max(0, Math.min(1, alpha));\n          ctx.translate(pt.x, pt.y);\n          ctx.rotate(pt.rot);\n          ctx.fillStyle = pt.color;\n          ctx.strokeStyle = pt.color;\n          const sz = pt.size * (0.85 + Math.sin((1 - pt.life) * Math.PI) * 0.18);\n          if (pt.style === 'hearts') drawHeart(sz);\n          else if (pt.style === 'sparkles') drawStar(sz);\n          else if (pt.style === 'notes') drawNote(sz);\n          ctx.restore();\n        }\n\n        if (particles.length > 0 || motionBursts.length > 0) {\n          rafId = requestAnimationFrame(tick);\n        }\n      }\n\n      function ensureLoop() {\n        if (rafId || (particles.length === 0 && motionBursts.length === 0)) return;\n        lastMs = performance.now();\n        rafId = requestAnimationFrame(tick);\n      }\n\n      api.onInit((ctxInfo) => {\n        cfg = Object.assign({}, cfg, ctxInfo.config || {});\n        // Gentle welcome right-ear boing so users immediately see the approved effect\n        setTimeout(() => triggerBoing('right'), 180);\n      });\n      api.onConfigChange((next) => {\n        cfg = Object.assign({}, cfg, next || {});\n      });\n      api.onStateSync((pkt) => {\n        if (pkt && pkt.config) cfg = Object.assign({}, cfg, pkt.config);\n      });\n      api.onEvent('earHover', (ev) => {\n        if (cfg.sensitivity === 'hover' && ev && ev.side) {\n          triggerBoing(ev.side);\n        }\n      });\n      api.onEvent('earTap', (ev) => {\n        triggerBoing((ev && ev.side) || 'right');\n      });\n    })();\n  </script>\n</body>\n</html>\n",
+  "files": {
+    "plugin.html": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <style>\n    * { box-sizing: border-box; margin: 0; padding: 0; }\n    html, body {\n      width: 100%;\n      height: 100%;\n      overflow: hidden;\n      background: transparent;\n      pointer-events: none;\n    }\n    canvas {\n      position: fixed;\n      inset: 0;\n      width: 100%;\n      height: 100%;\n      display: block;\n    }\n  </style>\n</head>\n<body>\n  <canvas id=\"fx\"></canvas>\n  <script>\n    (function () {\n      'use strict';\n      const api = window.KuroPlugin;\n      const reducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);\n      let cfg = {\n        bounceStrength: 1.05,\n        particleStyle: 'hearts',\n        sensitivity: 'hover',\n        enableSoundHint: false,\n        accentColor: '#F79BB0'\n      };\n\n      const canvas = document.getElementById('fx');\n      const ctx = canvas.getContext('2d');\n\n      let seq = 0;\n      let rafId = 0;\n      let lastMs = 0;\n      const motionBursts = [];\n      const particles = [];\n\n      function resize() {\n        const dpr = Math.min(window.devicePixelRatio || 1, 2);\n        canvas.width = Math.max(1, Math.floor(window.innerWidth * dpr));\n        canvas.height = Math.max(1, Math.floor(window.innerHeight * dpr));\n        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n      }\n      window.addEventListener('resize', resize);\n      resize();\n\n      function earTipPos(side) {\n        const w = window.innerWidth || 540;\n        const h = window.innerHeight || 480;\n        // Aligned to KuroCat's real 360x320 ear tips\n        return {\n          x: w * (side === 'left' ? 0.375 : 0.625),\n          y: h * 0.255\n        };\n      }\n\n      function spawnBoingVisuals(side) {\n        const origin = earTipPos(side);\n        const dir = side === 'left' ? -1 : 1;\n        const accent = cfg.accentColor || '#F79BB0';\n        const w = window.innerWidth || 540;\n        const scale = Math.max(0.7, Math.min(1.3, w / 460));\n\n        // 2 crisp thin dark curved motion arcs right beside the bouncing ear tip (matching 05-ear-boing-pet-v2)\n        motionBursts.push({\n          x: origin.x + dir * (16 * scale),\n          y: origin.y - 6 * scale,\n          dir,\n          scale,\n          age: 0,\n          maxAge: 0.95\n        });\n        if (motionBursts.length > 4) motionBursts.shift();\n\n        // 2-3 soft pastel pink hearts gently floating out near the ear tip\n        if (!reducedMotion && cfg.particleStyle !== 'none') {\n          const offsets = [\n            { dx: dir * 22 * scale, dy: 24 * scale, sz: 16.5 * scale, vx: dir * 10, vy: -12, rot: dir * 0.14 },\n            { dx: dir * 44 * scale, dy: 12 * scale, sz: 11.5 * scale, vx: dir * 15, vy: -16, rot: dir * 0.22 }\n          ];\n          for (const o of offsets) {\n            particles.push({\n              x: origin.x + o.dx,\n              y: origin.y + o.dy,\n              vx: o.vx,\n              vy: o.vy,\n              size: o.sz,\n              rot: o.rot,\n              life: 1,\n              decay: 0.55,\n              color: accent,\n              style: cfg.particleStyle\n            });\n          }\n          if (particles.length > 18) particles.splice(0, particles.length - 18);\n        }\n        ensureLoop();\n      }\n\n      function triggerBoing(side) {\n        const s = side === 'left' ? 'left' : 'right';\n        const str = Math.max(0.5, Math.min(1.6, Number(cfg.bounceStrength) || 1.05));\n        seq += 1;\n        api.setCatState({\n          mood: 'normal',\n          earBoing: { trigger: seq, side: s, strength: str }\n        });\n        spawnBoingVisuals(s);\n      }\n\n      function drawHeart(sz) {\n        const s = sz * 0.54;\n        ctx.beginPath();\n        ctx.moveTo(0, s * 0.88);\n        ctx.bezierCurveTo(-s * 1.38, -s * 0.08, -s * 1.08, -s * 1.32, 0, -s * 0.42);\n        ctx.bezierCurveTo(s * 1.08, -s * 1.32, s * 1.38, -s * 0.08, 0, s * 0.88);\n        ctx.closePath();\n        ctx.fill();\n      }\n\n      function drawStar(sz) {\n        ctx.beginPath();\n        for (let i = 0; i < 8; i++) {\n          const r = i % 2 === 0 ? sz * 0.7 : sz * 0.26;\n          const a = (i * Math.PI) / 4;\n          if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);\n          else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);\n        }\n        ctx.closePath();\n        ctx.fill();\n      }\n\n      function drawNote(sz) {\n        ctx.beginPath();\n        ctx.ellipse(-sz * 0.22, sz * 0.3, sz * 0.36, sz * 0.26, -0.35, 0, Math.PI * 2);\n        ctx.fill();\n        ctx.lineWidth = Math.max(1.6, sz * 0.16);\n        ctx.lineCap = 'round';\n        ctx.beginPath();\n        ctx.moveTo(sz * 0.08, sz * 0.22);\n        ctx.lineTo(sz * 0.08, -sz * 0.68);\n        ctx.quadraticCurveTo(sz * 0.64, -sz * 0.48, sz * 0.58, -sz * 0.1);\n        ctx.stroke();\n      }\n\n      function tick(now) {\n        rafId = 0;\n        const dt = lastMs ? Math.min(0.05, Math.max(0.001, (now - lastMs) / 1000)) : 0.016;\n        lastMs = now;\n        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);\n\n        for (let i = motionBursts.length - 1; i >= 0; i--) {\n          const b = motionBursts[i];\n          b.age += dt;\n          if (b.age >= b.maxAge) { motionBursts.splice(i, 1); continue; }\n          const p = b.age / b.maxAge;\n          const alpha = p < 0.15 ? (p / 0.15) : Math.max(0, 1 - (p - 0.15) / 0.85);\n          ctx.save();\n          ctx.globalAlpha = alpha * 0.82;\n          ctx.strokeStyle = '#2B2623';\n          ctx.lineWidth = 2.0 * b.scale;\n          ctx.lineCap = 'round';\n          for (let k = 0; k < 2; k++) {\n            const r = (14 + k * 7.5 + p * 4) * b.scale;\n            const sA = b.dir > 0 ? -0.95 : Math.PI - 0.35;\n            const eA = b.dir > 0 ? 0.35 : Math.PI + 0.95;\n            ctx.beginPath();\n            ctx.arc(b.x - b.dir * 8 * b.scale, b.y + 8 * b.scale, r, sA, eA);\n            ctx.stroke();\n          }\n          ctx.restore();\n        }\n\n        for (let i = particles.length - 1; i >= 0; i--) {\n          const pt = particles[i];\n          pt.x += pt.vx * dt;\n          pt.y += pt.vy * dt;\n          pt.vx *= Math.pow(0.4, dt);\n          pt.vy *= Math.pow(0.55, dt);\n          pt.life -= pt.decay * dt;\n          if (pt.life <= 0) { particles.splice(i, 1); continue; }\n          const alpha = pt.life > 0.82 ? (1 - pt.life) / 0.18 : Math.min(1, pt.life * 1.25);\n          ctx.save();\n          ctx.globalAlpha = Math.max(0, Math.min(1, alpha));\n          ctx.translate(pt.x, pt.y);\n          ctx.rotate(pt.rot);\n          ctx.fillStyle = pt.color;\n          ctx.strokeStyle = pt.color;\n          const sz = pt.size * (0.85 + Math.sin((1 - pt.life) * Math.PI) * 0.18);\n          if (pt.style === 'hearts') drawHeart(sz);\n          else if (pt.style === 'sparkles') drawStar(sz);\n          else if (pt.style === 'notes') drawNote(sz);\n          ctx.restore();\n        }\n\n        if (particles.length > 0 || motionBursts.length > 0) {\n          rafId = requestAnimationFrame(tick);\n        }\n      }\n\n      function ensureLoop() {\n        if (rafId || (particles.length === 0 && motionBursts.length === 0)) return;\n        lastMs = performance.now();\n        rafId = requestAnimationFrame(tick);\n      }\n\n      api.onInit((ctxInfo) => {\n        cfg = Object.assign({}, cfg, ctxInfo.config || {});\n        // Gentle welcome right-ear boing so users immediately see the approved effect\n        setTimeout(() => triggerBoing('right'), 180);\n      });\n      api.onConfigChange((next) => {\n        cfg = Object.assign({}, cfg, next || {});\n      });\n      api.onStateSync((pkt) => {\n        if (pkt && pkt.config) cfg = Object.assign({}, cfg, pkt.config);\n      });\n      api.onEvent('earHover', (ev) => {\n        if (cfg.sensitivity === 'hover' && ev && ev.side) {\n          triggerBoing(ev.side);\n        }\n      });\n      api.onEvent('earTap', (ev) => {\n        triggerBoing((ev && ev.side) || 'right');\n      });\n    })();\n  </script>\n</body>\n</html>\n"
+  },
+  "exportedAt": "2026-12-22T00:00:00.000Z"
+}

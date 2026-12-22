@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "id": "voice-mouth-sync",
+  "name": "说话张嘴",
+  "nameEn": "Voice Sync",
+  "version": "1.0.0",
+  "author": "KuroCat 社区",
+  "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+  "category": "stream",
+  "description": "随说话音量在胡须间实时张合粉嫩小嘴，并在脸颊旁绽放 3 道珊瑚橙轻声波，绝不自动申请麦克风权限；网页端支持滑块与模拟说话演示，桌面实麦采集待宿主接入。",
+  "descriptionEn": "Syncs a cute tiny pink open mouth between KuroCat's whiskers with voice level plus 3 gentle coral sound-wave arcs, never auto-prompting for microphone access. Web uses slider/demo; desktop mic capture awaits host APIs.",
+  "tags": ["说话张嘴", "口型同步", "声波", "直播互动"],
+  "tagsEn": ["Voice Sync", "Mouth Sync", "Sound Waves", "Stream"],
+  "permissions": [
+    "overlay:render",
+    "cat:visual-state"
+  ],
+  "interactiveOverlay": false,
+  "defaultConfig": {
+    "sensitivity": 1.1,
+    "threshold": 0.12,
+    "showWaves": true,
+    "accentColor": "#EA735E"
+  },
+  "settingsSchema": [
+    {
+      "key": "sensitivity",
+      "type": "number",
+      "label": "张嘴灵敏度",
+      "labelEn": "Mouth Gain",
+      "group": "main",
+      "min": 0.5,
+      "max": 2.0,
+      "step": 0.1,
+      "unit": "x"
+    },
+    {
+      "key": "threshold",
+      "type": "number",
+      "label": "静音门限",
+      "labelEn": "Noise Gate",
+      "group": "main",
+      "min": 0.04,
+      "max": 0.4,
+      "step": 0.04
+    },
+    {
+      "key": "showWaves",
+      "type": "boolean",
+      "label": "显示右侧轻声波",
+      "labelEn": "Show Sound-Wave Arcs",
+      "group": "appearance"
+    },
+    {
+      "key": "accentColor",
+      "type": "color",
+      "label": "声波配色",
+      "labelEn": "Wave Color",
+      "group": "appearance"
+    }
+  ],
+  "webPreview": {
+    "supported": true,
+    "reason": "网页端通过音量滑块或内置模拟说话动画实时驱动真猫张嘴与声波，绝不自动弹窗申请麦克风权限；桌面端实时麦克风采集待桌面宿主接口接入。",
+    "reasonEn": "Web preview uses a volume slider or simulated speech without ever requesting microphone permission; native microphone capture awaits desktop host APIs.",
+    "requiredNativeCapabilities": [
+      "os:media-session"
+    ]
+  },
+  "entry": "plugin.html",
+  "createdAt": "2026-12-22"
+}

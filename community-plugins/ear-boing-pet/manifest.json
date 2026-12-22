@@ -1,0 +1,75 @@
+{
+  "formatVersion": 1,
+  "id": "ear-boing-pet",
+  "name": "摸耳弹跳",
+  "nameEn": "Ear Boing",
+  "version": "1.0.0",
+  "author": "KuroCat 社区",
+  "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+  "category": "fx",
+  "description": "轻抚或点击真猫左右耳，触发柔软折耳回弹、细腻动效弧线与淡粉小爱心，保留完整 65% 键盘与橙框鼠标，支持调节弹力强度与触发方式。",
+  "descriptionEn": "Hover or click KuroCat's real left or right ear for a soft springy ear bend with crisp motion arcs and gentle pastel pink hearts, keeping the full desk scene intact.",
+  "tags": ["摸耳弹跳", "折耳回弹", "淡粉爱心", "互动特效"],
+  "tagsEn": ["Ear Boing", "Spring Physics", "Hearts", "Petting"],
+  "permissions": [
+    "events:hover",
+    "overlay:render",
+    "cat:visual-state"
+  ],
+  "interactiveOverlay": false,
+  "defaultConfig": {
+    "bounceStrength": 1.1,
+    "particleStyle": "hearts",
+    "sensitivity": "hover",
+    "accentColor": "#F79BB0"
+  },
+  "settingsSchema": [
+    {
+      "key": "bounceStrength",
+      "type": "number",
+      "label": "耳尖弹力强度",
+      "labelEn": "Bounce Strength",
+      "group": "main",
+      "min": 0.5,
+      "max": 1.6,
+      "step": 0.1,
+      "unit": "x"
+    },
+    {
+      "key": "particleStyle",
+      "type": "select",
+      "label": "耳畔特效样式",
+      "labelEn": "Accent Style",
+      "group": "main",
+      "options": [
+        { "value": "hearts", "label": "淡粉小爱心", "labelEn": "Soft Pink Hearts" },
+        { "value": "sparkles", "label": "暖金星芒", "labelEn": "Warm Sparkles" },
+        { "value": "notes", "label": "俏皮音符", "labelEn": "Playful Notes" },
+        { "value": "none", "label": "仅折耳动效线", "labelEn": "Motion Arcs Only" }
+      ]
+    },
+    {
+      "key": "sensitivity",
+      "type": "select",
+      "label": "触发方式",
+      "labelEn": "Trigger Mode",
+      "group": "main",
+      "options": [
+        { "value": "hover", "label": "悬停 / 点击触发", "labelEn": "Hover & Click" },
+        { "value": "click", "label": "仅点击触发", "labelEn": "Click Only" }
+      ]
+    },
+    {
+      "key": "accentColor",
+      "type": "color",
+      "label": "爱心配色",
+      "labelEn": "Heart Color",
+      "group": "appearance"
+    }
+  ],
+  "webPreview": {
+    "supported": true
+  },
+  "entry": "plugin.html",
+  "createdAt": "2026-12-22"
+}

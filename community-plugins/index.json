@@ -1,8 +1,451 @@
 {
   "formatVersion": 1,
-  "generatedAt": "2026-12-17T10:36:59.675Z",
-  "count": 7,
+  "generatedAt": "2026-12-22T11:25:24.011Z",
+  "count": 11,
   "plugins": [
+    {
+      "slug": "ear-boing-pet",
+      "id": "ear-boing-pet",
+      "name": "摸耳弹跳",
+      "nameEn": "Ear Boing",
+      "version": "1.0.0",
+      "author": "KuroCat 社区",
+      "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+      "category": "fx",
+      "description": "轻抚或点击真猫左右耳，触发柔软折耳回弹、细腻动效弧线与淡粉小爱心，保留完整 65% 键盘与橙框鼠标，支持调节弹力强度与触发方式。",
+      "descriptionEn": "Hover or click KuroCat's real left or right ear for a soft springy ear bend with crisp motion arcs and gentle pastel pink hearts, keeping the full desk scene intact.",
+      "tags": [
+        "摸耳弹跳",
+        "折耳回弹",
+        "淡粉爱心",
+        "互动特效"
+      ],
+      "tagsEn": [
+        "Ear Boing",
+        "Spring Physics",
+        "Hearts",
+        "Petting"
+      ],
+      "permissions": [
+        "events:hover",
+        "overlay:render",
+        "cat:visual-state"
+      ],
+      "defaultConfig": {
+        "bounceStrength": 1.1,
+        "particleStyle": "hearts",
+        "sensitivity": "hover",
+        "accentColor": "#F79BB0"
+      },
+      "settingsSchema": [
+        {
+          "key": "bounceStrength",
+          "type": "number",
+          "label": "耳尖弹力强度",
+          "labelEn": "Bounce Strength",
+          "group": "main",
+          "min": 0.5,
+          "max": 1.6,
+          "step": 0.1,
+          "unit": "x"
+        },
+        {
+          "key": "particleStyle",
+          "type": "select",
+          "label": "耳畔特效样式",
+          "labelEn": "Accent Style",
+          "group": "main",
+          "options": [
+            {
+              "value": "hearts",
+              "label": "淡粉小爱心",
+              "labelEn": "Soft Pink Hearts"
+            },
+            {
+              "value": "sparkles",
+              "label": "暖金星芒",
+              "labelEn": "Warm Sparkles"
+            },
+            {
+              "value": "notes",
+              "label": "俏皮音符",
+              "labelEn": "Playful Notes"
+            },
+            {
+              "value": "none",
+              "label": "仅折耳动效线",
+              "labelEn": "Motion Arcs Only"
+            }
+          ]
+        },
+        {
+          "key": "sensitivity",
+          "type": "select",
+          "label": "触发方式",
+          "labelEn": "Trigger Mode",
+          "group": "main",
+          "options": [
+            {
+              "value": "hover",
+              "label": "悬停 / 点击触发",
+              "labelEn": "Hover & Click"
+            },
+            {
+              "value": "click",
+              "label": "仅点击触发",
+              "labelEn": "Click Only"
+            }
+          ]
+        },
+        {
+          "key": "accentColor",
+          "type": "color",
+          "label": "爱心配色",
+          "labelEn": "Heart Color",
+          "group": "appearance"
+        }
+      ],
+      "webPreview": {
+        "supported": true
+      },
+      "interactiveOverlay": false,
+      "entry": "plugin.html",
+      "createdAt": "2026-12-22",
+      "manifestPath": "./community-plugins/ear-boing-pet/manifest.json",
+      "entryPath": "./community-plugins/ear-boing-pet/plugin.html",
+      "previewPath": null,
+      "sizeBytes": 10370
+    },
+    {
+      "slug": "edge-peek-hide",
+      "id": "edge-peek-hide",
+      "name": "贴边探头",
+      "nameEn": "Edge Peek",
+      "version": "1.0.0",
+      "author": "KuroCat 社区",
+      "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+      "category": "visual",
+      "description": "一键藏起键鼠与尾巴，让黑猫贴在屏幕右、下、左、上四个边缘扒边探头看你，不遮挡全屏软件界面；网页端可切换四方位实时试玩，全局热键与窗口贴边待桌面宿主接入。",
+      "descriptionEn": "Hides keyboard, mouse, and tail so KuroCat peeks playfully from the right, bottom, left, or top edge. Live 4-edge web preview; global hotkey and native docking await desktop APIs.",
+      "tags": [
+        "贴边探头",
+        "防遮挡",
+        "四方位",
+        "视觉"
+      ],
+      "tagsEn": [
+        "Edge Peek",
+        "Anti-Block",
+        "4-Direction",
+        "Visual"
+      ],
+      "permissions": [
+        "overlay:render",
+        "cat:visual-state"
+      ],
+      "defaultConfig": {
+        "side": "right",
+        "peekScale": 0.8,
+        "peekOpacity": 0.95,
+        "hotkeyHint": "Ctrl+Shift+H",
+        "showPaws": true,
+        "animateBounce": true
+      },
+      "settingsSchema": [
+        {
+          "key": "side",
+          "type": "select",
+          "label": "贴边方位",
+          "labelEn": "Peek Edge",
+          "group": "main",
+          "options": [
+            {
+              "value": "right",
+              "label": "右侧边缘",
+              "labelEn": "Right Edge"
+            },
+            {
+              "value": "bottom",
+              "label": "底部边缘",
+              "labelEn": "Bottom Edge"
+            },
+            {
+              "value": "left",
+              "label": "左侧边缘",
+              "labelEn": "Left Edge"
+            },
+            {
+              "value": "top",
+              "label": "顶部边缘",
+              "labelEn": "Top Edge"
+            }
+          ]
+        },
+        {
+          "key": "peekScale",
+          "type": "number",
+          "label": "探头缩放比例",
+          "labelEn": "Peek Scale",
+          "group": "main",
+          "min": 0.45,
+          "max": 0.95,
+          "step": 0.05,
+          "unit": "x"
+        },
+        {
+          "key": "peekOpacity",
+          "type": "number",
+          "label": "探头透明度",
+          "labelEn": "Peek Opacity",
+          "group": "main",
+          "min": 0.4,
+          "max": 1,
+          "step": 0.05
+        },
+        {
+          "key": "hotkeyHint",
+          "type": "select",
+          "label": "预设热键组合",
+          "labelEn": "Hotkey Preset",
+          "group": "main",
+          "options": [
+            {
+              "value": "Ctrl+Shift+H",
+              "label": "Ctrl + Shift + H",
+              "labelEn": "Ctrl + Shift + H"
+            },
+            {
+              "value": "Alt+Space",
+              "label": "Alt + Space",
+              "labelEn": "Alt + Space"
+            },
+            {
+              "value": "Cmd+Shift+K",
+              "label": "Cmd + Shift + K",
+              "labelEn": "Cmd + Shift + K"
+            }
+          ]
+        },
+        {
+          "key": "showPaws",
+          "type": "boolean",
+          "label": "显示扒边粉肉爪",
+          "labelEn": "Show Gripping Paws",
+          "group": "appearance"
+        },
+        {
+          "key": "animateBounce",
+          "type": "boolean",
+          "label": "探头弹性回弹",
+          "labelEn": "Springy Peek Bounce",
+          "group": "appearance"
+        }
+      ],
+      "webPreview": {
+        "supported": true,
+        "reason": "网页端实时驱动真猫贴靠屏幕右/下/左/上四边探头并隐藏键鼠尾巴；桌面端全局热键与真实系统窗口贴边待桌面宿主接口接入。",
+        "reasonEn": "Full 4-direction real-cat edge-peek preview on the web; system-wide global hotkeys and native window docking await desktop host APIs."
+      },
+      "interactiveOverlay": false,
+      "entry": "plugin.html",
+      "createdAt": "2026-12-22",
+      "manifestPath": "./community-plugins/edge-peek-hide/manifest.json",
+      "entryPath": "./community-plugins/edge-peek-hide/plugin.html",
+      "previewPath": null,
+      "sizeBytes": 5793
+    },
+    {
+      "slug": "music-beat-pulse",
+      "id": "music-beat-pulse",
+      "name": "音乐律动",
+      "nameEn": "Music Pulse",
+      "version": "1.0.0",
+      "author": "KuroCat 社区",
+      "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+      "category": "fx",
+      "description": "为真猫戴上珊瑚橙与深灰头戴耳机，随低音节拍在耳罩两侧泛起柔和同心圆波纹与漂浮小音符；网页端使用内置节拍演示，真实系统音频采集待桌面宿主接入。",
+      "descriptionEn": "Equips KuroCat with matte coral-orange & charcoal headphones, gentle side bass arcs, and floating music notes synced to the beat. Web uses simulated BPM; system audio capture awaits desktop host APIs.",
+      "tags": [
+        "音乐律动",
+        "头戴耳机",
+        "低音波纹",
+        "音符"
+      ],
+      "tagsEn": [
+        "Music Pulse",
+        "Headphones",
+        "Bass Arcs",
+        "Notes"
+      ],
+      "permissions": [
+        "overlay:render",
+        "cat:visual-state"
+      ],
+      "defaultConfig": {
+        "bpm": 116,
+        "theme": "coral",
+        "pulseIntensity": 1,
+        "showNotes": true,
+        "headBob": true
+      },
+      "settingsSchema": [
+        {
+          "key": "bpm",
+          "type": "number",
+          "label": "节拍速度 (BPM)",
+          "labelEn": "Tempo (BPM)",
+          "group": "main",
+          "min": 70,
+          "max": 170,
+          "step": 2,
+          "unit": "BPM"
+        },
+        {
+          "key": "theme",
+          "type": "select",
+          "label": "耳机配色",
+          "labelEn": "Headphone Palette",
+          "group": "main",
+          "options": [
+            {
+              "value": "coral",
+              "label": "珊瑚暖橙",
+              "labelEn": "Warm Coral"
+            },
+            {
+              "value": "amber",
+              "label": "琥珀暖金",
+              "labelEn": "Warm Amber"
+            },
+            {
+              "value": "cyber",
+              "label": "雾蓝电青",
+              "labelEn": "Mist Cyan"
+            }
+          ]
+        },
+        {
+          "key": "pulseIntensity",
+          "type": "number",
+          "label": "低音波纹强度",
+          "labelEn": "Bass Arc Strength",
+          "group": "main",
+          "min": 0.4,
+          "max": 1.6,
+          "step": 0.1,
+          "unit": "x"
+        },
+        {
+          "key": "showNotes",
+          "type": "boolean",
+          "label": "漂浮小音符",
+          "labelEn": "Floating Notes",
+          "group": "appearance"
+        },
+        {
+          "key": "headBob",
+          "type": "boolean",
+          "label": "随节拍轻点点头",
+          "labelEn": "Beat Head Bob",
+          "group": "appearance"
+        }
+      ],
+      "webPreview": {
+        "supported": true,
+        "reason": "网页端通过内置模拟节拍实时驱动耳机、低音波纹与漂浮音符；真实桌面系统音频实时低音采集待桌面宿主接口接入。",
+        "reasonEn": "Web preview uses simulated BPM to drive headphones, bass arcs, and notes; live system audio FFT capture awaits desktop host APIs."
+      },
+      "interactiveOverlay": false,
+      "entry": "plugin.html",
+      "createdAt": "2026-12-22",
+      "manifestPath": "./community-plugins/music-beat-pulse/manifest.json",
+      "entryPath": "./community-plugins/music-beat-pulse/plugin.html",
+      "previewPath": null,
+      "sizeBytes": 9373
+    },
+    {
+      "slug": "voice-mouth-sync",
+      "id": "voice-mouth-sync",
+      "name": "说话张嘴",
+      "nameEn": "Voice Sync",
+      "version": "1.0.0",
+      "author": "KuroCat 社区",
+      "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+      "category": "stream",
+      "description": "随说话音量在胡须间实时张合粉嫩小嘴，并在脸颊旁绽放 3 道珊瑚橙轻声波，绝不自动申请麦克风权限；网页端支持滑块与模拟说话演示，桌面实麦采集待宿主接入。",
+      "descriptionEn": "Syncs a cute tiny pink open mouth between KuroCat's whiskers with voice level plus 3 gentle coral sound-wave arcs, never auto-prompting for microphone access. Web uses slider/demo; desktop mic capture awaits host APIs.",
+      "tags": [
+        "说话张嘴",
+        "口型同步",
+        "声波",
+        "直播互动"
+      ],
+      "tagsEn": [
+        "Voice Sync",
+        "Mouth Sync",
+        "Sound Waves",
+        "Stream"
+      ],
+      "permissions": [
+        "overlay:render",
+        "cat:visual-state"
+      ],
+      "defaultConfig": {
+        "sensitivity": 1.1,
+        "threshold": 0.12,
+        "showWaves": true,
+        "accentColor": "#EA735E"
+      },
+      "settingsSchema": [
+        {
+          "key": "sensitivity",
+          "type": "number",
+          "label": "张嘴灵敏度",
+          "labelEn": "Mouth Gain",
+          "group": "main",
+          "min": 0.5,
+          "max": 2,
+          "step": 0.1,
+          "unit": "x"
+        },
+        {
+          "key": "threshold",
+          "type": "number",
+          "label": "静音门限",
+          "labelEn": "Noise Gate",
+          "group": "main",
+          "min": 0.04,
+          "max": 0.4,
+          "step": 0.04
+        },
+        {
+          "key": "showWaves",
+          "type": "boolean",
+          "label": "显示右侧轻声波",
+          "labelEn": "Show Sound-Wave Arcs",
+          "group": "appearance"
+        },
+        {
+          "key": "accentColor",
+          "type": "color",
+          "label": "声波配色",
+          "labelEn": "Wave Color",
+          "group": "appearance"
+        }
+      ],
+      "webPreview": {
+        "supported": true,
+        "reason": "网页端通过音量滑块或内置模拟说话动画实时驱动真猫张嘴与声波，绝不自动弹窗申请麦克风权限；桌面端实时麦克风采集待桌面宿主接口接入。",
+        "reasonEn": "Web preview uses a volume slider or simulated speech without ever requesting microphone permission; native microphone capture awaits desktop host APIs."
+      },
+      "interactiveOverlay": false,
+      "entry": "plugin.html",
+      "createdAt": "2026-12-22",
+      "manifestPath": "./community-plugins/voice-mouth-sync/manifest.json",
+      "entryPath": "./community-plugins/voice-mouth-sync/plugin.html",
+      "previewPath": null,
+      "sizeBytes": 7134
+    },
     {
       "slug": "app-focus-mood",
       "id": "app-focus-mood",

@@ -143,6 +143,25 @@
   let pointerGazeX = 0;
   let pointerGazeY = 0;
   let lastHoverPacket = { catHit: false, zone: 'none', pointerInsideStage: false };
+  let lastEarHoverSide = null;
+
+  // Real-stage v2 plugin physics state (zero impact when unused)
+  let edgePeekPos = 0;
+  let edgePeekVel = 0;
+  let leftEarAngle = 0;
+  let leftEarVel = 0;
+  let rightEarAngle = 0;
+  let rightEarVel = 0;
+  let mouthOpenCur = 0;
+  let tailWagEnergy = 0;
+  let tailWagPhase = 0;
+  const CHEST_LEFT_REST = { x: 156, y: 184 };
+  const CHEST_RIGHT_REST = { x: 204, y: 184 };
+  const pawRetractTrack = {
+    left: { phase: 'idle', t: 0, startX: 160, startY: 195, targetX: 160, targetY: 248, prevX: 160, prevY: 195 },
+    right: { phase: 'idle', t: 0, startX: 204, startY: 195, targetX: 204, targetY: 248, prevX: 204, prevY: 195 }
+  };
+  let pawTrails = [];
 
   // Real input states (NO global simulators!)
   let typingTimestamps = [];
@@ -1191,7 +1210,31 @@
       catState.frontPawCoverProgress = 0;
       catState.eyePose = 'normal';
       catState.earFold = 0;
+      catState.leftEarBoing = 0;
+      catState.rightEarBoing = 0;
+      catState.edgePeekProgress = 0;
+      catState.flipKeysToCat = false;
+      catState.flipMouseToCat = false;
+      catState.headphonesActive = false;
+      catState.beatPulse = 0;
+      catState.yawnAmount = 0;
+      catState.voiceMouth = 0;
+      catState.tailTyping = 0;
+      catState.tailFlickX = 0;
+      catState.pawTrails = [];
     }
+    edgePeekPos = 0;
+    edgePeekVel = 0;
+    leftEarAngle = 0;
+    leftEarVel = 0;
+    rightEarAngle = 0;
+    rightEarVel = 0;
+    mouthOpenCur = 0;
+    tailWagEnergy = 0;
+    pawTrails = [];
+    pawRetractTrack.left.phase = 'idle';
+    pawRetractTrack.right.phase = 'idle';
+    lastEarHoverSide = null;
     recomputeCatVisuals();
   }
 
@@ -1255,12 +1298,34 @@
     privacyCover: false,
     privacyStyle: 'paws',
     earFold: 0,
-    mood: 'normal'
+    mood: 'normal',
+    edgePeek: { active: false, side: 'right', scale: 0.65, opacity: 0.75, showPaws: true, animateBounce: true },
+    pawRetract: { active: false, liftHeight: 28, retractDelayMs: 140, curve: 'playful', showTrail: true },
+    mouthOpen: 0,
+    tailWag: { active: false, style: 'swish', speed: 1.0 },
+    flipKeysToCat: false,
+    flipMouseToCat: false,
+    headphonesActive: false,
+    headphonesColor: '#F59E0B',
+    beatPulse: 0
   };
 
   function triggerBounce() {
     if (prefersReducedMotion()) return;
     bounceVel = -165; // px/s impulse (dt-driven!)
+  }
+
+  function triggerEarSpring(side, strength) {
+    if (prefersReducedMotion()) return;
+    const str = Math.max(0.4, Math.min(1.8, Number(strength) || 1.0));
+    if (side === 'left' || side === 'both') {
+      leftEarAngle = Math.min(leftEarAngle, -0.56 * str);
+      leftEarVel -= 3.2 * str;
+    }
+    if (side === 'right' || side === 'both') {
+      rightEarAngle = Math.max(rightEarAngle, 0.56 * str);
+      rightEarVel += 3.2 * str;
+    }
   }
 
   function recomputeCatVisuals() {
@@ -1272,6 +1337,15 @@
     let maxEarFold = 0;
     let bestMood = 'normal';
     let bestMoodPrio = 0;
+    let edgePeek = { active: false, side: 'right', scale: 0.78, opacity: 0.96, showPaws: true, animateBounce: true };
+    let pawRetract = { active: false, liftHeight: 28, retractDelayMs: 140, curve: 'playful', showTrail: true };
+    let maxMouthOpen = 0;
+    let tailWag = { active: false, style: 'swish', speed: 1.0 };
+    let flipKeysToCat = false;
+    let flipMouseToCat = false;
+    let headphonesActive = false;
+    let headphonesColor = '#EA6B4E';
+    let maxBeatPulse = 0;
 
     for (const s of sessionsBySlug.values()) {
       if (s.status !== 'live' || !s.visualPatch) continue;
@@ -1296,6 +1370,32 @@
         bestMoodPrio = MOOD_PRIORITY[vp.mood] || 0;
         bestMood = vp.mood;
       }
+      if (vp.edgePeek && vp.edgePeek.active) {
+        edgePeek = Object.assign({}, edgePeek, vp.edgePeek);
+        if (typeof edgePeek.opacity === 'number' && edgePeek.opacity < minOpacity) {
+          minOpacity = edgePeek.opacity;
+        }
+      }
+      if (vp.pawRetract && vp.pawRetract.active) {
+        pawRetract = Object.assign({}, pawRetract, vp.pawRetract);
+      }
+      if (typeof vp.mouthOpen === 'number' && vp.mouthOpen > maxMouthOpen) {
+        maxMouthOpen = vp.mouthOpen;
+      }
+      if (vp.tailWag && vp.tailWag.active) {
+        tailWag = Object.assign({}, tailWag, vp.tailWag);
+      }
+      if (vp.flipKeysToCat === true) flipKeysToCat = true;
+      if (vp.flipMouseToCat === true) flipMouseToCat = true;
+      if (vp.headphonesActive === true) {
+        headphonesActive = true;
+        if (typeof vp.headphonesColor === 'string' && vp.headphonesColor) {
+          headphonesColor = vp.headphonesColor;
+        }
+      }
+      if (typeof vp.beatPulse === 'number' && vp.beatPulse > maxBeatPulse) {
+        maxBeatPulse = vp.beatPulse;
+      }
     }
 
     mergedVisual = {
@@ -1304,7 +1404,16 @@
       privacyCover,
       privacyStyle,
       earFold: maxEarFold,
-      mood: bestMood
+      mood: bestMood,
+      edgePeek,
+      pawRetract,
+      mouthOpen: maxMouthOpen,
+      tailWag,
+      flipKeysToCat,
+      flipMouseToCat,
+      headphonesActive,
+      headphonesColor,
+      beatPulse: maxBeatPulse
     };
     targetOpacity = minOpacity;
     opacityTransitionMs = transMs;
@@ -1421,6 +1530,81 @@
       if (patch.skinSwapAnim === 'sparkle' && !prefersReducedMotion() && catState) {
         spawnStageSparkles(8);
       }
+      // v3 real-stage cat hooks (strictly whitelisted & clamped)
+      if (patch.edgePeek && typeof patch.edgePeek === 'object') {
+        const ep = patch.edgePeek;
+        const prev = session.visualPatch.edgePeek;
+        const prevActive = Boolean(prev && prev.active);
+        const prevSide = prev && prev.side ? prev.side : 'right';
+        const nextActive = Boolean(ep.active);
+        const nextSide = ['right', 'bottom', 'left', 'top'].includes(ep.side) ? ep.side : 'right';
+        session.visualPatch.edgePeek = {
+          active: nextActive,
+          side: nextSide,
+          scale: Math.max(0.45, Math.min(0.95, Number(ep.scale) || 0.78)),
+          opacity: Math.max(0.4, Math.min(1.0, Number(ep.opacity) || 0.96)),
+          showPaws: ep.showPaws !== false,
+          animateBounce: ep.animateBounce !== false
+        };
+        if (session.visualPatch.edgePeek.animateBounce && !prefersReducedMotion()) {
+          if (nextActive !== prevActive) {
+            edgePeekVel += nextActive ? 3.2 : -2.8;
+          } else if (nextActive && prevSide !== nextSide) {
+            edgePeekPos = 0.28;
+            edgePeekVel = 3.6;
+          }
+        }
+      }
+      if (patch.earBoing && typeof patch.earBoing === 'object') {
+        const eb = patch.earBoing;
+        const trig = Number(eb.trigger);
+        if (Number.isFinite(trig) && trig !== session._lastEarBoingTrigger) {
+          session._lastEarBoingTrigger = trig;
+          const side = eb.side === 'left' || eb.side === 'right' ? eb.side : 'both';
+          triggerEarSpring(side, Number(eb.strength) || 1.0);
+        }
+      }
+      if (patch.pawRetract && typeof patch.pawRetract === 'object') {
+        const pr = patch.pawRetract;
+        session.visualPatch.pawRetract = {
+          active: Boolean(pr.active),
+          liftHeight: Math.max(12, Math.min(48, Number(pr.liftHeight) || 28)),
+          retractDelayMs: Math.max(40, Math.min(420, Number(pr.retractDelayMs) || 140)),
+          curve: ['snappy', 'soft', 'playful'].includes(pr.curve) ? pr.curve : 'playful',
+          showTrail: pr.showTrail !== false
+        };
+      }
+      if (typeof patch.mouthOpen === 'number' && Number.isFinite(patch.mouthOpen)) {
+        session.visualPatch.mouthOpen = Math.max(0, Math.min(1, patch.mouthOpen));
+      }
+      if (patch.tailWag && typeof patch.tailWag === 'object') {
+        const tw = patch.tailWag;
+        const kick = Number(tw.kick);
+        session.visualPatch.tailWag = {
+          active: Boolean(tw.active),
+          style: ['swish', 'bounce', 'metronome'].includes(tw.style) ? tw.style : 'swish',
+          speed: Math.max(0.5, Math.min(2.5, Number(tw.speed) || 1.0))
+        };
+        if (Number.isFinite(kick) && kick !== session._lastTailKick) {
+          session._lastTailKick = kick;
+          tailWagEnergy = 1.0;
+        }
+      }
+      if (typeof patch.flipKeysToCat === 'boolean') {
+        session.visualPatch.flipKeysToCat = patch.flipKeysToCat;
+      }
+      if (typeof patch.flipMouseToCat === 'boolean') {
+        session.visualPatch.flipMouseToCat = patch.flipMouseToCat;
+      }
+      if (typeof patch.headphonesActive === 'boolean') {
+        session.visualPatch.headphonesActive = patch.headphonesActive;
+      }
+      if (typeof patch.headphonesColor === 'string' && /^#[0-9a-fA-F]{6}$/.test(patch.headphonesColor)) {
+        session.visualPatch.headphonesColor = patch.headphonesColor;
+      }
+      if (typeof patch.beatPulse === 'number' && Number.isFinite(patch.beatPulse)) {
+        session.visualPatch.beatPulse = Math.max(0, Math.min(1, patch.beatPulse));
+      }
       recomputeCatVisuals();
       return;
     }
@@ -1502,9 +1686,13 @@
   const EVENT_PERMISSION_MAP = {
     typingBeat: 'events:typing-rhythm',
     mouseHover: 'events:hover',
+    earHover: 'events:hover',
+    earTap: 'events:hover',
     passwordFocus: 'events:password-state',
     capsLock: 'events:capslock',
-    skinSwap: 'events:skin-swap'
+    skinSwap: 'events:skin-swap',
+    edgeToggle: 'overlay:render',
+    demoAction: 'overlay:render'
   };
 
   function dispatchPluginEvent(eventName, payload) {
@@ -1514,6 +1702,28 @@
       if (reqPerm && !hasPerm(session, reqPerm)) continue;
       postToSession(session, { type: 'event', event: eventName, payload: payload || {} });
     }
+  }
+
+  function triggerDemoAction(slug, action, extra) {
+    const session = sessionsBySlug.get(slug);
+    if (!session || session.status !== 'live') return false;
+    const payload = Object.assign({ action: String(action || '') }, extra || {});
+    const evName = action === 'edgeToggle' ? 'edgeToggle' : 'demoAction';
+    postToSession(session, { type: 'event', event: evName, payload });
+    notifyListeners('demoAction', slug);
+    return true;
+  }
+
+  function triggerEarTap(side) {
+    const s = side === 'right' ? 'right' : 'left';
+    dispatchPluginEvent('earTap', { side: s });
+  }
+
+  function triggerTailKey(keyName) {
+    const k = String(keyName || 'Space');
+    const cat = k === 'Space' ? 'space' : (k === 'Enter' ? 'enter' : (k === 'Tab' ? 'tab' : 'other'));
+    emitSanitizedTypingBeat({ hand: cat === 'enter' ? 'right' : 'left', keyCategory: cat, suppressKeyLabel: true });
+    triggerDemoAction('tail-key-trigger', 'keyKick', { key: k, keyCategory: cat });
   }
 
   function broadcastLocaleChange() {
@@ -1568,6 +1778,19 @@
       } else {
         Renderer.triggerKeyTap(catState, activeResolvedSkin, null, { suppressBadge });
       }
+      if (!isPrivacyCovered && mergedVisual.pawRetract && mergedVisual.pawRetract.active) {
+        const targetHand = hand === 'right' ? 'right' : 'left';
+        const tr = pawRetractTrack[targetHand];
+        const pawCur = targetHand === 'left' ? catState.leftPaw : catState.rightPaw;
+        tr.phase = 'strike';
+        tr.t = 0;
+        tr.startX = pawCur.x;
+        tr.startY = pawCur.y;
+        tr.targetX = targetHand === 'left' ? Math.max(122, Math.min(182, pawCur.x)) : Math.max(184, Math.min(246, pawCur.x));
+        tr.targetY = Math.max(238, Math.min(276, pawCur.y));
+        tr.prevX = pawCur.x;
+        tr.prevY = pawCur.y;
+      }
     }
 
     const payload = {
@@ -1577,6 +1800,9 @@
       kpm,
       intensity: Math.min(1.5, 0.55 + kpm / 180)
     };
+    if (typeof options.keyCategory === 'string' && options.keyCategory) {
+      payload.keyCategory = options.keyCategory;
+    }
     if (Number.isFinite(options.originX) && Number.isFinite(options.originY)) {
       payload.originX = Math.max(0, Math.min(1, options.originX));
       payload.originY = Math.max(0, Math.min(1, options.originY));
@@ -1689,6 +1915,21 @@
     };
   }
 
+  function hitTestEar(pt, skin, state) {
+    if (!pt || !pt.inside) return null;
+    const seatX = 180 + (state ? (state.bodyShiftX || 0) : 0);
+    const headX = seatX + (state ? ((state.bodyTilt || 0) * 36 + (state.headYaw || 0) * 9) : 0);
+    const headY = 126 + (state ? (state.headOffsetY || 0) : 0);
+    const shape = (skin && skin.shape) || { headScale: 1 };
+    const hs = shape.headScale || 1;
+    const leftX = headX - 24 * hs;
+    const rightX = headX + 24 * hs;
+    const earY = headY - 34 * hs;
+    if (Math.hypot(pt.x - leftX, pt.y - earY) <= 22 * hs) return 'left';
+    if (Math.hypot(pt.x - rightX, pt.y - earY) <= 22 * hs) return 'right';
+    return null;
+  }
+
   function handleStagePointerClientXY(clientX, clientY) {
     const pt = mapClientToLogicalCat(clientX, clientY);
     if (!pt) return;
@@ -1704,6 +1945,15 @@
     if (pt.inside && Renderer && catState && activeResolvedSkin) {
       zone = Renderer.hitTestCat({ x: pt.x, y: pt.y }, activeResolvedSkin, catState) || 'none';
       Renderer.updateTailHover(catState, activeResolvedSkin, { x: pt.x, y: pt.y });
+      const earSide = hitTestEar(pt, activeResolvedSkin, catState);
+      if (earSide !== lastEarHoverSide) {
+        lastEarHoverSide = earSide;
+        if (earSide) {
+          dispatchPluginEvent('earHover', { side: earSide });
+        }
+      }
+    } else {
+      lastEarHoverSide = null;
     }
     const catHit = zone === 'head' || zone === 'body';
 
@@ -1726,6 +1976,7 @@
     pointerInsideStage = false;
     pointerGazeX = 0;
     pointerGazeY = 0;
+    lastEarHoverSide = null;
     if (lastHoverPacket.catHit || lastHoverPacket.zone !== 'none' || lastHoverPacket.pointerInsideStage) {
       lastHoverPacket = { catHit: false, zone: 'none', pointerInsideStage: false };
       dispatchPluginEvent('mouseHover', {
@@ -1740,6 +1991,13 @@
   function handleStagePointerDown(e) {
     const pt = mapClientToLogicalCat(e.clientX, e.clientY);
     if (!pt || !pt.inside || !Renderer || !catState || !activeResolvedSkin) return;
+    const earSide = hitTestEar(pt, activeResolvedSkin, catState);
+    if (earSide) {
+      dispatchPluginEvent('earTap', { side: earSide });
+      petHeadHold = 0.85;
+      spawnStageSparkles(4);
+      return;
+    }
     const zone = Renderer.hitTestCat({ x: pt.x, y: pt.y }, activeResolvedSkin, catState) || 'none';
     if (zone === 'keyboard') {
       const nearest = Renderer.findNearestKeycap ? Renderer.findNearestKeycap({ x: pt.x, y: pt.y }, activeResolvedSkin) : null;
@@ -1850,21 +2108,163 @@
         catState.eyePose = (mergedVisual.privacyCover && mergedVisual.privacyStyle === 'closedEyes') ? 'closed' : 'normal';
       }
 
-      // Return typing paws smoothly to rest when idle
-      const pawIdle = nowMs - lastTapMs > 190;
-      if (pawIdle || wantCoverPaws) {
-        catState.leftPawActive = false;
-        catState.rightPawActive = false;
+      // Return typing paws smoothly to rest when idle (or run real chest-tuck retract kinematics!)
+      const prCfg = mergedVisual.pawRetract;
+      if (prCfg && prCfg.active && !wantCoverPaws) {
+        const liftMax = Math.max(12, Math.min(48, Number(prCfg.liftHeight) || 28));
+        const holdSec = Math.max(0.04, Math.min(0.42, (Number(prCfg.retractDelayMs) || 140) / 1000));
+        const curve = prCfg.curve || 'playful';
+        const retractDur = curve === 'snappy' ? 0.16 : (curve === 'soft' ? 0.34 : 0.27);
+
+        for (const hand of ['left', 'right']) {
+          const tr = pawRetractTrack[hand];
+          const pawObj = hand === 'left' ? catState.leftPaw : catState.rightPaw;
+          const rest = hand === 'left' ? CHEST_LEFT_REST : CHEST_RIGHT_REST;
+          const prevX = pawObj.x;
+          const prevY = pawObj.y;
+
+          if (tr.phase === 'idle') {
+            const bob = Math.sin(catState.time * 2.5 + (hand === 'left' ? 0 : 0.8)) * 1.4;
+            pawObj.x += (rest.x - pawObj.x) * (1 - Math.exp(-dt * 12));
+            pawObj.y += (rest.y + bob - pawObj.y) * (1 - Math.exp(-dt * 12));
+          } else if (tr.phase === 'strike') {
+            tr.t += dt;
+            const u = Math.min(1, tr.t / 0.068);
+            const ease = u * u;
+            pawObj.x = tr.startX + (tr.targetX - tr.startX) * ease;
+            pawObj.y = tr.startY + (tr.targetY - tr.startY) * ease - Math.sin(u * Math.PI) * (liftMax * 0.25);
+            if (u >= 1) {
+              tr.phase = 'hold';
+              tr.t = 0;
+            }
+          } else if (tr.phase === 'hold') {
+            tr.t += dt;
+            pawObj.x = tr.targetX;
+            pawObj.y = tr.targetY;
+            if (tr.t >= holdSec) {
+              tr.phase = 'retract';
+              tr.t = 0;
+              tr.startX = pawObj.x;
+              tr.startY = pawObj.y;
+            }
+          } else if (tr.phase === 'retract') {
+            tr.t += dt;
+            const u = Math.min(1, tr.t / retractDur);
+            let eased;
+            if (curve === 'snappy') eased = 1 - Math.pow(1 - u, 4);
+            else if (curve === 'soft') eased = 0.5 - 0.5 * Math.cos(Math.PI * u);
+            else {
+              const c1 = 1.6;
+              eased = 1 + (c1 + 1) * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2);
+            }
+            const arcLift = Math.sin(u * Math.PI) * liftMax * 0.85;
+            pawObj.x = tr.startX + (rest.x - tr.startX) * eased;
+            pawObj.y = tr.startY + (rest.y - tr.startY) * eased - arcLift;
+            if (u >= 1) {
+              tr.phase = 'idle';
+              tr.t = 0;
+            }
+          }
+
+          if (prCfg.showTrail && !prefersReducedMotion() && (tr.phase === 'retract' || tr.phase === 'strike')) {
+            if (Math.hypot(pawObj.x - prevX, pawObj.y - prevY) > 1.2) {
+              pawTrails.push({ x1: prevX, y1: prevY, x2: pawObj.x, y2: pawObj.y, life: 1.0 });
+              if (pawTrails.length > 36) pawTrails.shift();
+            }
+          }
+        }
+        catState.leftPawActive = pawRetractTrack.left.phase !== 'idle';
+        catState.rightPawActive = pawRetractTrack.right.phase !== 'idle';
+      } else {
+        const pawIdle = nowMs - lastTapMs > 190;
+        if (pawIdle || wantCoverPaws) {
+          catState.leftPawActive = false;
+          catState.rightPawActive = false;
+        }
+        const pawLerp = 1 - Math.exp(-dt * 14);
+        if (!catState.leftPawActive) {
+          catState.leftPaw.x += (Renderer.LEFT_PAW_REST.x - catState.leftPaw.x) * pawLerp;
+          catState.leftPaw.y += (Renderer.LEFT_PAW_REST.y - catState.leftPaw.y) * pawLerp;
+        }
+        if (!catState.rightPawActive) {
+          catState.rightPaw.x += (Renderer.RIGHT_PAW_REST.x - catState.rightPaw.x) * pawLerp;
+          catState.rightPaw.y += (Renderer.RIGHT_PAW_REST.y - catState.rightPaw.y) * pawLerp;
+        }
       }
-      const pawLerp = 1 - Math.exp(-dt * 14);
-      if (!catState.leftPawActive) {
-        catState.leftPaw.x += (Renderer.LEFT_PAW_REST.x - catState.leftPaw.x) * pawLerp;
-        catState.leftPaw.y += (Renderer.LEFT_PAW_REST.y - catState.leftPaw.y) * pawLerp;
+
+      // Decay paw motion trails
+      for (let i = pawTrails.length - 1; i >= 0; i--) {
+        pawTrails[i].life -= dt * 2.1;
+        if (pawTrails[i].life <= 0) pawTrails.splice(i, 1);
       }
-      if (!catState.rightPawActive) {
-        catState.rightPaw.x += (Renderer.RIGHT_PAW_REST.x - catState.rightPaw.x) * pawLerp;
-        catState.rightPaw.y += (Renderer.RIGHT_PAW_REST.y - catState.rightPaw.y) * pawLerp;
+      catState.pawTrails = pawTrails;
+
+      // Real-stage edgePeek spring/ease
+      const epCfg = mergedVisual.edgePeek;
+      const epTarget = epCfg && epCfg.active ? 1 : 0;
+      if (prefersReducedMotion()) {
+        edgePeekPos = epTarget;
+        edgePeekVel = 0;
+      } else if (epCfg && epCfg.animateBounce) {
+        const acc = -155 * (edgePeekPos - epTarget) - 14.5 * edgePeekVel;
+        edgePeekVel += acc * dt;
+        edgePeekPos += edgePeekVel * dt;
+        if (Math.abs(edgePeekPos - epTarget) < 0.002 && Math.abs(edgePeekVel) < 0.01) {
+          edgePeekPos = epTarget;
+          edgePeekVel = 0;
+        }
+      } else {
+        edgePeekPos += (epTarget - edgePeekPos) * (1 - Math.exp(-dt * 9.5));
+        edgePeekVel = 0;
       }
+      catState.edgePeekProgress = Math.max(0, Math.min(1.08, edgePeekPos));
+      catState.edgePeekSide = (epCfg && epCfg.side) || 'right';
+      catState.edgePeekScale = (epCfg && epCfg.scale) || 0.78;
+      catState.edgePeekShowPaws = epCfg ? epCfg.showPaws !== false : true;
+
+      // Independent left & right ear damped springs (soft elastic bounce for ear-boing-pet)
+      leftEarVel += (-68 * leftEarAngle - 5.2 * leftEarVel) * dt;
+      leftEarAngle = Math.max(-0.95, Math.min(0.95, leftEarAngle + leftEarVel * dt));
+      rightEarVel += (-68 * rightEarAngle - 5.2 * rightEarVel) * dt;
+      rightEarAngle = Math.max(-0.95, Math.min(0.95, rightEarAngle + rightEarVel * dt));
+      catState.leftEarBoing = leftEarAngle;
+      catState.rightEarBoing = rightEarAngle;
+
+      // Real-cat voice speaking mouth sync (dedicated cute flat-vector pink mouth, zero fangs!)
+      const targetMouth = Math.max(0, Math.min(1.0, mergedVisual.mouthOpen || 0));
+      mouthOpenCur += (targetMouth - mouthOpenCur) * (1 - Math.exp(-dt * 18));
+      catState.voiceMouth = mouthOpenCur > 0.01 ? mouthOpenCur : 0;
+
+      // Real-cat tail wag trigger
+      const twCfg = mergedVisual.tailWag;
+      if (tailWagEnergy > 0.01 || (twCfg && twCfg.active)) {
+        const spd = (twCfg && twCfg.speed) || 1.0;
+        tailWagPhase += dt * (8.5 * spd);
+        if (twCfg && twCfg.active) {
+          tailWagEnergy = Math.max(tailWagEnergy, 0.72);
+        }
+        tailWagEnergy = Math.max(0, tailWagEnergy - dt * 0.95);
+        catState.tailTyping += (Math.min(1, tailWagEnergy * 1.15) - (catState.tailTyping || 0)) * (1 - Math.exp(-dt * 10));
+        const st = (twCfg && twCfg.style) || 'swish';
+        if (st === 'metronome') {
+          catState.tailFlickX = Math.sin(tailWagPhase) * 1.45 * tailWagEnergy;
+        } else if (st === 'bounce') {
+          catState.tailFlickX = Math.abs(Math.sin(tailWagPhase * 0.9)) * 1.35 * tailWagEnergy;
+        } else {
+          catState.tailFlickX = Math.sin(tailWagPhase * 1.25) * 1.65 * tailWagEnergy;
+        }
+        catState.tailPhase += dt * (4.2 * spd * tailWagEnergy);
+      } else {
+        catState.tailTyping = (catState.tailTyping || 0) * Math.exp(-dt * 6);
+        catState.tailFlickX = (catState.tailFlickX || 0) * Math.exp(-dt * 8);
+      }
+
+      // Keyboard/mouse cat-facing flip & real-cat headphones
+      catState.flipKeysToCat = Boolean(mergedVisual.flipKeysToCat);
+      catState.flipMouseToCat = Boolean(mergedVisual.flipMouseToCat);
+      catState.headphonesActive = Boolean(mergedVisual.headphonesActive);
+      catState.headphonesColor = mergedVisual.headphonesColor || '#EA6B4E';
+      catState.beatPulse = mergedVisual.beatPulse || 0;
 
       // Mood & petting feedback
       petHeadHold = Math.max(0, petHeadHold - dt);
@@ -1906,6 +2306,20 @@
 
       if (typeof Renderer.stepPhysicsExtras === 'function') {
         Renderer.stepPhysicsExtras(catState, activeResolvedSkin, 'idle', dt);
+      }
+
+      // Apply plugin-driven voiceMouth AFTER stepPhysicsExtras so idle physics never overwrites it!
+      catState.voiceMouth = mouthOpenCur > 0.01 ? mouthOpenCur : 0;
+      if (tailWagEnergy > 0.01 || (mergedVisual.tailWag && mergedVisual.tailWag.active)) {
+        catState.tailTyping = Math.max(catState.tailTyping || 0, Math.min(1, tailWagEnergy * 1.15));
+        const st = (mergedVisual.tailWag && mergedVisual.tailWag.style) || 'swish';
+        if (st === 'metronome') {
+          catState.tailFlickX = Math.sin(tailWagPhase) * 1.75 * tailWagEnergy;
+        } else if (st === 'bounce') {
+          catState.tailFlickX = Math.abs(Math.sin(tailWagPhase * 0.9)) * 1.65 * tailWagEnergy;
+        } else {
+          catState.tailFlickX = Math.sin(tailWagPhase * 1.25) * 1.95 * tailWagEnergy;
+        }
       }
 
       // Smooth opacity transition for hover-transparent
@@ -2065,38 +2479,15 @@
       st.frontPawPose = 'cover';
       st.frontPawCoverProgress = 1.0;
       st.earFold = 0.36;
-      const liftedRect = { x: catRect.x, y: catRect.y - 12, w: catRect.w, h: catRect.h };
+      const liftedRect = { x: catRect.x, y: catRect.y - 6, w: catRect.w, h: catRect.h };
       drawProportionalCatInCover(ctx, blackSkin, st, liftedRect, 1);
 
-      const barW = 204;
-      const barH = 28;
-      const bx = (W - barW) * 0.5;
-      const by = H - barH - 12;
+      // Subtle minimal password dots (no boxed pill frame!)
       ctx.save();
-      ctx.shadowColor = 'rgba(23,25,30,0.14)';
-      ctx.shadowBlur = 10;
-      ctx.shadowOffsetY = 3;
-      ctx.fillStyle = 'rgba(255,253,249,0.96)';
-      roundRect(ctx, bx, by, barW, barH, 9);
-      ctx.fill();
-      ctx.shadowColor = 'transparent';
-      ctx.strokeStyle = '#1E5631';
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-
-      ctx.fillStyle = '#1E5631';
-      roundRect(ctx, bx + 11, by + 11, 10, 8, 2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(bx + 16, by + 11, 3.5, Math.PI, 0);
-      ctx.strokeStyle = '#1E5631';
-      ctx.lineWidth = 1.6;
-      ctx.stroke();
-
-      ctx.fillStyle = '#17191E';
+      ctx.fillStyle = 'rgba(30, 86, 49, 0.72)';
       for (let i = 0; i < 6; i++) {
         ctx.beginPath();
-        ctx.arc(bx + 36 + i * 16, by + barH * 0.5, 3.1, 0, Math.PI * 2);
+        ctx.arc(W * 0.5 - 35 + i * 14, 24, 3.2, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.restore();
@@ -2117,9 +2508,9 @@
       ctx.setLineDash([]);
 
       const cx = W * 0.56, cy = H * 0.44;
-      ctx.shadowColor = 'rgba(0,0,0,0.22)';
-      ctx.shadowBlur = 7;
-      ctx.shadowOffsetY = 3;
+      ctx.shadowColor = 'rgba(0,0,0,0.20)';
+      ctx.shadowBlur = 6;
+      ctx.shadowOffsetY = 2;
       ctx.fillStyle = '#17191E';
       ctx.strokeStyle = '#FFFFFF';
       ctx.lineWidth = 2.0;
@@ -2134,92 +2525,66 @@
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
-
-      // Top-left 30% ghost pill (leaves top-right clear for selection checkmark!)
-      ctx.shadowColor = 'transparent';
-      ctx.fillStyle = 'rgba(23,25,30,0.84)';
-      roundRect(ctx, 14, 14, 58, 24, 12);
-      ctx.fill();
-      ctx.fillStyle = '#FDE68A';
-      ctx.font = '700 11px -apple-system, BlinkMacSystemFont, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('30%', 43, 26.5);
       ctx.restore();
       ctx.restore();
       return;
     }
 
     if (slug === 'pomodoro-timer') {
-      st.headYaw = -0.20;
-      drawProportionalCatInCover(ctx, blackSkin, st, { x: catRect.x + 22, y: catRect.y, w: catRect.w, h: catRect.h }, 1);
+      st.headYaw = -0.18;
+      drawProportionalCatInCover(ctx, blackSkin, st, { x: catRect.x + 14, y: catRect.y, w: catRect.w, h: catRect.h }, 1);
 
-      // Crisp miniature Pomodoro ring widget floating top-left (leaves top-right checkmark 100% unobstructed!)
-      const cw = 108, ch = 52, cx = 14, cy = 14;
+      // Minimal open progress ring icon floating cleanly beside cat (ZERO boxed pill cards!)
+      const rx = 56, ry = 56, rr = 22;
       ctx.save();
-      ctx.shadowColor = 'rgba(23,25,30,0.14)';
-      ctx.shadowBlur = 12;
-      ctx.shadowOffsetY = 4;
-      ctx.fillStyle = 'rgba(255,253,249,0.96)';
-      roundRect(ctx, cx, cy, cw, ch, 12);
-      ctx.fill();
-      ctx.shadowColor = 'transparent';
-      ctx.strokeStyle = 'rgba(180,83,9,0.28)';
-      ctx.lineWidth = 1.4;
-      ctx.stroke();
-
-      const rx = cx + 22, ry = cy + ch * 0.5, rr = 13;
-      ctx.strokeStyle = 'rgba(23,25,30,0.10)';
-      ctx.lineWidth = 3.2;
+      ctx.strokeStyle = 'rgba(43,38,35,0.12)';
+      ctx.lineWidth = 4.2;
       ctx.beginPath();
       ctx.arc(rx, ry, rr, 0, Math.PI * 2);
       ctx.stroke();
-      ctx.strokeStyle = '#B45309';
+      ctx.strokeStyle = '#D97706';
       ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.arc(rx, ry, rr, -Math.PI * 0.5, Math.PI * 0.92);
       ctx.stroke();
-
-      ctx.fillStyle = '#17191E';
-      ctx.font = '800 15px -apple-system, BlinkMacSystemFont, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('25:00', cx + 43, cy + 22);
-      ctx.fillStyle = '#B45309';
-      ctx.font = '700 9.5px -apple-system, BlinkMacSystemFont, sans-serif';
-      ctx.fillText(isEn() ? 'FOCUS' : '专注中', cx + 43, cy + 38);
+      ctx.strokeStyle = '#2B2623';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(rx, ry);
+      ctx.lineTo(rx, ry - 11);
+      ctx.moveTo(rx, ry);
+      ctx.lineTo(rx + 8, ry + 3);
+      ctx.stroke();
       ctx.restore();
       ctx.restore();
       return;
     }
 
     if (slug === 'caps-lock-indicator') {
-      st.headYaw = -0.18;
-      drawProportionalCatInCover(ctx, blackSkin, st, { x: catRect.x + 12, y: catRect.y, w: catRect.w, h: catRect.h }, 1);
+      st.headYaw = -0.16;
+      st.keyGlow = { Caps: 0.95, A: 0.55 };
+      drawProportionalCatInCover(ctx, blackSkin, st, catRect, 1);
 
-      const kx = 14, ky = 14, kw = 92, kh = 32;
+      // Minimal floating Caps Lock upward-arrow glyph in warm amber (ZERO pill frame!)
       ctx.save();
-      ctx.shadowColor = 'rgba(217,119,6,0.32)';
-      ctx.shadowBlur = 14;
-      ctx.shadowOffsetY = 3;
-      ctx.fillStyle = '#FFF7ED';
-      roundRect(ctx, kx, ky, kw, kh, 10);
-      ctx.fill();
-      ctx.shadowColor = 'transparent';
+      const gx = 54, gy = 54;
       ctx.strokeStyle = '#D97706';
-      ctx.lineWidth = 1.8;
-      ctx.stroke();
-
-      ctx.fillStyle = '#D97706';
+      ctx.lineWidth = 2.8;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
       ctx.beginPath();
-      ctx.arc(kx + 15, ky + kh * 0.5, 4.0, 0, Math.PI * 2);
+      ctx.moveTo(gx, gy - 14);
+      ctx.lineTo(gx - 12, gy);
+      ctx.lineTo(gx - 5, gy);
+      ctx.lineTo(gx - 5, gy + 8);
+      ctx.lineTo(gx + 5, gy + 8);
+      ctx.lineTo(gx + 5, gy);
+      ctx.lineTo(gx + 12, gy);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.fillStyle = '#D97706';
+      roundRect(ctx, gx - 6, gy + 13, 12, 3.2, 1.6);
       ctx.fill();
-
-      ctx.fillStyle = '#17191E';
-      ctx.font = '800 12.5px -apple-system, BlinkMacSystemFont, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('⇪ CAPS', kx + 26, ky + kh * 0.5 + 0.5);
       ctx.restore();
       ctx.restore();
       return;
@@ -2234,12 +2599,12 @@
 
       ctx.save();
       const sparks = [
-        [W * 0.34, H * 0.64, 7.2, '#F59E0B'],
-        [W * 0.44, H * 0.52, 5.6, '#FDE047'],
-        [W * 0.56, H * 0.58, 8.0, '#F59E0B'],
-        [W * 0.67, H * 0.65, 5.2, '#FB923C'],
-        [W * 0.39, H * 0.72, 4.4, '#FEF08A'],
-        [W * 0.62, H * 0.50, 4.8, '#FDE047']
+        [W * 0.30, H * 0.58, 7.6, '#F59E0B'],
+        [W * 0.40, H * 0.44, 5.8, '#FDE047'],
+        [W * 0.58, H * 0.50, 8.2, '#F59E0B'],
+        [W * 0.70, H * 0.58, 5.6, '#FB923C'],
+        [W * 0.36, H * 0.68, 4.6, '#FBBF24'],
+        [W * 0.64, H * 0.42, 5.0, '#F59E0B']
       ];
       for (const [sx, sy, r, col] of sparks) {
         ctx.fillStyle = col;
@@ -2251,22 +2616,113 @@
         ctx.quadraticCurveTo(sx, sy, sx, sy - r);
         ctx.fill();
       }
-      // Sleek combo pill top-left (leaves top-right checkmark clear!)
-      const pw = 92, ph = 32, px = 14, py = 14;
-      ctx.fillStyle = 'rgba(23,25,30,0.88)';
-      roundRect(ctx, px, py, pw, ph, 11);
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(251,191,36,0.7)';
-      ctx.lineWidth = 1.4;
+      ctx.restore();
+      ctx.restore();
+      return;
+    }
+
+    if (slug === 'edge-peek-hide') {
+      // 1:1 clean cover matching 01-right-peek.png: warm cream screen, crisp thin charcoal border, KuroCat peeking from right with pink toe beans (ZERO pills!)
+      st.edgePeekProgress = 1.0;
+      st.edgePeekSide = 'right';
+      st.edgePeekScale = 0.80;
+      st.edgePeekShowPaws = true;
+      st.edgePeekHideFrame = true;
+      ctx.fillStyle = '#F4EEE3';
+      ctx.fillRect(0, 0, W, H);
+      // Draw full-frame 360x320 into cover with clean aspect fit aligned to right edge
+      const off = document.createElement('canvas');
+      off.width = 360;
+      off.height = 320;
+      const octx = off.getContext('2d');
+      Renderer.drawScene(octx, blackSkin, st, {
+        kbTheme: 'classicMilk',
+        eyeTheme: 'neonChartreuse'
+      });
+      const drawW = H * (360 / 320);
+      ctx.drawImage(off, W - drawW + 2, 0, drawW, H);
+      // Crisp thin dark charcoal outer frame matching 01-right-peek.png
+      ctx.strokeStyle = '#2B2623';
+      ctx.lineWidth = 2.6;
+      ctx.strokeRect(2.5, 2.5, W - 5, H - 5);
+      ctx.restore();
+      return;
+    }
+
+    if (slug === 'ear-boing-pet') {
+      // 1:1 clean cover matching 05-ear-boing-pet-v2.png: real KuroCat + keyboard + mouse + softly bent right ear + 2 crisp dark arcs + 2 tiny soft pink hearts!
+      st.rightEarBoing = 0.65;
+      drawProportionalCatInCover(ctx, blackSkin, st, catRect, 1);
+
+      ctx.save();
+      // 2 crisp thin dark motion arcs beside the bent right ear
+      ctx.strokeStyle = '#2B2623';
+      ctx.lineWidth = 1.9;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(W * 0.625, H * 0.255, 13, -0.92, 0.35);
       ctx.stroke();
-      ctx.fillStyle = '#FDE047';
-      ctx.font = '900 15px -apple-system, BlinkMacSystemFont, sans-serif';
-      ctx.textAlign = 'left';
+      ctx.beginPath();
+      ctx.arc(W * 0.625, H * 0.255, 20, -0.82, 0.25);
+      ctx.stroke();
+      // 2 tiny soft pastel pink hearts
+      const hearts = [[W * 0.695, H * 0.325, 9.5, 0.14], [W * 0.74, H * 0.285, 6.5, 0.24]];
+      ctx.fillStyle = '#F79BB0';
+      for (const [hx, hy, hs, rot] of hearts) {
+        ctx.save();
+        ctx.translate(hx, hy);
+        ctx.rotate(rot);
+        ctx.beginPath();
+        ctx.moveTo(0, hs * 0.45);
+        ctx.bezierCurveTo(-hs * 0.85, -hs * 0.08, -hs * 0.65, -hs * 0.8, 0, -hs * 0.24);
+        ctx.bezierCurveTo(hs * 0.65, -hs * 0.8, hs * 0.85, -hs * 0.08, 0, hs * 0.45);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+      ctx.restore();
+      return;
+    }
+
+    if (slug === 'music-beat-pulse') {
+      // 1:1 clean cover matching 07-music-beat-pulse-v2.png: coral-orange & charcoal headphones + soft side bass arcs + 3 floating notes (ZERO BPM pills!)
+      st.headphonesActive = true;
+      st.headphonesColor = '#EA6B4E';
+      st.beatPulse = 0.72;
+      drawProportionalCatInCover(ctx, blackSkin, st, catRect, 1);
+
+      ctx.save();
+      ctx.font = '700 18px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('24', px + 11, py + ph * 0.5 + 0.5);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '800 9.5px -apple-system, BlinkMacSystemFont, sans-serif';
-      ctx.fillText(isEn() ? 'COMBO' : '连击', px + 36, py + ph * 0.5 + 0.5);
+      ctx.fillStyle = '#4A3E3B';
+      ctx.fillText('♪', W * 0.30, H * 0.24);
+      ctx.fillStyle = '#EA6B4E';
+      ctx.font = '700 20px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.fillText('♫', W * 0.69, H * 0.18);
+      ctx.fillStyle = '#4A3E3B';
+      ctx.font = '700 15px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.fillText('♪', W * 0.75, H * 0.29);
+      ctx.restore();
+      ctx.restore();
+      return;
+    }
+
+    if (slug === 'voice-mouth-sync') {
+      // 1:1 clean cover matching 08-voice-mouth-sync-v2.png: cute tiny pink open mouth + 3 coral sound-wave arcs next to right cheek (ZERO VU pills!)
+      st.voiceMouth = 0.78;
+      drawProportionalCatInCover(ctx, blackSkin, st, catRect, 1);
+
+      ctx.save();
+      ctx.strokeStyle = '#EA735E';
+      ctx.lineCap = 'round';
+      for (let r = 0; r < 3; r++) {
+        ctx.globalAlpha = 0.94 - r * 0.14;
+        ctx.lineWidth = 2.6 - r * 0.2;
+        ctx.beginPath();
+        ctx.arc(W * 0.61, H * 0.43, 12 + r * 8.5, -0.56, 0.56);
+        ctx.stroke();
+      }
       ctx.restore();
       ctx.restore();
       return;
@@ -2276,33 +2732,17 @@
     drawProportionalCatInCover(ctx, blackSkin, st, catRect, isDesktopOnly ? 0.88 : 1);
 
     if (isDesktopOnly) {
+      // Subtle floating app glyphs without any dark corner pill boxes!
       ctx.save();
-      const icons = [
-        { x: 14, y: 14, bg: '#1E293B', fg: '#38BDF8', txt: '</>' },
-        { x: 46, y: 14, bg: '#3B1D38', fg: '#F472B6', txt: '✦' },
-        { x: 78, y: 14, bg: '#143326', fg: '#34D399', txt: '♪' }
-      ];
-      for (const ic of icons) {
-        ctx.fillStyle = ic.bg;
-        roundRect(ctx, ic.x, ic.y, 26, 26, 7);
-        ctx.fill();
-        ctx.fillStyle = ic.fg;
-        ctx.font = '800 10px -apple-system, BlinkMacSystemFont, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(ic.txt, ic.x + 13, ic.y + 13.5);
-      }
-      // Desktop-only pill at bottom-right (leaves top-right checkmark clear!)
-      const tagText = isEn() ? 'Desktop Only' : '仅桌面端';
-      ctx.font = '700 10.5px -apple-system, BlinkMacSystemFont, sans-serif';
-      const tw = ctx.measureText(tagText).width + 18;
-      ctx.fillStyle = 'rgba(23,25,30,0.80)';
-      roundRect(ctx, W - tw - 12, H - 34, tw, 22, 11);
-      ctx.fill();
-      ctx.fillStyle = '#F8FAFC';
+      ctx.font = '700 13px -apple-system, BlinkMacSystemFont, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(tagText, W - tw * 0.5 - 12, H - 22.5);
+      ctx.fillStyle = 'rgba(59,130,246,0.72)';
+      ctx.fillText('</>', W * 0.28, H * 0.24);
+      ctx.fillStyle = 'rgba(139,92,246,0.72)';
+      ctx.fillText('✦', W * 0.72, H * 0.22);
+      ctx.fillStyle = 'rgba(217,119,6,0.72)';
+      ctx.fillText('♪', W * 0.75, H * 0.36);
       ctx.restore();
     }
     ctx.restore();
@@ -2404,6 +2844,23 @@
     sampleCapsLockEvent(e);
 
     if (hasBlockingModalOpen()) return;
+    // Allow configured edge-peek hotkey shortcut even with modifier keys!
+    if (sessionsBySlug.has('edge-peek-hide')) {
+      const epSession = sessionsBySlug.get('edge-peek-hide');
+      if (epSession && epSession.status === 'live') {
+        const hint = (epSession.config && epSession.config.hotkeyHint) || 'Ctrl+Shift+H';
+        const kLow = (e.key || '').toLowerCase();
+        const hitHotkey =
+          (hint === 'Ctrl+Shift+H' && e.ctrlKey && e.shiftKey && kLow === 'h') ||
+          (hint === 'Alt+Space' && e.altKey && (e.code === 'Space' || e.key === ' ')) ||
+          (hint === 'Cmd+Shift+K' && (e.metaKey || e.ctrlKey) && e.shiftKey && kLow === 'k');
+        if (hitHotkey) {
+          e.preventDefault();
+          triggerDemoAction('edge-peek-hide', 'edgeToggle');
+          return;
+        }
+      }
+    }
     if (e.isComposing || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
     if (IGNORED_TYPING_KEYS.has(e.key)) return;
 
@@ -2417,7 +2874,10 @@
     const mappedCap = Renderer && typeof Renderer.mapKeyboardEventToCap === 'function'
       ? Renderer.mapKeyboardEventToCap(e)
       : null;
-    emitSanitizedTypingBeat({ cap: mappedCap });
+    const keyCategory = (e.code === 'Space' || e.key === ' ')
+      ? 'space'
+      : (e.key === 'Enter' ? 'enter' : (e.key === 'Tab' ? 'tab' : 'other'));
+    emitSanitizedTypingBeat({ cap: mappedCap, keyCategory });
   }
 
   function onDocumentKeyUpCapture(e) {
@@ -2537,6 +2997,9 @@
     isHoverDemoActive: () => hoverDemoActive,
     triggerTypingBurst,
     triggerPomodoroTestAlert,
+    triggerDemoAction,
+    triggerEarTap,
+    triggerTailKey,
     simulateAppFocus,
     getSimulatedAppCategory: () => simulatedAppCategory,
     renderPluginCoverCanvas,

@@ -1,0 +1,118 @@
+{
+  "format": "kuroplugin",
+  "formatVersion": 1,
+  "packageType": "web-and-desktop",
+  "manifest": {
+    "formatVersion": 1,
+    "id": "music-beat-pulse",
+    "name": "音乐律动",
+    "nameEn": "Music Pulse",
+    "version": "1.0.0",
+    "author": "KuroCat 社区",
+    "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+    "category": "fx",
+    "description": "为真猫戴上珊瑚橙与深灰头戴耳机，随低音节拍在耳罩两侧泛起柔和同心圆波纹与漂浮小音符；网页端使用内置节拍演示，真实系统音频采集待桌面宿主接入。",
+    "descriptionEn": "Equips KuroCat with matte coral-orange & charcoal headphones, gentle side bass arcs, and floating music notes synced to the beat. Web uses simulated BPM; system audio capture awaits desktop host APIs.",
+    "tags": [
+      "音乐律动",
+      "头戴耳机",
+      "低音波纹",
+      "音符"
+    ],
+    "tagsEn": [
+      "Music Pulse",
+      "Headphones",
+      "Bass Arcs",
+      "Notes"
+    ],
+    "permissions": [
+      "overlay:render",
+      "cat:visual-state"
+    ],
+    "interactiveOverlay": false,
+    "defaultConfig": {
+      "bpm": 116,
+      "theme": "coral",
+      "pulseIntensity": 1,
+      "showNotes": true,
+      "headBob": true
+    },
+    "settingsSchema": [
+      {
+        "key": "bpm",
+        "type": "number",
+        "label": "节拍速度 (BPM)",
+        "labelEn": "Tempo (BPM)",
+        "group": "main",
+        "min": 70,
+        "max": 170,
+        "step": 2,
+        "unit": "BPM"
+      },
+      {
+        "key": "theme",
+        "type": "select",
+        "label": "耳机配色",
+        "labelEn": "Headphone Palette",
+        "group": "main",
+        "options": [
+          {
+            "value": "coral",
+            "label": "珊瑚暖橙",
+            "labelEn": "Warm Coral"
+          },
+          {
+            "value": "amber",
+            "label": "琥珀暖金",
+            "labelEn": "Warm Amber"
+          },
+          {
+            "value": "cyber",
+            "label": "雾蓝电青",
+            "labelEn": "Mist Cyan"
+          }
+        ]
+      },
+      {
+        "key": "pulseIntensity",
+        "type": "number",
+        "label": "低音波纹强度",
+        "labelEn": "Bass Arc Strength",
+        "group": "main",
+        "min": 0.4,
+        "max": 1.6,
+        "step": 0.1,
+        "unit": "x"
+      },
+      {
+        "key": "showNotes",
+        "type": "boolean",
+        "label": "漂浮小音符",
+        "labelEn": "Floating Notes",
+        "group": "appearance"
+      },
+      {
+        "key": "headBob",
+        "type": "boolean",
+        "label": "随节拍轻点点头",
+        "labelEn": "Beat Head Bob",
+        "group": "appearance"
+      }
+    ],
+    "webPreview": {
+      "supported": true,
+      "reason": "网页端通过内置模拟节拍实时驱动耳机、低音波纹与漂浮音符；真实桌面系统音频实时低音采集待桌面宿主接口接入。",
+      "reasonEn": "Web preview uses simulated BPM to drive headphones, bass arcs, and notes; live system audio FFT capture awaits desktop host APIs.",
+      "requiredNativeCapabilities": [
+        "os:media-session"
+      ]
+    },
+    "entry": "plugin.html",
+    "createdAt": "2026-12-22"
+  },
+  "pluginHtml": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <style>\n    * { box-sizing: border-box; margin: 0; padding: 0; }\n    html, body {\n      width: 100%;\n      height: 100%;\n      overflow: hidden;\n      background: transparent;\n      pointer-events: none;\n    }\n    canvas {\n      position: fixed;\n      inset: 0;\n      width: 100%;\n      height: 100%;\n      display: block;\n    }\n  </style>\n</head>\n<body>\n  <canvas id=\"fx\"></canvas>\n  <script>\n    (function () {\n      'use strict';\n      const api = window.KuroPlugin;\n      const reducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);\n      const THEMES = {\n        coral: { main: '#EA6B4E', ring: '#F29B84', notes: ['#EA6B4E', '#4A3E3B'] },\n        amber: { main: '#E89B3C', ring: '#F4C078', notes: ['#D97706', '#4A3E3B'] },\n        cyber: { main: '#38BDF8', ring: '#7DD3FC', notes: ['#0284C7', '#334155'] }\n      };\n\n      let playing = true;\n      let cfg = {\n        bpm: 116,\n        theme: 'coral',\n        pulseIntensity: 1.0,\n        showNotes: true,\n        headBob: true\n      };\n\n      const canvas = document.getElementById('fx');\n      const ctx = canvas.getContext('2d');\n\n      const notes = [];\n      let beatAccum = 0;\n      let beatPulse = 0.72;\n      let timeSec = 0;\n      let lastMs = 0;\n      let rafId = 0;\n      let beatSide = 0;\n\n      function resize() {\n        const dpr = Math.min(window.devicePixelRatio || 1, 2);\n        canvas.width = Math.max(1, Math.floor(window.innerWidth * dpr));\n        canvas.height = Math.max(1, Math.floor(window.innerHeight * dpr));\n        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n      }\n      window.addEventListener('resize', resize);\n      resize();\n\n      function seedNotes() {\n        const th = THEMES[cfg.theme] || THEMES.coral;\n        const w = window.innerWidth || 540;\n        const h = window.innerHeight || 480;\n        if (!cfg.showNotes) return;\n        const presets = [\n          { x: w * 0.30, y: h * 0.25, glyph: '♪', color: th.notes[1], size: 22, vx: -8, vy: -14, life: 0.95 },\n          { x: w * 0.67, y: h * 0.19, glyph: '♫', color: th.notes[0], size: 24, vx: 10, vy: -16, life: 1.0 },\n          { x: w * 0.73, y: h * 0.30, glyph: '♪', color: th.notes[1], size: 19, vx: 12, vy: -13, life: 0.85 }\n        ];\n        for (const p of presets) notes.push(p);\n      }\n\n      function emitBeat() {\n        const th = THEMES[cfg.theme] || THEMES.coral;\n        const w = window.innerWidth || 540;\n        const h = window.innerHeight || 480;\n        beatPulse = 1.0;\n\n        api.setCatState({\n          headphonesActive: true,\n          headphonesColor: th.main,\n          beatPulse: 1.0,\n          mood: 'normal',\n          bounce: Boolean(cfg.headBob)\n        });\n\n        if (!reducedMotion && cfg.showNotes) {\n          beatSide = (beatSide + 1) & 1;\n          const dir = beatSide === 0 ? 1 : -1;\n          notes.push({\n            x: w * (0.5 + dir * (0.17 + Math.random() * 0.05)),\n            y: h * (0.28 + (Math.random() - 0.5) * 0.06),\n            vx: dir * (10 + Math.random() * 12),\n            vy: -(18 + Math.random() * 14),\n            glyph: beatSide === 0 ? '♫' : '♪',\n            size: 19 + Math.random() * 6,\n            life: 1.0,\n            color: beatSide === 0 ? th.notes[0] : th.notes[1]\n          });\n          if (notes.length > 10) notes.shift();\n        }\n      }\n\n      function tick(now) {\n        rafId = 0;\n        const dt = lastMs ? Math.min(0.05, Math.max(0.001, (now - lastMs) / 1000)) : 0.016;\n        lastMs = now;\n        timeSec += dt;\n        const th = THEMES[cfg.theme] || THEMES.coral;\n\n        if (playing) {\n          const interval = 60 / Math.max(70, Math.min(170, Number(cfg.bpm) || 116));\n          beatAccum += dt;\n          if (beatAccum >= interval) {\n            beatAccum -= interval;\n            emitBeat();\n          }\n        }\n\n        if (beatPulse > 0.01) {\n          beatPulse = Math.max(0, beatPulse - dt * 2.4);\n          api.setCatState({\n            headphonesActive: true,\n            headphonesColor: th.main,\n            beatPulse\n          });\n        }\n\n        const w = window.innerWidth || 540;\n        const h = window.innerHeight || 480;\n        ctx.clearRect(0, 0, w, h);\n\n        // Clean floating music notes matching 07-music-beat-pulse-v2 (side bass arcs are drawn directly in renderer.js around the earcups!)\n        for (let i = notes.length - 1; i >= 0; i--) {\n          const nt = notes[i];\n          nt.x += nt.vx * dt + Math.sin(timeSec * 3.2 + i) * 6 * dt;\n          nt.y += nt.vy * dt;\n          nt.life -= dt * 0.55;\n          if (nt.life <= 0) { notes.splice(i, 1); continue; }\n          const alpha = nt.life > 0.85 ? (1 - nt.life) / 0.15 : Math.min(1, nt.life * 1.2);\n          ctx.save();\n          ctx.globalAlpha = Math.max(0, Math.min(0.95, alpha));\n          ctx.fillStyle = nt.color;\n          ctx.font = '700 ' + Math.round(nt.size) + 'px -apple-system, BlinkMacSystemFont, sans-serif';\n          ctx.textAlign = 'center';\n          ctx.textBaseline = 'middle';\n          ctx.fillText(nt.glyph, nt.x, nt.y);\n          ctx.restore();\n        }\n\n        if (!document.hidden) {\n          rafId = requestAnimationFrame(tick);\n        }\n      }\n\n      function ensureLoop() {\n        if (rafId || document.hidden) return;\n        lastMs = performance.now();\n        rafId = requestAnimationFrame(tick);\n      }\n\n      document.addEventListener('visibilitychange', () => {\n        if (document.hidden && rafId) { cancelAnimationFrame(rafId); rafId = 0; }\n        else if (!document.hidden) ensureLoop();\n      });\n\n      api.onInit((ctxInfo) => {\n        cfg = Object.assign({}, cfg, ctxInfo.config || {});\n        const th = THEMES[cfg.theme] || THEMES.coral;\n        api.setCatState({ headphonesActive: true, headphonesColor: th.main, beatPulse: 0.78 });\n        seedNotes();\n        emitBeat();\n        ensureLoop();\n      });\n      api.onConfigChange((next) => {\n        cfg = Object.assign({}, cfg, next || {});\n        const th = THEMES[cfg.theme] || THEMES.coral;\n        api.setCatState({ headphonesActive: true, headphonesColor: th.main });\n      });\n      api.onStateSync((pkt) => {\n        if (pkt && pkt.config) cfg = Object.assign({}, cfg, pkt.config);\n      });\n      api.onEvent('demoAction', (ev) => {\n        if (ev && ev.action === 'toggleBeat') {\n          playing = !playing;\n          if (playing) emitBeat();\n          else api.setCatState({ headphonesActive: true, mood: 'normal', beatPulse: 0 });\n        }\n      });\n    })();\n  </script>\n</body>\n</html>\n",
+  "files": {
+    "plugin.html": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <style>\n    * { box-sizing: border-box; margin: 0; padding: 0; }\n    html, body {\n      width: 100%;\n      height: 100%;\n      overflow: hidden;\n      background: transparent;\n      pointer-events: none;\n    }\n    canvas {\n      position: fixed;\n      inset: 0;\n      width: 100%;\n      height: 100%;\n      display: block;\n    }\n  </style>\n</head>\n<body>\n  <canvas id=\"fx\"></canvas>\n  <script>\n    (function () {\n      'use strict';\n      const api = window.KuroPlugin;\n      const reducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);\n      const THEMES = {\n        coral: { main: '#EA6B4E', ring: '#F29B84', notes: ['#EA6B4E', '#4A3E3B'] },\n        amber: { main: '#E89B3C', ring: '#F4C078', notes: ['#D97706', '#4A3E3B'] },\n        cyber: { main: '#38BDF8', ring: '#7DD3FC', notes: ['#0284C7', '#334155'] }\n      };\n\n      let playing = true;\n      let cfg = {\n        bpm: 116,\n        theme: 'coral',\n        pulseIntensity: 1.0,\n        showNotes: true,\n        headBob: true\n      };\n\n      const canvas = document.getElementById('fx');\n      const ctx = canvas.getContext('2d');\n\n      const notes = [];\n      let beatAccum = 0;\n      let beatPulse = 0.72;\n      let timeSec = 0;\n      let lastMs = 0;\n      let rafId = 0;\n      let beatSide = 0;\n\n      function resize() {\n        const dpr = Math.min(window.devicePixelRatio || 1, 2);\n        canvas.width = Math.max(1, Math.floor(window.innerWidth * dpr));\n        canvas.height = Math.max(1, Math.floor(window.innerHeight * dpr));\n        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n      }\n      window.addEventListener('resize', resize);\n      resize();\n\n      function seedNotes() {\n        const th = THEMES[cfg.theme] || THEMES.coral;\n        const w = window.innerWidth || 540;\n        const h = window.innerHeight || 480;\n        if (!cfg.showNotes) return;\n        const presets = [\n          { x: w * 0.30, y: h * 0.25, glyph: '♪', color: th.notes[1], size: 22, vx: -8, vy: -14, life: 0.95 },\n          { x: w * 0.67, y: h * 0.19, glyph: '♫', color: th.notes[0], size: 24, vx: 10, vy: -16, life: 1.0 },\n          { x: w * 0.73, y: h * 0.30, glyph: '♪', color: th.notes[1], size: 19, vx: 12, vy: -13, life: 0.85 }\n        ];\n        for (const p of presets) notes.push(p);\n      }\n\n      function emitBeat() {\n        const th = THEMES[cfg.theme] || THEMES.coral;\n        const w = window.innerWidth || 540;\n        const h = window.innerHeight || 480;\n        beatPulse = 1.0;\n\n        api.setCatState({\n          headphonesActive: true,\n          headphonesColor: th.main,\n          beatPulse: 1.0,\n          mood: 'normal',\n          bounce: Boolean(cfg.headBob)\n        });\n\n        if (!reducedMotion && cfg.showNotes) {\n          beatSide = (beatSide + 1) & 1;\n          const dir = beatSide === 0 ? 1 : -1;\n          notes.push({\n            x: w * (0.5 + dir * (0.17 + Math.random() * 0.05)),\n            y: h * (0.28 + (Math.random() - 0.5) * 0.06),\n            vx: dir * (10 + Math.random() * 12),\n            vy: -(18 + Math.random() * 14),\n            glyph: beatSide === 0 ? '♫' : '♪',\n            size: 19 + Math.random() * 6,\n            life: 1.0,\n            color: beatSide === 0 ? th.notes[0] : th.notes[1]\n          });\n          if (notes.length > 10) notes.shift();\n        }\n      }\n\n      function tick(now) {\n        rafId = 0;\n        const dt = lastMs ? Math.min(0.05, Math.max(0.001, (now - lastMs) / 1000)) : 0.016;\n        lastMs = now;\n        timeSec += dt;\n        const th = THEMES[cfg.theme] || THEMES.coral;\n\n        if (playing) {\n          const interval = 60 / Math.max(70, Math.min(170, Number(cfg.bpm) || 116));\n          beatAccum += dt;\n          if (beatAccum >= interval) {\n            beatAccum -= interval;\n            emitBeat();\n          }\n        }\n\n        if (beatPulse > 0.01) {\n          beatPulse = Math.max(0, beatPulse - dt * 2.4);\n          api.setCatState({\n            headphonesActive: true,\n            headphonesColor: th.main,\n            beatPulse\n          });\n        }\n\n        const w = window.innerWidth || 540;\n        const h = window.innerHeight || 480;\n        ctx.clearRect(0, 0, w, h);\n\n        // Clean floating music notes matching 07-music-beat-pulse-v2 (side bass arcs are drawn directly in renderer.js around the earcups!)\n        for (let i = notes.length - 1; i >= 0; i--) {\n          const nt = notes[i];\n          nt.x += nt.vx * dt + Math.sin(timeSec * 3.2 + i) * 6 * dt;\n          nt.y += nt.vy * dt;\n          nt.life -= dt * 0.55;\n          if (nt.life <= 0) { notes.splice(i, 1); continue; }\n          const alpha = nt.life > 0.85 ? (1 - nt.life) / 0.15 : Math.min(1, nt.life * 1.2);\n          ctx.save();\n          ctx.globalAlpha = Math.max(0, Math.min(0.95, alpha));\n          ctx.fillStyle = nt.color;\n          ctx.font = '700 ' + Math.round(nt.size) + 'px -apple-system, BlinkMacSystemFont, sans-serif';\n          ctx.textAlign = 'center';\n          ctx.textBaseline = 'middle';\n          ctx.fillText(nt.glyph, nt.x, nt.y);\n          ctx.restore();\n        }\n\n        if (!document.hidden) {\n          rafId = requestAnimationFrame(tick);\n        }\n      }\n\n      function ensureLoop() {\n        if (rafId || document.hidden) return;\n        lastMs = performance.now();\n        rafId = requestAnimationFrame(tick);\n      }\n\n      document.addEventListener('visibilitychange', () => {\n        if (document.hidden && rafId) { cancelAnimationFrame(rafId); rafId = 0; }\n        else if (!document.hidden) ensureLoop();\n      });\n\n      api.onInit((ctxInfo) => {\n        cfg = Object.assign({}, cfg, ctxInfo.config || {});\n        const th = THEMES[cfg.theme] || THEMES.coral;\n        api.setCatState({ headphonesActive: true, headphonesColor: th.main, beatPulse: 0.78 });\n        seedNotes();\n        emitBeat();\n        ensureLoop();\n      });\n      api.onConfigChange((next) => {\n        cfg = Object.assign({}, cfg, next || {});\n        const th = THEMES[cfg.theme] || THEMES.coral;\n        api.setCatState({ headphonesActive: true, headphonesColor: th.main });\n      });\n      api.onStateSync((pkt) => {\n        if (pkt && pkt.config) cfg = Object.assign({}, cfg, pkt.config);\n      });\n      api.onEvent('demoAction', (ev) => {\n        if (ev && ev.action === 'toggleBeat') {\n          playing = !playing;\n          if (playing) emitBeat();\n          else api.setCatState({ headphonesActive: true, mood: 'normal', beatPulse: 0 });\n        }\n      });\n    })();\n  </script>\n</body>\n</html>\n"
+  },
+  "exportedAt": "2026-12-22T00:00:00.000Z"
+}
