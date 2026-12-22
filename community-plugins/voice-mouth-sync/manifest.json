@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "id": "voice-mouth-sync",
+  "name": "麦克风说话张嘴同步",
+  "nameEn": "Voice Mouth Sync",
+  "version": "1.0.0",
+  "author": "KuroCat 社区",
+  "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+  "category": "stream",
+  "description": "随说话音量实时驱动舞台真猫嘴巴张合，并在嘴畔绽放柔和声波涟漪，绝不自动弹窗申请麦克风权限；网页端支持底部滑块与自动演示，桌面实麦采集待宿主接口接入。",
+  "descriptionEn": "Drives KuroCat's real mouth open/close in sync with voice level plus subtle sound-wave arcs, never auto-prompting for microphone permission. Web preview uses slider/demo; desktop mic capture awaits host APIs.",
+  "tags": ["直播互动", "说话张嘴", "声波", "口型同步"],
+  "tagsEn": ["Stream", "Mouth Sync", "Voice", "Lip Sync"],
+  "permissions": [
+    "overlay:render",
+    "cat:visual-state"
+  ],
+  "interactiveOverlay": false,
+  "defaultConfig": {
+    "sensitivity": 1.1,
+    "threshold": 0.12,
+    "showWaves": true,
+    "accentColor": "#10B981"
+  },
+  "settingsSchema": [
+    {
+      "key": "sensitivity",
+      "type": "number",
+      "label": "张嘴灵敏度",
+      "labelEn": "Mouth Gain",
+      "group": "main",
+      "min": 0.5,
+      "max": 2.0,
+      "step": 0.1,
+      "unit": "x"
+    },
+    {
+      "key": "threshold",
+      "type": "number",
+      "label": "静音门限",
+      "labelEn": "Noise Gate",
+      "group": "main",
+      "min": 0.04,
+      "max": 0.4,
+      "step": 0.04
+    },
+    {
+      "key": "showWaves",
+      "type": "boolean",
+      "label": "显示嘴畔声波涟漪",
+      "labelEn": "Show Voice Wave Arcs",
+      "group": "appearance"
+    },
+    {
+      "key": "accentColor",
+      "type": "color",
+      "label": "电平与声波主题色",
+      "labelEn": "Meter Accent Color",
+      "group": "appearance"
+    }
+  ],
+  "webPreview": {
+    "supported": true,
+    "reason": "网页端默认通过底部滑块或自动语音演示实时驱动真猫嘴型，绝不自动申请麦克风；桌面端低延迟系统麦克风电平采集待桌面宿主接口接入。",
+    "reasonEn": "Web preview drives the real cat's mouth via slider or auto-demo without auto-prompting mic access; native low-latency microphone capture awaits desktop host APIs.",
+    "requiredNativeCapabilities": [
+      "os:media-session"
+    ]
+  },
+  "entry": "plugin.html",
+  "createdAt": "2026-12-22"
+}

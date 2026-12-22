@@ -1,0 +1,86 @@
+{
+  "formatVersion": 1,
+  "id": "music-beat-pulse",
+  "name": "音乐节拍音符与耳机律动",
+  "nameEn": "Music Beat Pulse & Headphones",
+  "version": "1.0.0",
+  "author": "KuroCat 社区",
+  "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+  "category": "fx",
+  "description": "为舞台真猫戴上律动耳机，在低音节拍下绽放扩散脉冲环与漂浮音符，并随节拍点头回弹；网页端支持内置 BPM 模拟试玩，系统音频 FFT 频谱采集待桌面宿主接口接入。",
+  "descriptionEn": "Equips KuroCat with glowing headphones, bass pulse rings, floating notes, and beat-synced head bobs on the real stage. Web preview uses simulated BPM; real system audio loopback awaits desktop host APIs.",
+  "tags": ["音乐律动", "耳机", "音符粒子", "节拍"],
+  "tagsEn": ["Music Beat", "Headphones", "Notes FX", "Rhythm"],
+  "permissions": [
+    "overlay:render",
+    "cat:visual-state"
+  ],
+  "interactiveOverlay": false,
+  "defaultConfig": {
+    "bpm": 118,
+    "theme": "amber",
+    "pulseIntensity": 1.0,
+    "showNotes": true,
+    "headBob": true
+  },
+  "settingsSchema": [
+    {
+      "key": "bpm",
+      "type": "number",
+      "label": "演示节拍速度 (BPM)",
+      "labelEn": "Demo Tempo (BPM)",
+      "group": "main",
+      "min": 70,
+      "max": 170,
+      "step": 2,
+      "unit": "BPM"
+    },
+    {
+      "key": "theme",
+      "type": "select",
+      "label": "律动光效配色",
+      "labelEn": "Glow Palette",
+      "group": "main",
+      "options": [
+        { "value": "amber", "label": "琥珀暖金", "labelEn": "Warm Amber" },
+        { "value": "cyber", "label": "赛博电青", "labelEn": "Cyber Cyan" },
+        { "value": "sakura", "label": "霓虹樱粉", "labelEn": "Neon Pink" }
+      ]
+    },
+    {
+      "key": "pulseIntensity",
+      "type": "number",
+      "label": "脉冲环强度",
+      "labelEn": "Pulse Intensity",
+      "group": "main",
+      "min": 0.4,
+      "max": 1.6,
+      "step": 0.1,
+      "unit": "x"
+    },
+    {
+      "key": "showNotes",
+      "type": "boolean",
+      "label": "耳畔漂浮音符",
+      "labelEn": "Floating Music Notes",
+      "group": "appearance"
+    },
+    {
+      "key": "headBob",
+      "type": "boolean",
+      "label": "随节拍轻弹点头",
+      "labelEn": "Beat Head Bob",
+      "group": "appearance"
+    }
+  ],
+  "webPreview": {
+    "supported": true,
+    "reason": "网页端通过模拟 BPM 节拍直接驱动真猫耳机、脉冲环与漂浮音符；真实桌面系统音频实时低音 FFT 频谱采集待桌面宿主接口接入。",
+    "reasonEn": "Web preview uses simulated BPM to drive real-cat headphones, bass rings, and notes; live system audio FFT capture awaits desktop host APIs.",
+    "requiredNativeCapabilities": [
+      "os:media-session"
+    ]
+  },
+  "entry": "plugin.html",
+  "createdAt": "2026-12-22"
+}

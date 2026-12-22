@@ -390,16 +390,19 @@
 
   function drawMouse(ctx, state, kbThemeName) {
     const th = KB_THEMES[kbThemeName] || KB_THEMES.classicMilk;
-    const cx = MOUSE_BASE.x + state.mouseOffsetX;
-    const cy = MOUSE_BASE.y + state.mouseOffsetY + state.mousePress * 1.6;
+    const flipM = Boolean(state && state.flipMouseToCat);
+    const ox = flipM ? -(state.mouseOffsetX || 0) : (state.mouseOffsetX || 0);
+    const oy = flipM ? -(state.mouseOffsetY || 0) : (state.mouseOffsetY || 0);
+    const cx = MOUSE_BASE.x + ox;
+    const cy = MOUSE_BASE.y + oy + state.mousePress * 1.6;
 
     ctx.save();
     ctx.translate(cx, cy);
-    ctx.rotate(0.22);
+    ctx.rotate(flipM ? 0.22 + Math.PI : 0.22);
 
     ctx.fillStyle = 'rgba(0,0,0,0.22)';
     ctx.beginPath();
-    ctx.ellipse(0, 6.0, 13.5, 15.5, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, flipM ? -6.0 : 6.0, 13.5, 15.5, 0, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.fillStyle = th.mouseBody;
@@ -418,8 +421,8 @@
     roundedRectPath(ctx, -1.9, 2.5, 3.8, 8.5, 1.9);
     ctx.fill();
 
-    ctx.strokeStyle = th.mouseBorder;
-    ctx.lineWidth = 1.7;
+    ctx.strokeStyle = flipM ? '#D97706' : th.mouseBorder;
+    ctx.lineWidth = flipM ? 2.0 : 1.7;
     ctx.beginPath();
     ctx.ellipse(0, 0, 13.5, 16.5, 0, 0, Math.PI * 2);
     ctx.stroke();
@@ -609,13 +612,22 @@
     ctx.fillStyle = th.deck;
     ctx.fill();
 
+    const flipK = Boolean(state && state.flipKeysToCat);
     const padU = 0.0028, padV = 0.014;
     for (const cap of KEYCAPS) {
       const glow = state.keyGlow[cap.id] || 0;
-      const su0 = (1.0 - (cap.xUnits + cap.widthUnits)) + padU;
-      const su1 = (1.0 - cap.xUnits) - padU;
-      const sv0 = (1.0 - (cap.row + 1) / 5.0) + padV;
-      const sv1 = (1.0 - cap.row / 5.0) - padV;
+      const su0 = flipK
+        ? (cap.xUnits + padU)
+        : ((1.0 - (cap.xUnits + cap.widthUnits)) + padU);
+      const su1 = flipK
+        ? ((cap.xUnits + cap.widthUnits) - padU)
+        : ((1.0 - cap.xUnits) - padU);
+      const sv0 = flipK
+        ? (cap.row / 5.0 + padV)
+        : ((1.0 - (cap.row + 1) / 5.0) + padV);
+      const sv1 = flipK
+        ? ((cap.row + 1) / 5.0 - padV)
+        : ((1.0 - cap.row / 5.0) - padV);
       const dy = glow * 1.9;
       const kTL = screenQuadPoint(su0, sv0); kTL.y += dy;
       const kTR = screenQuadPoint(su1, sv0); kTR.y += dy;
@@ -640,19 +652,19 @@
         ctx.fillStyle = `rgba(${eye.glow[0]},${eye.glow[1]},${eye.glow[2]},${(glow * 0.55).toFixed(3)})`;
         ctx.fill();
       }
-      ctx.strokeStyle = th.keyBorder;
+      ctx.strokeStyle = flipK ? 'rgba(217,119,6,0.34)' : th.keyBorder;
       ctx.lineWidth = 0.65;
       ctx.stroke();
 
       let cx = (kTL.x + kTR.x + kBR.x + kBL.x) * 0.25;
       let cy = (kTL.y + kTR.y + kBR.y + kBL.y) * 0.25;
       if (cap.isSpace) {
-        const sp = screenQuadPoint(su0 + (su1 - su0) * 0.82, (sv0 + sv1) * 0.5);
+        const sp = screenQuadPoint(su0 + (su1 - su0) * (flipK ? 0.18 : 0.82), (sv0 + sv1) * 0.5);
         cx = sp.x; cy = sp.y + dy;
       }
       ctx.save();
       ctx.translate(cx, cy);
-      ctx.rotate(Math.PI);
+      ctx.rotate(flipK ? 0 : Math.PI);
       ctx.font = `600 ${cap.legend.length <= 1 ? 5.1 : 4.1}px -apple-system, sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -7410,14 +7422,24 @@
     };
     const hasDecos = skin.decorations && skin.decorations.length > 0;
     const holdingStylus = !!(state.isTabletActive && state.leftPawActive && dizzy <= 0.35 && lie <= 0.45);
+    const ep = clamp(state.edgePeekProgress || 0, 0, 1);
+    const epPropAlpha = Math.max(0, 1 - ep * 2.15);
 
-    if (state.isTabletActive) {
-      drawTablet(ctx, state, kbTheme, eyeTheme);
-      if (!holdingStylus) drawParkedStylus(ctx, kbTheme);
-    } else {
-      drawMouse(ctx, state, kbTheme);
+    if (epPropAlpha > 0.01) {
+      ctx.save();
+      if (epPropAlpha < 0.995) {
+        ctx.globalAlpha *= epPropAlpha;
+        ctx.translate(0, ep * 24);
+      }
+      if (state.isTabletActive) {
+        drawTablet(ctx, state, kbTheme, eyeTheme);
+        if (!holdingStylus) drawParkedStylus(ctx, kbTheme);
+      } else {
+        drawMouse(ctx, state, kbTheme);
+      }
+      drawKeyboard(ctx, state, kbTheme, eyeTheme);
+      ctx.restore();
     }
-    drawKeyboard(ctx, state, kbTheme, eyeTheme);
 
     // 2-stage dizzy transform: wobble -> 90-deg sideways collapse onto the keyboard
     const fallAngle = -dizzyFall * 1.46 + Math.sin(state.time * 9.5) * 0.16 * preWobble;
@@ -7426,6 +7448,21 @@
     const tailInFront = (state.tailTyping || 0) > 0.05 || lieS >= 0.45;
 
     ctx.save();
+    if (ep > 0.005) {
+      const isLeftEdge = state.edgePeekSide === 'left';
+      const edgeSign = isLeftEdge ? -1 : 1;
+      const targetScale = clamp(state.edgePeekScale || 0.65, 0.45, 0.9);
+      const curScale = 1 + (targetScale - 1) * ep;
+      const destX = isLeftEdge ? 22 : 338;
+      const destY = 166;
+      const curX = seatX + (destX - seatX) * ep;
+      const curY = seatY + (destY - seatY) * ep;
+      const peekTilt = -edgeSign * 0.42 * ep;
+      ctx.translate(curX, curY);
+      ctx.rotate(peekTilt);
+      ctx.scale(curScale, curScale);
+      ctx.translate(-seatX, -seatY);
+    }
     if (Math.abs(fallAngle) > 0.001 || Math.abs(fallShiftX) > 0.1 || Math.abs(fallShiftY) > 0.1) {
       ctx.translate(seatX + fallShiftX, seatY + fallShiftY);
       ctx.rotate(fallAngle);
@@ -7437,8 +7474,8 @@
       ctx.translate(headCenter.x, headCenter.y);
       ctx.rotate(state.headTilt);
       if (skin.shape.headScale !== 1) ctx.scale(skin.shape.headScale, skin.shape.headScale);
-      drawEar3D(ctx, true, state.headYaw * RIG.yawPerUnit, state.headPitch * RIG.pitchPerUnit, state.earFold, state.earTwitch * 0.045, skin, outlineOnly);
-      drawEar3D(ctx, false, state.headYaw * RIG.yawPerUnit, state.headPitch * RIG.pitchPerUnit, state.earFold, -state.earTwitch * 0.045, skin, outlineOnly);
+      drawEar3D(ctx, true, state.headYaw * RIG.yawPerUnit, state.headPitch * RIG.pitchPerUnit, state.earFold, state.earTwitch * 0.045 + (state.leftEarBoing || 0), skin, outlineOnly);
+      drawEar3D(ctx, false, state.headYaw * RIG.yawPerUnit, state.headPitch * RIG.pitchPerUnit, state.earFold, -state.earTwitch * 0.045 + (state.rightEarBoing || 0), skin, outlineOnly);
       ctx.restore();
     };
 
@@ -7472,14 +7509,19 @@
       drawDazedSword(ctx, seatX, seatY, state);
     }
 
-    if (!tailInFront) {
-      drawTail(ctx, seatX, seatY, state, skin, false, 'full');
-      if (hasDecos) {
-        drawDecorations(ctx, seatX, seatY, headCenter, state, skin, { anchors: ['tailTip'] });
+    if (epPropAlpha > 0.01) {
+      ctx.save();
+      if (epPropAlpha < 0.995) ctx.globalAlpha *= epPropAlpha;
+      if (!tailInFront) {
+        drawTail(ctx, seatX, seatY, state, skin, false, 'full');
+        if (hasDecos) {
+          drawDecorations(ctx, seatX, seatY, headCenter, state, skin, { anchors: ['tailTip'] });
+        }
+      } else {
+        // Keep the tail root cleanly tucked behind the body silhouette even when the tip sweeps forward
+        drawTail(ctx, seatX, seatY, state, skin, false, 'backHalf');
       }
-    } else {
-      // Keep the tail root cleanly tucked behind the body silhouette even when the tip sweeps forward
-      drawTail(ctx, seatX, seatY, state, skin, false, 'backHalf');
+      ctx.restore();
     }
 
     // 3D ears
@@ -7490,9 +7532,31 @@
     drawHindFootLayer(false);
 
     // Front arms/paws emerge from shoulders underneath neck accessories (collar/scarf/bowtie)
-    drawFrontPaws(ctx, seatX, seatY, breath, state, skin, false, headCenter, 'normal');
-    if (holdingStylus) {
-      drawHeldStylus(ctx, state, kbTheme);
+    if (ep < 0.65) {
+      ctx.save();
+      if (ep > 0.05) ctx.globalAlpha *= Math.max(0, 1 - ep * 1.6);
+      drawFrontPaws(ctx, seatX, seatY, breath, state, skin, false, headCenter, 'normal');
+      if (holdingStylus) {
+        drawHeldStylus(ctx, state, kbTheme);
+      }
+      ctx.restore();
+    }
+
+    // Optional paw lift/retract motion trail rendered clearly above paws & torso
+    if (Array.isArray(state.pawTrails) && state.pawTrails.length > 0 && ep < 0.2) {
+      ctx.save();
+      ctx.lineCap = 'round';
+      for (const seg of state.pawTrails) {
+        if (!seg || seg.life <= 0.02) continue;
+        const a = clamp(seg.life * 0.88, 0, 0.92);
+        ctx.strokeStyle = `rgba(245, 158, 11, ${a.toFixed(3)})`;
+        ctx.lineWidth = 2.4 + seg.life * 2.6;
+        ctx.beginPath();
+        ctx.moveTo(seg.x1, seg.y1);
+        ctx.lineTo(seg.x2, seg.y2);
+        ctx.stroke();
+      }
+      ctx.restore();
     }
 
     // Neck decorations over chest & arm roots, behind face features
@@ -7501,21 +7565,130 @@
     }
 
     drawHeadFeatures(ctx, headCenter, state, eyeTheme, skin);
+    // Optional real studio headphones worn on the cat's head (for music-beat-pulse)
+    if (state.headphonesActive) {
+      const hs = (skin.shape && skin.shape.headScale) || 1;
+      const pulse = clamp(state.beatPulse || 0, 0, 1);
+      const accent = state.headphonesColor || '#F59E0B';
+      ctx.save();
+      ctx.translate(headCenter.x, headCenter.y);
+      ctx.rotate(state.headTilt || 0);
+      ctx.scale(hs, hs);
+      // Curved padded headband arcing cleanly between ears
+      ctx.strokeStyle = '#1E222B';
+      ctx.lineWidth = 6.2;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(0, 2, 41.5, Math.PI * 1.08, Math.PI * 1.92);
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(0, 1.2, 42.5, Math.PI * 1.18, Math.PI * 1.82);
+      ctx.stroke();
+      // Left & Right cushioned earcups with pulsing beat rings
+      for (const dir of [-1, 1]) {
+        const ex = dir * 42.5;
+        const ey = 3;
+        ctx.save();
+        ctx.translate(ex, ey);
+        ctx.scale(1 + pulse * 0.09, 1 + pulse * 0.09);
+        // Outer bass glow halo
+        if (pulse > 0.04) {
+          ctx.strokeStyle = accent;
+          ctx.globalAlpha = pulse * 0.55;
+          ctx.lineWidth = 2.0;
+          ctx.beginPath();
+          ctx.ellipse(dir * 2, 0, 10 + pulse * 6, 15 + pulse * 7, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+        // Cushion inner rim
+        ctx.fillStyle = '#333845';
+        ctx.beginPath();
+        ctx.ellipse(-dir * 1.5, 0, 6.2, 13.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Metallic earcup shell
+        ctx.fillStyle = '#1B1F28';
+        ctx.strokeStyle = '#111318';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.ellipse(dir * 2.5, 0, 6.8, 12.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        // Glowing accent ring
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        ctx.ellipse(dir * 3.8, 0, 3.3, 6.8, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
     // Raised privacy-cover front paws draw above face features using the SAME 2-forepaw skeleton
-    drawFrontPaws(ctx, seatX, seatY, breath, state, skin, false, headCenter, 'overlay');
+    if (ep < 0.4) {
+      drawFrontPaws(ctx, seatX, seatY, breath, state, skin, false, headCenter, 'overlay');
+    }
     // Face & head-top decorations cleanly above head, ears & features
     if (hasDecos) {
       drawDecorations(ctx, seatX, seatY, headCenter, state, skin, { anchors: ['face', 'headTop'] });
     }
 
-    if (tailInFront) {
+    if (tailInFront && epPropAlpha > 0.01) {
+      ctx.save();
+      if (epPropAlpha < 0.995) ctx.globalAlpha *= epPropAlpha;
       drawTail(ctx, seatX, seatY, state, skin, false, 'frontHalf');
       if (hasDecos) {
         drawDecorations(ctx, seatX, seatY, headCenter, state, skin, { anchors: ['tailTip'] });
       }
+      ctx.restore();
     }
 
-    ctx.restore(); // end dizzy transform
+    ctx.restore(); // end dizzy & edgePeek transform
+
+    // Screen-edge bezel rail & real skin-matched edge-gripping paws when edgePeek is active!
+    if (ep > 0.15) {
+      const isLeftEdge = state.edgePeekSide === 'left';
+      const edgeX = isLeftEdge ? 4 : 356;
+      const inward = isLeftEdge ? 1 : -1;
+      const railAlpha = clamp((ep - 0.15) / 0.5, 0, 1);
+      ctx.save();
+      ctx.fillStyle = `rgba(217, 119, 6, ${(railAlpha * 0.58).toFixed(3)})`;
+      roundedRectPath(ctx, isLeftEdge ? 1.5 : 354.5, 22, 4, 276, 2);
+      ctx.fill();
+
+      if (state.edgePeekShowPaws !== false && ep > 0.25) {
+        const pawAppear = clamp((ep - 0.25) / 0.5, 0, 1);
+        const targetScale = clamp(state.edgePeekScale || 0.65, 0.45, 0.9);
+        const pawFill = rgbaToCss((skin.palette && (skin.palette.paws || skin.palette.body)) || { r: 0.11, g: 0.12, b: 0.15, a: 1 });
+        ctx.globalAlpha *= pawAppear;
+        for (const dy of [-34, 30]) {
+          ctx.save();
+          ctx.translate(edgeX + inward * 6, 166 + dy * targetScale);
+          ctx.scale(targetScale * 1.15, targetScale * 1.15);
+          ctx.fillStyle = pawFill;
+          ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 11.5, 8.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          // Rosy toe beans gripping the screen border
+          ctx.fillStyle = '#F9A8D4';
+          ctx.beginPath();
+          ctx.ellipse(-inward * 1.5, 0, 3.6, 3.0, 0, 0, Math.PI * 2);
+          ctx.fill();
+          for (const by of [-3.6, 0, 3.6]) {
+            ctx.beginPath();
+            ctx.arc(inward * 4.2, by, 1.65, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+      }
+      ctx.restore();
+    }
 
     // Upright orbiting golden stars above the rotated head when dizzy!
     if (dizzy > 0.10) {
@@ -8603,6 +8776,18 @@
       headOffsetY: 0,
       earFold: 0,
       earTwitch: 0,
+      leftEarBoing: 0,
+      rightEarBoing: 0,
+      edgePeekProgress: 0,
+      edgePeekSide: 'right',
+      edgePeekScale: 0.65,
+      edgePeekShowPaws: true,
+      flipKeysToCat: false,
+      flipMouseToCat: false,
+      headphonesActive: false,
+      headphonesColor: '#F59E0B',
+      beatPulse: 0,
+      pawTrails: [],
       eyeGazeX: 0,
       eyeGazeY: 0,
       pupilScale: 1,

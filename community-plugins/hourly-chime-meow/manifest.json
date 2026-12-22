@@ -1,0 +1,85 @@
+{
+  "formatVersion": 1,
+  "id": "hourly-chime-meow",
+  "name": "整点喵呜报时",
+  "nameEn": "Hourly Chime Meow",
+  "version": "1.0.0",
+  "author": "KuroCat 社区",
+  "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+  "category": "productivity",
+  "description": "源自 KuroCat 桌面端极简瘦身迁出的经典整点报时：每逢整点在舞台真猫头顶轻弹「15:00 喵～」报时气泡并开心弹跳，支持 12/24 小时制、夜间免打扰与三种气泡风格，零自动发声。",
+  "descriptionEn": "Classic hourly chime as an optional plugin: pops a cute meow speech bubble above KuroCat with a happy bounce on the hour, supporting 12/24h format, quiet hours, and three bubble styles with zero auto-audio.",
+  "tags": ["整点报时", "效率提醒", "喵呜气泡", "轻提示"],
+  "tagsEn": ["Hourly Chime", "Reminder", "Meow Bubble", "Productivity"],
+  "permissions": [
+    "overlay:render",
+    "cat:visual-state"
+  ],
+  "interactiveOverlay": false,
+  "defaultConfig": {
+    "hourFormat": "24h",
+    "bubbleStyle": "warm",
+    "quietStartHour": 23,
+    "quietEndHour": 8,
+    "showClockPill": true
+  },
+  "settingsSchema": [
+    {
+      "key": "hourFormat",
+      "type": "select",
+      "label": "时间格式",
+      "labelEn": "Clock Format",
+      "group": "main",
+      "options": [
+        { "value": "24h", "label": "24 小时制", "labelEn": "24-Hour" },
+        { "value": "12h", "label": "12 小时制 (AM/PM)", "labelEn": "12-Hour (AM/PM)" }
+      ]
+    },
+    {
+      "key": "bubbleStyle",
+      "type": "select",
+      "label": "报时气泡风格",
+      "labelEn": "Bubble Style",
+      "group": "main",
+      "options": [
+        { "value": "warm", "label": "暖纸漫画", "labelEn": "Warm Paper" },
+        { "value": "dark", "label": "暗夜霓虹", "labelEn": "Night Dark" },
+        { "value": "mint", "label": "薄荷清爽", "labelEn": "Fresh Mint" }
+      ]
+    },
+    {
+      "key": "quietStartHour",
+      "type": "number",
+      "label": "免打扰开始时间",
+      "labelEn": "Quiet Hours Start",
+      "group": "main",
+      "min": 18,
+      "max": 23,
+      "step": 1,
+      "unit": "h"
+    },
+    {
+      "key": "quietEndHour",
+      "type": "number",
+      "label": "免打扰结束时间",
+      "labelEn": "Quiet Hours End",
+      "group": "main",
+      "min": 5,
+      "max": 11,
+      "step": 1,
+      "unit": "h"
+    },
+    {
+      "key": "showClockPill",
+      "type": "boolean",
+      "label": "角落显示迷你时钟",
+      "labelEn": "Show Corner Clock Pill",
+      "group": "appearance"
+    }
+  ],
+  "webPreview": {
+    "supported": true
+  },
+  "entry": "plugin.html",
+  "createdAt": "2026-12-22"
+}

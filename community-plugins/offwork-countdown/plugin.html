@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    :root { --accent: #D97706; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+      user-select: none;
+    }
+    .wrap {
+      width: 100%;
+      height: 100%;
+      padding: 10px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+    }
+    .wrap.top-left { align-items: flex-start; justify-content: flex-start; }
+    .wrap.bottom-right { align-items: flex-end; justify-content: flex-end; }
+    .wrap.bottom-left { align-items: flex-end; justify-content: flex-start; }
+    .sign {
+      position: relative;
+      width: 184px;
+      background: rgba(255, 253, 249, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(23, 25, 30, 0.12);
+      border-radius: 13px;
+      padding: 9px 11px;
+      box-shadow: 0 5px 14px rgba(23, 25, 30, 0.10);
+      color: #17191E;
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .sign.celebrate {
+      border-color: var(--accent);
+      box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 28%, rgba(23, 25, 30, 0.12));
+    }
+    canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #596070;
+    }
+    .target-pill {
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 14%, #FFFFFF);
+      color: var(--accent);
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .clock {
+      margin-top: 4px;
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    .sign.celebrate .clock {
+      color: var(--accent);
+      font-size: 16px;
+      padding: 3px 0;
+    }
+    .prog-wrap {
+      margin-top: 6px;
+    }
+    .prog-wrap[hidden] { display: none; }
+    .prog-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(23, 25, 30, 0.09);
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), #F59E0B);
+      transition: width 0.4s ease;
+    }
+    .prog-meta {
+      margin-top: 3px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: #6B7280;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap top-right" id="wrap">
+    <div class="sign" id="sign">
+      <canvas id="confetti"></canvas>
+      <div class="row-top">
+        <span id="label">距离下班</span>
+        <span class="target-pill" id="target-pill">18:00</span>
+      </div>
+      <div class="clock" id="clock">01:24:08</div>
+      <div class="prog-wrap" id="prog-wrap">
+        <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+        <div class="prog-meta">
+          <span id="prog-note">今日进度</span>
+          <span id="prog-pct">0%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      'use strict';
+      const api = window.KuroPlugin;
+      let locale = 'zh';
+      let cfg = {
+        targetHour: 18,
+        targetMinute: 0,
+        workStartHour: 9,
+        position: 'top-right',
+        accentColor: '#D97706',
+        showProgress: true
+      };
+
+      const wrap = document.getElementById('wrap');
+      const sign = document.getElementById('sign');
+      const labelEl = document.getElementById('label');
+      const targetPill = document.getElementById('target-pill');
+      const clockEl = document.getElementById('clock');
+      const progWrap = document.getElementById('prog-wrap');
+      const progFill = document.getElementById('prog-fill');
+      const progNote = document.getElementById('prog-note');
+      const progPct = document.getElementById('prog-pct');
+      const canvas = document.getElementById('confetti');
+      const ctx = canvas.getContext('2d');
+
+      let previewCelebrateUntil = 0;
+      let confetti = [];
+      let rafId = 0;
+      let lastMs = 0;
+      let moodTimer = 0;
+
+      function isEn() { return locale === 'en'; }
+      function pad2(n) { return String(Math.max(0, Math.floor(n))).padStart(2, '0'); }
+
+      function reportBounds() {
+        const r = sign.getBoundingClientRect();
+        api.requestResize({ width: Math.ceil(r.width + 20), height: Math.ceil(r.height + 20) });
+      }
+
+      function spawnConfetti() {
+        const w = sign.clientWidth || 184;
+        const h = sign.clientHeight || 92;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const colors = ['#F59E0B', '#EC4899', '#38BDF8', '#10B981', '#FDE047'];
+        confetti = [];
+        for (let i = 0; i < 34; i++) {
+          confetti.push({
+            x: Math.random() * w,
+            y: -6 - Math.random() * 24,
+            vx: (Math.random() - 0.5) * 46,
+            vy: 34 + Math.random() * 68,
+            size: 3 + Math.random() * 3.5,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 9,
+            color: colors[i % colors.length],
+            life: 1
+          });
+        }
+        if (!rafId) {
+          lastMs = performance.now();
+          rafId = requestAnimationFrame(tickConfetti);
+        }
+      }
+
+      function tickConfetti(now) {
+        rafId = 0;
+        const dt = lastMs ? Math.min(0.05, Math.max(0.001, (now - lastMs) / 1000)) : 0.016;
+        lastMs = now;
+        const w = sign.clientWidth || 184;
+        const h = sign.clientHeight || 92;
+        ctx.clearRect(0, 0, w, h);
+        for (let i = confetti.length - 1; i >= 0; i--) {
+          const p = confetti[i];
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.rot += p.vrot * dt;
+          p.life -= dt * 0.42;
+          if (p.life <= 0 || p.y > h + 10) { confetti.splice(i, 1); continue; }
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, p.life * 1.4);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size * 0.6, -p.size * 0.35, p.size * 1.2, p.size * 0.7);
+          ctx.restore();
+        }
+        if (confetti.length > 0) rafId = requestAnimationFrame(tickConfetti);
+      }
+
+      function renderClock() {
+        document.documentElement.style.setProperty('--accent', cfg.accentColor || '#D97706');
+        wrap.className = 'wrap ' + (cfg.position || 'top-right');
+        progWrap.hidden = !cfg.showProgress;
+
+        const now = new Date();
+        const th = Math.max(12, Math.min(23, Number(cfg.targetHour) || 18));
+        const tm = Math.max(0, Math.min(55, Number(cfg.targetMinute) || 0));
+        const sh = Math.max(6, Math.min(12, Number(cfg.workStartHour) || 9));
+        targetPill.textContent = pad2(th) + ':' + pad2(tm);
+
+        const startSec = sh * 3600;
+        const targetSec = th * 3600 + tm * 60;
+        const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+        const previewing = Date.now() < previewCelebrateUntil;
+        const isDone = previewing || nowSec >= targetSec;
+
+        sign.classList.toggle('celebrate', isDone);
+        if (isDone) {
+          labelEl.textContent = isEn() ? 'Off-Work Time!' : '下班啦！';
+          clockEl.textContent = isEn() ? '🎉 Freedom!' : '🎉 准点解放！';
+          progFill.style.width = '100%';
+          progNote.textContent = isEn() ? 'Shift Done' : '今日打卡完成';
+          progPct.textContent = '100%';
+        } else {
+          const rem = Math.max(0, targetSec - nowSec);
+          const hrs = Math.floor(rem / 3600);
+          const mins = Math.floor((rem % 3600) / 60);
+          const secs = rem % 60;
+          labelEl.textContent = isEn() ? 'Until Off-Work' : '距离下班';
+          clockEl.textContent = pad2(hrs) + ':' + pad2(mins) + ':' + pad2(secs);
+          const span = Math.max(3600, targetSec - startSec);
+          const pct = Math.max(0, Math.min(100, Math.round(((nowSec - startSec) / span) * 100)));
+          progFill.style.width = pct + '%';
+          progNote.textContent = isEn() ? 'Daily Progress' : '今日进度';
+          progPct.textContent = pct + '%';
+        }
+        reportBounds();
+      }
+
+      function triggerPreview() {
+        previewCelebrateUntil = Date.now() + 4500;
+        spawnConfetti();
+        api.setCatState({ mood: 'happy', bounce: true });
+        clearTimeout(moodTimer);
+        moodTimer = setTimeout(() => api.setCatState({ mood: 'normal' }), 3500);
+        renderClock();
+      }
+
+      api.onInit((ctxInfo) => {
+        locale = ctxInfo.locale === 'en' ? 'en' : 'zh';
+        cfg = Object.assign({}, cfg, ctxInfo.config || {});
+        renderClock();
+      });
+      api.onConfigChange((next) => {
+        cfg = Object.assign({}, cfg, next || {});
+        renderClock();
+      });
+      api.onStateSync((pkt) => {
+        if (pkt && pkt.config) {
+          cfg = Object.assign({}, cfg, pkt.config);
+          renderClock();
+        }
+      });
+      api.onLocaleChange((nextLocale) => {
+        locale = nextLocale === 'en' ? 'en' : 'zh';
+        renderClock();
+      });
+      api.onEvent('demoAction', (ev) => {
+        if (ev && ev.action === 'previewOffwork') triggerPreview();
+      });
+
+      setInterval(renderClock, 1000);
+    })();
+  </script>
+</body>
+</html>

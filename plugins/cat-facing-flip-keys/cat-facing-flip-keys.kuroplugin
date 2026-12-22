@@ -1,0 +1,72 @@
+{
+  "format": "kuroplugin",
+  "formatVersion": 1,
+  "packageType": "web-and-desktop",
+  "manifest": {
+    "formatVersion": 1,
+    "id": "cat-facing-flip-keys",
+    "name": "键帽与鼠标朝猫翻转",
+    "nameEn": "Cat-Facing Flip Keys & Mouse",
+    "version": "1.0.0",
+    "author": "KuroCat 社区",
+    "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+    "category": "visual",
+    "description": "直接将舞台真实 65% 机械键盘键帽字符与鼠标 180° 翻转，一键切换读者视角或朝猫视角，并同步反转鼠标位移方向，零多余遮挡浮窗。",
+    "descriptionEn": "Flips the real 65% mechanical keyboard legends and mouse shell 180° directly on stage with synced cursor-axis inversion and a subtle corner indicator.",
+    "tags": [
+      "键帽翻转",
+      "鼠标翻转",
+      "视角切换",
+      "视觉"
+    ],
+    "tagsEn": [
+      "Flip Keys",
+      "Flip Mouse",
+      "Orientation",
+      "Visual"
+    ],
+    "permissions": [
+      "overlay:render",
+      "cat:visual-state"
+    ],
+    "interactiveOverlay": false,
+    "defaultConfig": {
+      "flipKeys": true,
+      "flipMouse": true,
+      "showBadge": true
+    },
+    "settingsSchema": [
+      {
+        "key": "flipKeys",
+        "type": "boolean",
+        "label": "键帽字符 180° 翻转",
+        "labelEn": "Flip Keycaps 180°",
+        "group": "main"
+      },
+      {
+        "key": "flipMouse",
+        "type": "boolean",
+        "label": "鼠标朝向与位移翻转",
+        "labelEn": "Flip Mouse & Axis",
+        "group": "main"
+      },
+      {
+        "key": "showBadge",
+        "type": "boolean",
+        "label": "角落显示视角状态徽章",
+        "labelEn": "Show Orientation Badge",
+        "group": "appearance"
+      }
+    ],
+    "webPreview": {
+      "supported": true
+    },
+    "entry": "plugin.html",
+    "createdAt": "2026-12-22"
+  },
+  "pluginHtml": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <style>\n    * { box-sizing: border-box; margin: 0; padding: 0; }\n    html, body {\n      width: 100%;\n      height: 100%;\n      overflow: hidden;\n      background: transparent;\n      font-family: -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Segoe UI\", sans-serif;\n      pointer-events: none;\n    }\n    .pill {\n      position: fixed;\n      top: 12px;\n      left: 12px;\n      display: inline-flex;\n      align-items: center;\n      gap: 6px;\n      padding: 4px 10px;\n      border-radius: 999px;\n      background: rgba(23, 25, 30, 0.84);\n      backdrop-filter: blur(8px);\n      -webkit-backdrop-filter: blur(8px);\n      border: 1px solid rgba(245, 158, 11, 0.45);\n      color: #FEF08A;\n      font-size: 11px;\n      font-weight: 700;\n      box-shadow: 0 4px 12px rgba(23, 25, 30, 0.14);\n      transition: opacity 0.2s ease;\n      white-space: nowrap;\n    }\n    .pill[hidden] { display: none; }\n  </style>\n</head>\n<body>\n  <div class=\"pill\" id=\"pill\">↻ <span id=\"text\">键帽 180° · 鼠标翻转</span></div>\n  <script>\n    (function () {\n      'use strict';\n      const api = window.KuroPlugin;\n      let locale = 'zh';\n      let cfg = {\n        flipKeys: true,\n        flipMouse: true,\n        showBadge: true\n      };\n\n      const pill = document.getElementById('pill');\n      const text = document.getElementById('text');\n\n      function isEn() { return locale === 'en'; }\n\n      function syncCat() {\n        const fk = Boolean(cfg.flipKeys);\n        const fm = Boolean(cfg.flipMouse);\n        api.setCatState({\n          flipKeysToCat: fk,\n          flipMouseToCat: fm\n        });\n        pill.hidden = !cfg.showBadge || (!fk && !fm);\n        if (fk && fm) {\n          text.textContent = isEn() ? 'Keys & Mouse 180° Flipped' : '键帽 180° · 鼠标翻转';\n        } else if (fk) {\n          text.textContent = isEn() ? 'Keycaps 180° Flipped' : '键帽 180° 已翻转';\n        } else if (fm) {\n          text.textContent = isEn() ? 'Mouse 180° Flipped' : '鼠标 180° 已翻转';\n        }\n      }\n\n      api.onInit((ctx) => {\n        locale = ctx.locale === 'en' ? 'en' : 'zh';\n        cfg = Object.assign({}, cfg, ctx.config || {});\n        syncCat();\n      });\n      api.onConfigChange((next) => {\n        cfg = Object.assign({}, cfg, next || {});\n        syncCat();\n      });\n      api.onStateSync((pkt) => {\n        if (pkt && pkt.config) {\n          cfg = Object.assign({}, cfg, pkt.config);\n          syncCat();\n        }\n      });\n      api.onLocaleChange((nextLocale) => {\n        locale = nextLocale === 'en' ? 'en' : 'zh';\n        syncCat();\n      });\n    })();\n  </script>\n</body>\n</html>\n",
+  "files": {
+    "plugin.html": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <style>\n    * { box-sizing: border-box; margin: 0; padding: 0; }\n    html, body {\n      width: 100%;\n      height: 100%;\n      overflow: hidden;\n      background: transparent;\n      font-family: -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Segoe UI\", sans-serif;\n      pointer-events: none;\n    }\n    .pill {\n      position: fixed;\n      top: 12px;\n      left: 12px;\n      display: inline-flex;\n      align-items: center;\n      gap: 6px;\n      padding: 4px 10px;\n      border-radius: 999px;\n      background: rgba(23, 25, 30, 0.84);\n      backdrop-filter: blur(8px);\n      -webkit-backdrop-filter: blur(8px);\n      border: 1px solid rgba(245, 158, 11, 0.45);\n      color: #FEF08A;\n      font-size: 11px;\n      font-weight: 700;\n      box-shadow: 0 4px 12px rgba(23, 25, 30, 0.14);\n      transition: opacity 0.2s ease;\n      white-space: nowrap;\n    }\n    .pill[hidden] { display: none; }\n  </style>\n</head>\n<body>\n  <div class=\"pill\" id=\"pill\">↻ <span id=\"text\">键帽 180° · 鼠标翻转</span></div>\n  <script>\n    (function () {\n      'use strict';\n      const api = window.KuroPlugin;\n      let locale = 'zh';\n      let cfg = {\n        flipKeys: true,\n        flipMouse: true,\n        showBadge: true\n      };\n\n      const pill = document.getElementById('pill');\n      const text = document.getElementById('text');\n\n      function isEn() { return locale === 'en'; }\n\n      function syncCat() {\n        const fk = Boolean(cfg.flipKeys);\n        const fm = Boolean(cfg.flipMouse);\n        api.setCatState({\n          flipKeysToCat: fk,\n          flipMouseToCat: fm\n        });\n        pill.hidden = !cfg.showBadge || (!fk && !fm);\n        if (fk && fm) {\n          text.textContent = isEn() ? 'Keys & Mouse 180° Flipped' : '键帽 180° · 鼠标翻转';\n        } else if (fk) {\n          text.textContent = isEn() ? 'Keycaps 180° Flipped' : '键帽 180° 已翻转';\n        } else if (fm) {\n          text.textContent = isEn() ? 'Mouse 180° Flipped' : '鼠标 180° 已翻转';\n        }\n      }\n\n      api.onInit((ctx) => {\n        locale = ctx.locale === 'en' ? 'en' : 'zh';\n        cfg = Object.assign({}, cfg, ctx.config || {});\n        syncCat();\n      });\n      api.onConfigChange((next) => {\n        cfg = Object.assign({}, cfg, next || {});\n        syncCat();\n      });\n      api.onStateSync((pkt) => {\n        if (pkt && pkt.config) {\n          cfg = Object.assign({}, cfg, pkt.config);\n          syncCat();\n        }\n      });\n      api.onLocaleChange((nextLocale) => {\n        locale = nextLocale === 'en' ? 'en' : 'zh';\n        syncCat();\n      });\n    })();\n  </script>\n</body>\n</html>\n"
+  },
+  "exportedAt": "2026-12-22T00:00:00.000Z"
+}

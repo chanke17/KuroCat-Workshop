@@ -303,11 +303,17 @@
     const meta = document.getElementById('topbar-page-meta');
     const pluginsView = document.getElementById('plugins-view');
     if (meta && pluginsView && !pluginsView.hidden) {
-      const playable = pluginsData.filter((p) => canMountPreview(p)).length;
-      meta.textContent = tr(
-        `${total} 款插件 · ${playable} 款可在线体验`,
-        `${total} plugins · ${playable} playable online`
-      );
+      const playable = pluginsData.filter((p) => supportsWebPreview(p)).length;
+      const desktopOnly = Math.max(0, total - playable);
+      meta.textContent = desktopOnly > 0
+        ? tr(
+            `${total} 款插件 · ${playable} 款可在线体验 · ${desktopOnly} 款仅桌面端`,
+            `${total} plugins · ${playable} playable online · ${desktopOnly} desktop-only`
+          )
+        : tr(
+            `${total} 款插件 · ${playable} 款可在线体验`,
+            `${total} plugins · ${playable} playable online`
+          );
     }
   }
 
@@ -997,6 +1003,22 @@
           btn.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
       }
+    }
+
+    const v2Bars = [
+      ['pstage-edge-bar', 'edge-peek-hide'],
+      ['pstage-ear-bar', 'ear-boing-pet'],
+      ['pstage-paw-bar', 'paw-retract-bounce'],
+      ['pstage-music-bar', 'music-beat-pulse'],
+      ['pstage-voice-bar', 'voice-mouth-sync'],
+      ['pstage-offwork-bar', 'offwork-countdown'],
+      ['pstage-chime-bar', 'hourly-chime-meow'],
+      ['pstage-flip-bar', 'cat-facing-flip-keys'],
+      ['pstage-tail-bar', 'tail-key-trigger']
+    ];
+    for (const [barId, slug] of v2Bars) {
+      const el = document.getElementById(barId);
+      if (el) el.hidden = !Viewer.isMounted(slug);
     }
   }
 
@@ -2111,6 +2133,32 @@
     const comboBtn = document.getElementById('btn-pstage-combo-burst');
     if (comboBtn) comboBtn.textContent = tr('⚡ 模拟连击', '⚡ Typing Burst');
 
+    const v2Labels = [
+      ['pstage-edge-hint', '按预设快捷键或点按钮缩边探头（全局热键待桌面宿主接入）', 'Press hotkey or click to edge-peek (global hotkey awaits desktop host)'],
+      ['btn-pstage-edge-toggle', '↔ 切换缩边探头', '↔ Toggle Edge Peek'],
+      ['pstage-ear-hint', '滑过或点击真猫左右耳触发 Q 弹回弹与粒子', 'Hover or click the real cat ears for spring bounce & particles'],
+      ['btn-pstage-ear-left', '🐾 摸左耳', '🐾 Left Ear'],
+      ['btn-pstage-ear-right', '🐾 摸右耳', '🐾 Right Ear'],
+      ['pstage-paw-hint', '敲键盘或点小猫键盘，观察双爪起落弧线收回胸前', 'Type or tap keys to watch paws lift and tuck back to chest'],
+      ['btn-pstage-paw-demo', '⌨ 模拟试探打字', '⌨ Demo Typing'],
+      ['pstage-music-hint', '模拟节拍驱动耳机低音环与音符（真实系统音轨待桌面接口）', 'Simulated beat drives headphones & notes (system audio awaits desktop API)'],
+      ['btn-pstage-music-toggle', '🎵 播放 / 暂停节拍', '🎵 Play / Pause Beat'],
+      ['pstage-voice-hint', '拖动滑块模拟说话音量，真猫嘴巴实时张合（不自动弹窗申麦）', 'Drag slider to drive real cat mouth (no auto mic prompt)'],
+      ['btn-pstage-voice-demo', '▶ 自动说话演示', '▶ Auto Voice Demo'],
+      ['pstage-offwork-hint', '悬停角落的下班倒计时小牌，点击预览准点彩带庆祝', 'Compact corner off-work sign; preview celebration confetti below'],
+      ['btn-pstage-offwork-preview', '🎉 预览下班彩带', '🎉 Preview Confetti'],
+      ['pstage-chime-hint', '整点在真猫头顶轻弹喵呜报时气泡，零自动发声不扰人', 'Gentle meow bubble above the cat on the hour; zero auto-audio'],
+      ['btn-pstage-chime-preview', '🔔 立即整点报时', '🔔 Preview Chime'],
+      ['pstage-flip-hint', '将舞台真实 65% 机械键盘键帽与鼠标 180° 翻转朝向小猫', 'Flip the real 65% mechanical keycaps & mouse 180°'],
+      ['btn-pstage-flip-keys', '🔄 切换键帽翻转', '🔄 Flip Keycaps'],
+      ['btn-pstage-flip-mouse', '🖱 切换鼠标翻转', '🖱 Flip Mouse'],
+      ['pstage-tail-hint', '按下 Space / Enter / Tab 或点击按钮立刻驱动真猫摆尾', 'Press Space / Enter / Tab or click below to wag the real tail']
+    ];
+    for (const [id, zhTxt, enTxt] of v2Labels) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = tr(zhTxt, enTxt);
+    }
+
     const appBadge = document.getElementById('pstage-appfocus-badge');
     if (appBadge) appBadge.textContent = tr('仅桌面端 · 网页模拟', 'Desktop Only · Web Sim');
     const appNotice = document.getElementById('pstage-appfocus-notice');
@@ -2367,6 +2415,47 @@
               category: btn.dataset.simCategory || 'code'
             });
           }
+        });
+      });
+    }
+
+    // Real-stage v2 plugin bottom context bar bindings
+    const bindAction = (id, fn) => {
+      const el = document.getElementById(id);
+      if (el && Viewer) el.addEventListener('click', fn);
+    };
+    bindAction('btn-pstage-edge-toggle', () => Viewer.triggerDemoAction('edge-peek-hide', 'edgeToggle'));
+    bindAction('btn-pstage-ear-left', () => Viewer.triggerEarTap('left'));
+    bindAction('btn-pstage-ear-right', () => Viewer.triggerEarTap('right'));
+    bindAction('btn-pstage-paw-demo', () => Viewer.triggerTypingBurst(8));
+    bindAction('btn-pstage-music-toggle', () => Viewer.triggerDemoAction('music-beat-pulse', 'toggleBeat'));
+    bindAction('btn-pstage-voice-demo', () => Viewer.triggerDemoAction('voice-mouth-sync', 'toggleVoiceDemo'));
+    const voiceSlider = document.getElementById('pstage-voice-slider');
+    if (voiceSlider && Viewer) {
+      voiceSlider.addEventListener('input', () => {
+        const val = Math.max(0, Math.min(100, Number(voiceSlider.value) || 0));
+        const lbl = document.getElementById('pstage-voice-val');
+        if (lbl) lbl.textContent = `${val}%`;
+        Viewer.triggerDemoAction('voice-mouth-sync', 'setLevel', { level: val / 100 });
+      });
+    }
+    bindAction('btn-pstage-offwork-preview', () => Viewer.triggerDemoAction('offwork-countdown', 'previewOffwork'));
+    bindAction('btn-pstage-chime-preview', () => Viewer.triggerDemoAction('hourly-chime-meow', 'previewChime'));
+    bindAction('btn-pstage-flip-keys', () => {
+      const sess = Viewer.getSession('cat-facing-flip-keys');
+      const cur = sess && sess.config ? Boolean(sess.config.flipKeys) : true;
+      Viewer.updatePluginConfig('cat-facing-flip-keys', { flipKeys: !cur }, 'host');
+    });
+    bindAction('btn-pstage-flip-mouse', () => {
+      const sess = Viewer.getSession('cat-facing-flip-keys');
+      const cur = sess && sess.config ? Boolean(sess.config.flipMouse) : true;
+      Viewer.updatePluginConfig('cat-facing-flip-keys', { flipMouse: !cur }, 'host');
+    });
+    const tailBar = document.getElementById('pstage-tail-bar');
+    if (tailBar && Viewer) {
+      tailBar.querySelectorAll('[data-tail-key]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          Viewer.triggerTailKey(btn.dataset.tailKey || 'Space');
         });
       });
     }

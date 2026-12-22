@@ -1,0 +1,94 @@
+{
+  "formatVersion": 1,
+  "id": "offwork-countdown",
+  "name": "下班倒计时小牌",
+  "nameEn": "Off-Work Countdown Sign",
+  "version": "1.0.0",
+  "author": "KuroCat 社区",
+  "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+  "category": "productivity",
+  "description": "停靠在舞台角落的极简下班倒计时小挂牌，实时显示距下班剩余时分秒与今日进度条，准点下班时飘落彩带并让小猫开心庆祝，绝不遮挡小猫面部与键盘。",
+  "descriptionEn": "Minimalist corner countdown sign tracking time left until off-work with a live progress bar, celebratory confetti, and a happy cat bounce at quitting time without blocking the cat or keyboard.",
+  "tags": ["下班倒计时", "效率", "摸鱼伴侣", "彩带"],
+  "tagsEn": ["Countdown", "Productivity", "Off-Work", "Confetti"],
+  "permissions": [
+    "overlay:render",
+    "cat:visual-state"
+  ],
+  "interactiveOverlay": true,
+  "defaultConfig": {
+    "targetHour": 18,
+    "targetMinute": 0,
+    "workStartHour": 9,
+    "position": "top-right",
+    "accentColor": "#D97706",
+    "showProgress": true
+  },
+  "settingsSchema": [
+    {
+      "key": "targetHour",
+      "type": "number",
+      "label": "下班小时 (24h)",
+      "labelEn": "Off-Work Hour (24h)",
+      "group": "main",
+      "min": 12,
+      "max": 23,
+      "step": 1,
+      "unit": "h"
+    },
+    {
+      "key": "targetMinute",
+      "type": "number",
+      "label": "下班分钟",
+      "labelEn": "Off-Work Minute",
+      "group": "main",
+      "min": 0,
+      "max": 55,
+      "step": 5,
+      "unit": "min"
+    },
+    {
+      "key": "workStartHour",
+      "type": "number",
+      "label": "上班起始小时",
+      "labelEn": "Work Start Hour",
+      "group": "main",
+      "min": 6,
+      "max": 12,
+      "step": 1,
+      "unit": "h"
+    },
+    {
+      "key": "position",
+      "type": "select",
+      "label": "停靠角落",
+      "labelEn": "Corner Position",
+      "group": "main",
+      "options": [
+        { "value": "top-right", "label": "右上角", "labelEn": "Top Right" },
+        { "value": "top-left", "label": "左上角", "labelEn": "Top Left" },
+        { "value": "bottom-right", "label": "右下角", "labelEn": "Bottom Right" },
+        { "value": "bottom-left", "label": "左下角", "labelEn": "Bottom Left" }
+      ]
+    },
+    {
+      "key": "accentColor",
+      "type": "color",
+      "label": "主题强调色",
+      "labelEn": "Accent Color",
+      "group": "appearance"
+    },
+    {
+      "key": "showProgress",
+      "type": "boolean",
+      "label": "显示今日进度条",
+      "labelEn": "Show Daily Progress",
+      "group": "appearance"
+    }
+  ],
+  "webPreview": {
+    "supported": true
+  },
+  "entry": "plugin.html",
+  "createdAt": "2026-12-22"
+}

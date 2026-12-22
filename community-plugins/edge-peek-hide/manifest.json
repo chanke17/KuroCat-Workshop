@@ -1,0 +1,98 @@
+{
+  "formatVersion": 1,
+  "id": "edge-peek-hide",
+  "name": "热键缩边探头",
+  "nameEn": "Hotkey Edge-Peek Hide",
+  "version": "1.0.0",
+  "author": "KuroCat 社区",
+  "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+  "category": "visual",
+  "description": "按快捷键一键将小猫收起键鼠尾巴，缩小半透明贴在屏幕左/右边缘扒边探头，避免遮挡最大化软件 UI；网页端可驱动舞台真猫试玩，桌面全局热键与贴边隐藏待宿主接口接入。",
+  "descriptionEn": "One-hotkey tuck hides keyboard, mouse, and tail so KuroCat peeks semi-transparently from the screen edge without blocking apps. Live real-cat web preview; global hotkey & window snap await desktop host APIs.",
+  "tags": ["缩边探头", "防遮挡", "快捷键", "视觉"],
+  "tagsEn": ["Edge Peek", "Anti-Block", "Hotkey", "Visual"],
+  "permissions": [
+    "overlay:render",
+    "cat:visual-state"
+  ],
+  "interactiveOverlay": false,
+  "defaultConfig": {
+    "side": "right",
+    "peekScale": 0.65,
+    "peekOpacity": 0.75,
+    "hotkeyHint": "Ctrl+Shift+H",
+    "showPaws": true,
+    "animateBounce": true
+  },
+  "settingsSchema": [
+    {
+      "key": "side",
+      "type": "select",
+      "label": "贴边停靠方向",
+      "labelEn": "Dock Edge Side",
+      "group": "main",
+      "options": [
+        { "value": "right", "label": "贴屏幕右侧", "labelEn": "Right Screen Edge" },
+        { "value": "left", "label": "贴屏幕左侧", "labelEn": "Left Screen Edge" }
+      ]
+    },
+    {
+      "key": "peekScale",
+      "type": "number",
+      "label": "探头缩放比例",
+      "labelEn": "Peek Scale",
+      "group": "main",
+      "min": 0.45,
+      "max": 0.9,
+      "step": 0.05,
+      "unit": "x"
+    },
+    {
+      "key": "peekOpacity",
+      "type": "number",
+      "label": "探头透明度",
+      "labelEn": "Peek Opacity",
+      "group": "main",
+      "min": 0.4,
+      "max": 1.0,
+      "step": 0.05
+    },
+    {
+      "key": "hotkeyHint",
+      "type": "select",
+      "label": "预设热键组合",
+      "labelEn": "Hotkey Preset",
+      "group": "main",
+      "options": [
+        { "value": "Ctrl+Shift+H", "label": "Ctrl + Shift + H", "labelEn": "Ctrl + Shift + H" },
+        { "value": "Alt+Space", "label": "Alt + Space", "labelEn": "Alt + Space" },
+        { "value": "Cmd+Shift+K", "label": "Cmd + Shift + K", "labelEn": "Cmd + Shift + K" }
+      ]
+    },
+    {
+      "key": "showPaws",
+      "type": "boolean",
+      "label": "显示扒边小肉爪",
+      "labelEn": "Show Edge-Gripping Paws",
+      "group": "appearance"
+    },
+    {
+      "key": "animateBounce",
+      "type": "boolean",
+      "label": "探头弹性回弹动画",
+      "labelEn": "Springy Peek Bounce",
+      "group": "appearance"
+    }
+  ],
+  "webPreview": {
+    "supported": true,
+    "reason": "网页端通过真猫舞台直接预览缩边探头、键鼠隐藏与扒边肉爪效果；桌面端系统级全局热键与窗口贴边隐藏待桌面宿主接口接入。",
+    "reasonEn": "Full real-cat stage preview on the web; system-wide global hotkeys and native window edge-docking await desktop host APIs.",
+    "requiredNativeCapabilities": [
+      "desktop:global-shortcut",
+      "desktop:always-on-top"
+    ]
+  },
+  "entry": "plugin.html",
+  "createdAt": "2026-12-22"
+}

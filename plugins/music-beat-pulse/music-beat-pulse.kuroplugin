@@ -1,0 +1,118 @@
+{
+  "format": "kuroplugin",
+  "formatVersion": 1,
+  "packageType": "web-and-desktop",
+  "manifest": {
+    "formatVersion": 1,
+    "id": "music-beat-pulse",
+    "name": "音乐节拍音符与耳机律动",
+    "nameEn": "Music Beat Pulse & Headphones",
+    "version": "1.0.0",
+    "author": "KuroCat 社区",
+    "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+    "category": "fx",
+    "description": "为舞台真猫戴上律动耳机，在低音节拍下绽放扩散脉冲环与漂浮音符，并随节拍点头回弹；网页端支持内置 BPM 模拟试玩，系统音频 FFT 频谱采集待桌面宿主接口接入。",
+    "descriptionEn": "Equips KuroCat with glowing headphones, bass pulse rings, floating notes, and beat-synced head bobs on the real stage. Web preview uses simulated BPM; real system audio loopback awaits desktop host APIs.",
+    "tags": [
+      "音乐律动",
+      "耳机",
+      "音符粒子",
+      "节拍"
+    ],
+    "tagsEn": [
+      "Music Beat",
+      "Headphones",
+      "Notes FX",
+      "Rhythm"
+    ],
+    "permissions": [
+      "overlay:render",
+      "cat:visual-state"
+    ],
+    "interactiveOverlay": false,
+    "defaultConfig": {
+      "bpm": 118,
+      "theme": "amber",
+      "pulseIntensity": 1,
+      "showNotes": true,
+      "headBob": true
+    },
+    "settingsSchema": [
+      {
+        "key": "bpm",
+        "type": "number",
+        "label": "演示节拍速度 (BPM)",
+        "labelEn": "Demo Tempo (BPM)",
+        "group": "main",
+        "min": 70,
+        "max": 170,
+        "step": 2,
+        "unit": "BPM"
+      },
+      {
+        "key": "theme",
+        "type": "select",
+        "label": "律动光效配色",
+        "labelEn": "Glow Palette",
+        "group": "main",
+        "options": [
+          {
+            "value": "amber",
+            "label": "琥珀暖金",
+            "labelEn": "Warm Amber"
+          },
+          {
+            "value": "cyber",
+            "label": "赛博电青",
+            "labelEn": "Cyber Cyan"
+          },
+          {
+            "value": "sakura",
+            "label": "霓虹樱粉",
+            "labelEn": "Neon Pink"
+          }
+        ]
+      },
+      {
+        "key": "pulseIntensity",
+        "type": "number",
+        "label": "脉冲环强度",
+        "labelEn": "Pulse Intensity",
+        "group": "main",
+        "min": 0.4,
+        "max": 1.6,
+        "step": 0.1,
+        "unit": "x"
+      },
+      {
+        "key": "showNotes",
+        "type": "boolean",
+        "label": "耳畔漂浮音符",
+        "labelEn": "Floating Music Notes",
+        "group": "appearance"
+      },
+      {
+        "key": "headBob",
+        "type": "boolean",
+        "label": "随节拍轻弹点头",
+        "labelEn": "Beat Head Bob",
+        "group": "appearance"
+      }
+    ],
+    "webPreview": {
+      "supported": true,
+      "reason": "网页端通过模拟 BPM 节拍直接驱动真猫耳机、脉冲环与漂浮音符；真实桌面系统音频实时低音 FFT 频谱采集待桌面宿主接口接入。",
+      "reasonEn": "Web preview uses simulated BPM to drive real-cat headphones, bass rings, and notes; live system audio FFT capture awaits desktop host APIs.",
+      "requiredNativeCapabilities": [
+        "os:media-session"
+      ]
+    },
+    "entry": "plugin.html",
+    "createdAt": "2026-12-22"
+  },
+  "pluginHtml": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <style>\n    * { box-sizing: border-box; margin: 0; padding: 0; }\n    html, body {\n      width: 100%;\n      height: 100%;\n      overflow: hidden;\n      background: transparent;\n      font-family: -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Segoe UI\", sans-serif;\n      pointer-events: none;\n    }\n    canvas {\n      position: fixed;\n      inset: 0;\n      width: 100%;\n      height: 100%;\n      display: block;\n    }\n    .pill {\n      position: fixed;\n      top: 12px;\n      left: 12px;\n      display: inline-flex;\n      align-items: center;\n      gap: 6px;\n      padding: 4px 10px;\n      border-radius: 999px;\n      background: rgba(23, 25, 30, 0.84);\n      backdrop-filter: blur(8px);\n      -webkit-backdrop-filter: blur(8px);\n      border: 1px solid rgba(245, 158, 11, 0.42);\n      color: #FFFBEB;\n      font-size: 11px;\n      font-weight: 700;\n      font-variant-numeric: tabular-nums;\n      box-shadow: 0 4px 14px rgba(23, 25, 30, 0.16);\n      white-space: nowrap;\n    }\n    .dot {\n      width: 6px;\n      height: 6px;\n      border-radius: 50%;\n      background: #F59E0B;\n      box-shadow: 0 0 8px #F59E0B;\n    }\n    .pill.paused .dot {\n      background: #9CA3AF;\n      box-shadow: none;\n    }\n  </style>\n</head>\n<body>\n  <canvas id=\"fx\"></canvas>\n  <div class=\"pill\" id=\"pill\">\n    <span class=\"dot\" id=\"dot\"></span>\n    <span id=\"label\">♪ 118 BPM · 模拟节拍</span>\n  </div>\n  <script>\n    (function () {\n      'use strict';\n      const api = window.KuroPlugin;\n      const reducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);\n      const THEMES = {\n        amber: { main: '#F59E0B', colors: ['#F59E0B', '#FDE047', '#FB923C'] },\n        cyber: { main: '#22D3EE', colors: ['#22D3EE', '#38BDF8', '#A78BFA'] },\n        sakura: { main: '#EC4899', colors: ['#EC4899', '#F472B6', '#FDE047'] }\n      };\n\n      let locale = 'zh';\n      let playing = true;\n      let cfg = {\n        bpm: 118,\n        theme: 'amber',\n        pulseIntensity: 1.0,\n        showNotes: true,\n        headBob: true\n      };\n\n      const canvas = document.getElementById('fx');\n      const ctx = canvas.getContext('2d');\n      const pill = document.getElementById('pill');\n      const dot = document.getElementById('dot');\n      const label = document.getElementById('label');\n\n      const rings = [];\n      const notes = [];\n      let beatAccum = 0;\n      let beatPulse = 0;\n      let lastMs = 0;\n      let rafId = 0;\n      let beatSide = 0;\n\n      function isEn() { return locale === 'en'; }\n\n      function resize() {\n        const dpr = Math.min(window.devicePixelRatio || 1, 2);\n        canvas.width = Math.max(1, Math.floor(window.innerWidth * dpr));\n        canvas.height = Math.max(1, Math.floor(window.innerHeight * dpr));\n        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n      }\n      window.addEventListener('resize', resize);\n      resize();\n\n      function syncUi() {\n        const th = THEMES[cfg.theme] || THEMES.amber;\n        pill.classList.toggle('paused', !playing);\n        pill.style.borderColor = th.main;\n        dot.style.background = playing ? th.main : '#9CA3AF';\n        dot.style.boxShadow = playing ? ('0 0 8px ' + th.main) : 'none';\n        const bpm = Math.round(Number(cfg.bpm) || 118);\n        label.textContent = playing\n          ? ('♪ ' + bpm + ' BPM · ' + (isEn() ? 'Sim Beat' : '模拟节拍'))\n          : ('♪ ' + bpm + ' BPM · ' + (isEn() ? 'Paused' : '已暂停'));\n      }\n\n      function emitBeat() {\n        const th = THEMES[cfg.theme] || THEMES.amber;\n        const w = window.innerWidth || 540;\n        const h = window.innerHeight || 480;\n        const intensity = Math.max(0.4, Math.min(1.6, Number(cfg.pulseIntensity) || 1.0));\n        beatPulse = 1.0;\n\n        api.setCatState({\n          headphonesActive: true,\n          headphonesColor: th.main,\n          beatPulse: 1.0,\n          mood: 'excited',\n          bounce: Boolean(cfg.headBob)\n        });\n\n        if (!reducedMotion) {\n          rings.push({\n            x: w * 0.5,\n            y: h * 0.39,\n            r: Math.min(w, h) * 0.13,\n            maxR: Math.min(w, h) * (0.28 + intensity * 0.08),\n            life: 1,\n            color: th.main\n          });\n          if (rings.length > 6) rings.shift();\n\n          if (cfg.showNotes) {\n            beatSide = (beatSide + 1) & 1;\n            const glyphs = ['♪', '♫', '♩'];\n            for (let i = 0; i < 2; i++) {\n              const dir = (i === 0 ? (beatSide === 0 ? -1 : 1) : (beatSide === 0 ? 1 : -1));\n              notes.push({\n                x: w * (0.5 + dir * (0.14 + Math.random() * 0.04)),\n                y: h * (0.35 + (Math.random() - 0.5) * 0.06),\n                vx: dir * (22 + Math.random() * 28),\n                vy: -(42 + Math.random() * 34),\n                glyph: glyphs[Math.floor(Math.random() * glyphs.length)],\n                size: 14 + Math.random() * 6,\n                life: 1,\n                color: th.colors[Math.floor(Math.random() * th.colors.length)]\n              });\n            }\n            if (notes.length > 24) notes.splice(0, notes.length - 24);\n          }\n        }\n      }\n\n      function tick(now) {\n        rafId = 0;\n        const dt = lastMs ? Math.min(0.05, Math.max(0.001, (now - lastMs) / 1000)) : 0.016;\n        lastMs = now;\n        const th = THEMES[cfg.theme] || THEMES.amber;\n\n        if (playing) {\n          const interval = 60 / Math.max(70, Math.min(170, Number(cfg.bpm) || 118));\n          beatAccum += dt;\n          if (beatAccum >= interval) {\n            beatAccum -= interval;\n            emitBeat();\n          }\n        }\n\n        if (beatPulse > 0.01) {\n          beatPulse = Math.max(0, beatPulse - dt * 3.2);\n          api.setCatState({\n            headphonesActive: true,\n            headphonesColor: th.main,\n            beatPulse\n          });\n        }\n\n        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);\n\n        for (let i = rings.length - 1; i >= 0; i--) {\n          const rg = rings[i];\n          rg.life -= dt * 1.45;\n          if (rg.life <= 0) { rings.splice(i, 1); continue; }\n          const prog = 1 - rg.life;\n          const rad = rg.r + (rg.maxR - rg.r) * prog;\n          ctx.save();\n          ctx.globalAlpha = rg.life * 0.48;\n          ctx.strokeStyle = rg.color;\n          ctx.lineWidth = 2.6 * rg.life + 0.8;\n          ctx.beginPath();\n          ctx.arc(rg.x, rg.y, rad, 0, Math.PI * 2);\n          ctx.stroke();\n          ctx.restore();\n        }\n\n        for (let i = notes.length - 1; i >= 0; i--) {\n          const nt = notes[i];\n          nt.x += nt.vx * dt;\n          nt.y += nt.vy * dt;\n          nt.x += Math.sin(now * 0.006 + i) * 10 * dt;\n          nt.life -= dt * 0.85;\n          if (nt.life <= 0) { notes.splice(i, 1); continue; }\n          ctx.save();\n          ctx.globalAlpha = Math.min(1, nt.life * 1.2);\n          ctx.fillStyle = nt.color;\n          ctx.font = '800 ' + Math.round(nt.size) + 'px -apple-system, BlinkMacSystemFont, sans-serif';\n          ctx.textAlign = 'center';\n          ctx.textBaseline = 'middle';\n          ctx.fillText(nt.glyph, nt.x, nt.y);\n          ctx.restore();\n        }\n\n        if (!document.hidden) {\n          rafId = requestAnimationFrame(tick);\n        }\n      }\n\n      function ensureLoop() {\n        if (rafId || document.hidden) return;\n        lastMs = performance.now();\n        rafId = requestAnimationFrame(tick);\n      }\n\n      document.addEventListener('visibilitychange', () => {\n        if (document.hidden && rafId) { cancelAnimationFrame(rafId); rafId = 0; }\n        else if (!document.hidden) ensureLoop();\n      });\n\n      api.onInit((ctxInfo) => {\n        locale = ctxInfo.locale === 'en' ? 'en' : 'zh';\n        cfg = Object.assign({}, cfg, ctxInfo.config || {});\n        const th = THEMES[cfg.theme] || THEMES.amber;\n        api.setCatState({ headphonesActive: true, headphonesColor: th.main, beatPulse: 0.6 });\n        syncUi();\n        emitBeat();\n        ensureLoop();\n      });\n      api.onConfigChange((next) => {\n        cfg = Object.assign({}, cfg, next || {});\n        const th = THEMES[cfg.theme] || THEMES.amber;\n        api.setCatState({ headphonesActive: true, headphonesColor: th.main });\n        syncUi();\n      });\n      api.onStateSync((pkt) => {\n        if (pkt && pkt.config) {\n          cfg = Object.assign({}, cfg, pkt.config);\n          syncUi();\n        }\n      });\n      api.onLocaleChange((nextLocale) => {\n        locale = nextLocale === 'en' ? 'en' : 'zh';\n        syncUi();\n      });\n      api.onEvent('demoAction', (ev) => {\n        if (ev && ev.action === 'toggleBeat') {\n          playing = !playing;\n          if (playing) emitBeat();\n          else api.setCatState({ mood: 'normal', beatPulse: 0 });\n          syncUi();\n        }\n      });\n    })();\n  </script>\n</body>\n</html>\n",
+  "files": {
+    "plugin.html": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <style>\n    * { box-sizing: border-box; margin: 0; padding: 0; }\n    html, body {\n      width: 100%;\n      height: 100%;\n      overflow: hidden;\n      background: transparent;\n      font-family: -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Segoe UI\", sans-serif;\n      pointer-events: none;\n    }\n    canvas {\n      position: fixed;\n      inset: 0;\n      width: 100%;\n      height: 100%;\n      display: block;\n    }\n    .pill {\n      position: fixed;\n      top: 12px;\n      left: 12px;\n      display: inline-flex;\n      align-items: center;\n      gap: 6px;\n      padding: 4px 10px;\n      border-radius: 999px;\n      background: rgba(23, 25, 30, 0.84);\n      backdrop-filter: blur(8px);\n      -webkit-backdrop-filter: blur(8px);\n      border: 1px solid rgba(245, 158, 11, 0.42);\n      color: #FFFBEB;\n      font-size: 11px;\n      font-weight: 700;\n      font-variant-numeric: tabular-nums;\n      box-shadow: 0 4px 14px rgba(23, 25, 30, 0.16);\n      white-space: nowrap;\n    }\n    .dot {\n      width: 6px;\n      height: 6px;\n      border-radius: 50%;\n      background: #F59E0B;\n      box-shadow: 0 0 8px #F59E0B;\n    }\n    .pill.paused .dot {\n      background: #9CA3AF;\n      box-shadow: none;\n    }\n  </style>\n</head>\n<body>\n  <canvas id=\"fx\"></canvas>\n  <div class=\"pill\" id=\"pill\">\n    <span class=\"dot\" id=\"dot\"></span>\n    <span id=\"label\">♪ 118 BPM · 模拟节拍</span>\n  </div>\n  <script>\n    (function () {\n      'use strict';\n      const api = window.KuroPlugin;\n      const reducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);\n      const THEMES = {\n        amber: { main: '#F59E0B', colors: ['#F59E0B', '#FDE047', '#FB923C'] },\n        cyber: { main: '#22D3EE', colors: ['#22D3EE', '#38BDF8', '#A78BFA'] },\n        sakura: { main: '#EC4899', colors: ['#EC4899', '#F472B6', '#FDE047'] }\n      };\n\n      let locale = 'zh';\n      let playing = true;\n      let cfg = {\n        bpm: 118,\n        theme: 'amber',\n        pulseIntensity: 1.0,\n        showNotes: true,\n        headBob: true\n      };\n\n      const canvas = document.getElementById('fx');\n      const ctx = canvas.getContext('2d');\n      const pill = document.getElementById('pill');\n      const dot = document.getElementById('dot');\n      const label = document.getElementById('label');\n\n      const rings = [];\n      const notes = [];\n      let beatAccum = 0;\n      let beatPulse = 0;\n      let lastMs = 0;\n      let rafId = 0;\n      let beatSide = 0;\n\n      function isEn() { return locale === 'en'; }\n\n      function resize() {\n        const dpr = Math.min(window.devicePixelRatio || 1, 2);\n        canvas.width = Math.max(1, Math.floor(window.innerWidth * dpr));\n        canvas.height = Math.max(1, Math.floor(window.innerHeight * dpr));\n        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n      }\n      window.addEventListener('resize', resize);\n      resize();\n\n      function syncUi() {\n        const th = THEMES[cfg.theme] || THEMES.amber;\n        pill.classList.toggle('paused', !playing);\n        pill.style.borderColor = th.main;\n        dot.style.background = playing ? th.main : '#9CA3AF';\n        dot.style.boxShadow = playing ? ('0 0 8px ' + th.main) : 'none';\n        const bpm = Math.round(Number(cfg.bpm) || 118);\n        label.textContent = playing\n          ? ('♪ ' + bpm + ' BPM · ' + (isEn() ? 'Sim Beat' : '模拟节拍'))\n          : ('♪ ' + bpm + ' BPM · ' + (isEn() ? 'Paused' : '已暂停'));\n      }\n\n      function emitBeat() {\n        const th = THEMES[cfg.theme] || THEMES.amber;\n        const w = window.innerWidth || 540;\n        const h = window.innerHeight || 480;\n        const intensity = Math.max(0.4, Math.min(1.6, Number(cfg.pulseIntensity) || 1.0));\n        beatPulse = 1.0;\n\n        api.setCatState({\n          headphonesActive: true,\n          headphonesColor: th.main,\n          beatPulse: 1.0,\n          mood: 'excited',\n          bounce: Boolean(cfg.headBob)\n        });\n\n        if (!reducedMotion) {\n          rings.push({\n            x: w * 0.5,\n            y: h * 0.39,\n            r: Math.min(w, h) * 0.13,\n            maxR: Math.min(w, h) * (0.28 + intensity * 0.08),\n            life: 1,\n            color: th.main\n          });\n          if (rings.length > 6) rings.shift();\n\n          if (cfg.showNotes) {\n            beatSide = (beatSide + 1) & 1;\n            const glyphs = ['♪', '♫', '♩'];\n            for (let i = 0; i < 2; i++) {\n              const dir = (i === 0 ? (beatSide === 0 ? -1 : 1) : (beatSide === 0 ? 1 : -1));\n              notes.push({\n                x: w * (0.5 + dir * (0.14 + Math.random() * 0.04)),\n                y: h * (0.35 + (Math.random() - 0.5) * 0.06),\n                vx: dir * (22 + Math.random() * 28),\n                vy: -(42 + Math.random() * 34),\n                glyph: glyphs[Math.floor(Math.random() * glyphs.length)],\n                size: 14 + Math.random() * 6,\n                life: 1,\n                color: th.colors[Math.floor(Math.random() * th.colors.length)]\n              });\n            }\n            if (notes.length > 24) notes.splice(0, notes.length - 24);\n          }\n        }\n      }\n\n      function tick(now) {\n        rafId = 0;\n        const dt = lastMs ? Math.min(0.05, Math.max(0.001, (now - lastMs) / 1000)) : 0.016;\n        lastMs = now;\n        const th = THEMES[cfg.theme] || THEMES.amber;\n\n        if (playing) {\n          const interval = 60 / Math.max(70, Math.min(170, Number(cfg.bpm) || 118));\n          beatAccum += dt;\n          if (beatAccum >= interval) {\n            beatAccum -= interval;\n            emitBeat();\n          }\n        }\n\n        if (beatPulse > 0.01) {\n          beatPulse = Math.max(0, beatPulse - dt * 3.2);\n          api.setCatState({\n            headphonesActive: true,\n            headphonesColor: th.main,\n            beatPulse\n          });\n        }\n\n        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);\n\n        for (let i = rings.length - 1; i >= 0; i--) {\n          const rg = rings[i];\n          rg.life -= dt * 1.45;\n          if (rg.life <= 0) { rings.splice(i, 1); continue; }\n          const prog = 1 - rg.life;\n          const rad = rg.r + (rg.maxR - rg.r) * prog;\n          ctx.save();\n          ctx.globalAlpha = rg.life * 0.48;\n          ctx.strokeStyle = rg.color;\n          ctx.lineWidth = 2.6 * rg.life + 0.8;\n          ctx.beginPath();\n          ctx.arc(rg.x, rg.y, rad, 0, Math.PI * 2);\n          ctx.stroke();\n          ctx.restore();\n        }\n\n        for (let i = notes.length - 1; i >= 0; i--) {\n          const nt = notes[i];\n          nt.x += nt.vx * dt;\n          nt.y += nt.vy * dt;\n          nt.x += Math.sin(now * 0.006 + i) * 10 * dt;\n          nt.life -= dt * 0.85;\n          if (nt.life <= 0) { notes.splice(i, 1); continue; }\n          ctx.save();\n          ctx.globalAlpha = Math.min(1, nt.life * 1.2);\n          ctx.fillStyle = nt.color;\n          ctx.font = '800 ' + Math.round(nt.size) + 'px -apple-system, BlinkMacSystemFont, sans-serif';\n          ctx.textAlign = 'center';\n          ctx.textBaseline = 'middle';\n          ctx.fillText(nt.glyph, nt.x, nt.y);\n          ctx.restore();\n        }\n\n        if (!document.hidden) {\n          rafId = requestAnimationFrame(tick);\n        }\n      }\n\n      function ensureLoop() {\n        if (rafId || document.hidden) return;\n        lastMs = performance.now();\n        rafId = requestAnimationFrame(tick);\n      }\n\n      document.addEventListener('visibilitychange', () => {\n        if (document.hidden && rafId) { cancelAnimationFrame(rafId); rafId = 0; }\n        else if (!document.hidden) ensureLoop();\n      });\n\n      api.onInit((ctxInfo) => {\n        locale = ctxInfo.locale === 'en' ? 'en' : 'zh';\n        cfg = Object.assign({}, cfg, ctxInfo.config || {});\n        const th = THEMES[cfg.theme] || THEMES.amber;\n        api.setCatState({ headphonesActive: true, headphonesColor: th.main, beatPulse: 0.6 });\n        syncUi();\n        emitBeat();\n        ensureLoop();\n      });\n      api.onConfigChange((next) => {\n        cfg = Object.assign({}, cfg, next || {});\n        const th = THEMES[cfg.theme] || THEMES.amber;\n        api.setCatState({ headphonesActive: true, headphonesColor: th.main });\n        syncUi();\n      });\n      api.onStateSync((pkt) => {\n        if (pkt && pkt.config) {\n          cfg = Object.assign({}, cfg, pkt.config);\n          syncUi();\n        }\n      });\n      api.onLocaleChange((nextLocale) => {\n        locale = nextLocale === 'en' ? 'en' : 'zh';\n        syncUi();\n      });\n      api.onEvent('demoAction', (ev) => {\n        if (ev && ev.action === 'toggleBeat') {\n          playing = !playing;\n          if (playing) emitBeat();\n          else api.setCatState({ mood: 'normal', beatPulse: 0 });\n          syncUi();\n        }\n      });\n    })();\n  </script>\n</body>\n</html>\n"
+  },
+  "exportedAt": "2026-12-22T00:00:00.000Z"
+}

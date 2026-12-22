@@ -1,8 +1,971 @@
 {
   "formatVersion": 1,
-  "generatedAt": "2026-12-17T10:36:59.675Z",
-  "count": 7,
+  "generatedAt": "2026-12-22T10:24:42.646Z",
+  "count": 16,
   "plugins": [
+    {
+      "slug": "cat-facing-flip-keys",
+      "id": "cat-facing-flip-keys",
+      "name": "键帽与鼠标朝猫翻转",
+      "nameEn": "Cat-Facing Flip Keys & Mouse",
+      "version": "1.0.0",
+      "author": "KuroCat 社区",
+      "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+      "category": "visual",
+      "description": "直接将舞台真实 65% 机械键盘键帽字符与鼠标 180° 翻转，一键切换读者视角或朝猫视角，并同步反转鼠标位移方向，零多余遮挡浮窗。",
+      "descriptionEn": "Flips the real 65% mechanical keyboard legends and mouse shell 180° directly on stage with synced cursor-axis inversion and a subtle corner indicator.",
+      "tags": [
+        "键帽翻转",
+        "鼠标翻转",
+        "视角切换",
+        "视觉"
+      ],
+      "tagsEn": [
+        "Flip Keys",
+        "Flip Mouse",
+        "Orientation",
+        "Visual"
+      ],
+      "permissions": [
+        "overlay:render",
+        "cat:visual-state"
+      ],
+      "defaultConfig": {
+        "flipKeys": true,
+        "flipMouse": true,
+        "showBadge": true
+      },
+      "settingsSchema": [
+        {
+          "key": "flipKeys",
+          "type": "boolean",
+          "label": "键帽字符 180° 翻转",
+          "labelEn": "Flip Keycaps 180°",
+          "group": "main"
+        },
+        {
+          "key": "flipMouse",
+          "type": "boolean",
+          "label": "鼠标朝向与位移翻转",
+          "labelEn": "Flip Mouse & Axis",
+          "group": "main"
+        },
+        {
+          "key": "showBadge",
+          "type": "boolean",
+          "label": "角落显示视角状态徽章",
+          "labelEn": "Show Orientation Badge",
+          "group": "appearance"
+        }
+      ],
+      "webPreview": {
+        "supported": true
+      },
+      "interactiveOverlay": false,
+      "entry": "plugin.html",
+      "createdAt": "2026-12-22",
+      "manifestPath": "./community-plugins/cat-facing-flip-keys/manifest.json",
+      "entryPath": "./community-plugins/cat-facing-flip-keys/plugin.html",
+      "previewPath": null,
+      "sizeBytes": 4319
+    },
+    {
+      "slug": "ear-boing-pet",
+      "id": "ear-boing-pet",
+      "name": "摸耳朵弹弹弹",
+      "nameEn": "Bouncy Ear Petting",
+      "version": "1.0.0",
+      "author": "KuroCat 社区",
+      "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+      "category": "fx",
+      "description": "鼠标轻扫或点击舞台真猫左右耳时触发独立弹簧阻尼回弹，并从耳尖绽放爱心、星光或音符粒子，支持调节弹力强度、触发方式与视觉波纹提示。",
+      "descriptionEn": "Hover or click KuroCat's real left or right ear to trigger independent spring-damped boing physics with hearts, sparkles, or notes, plus tunable strength and visual ripples.",
+      "tags": [
+        "摸耳朵",
+        "物理回弹",
+        "互动特效",
+        "粒子"
+      ],
+      "tagsEn": [
+        "Ear Boing",
+        "Spring Physics",
+        "Petting",
+        "Particles"
+      ],
+      "permissions": [
+        "events:hover",
+        "overlay:render",
+        "cat:visual-state"
+      ],
+      "defaultConfig": {
+        "bounceStrength": 1,
+        "particleStyle": "hearts",
+        "sensitivity": "hover",
+        "enableSoundHint": false,
+        "accentColor": "#EC4899"
+      },
+      "settingsSchema": [
+        {
+          "key": "bounceStrength",
+          "type": "number",
+          "label": "耳尖弹力强度",
+          "labelEn": "Bounce Strength",
+          "group": "main",
+          "min": 0.4,
+          "max": 1.8,
+          "step": 0.1,
+          "unit": "x"
+        },
+        {
+          "key": "particleStyle",
+          "type": "select",
+          "label": "粒子反馈样式",
+          "labelEn": "Particle Style",
+          "group": "main",
+          "options": [
+            {
+              "value": "hearts",
+              "label": "爱心泡泡",
+              "labelEn": "Floating Hearts"
+            },
+            {
+              "value": "sparkles",
+              "label": "星光闪烁",
+              "labelEn": "Twinkle Sparkles"
+            },
+            {
+              "value": "notes",
+              "label": "俏皮音符",
+              "labelEn": "Playful Notes"
+            },
+            {
+              "value": "none",
+              "label": "关闭粒子",
+              "labelEn": "None"
+            }
+          ]
+        },
+        {
+          "key": "sensitivity",
+          "type": "select",
+          "label": "触发灵敏度",
+          "labelEn": "Trigger Mode",
+          "group": "main",
+          "options": [
+            {
+              "value": "hover",
+              "label": "轻触悬停 / 点击",
+              "labelEn": "Hover & Click"
+            },
+            {
+              "value": "click",
+              "label": "仅点击触发",
+              "labelEn": "Click Only"
+            }
+          ]
+        },
+        {
+          "key": "enableSoundHint",
+          "type": "boolean",
+          "label": "视觉音波涟漪提示",
+          "labelEn": "Visual Boing Ripple Hint",
+          "group": "appearance"
+        },
+        {
+          "key": "accentColor",
+          "type": "color",
+          "label": "主题强调色",
+          "labelEn": "Accent Color",
+          "group": "appearance"
+        }
+      ],
+      "webPreview": {
+        "supported": true
+      },
+      "interactiveOverlay": false,
+      "entry": "plugin.html",
+      "createdAt": "2026-12-22",
+      "manifestPath": "./community-plugins/ear-boing-pet/manifest.json",
+      "entryPath": "./community-plugins/ear-boing-pet/plugin.html",
+      "previewPath": null,
+      "sizeBytes": 12782
+    },
+    {
+      "slug": "edge-peek-hide",
+      "id": "edge-peek-hide",
+      "name": "热键缩边探头",
+      "nameEn": "Hotkey Edge-Peek Hide",
+      "version": "1.0.0",
+      "author": "KuroCat 社区",
+      "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+      "category": "visual",
+      "description": "按快捷键一键将小猫收起键鼠尾巴，缩小半透明贴在屏幕左/右边缘扒边探头，避免遮挡最大化软件 UI；网页端可驱动舞台真猫试玩，桌面全局热键与贴边隐藏待宿主接口接入。",
+      "descriptionEn": "One-hotkey tuck hides keyboard, mouse, and tail so KuroCat peeks semi-transparently from the screen edge without blocking apps. Live real-cat web preview; global hotkey & window snap await desktop host APIs.",
+      "tags": [
+        "缩边探头",
+        "防遮挡",
+        "快捷键",
+        "视觉"
+      ],
+      "tagsEn": [
+        "Edge Peek",
+        "Anti-Block",
+        "Hotkey",
+        "Visual"
+      ],
+      "permissions": [
+        "overlay:render",
+        "cat:visual-state"
+      ],
+      "defaultConfig": {
+        "side": "right",
+        "peekScale": 0.65,
+        "peekOpacity": 0.75,
+        "hotkeyHint": "Ctrl+Shift+H",
+        "showPaws": true,
+        "animateBounce": true
+      },
+      "settingsSchema": [
+        {
+          "key": "side",
+          "type": "select",
+          "label": "贴边停靠方向",
+          "labelEn": "Dock Edge Side",
+          "group": "main",
+          "options": [
+            {
+              "value": "right",
+              "label": "贴屏幕右侧",
+              "labelEn": "Right Screen Edge"
+            },
+            {
+              "value": "left",
+              "label": "贴屏幕左侧",
+              "labelEn": "Left Screen Edge"
+            }
+          ]
+        },
+        {
+          "key": "peekScale",
+          "type": "number",
+          "label": "探头缩放比例",
+          "labelEn": "Peek Scale",
+          "group": "main",
+          "min": 0.45,
+          "max": 0.9,
+          "step": 0.05,
+          "unit": "x"
+        },
+        {
+          "key": "peekOpacity",
+          "type": "number",
+          "label": "探头透明度",
+          "labelEn": "Peek Opacity",
+          "group": "main",
+          "min": 0.4,
+          "max": 1,
+          "step": 0.05
+        },
+        {
+          "key": "hotkeyHint",
+          "type": "select",
+          "label": "预设热键组合",
+          "labelEn": "Hotkey Preset",
+          "group": "main",
+          "options": [
+            {
+              "value": "Ctrl+Shift+H",
+              "label": "Ctrl + Shift + H",
+              "labelEn": "Ctrl + Shift + H"
+            },
+            {
+              "value": "Alt+Space",
+              "label": "Alt + Space",
+              "labelEn": "Alt + Space"
+            },
+            {
+              "value": "Cmd+Shift+K",
+              "label": "Cmd + Shift + K",
+              "labelEn": "Cmd + Shift + K"
+            }
+          ]
+        },
+        {
+          "key": "showPaws",
+          "type": "boolean",
+          "label": "显示扒边小肉爪",
+          "labelEn": "Show Edge-Gripping Paws",
+          "group": "appearance"
+        },
+        {
+          "key": "animateBounce",
+          "type": "boolean",
+          "label": "探头弹性回弹动画",
+          "labelEn": "Springy Peek Bounce",
+          "group": "appearance"
+        }
+      ],
+      "webPreview": {
+        "supported": true,
+        "reason": "网页端通过真猫舞台直接预览缩边探头、键鼠隐藏与扒边肉爪效果；桌面端系统级全局热键与窗口贴边隐藏待桌面宿主接口接入。",
+        "reasonEn": "Full real-cat stage preview on the web; system-wide global hotkeys and native window edge-docking await desktop host APIs."
+      },
+      "interactiveOverlay": false,
+      "entry": "plugin.html",
+      "createdAt": "2026-12-22",
+      "manifestPath": "./community-plugins/edge-peek-hide/manifest.json",
+      "entryPath": "./community-plugins/edge-peek-hide/plugin.html",
+      "previewPath": null,
+      "sizeBytes": 7582
+    },
+    {
+      "slug": "hourly-chime-meow",
+      "id": "hourly-chime-meow",
+      "name": "整点喵呜报时",
+      "nameEn": "Hourly Chime Meow",
+      "version": "1.0.0",
+      "author": "KuroCat 社区",
+      "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+      "category": "productivity",
+      "description": "源自 KuroCat 桌面端极简瘦身迁出的经典整点报时：每逢整点在舞台真猫头顶轻弹「15:00 喵～」报时气泡并开心弹跳，支持 12/24 小时制、夜间免打扰与三种气泡风格，零自动发声。",
+      "descriptionEn": "Classic hourly chime as an optional plugin: pops a cute meow speech bubble above KuroCat with a happy bounce on the hour, supporting 12/24h format, quiet hours, and three bubble styles with zero auto-audio.",
+      "tags": [
+        "整点报时",
+        "效率提醒",
+        "喵呜气泡",
+        "轻提示"
+      ],
+      "tagsEn": [
+        "Hourly Chime",
+        "Reminder",
+        "Meow Bubble",
+        "Productivity"
+      ],
+      "permissions": [
+        "overlay:render",
+        "cat:visual-state"
+      ],
+      "defaultConfig": {
+        "hourFormat": "24h",
+        "bubbleStyle": "warm",
+        "quietStartHour": 23,
+        "quietEndHour": 8,
+        "showClockPill": true
+      },
+      "settingsSchema": [
+        {
+          "key": "hourFormat",
+          "type": "select",
+          "label": "时间格式",
+          "labelEn": "Clock Format",
+          "group": "main",
+          "options": [
+            {
+              "value": "24h",
+              "label": "24 小时制",
+              "labelEn": "24-Hour"
+            },
+            {
+              "value": "12h",
+              "label": "12 小时制 (AM/PM)",
+              "labelEn": "12-Hour (AM/PM)"
+            }
+          ]
+        },
+        {
+          "key": "bubbleStyle",
+          "type": "select",
+          "label": "报时气泡风格",
+          "labelEn": "Bubble Style",
+          "group": "main",
+          "options": [
+            {
+              "value": "warm",
+              "label": "暖纸漫画",
+              "labelEn": "Warm Paper"
+            },
+            {
+              "value": "dark",
+              "label": "暗夜霓虹",
+              "labelEn": "Night Dark"
+            },
+            {
+              "value": "mint",
+              "label": "薄荷清爽",
+              "labelEn": "Fresh Mint"
+            }
+          ]
+        },
+        {
+          "key": "quietStartHour",
+          "type": "number",
+          "label": "免打扰开始时间",
+          "labelEn": "Quiet Hours Start",
+          "group": "main",
+          "min": 18,
+          "max": 23,
+          "step": 1,
+          "unit": "h"
+        },
+        {
+          "key": "quietEndHour",
+          "type": "number",
+          "label": "免打扰结束时间",
+          "labelEn": "Quiet Hours End",
+          "group": "main",
+          "min": 5,
+          "max": 11,
+          "step": 1,
+          "unit": "h"
+        },
+        {
+          "key": "showClockPill",
+          "type": "boolean",
+          "label": "角落显示迷你时钟",
+          "labelEn": "Show Corner Clock Pill",
+          "group": "appearance"
+        }
+      ],
+      "webPreview": {
+        "supported": true
+      },
+      "interactiveOverlay": false,
+      "entry": "plugin.html",
+      "createdAt": "2026-12-22",
+      "manifestPath": "./community-plugins/hourly-chime-meow/manifest.json",
+      "entryPath": "./community-plugins/hourly-chime-meow/plugin.html",
+      "previewPath": null,
+      "sizeBytes": 9650
+    },
+    {
+      "slug": "music-beat-pulse",
+      "id": "music-beat-pulse",
+      "name": "音乐节拍音符与耳机律动",
+      "nameEn": "Music Beat Pulse & Headphones",
+      "version": "1.0.0",
+      "author": "KuroCat 社区",
+      "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+      "category": "fx",
+      "description": "为舞台真猫戴上律动耳机，在低音节拍下绽放扩散脉冲环与漂浮音符，并随节拍点头回弹；网页端支持内置 BPM 模拟试玩，系统音频 FFT 频谱采集待桌面宿主接口接入。",
+      "descriptionEn": "Equips KuroCat with glowing headphones, bass pulse rings, floating notes, and beat-synced head bobs on the real stage. Web preview uses simulated BPM; real system audio loopback awaits desktop host APIs.",
+      "tags": [
+        "音乐律动",
+        "耳机",
+        "音符粒子",
+        "节拍"
+      ],
+      "tagsEn": [
+        "Music Beat",
+        "Headphones",
+        "Notes FX",
+        "Rhythm"
+      ],
+      "permissions": [
+        "overlay:render",
+        "cat:visual-state"
+      ],
+      "defaultConfig": {
+        "bpm": 118,
+        "theme": "amber",
+        "pulseIntensity": 1,
+        "showNotes": true,
+        "headBob": true
+      },
+      "settingsSchema": [
+        {
+          "key": "bpm",
+          "type": "number",
+          "label": "演示节拍速度 (BPM)",
+          "labelEn": "Demo Tempo (BPM)",
+          "group": "main",
+          "min": 70,
+          "max": 170,
+          "step": 2,
+          "unit": "BPM"
+        },
+        {
+          "key": "theme",
+          "type": "select",
+          "label": "律动光效配色",
+          "labelEn": "Glow Palette",
+          "group": "main",
+          "options": [
+            {
+              "value": "amber",
+              "label": "琥珀暖金",
+              "labelEn": "Warm Amber"
+            },
+            {
+              "value": "cyber",
+              "label": "赛博电青",
+              "labelEn": "Cyber Cyan"
+            },
+            {
+              "value": "sakura",
+              "label": "霓虹樱粉",
+              "labelEn": "Neon Pink"
+            }
+          ]
+        },
+        {
+          "key": "pulseIntensity",
+          "type": "number",
+          "label": "脉冲环强度",
+          "labelEn": "Pulse Intensity",
+          "group": "main",
+          "min": 0.4,
+          "max": 1.6,
+          "step": 0.1,
+          "unit": "x"
+        },
+        {
+          "key": "showNotes",
+          "type": "boolean",
+          "label": "耳畔漂浮音符",
+          "labelEn": "Floating Music Notes",
+          "group": "appearance"
+        },
+        {
+          "key": "headBob",
+          "type": "boolean",
+          "label": "随节拍轻弹点头",
+          "labelEn": "Beat Head Bob",
+          "group": "appearance"
+        }
+      ],
+      "webPreview": {
+        "supported": true,
+        "reason": "网页端通过模拟 BPM 节拍直接驱动真猫耳机、脉冲环与漂浮音符；真实桌面系统音频实时低音 FFT 频谱采集待桌面宿主接口接入。",
+        "reasonEn": "Web preview uses simulated BPM to drive real-cat headphones, bass rings, and notes; live system audio FFT capture awaits desktop host APIs."
+      },
+      "interactiveOverlay": false,
+      "entry": "plugin.html",
+      "createdAt": "2026-12-22",
+      "manifestPath": "./community-plugins/music-beat-pulse/manifest.json",
+      "entryPath": "./community-plugins/music-beat-pulse/plugin.html",
+      "previewPath": null,
+      "sizeBytes": 11745
+    },
+    {
+      "slug": "offwork-countdown",
+      "id": "offwork-countdown",
+      "name": "下班倒计时小牌",
+      "nameEn": "Off-Work Countdown Sign",
+      "version": "1.0.0",
+      "author": "KuroCat 社区",
+      "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+      "category": "productivity",
+      "description": "停靠在舞台角落的极简下班倒计时小挂牌，实时显示距下班剩余时分秒与今日进度条，准点下班时飘落彩带并让小猫开心庆祝，绝不遮挡小猫面部与键盘。",
+      "descriptionEn": "Minimalist corner countdown sign tracking time left until off-work with a live progress bar, celebratory confetti, and a happy cat bounce at quitting time without blocking the cat or keyboard.",
+      "tags": [
+        "下班倒计时",
+        "效率",
+        "摸鱼伴侣",
+        "彩带"
+      ],
+      "tagsEn": [
+        "Countdown",
+        "Productivity",
+        "Off-Work",
+        "Confetti"
+      ],
+      "permissions": [
+        "overlay:render",
+        "cat:visual-state"
+      ],
+      "defaultConfig": {
+        "targetHour": 18,
+        "targetMinute": 0,
+        "workStartHour": 9,
+        "position": "top-right",
+        "accentColor": "#D97706",
+        "showProgress": true
+      },
+      "settingsSchema": [
+        {
+          "key": "targetHour",
+          "type": "number",
+          "label": "下班小时 (24h)",
+          "labelEn": "Off-Work Hour (24h)",
+          "group": "main",
+          "min": 12,
+          "max": 23,
+          "step": 1,
+          "unit": "h"
+        },
+        {
+          "key": "targetMinute",
+          "type": "number",
+          "label": "下班分钟",
+          "labelEn": "Off-Work Minute",
+          "group": "main",
+          "min": 0,
+          "max": 55,
+          "step": 5,
+          "unit": "min"
+        },
+        {
+          "key": "workStartHour",
+          "type": "number",
+          "label": "上班起始小时",
+          "labelEn": "Work Start Hour",
+          "group": "main",
+          "min": 6,
+          "max": 12,
+          "step": 1,
+          "unit": "h"
+        },
+        {
+          "key": "position",
+          "type": "select",
+          "label": "停靠角落",
+          "labelEn": "Corner Position",
+          "group": "main",
+          "options": [
+            {
+              "value": "top-right",
+              "label": "右上角",
+              "labelEn": "Top Right"
+            },
+            {
+              "value": "top-left",
+              "label": "左上角",
+              "labelEn": "Top Left"
+            },
+            {
+              "value": "bottom-right",
+              "label": "右下角",
+              "labelEn": "Bottom Right"
+            },
+            {
+              "value": "bottom-left",
+              "label": "左下角",
+              "labelEn": "Bottom Left"
+            }
+          ]
+        },
+        {
+          "key": "accentColor",
+          "type": "color",
+          "label": "主题强调色",
+          "labelEn": "Accent Color",
+          "group": "appearance"
+        },
+        {
+          "key": "showProgress",
+          "type": "boolean",
+          "label": "显示今日进度条",
+          "labelEn": "Show Daily Progress",
+          "group": "appearance"
+        }
+      ],
+      "webPreview": {
+        "supported": true
+      },
+      "interactiveOverlay": true,
+      "entry": "plugin.html",
+      "createdAt": "2026-12-22",
+      "manifestPath": "./community-plugins/offwork-countdown/manifest.json",
+      "entryPath": "./community-plugins/offwork-countdown/plugin.html",
+      "previewPath": null,
+      "sizeBytes": 12861
+    },
+    {
+      "slug": "paw-retract-bounce",
+      "id": "paw-retract-bounce",
+      "name": "打字爪子起落回胸",
+      "nameEn": "Paw Retract & Chest Tuck",
+      "version": "1.0.0",
+      "author": "KuroCat 社区",
+      "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+      "category": "visual",
+      "description": "接管小猫真实双爪打字姿势：每次敲完键帽后爪子自然抬起并沿弧线收回胸前，而非平铺停在键帽上，支持调节抬升高度、回胸延迟、弹回曲线与轨迹线。",
+      "descriptionEn": "Drives KuroCat's real typing paws so each paw lifts off and arcs neatly back to the chest after tapping a key instead of resting flat, with tunable lift height, delay, curve, and motion trail.",
+      "tags": [
+        "打字动作",
+        "收爪回胸",
+        "物理轨迹",
+        "萌态"
+      ],
+      "tagsEn": [
+        "Typing Pose",
+        "Paw Retract",
+        "Arc Motion",
+        "Cute"
+      ],
+      "permissions": [
+        "events:typing-rhythm",
+        "overlay:render",
+        "cat:visual-state"
+      ],
+      "defaultConfig": {
+        "liftHeight": 28,
+        "retractDelayMs": 140,
+        "returnCurve": "playful",
+        "showTrail": true
+      },
+      "settingsSchema": [
+        {
+          "key": "liftHeight",
+          "type": "number",
+          "label": "起爪抬升高度",
+          "labelEn": "Paw Lift Height",
+          "group": "main",
+          "min": 12,
+          "max": 48,
+          "step": 2,
+          "unit": "px"
+        },
+        {
+          "key": "retractDelayMs",
+          "type": "number",
+          "label": "回胸停顿延迟",
+          "labelEn": "Retract Delay",
+          "group": "main",
+          "min": 40,
+          "max": 420,
+          "step": 20,
+          "unit": "ms"
+        },
+        {
+          "key": "returnCurve",
+          "type": "select",
+          "label": "收回弧线手感",
+          "labelEn": "Return Curve",
+          "group": "main",
+          "options": [
+            {
+              "value": "snappy",
+              "label": "利落快收",
+              "labelEn": "Snappy"
+            },
+            {
+              "value": "soft",
+              "label": "轻柔缓收",
+              "labelEn": "Soft"
+            },
+            {
+              "value": "playful",
+              "label": "弹跳回胸",
+              "labelEn": "Playful"
+            }
+          ]
+        },
+        {
+          "key": "showTrail",
+          "type": "boolean",
+          "label": "显示起落弧线轨迹",
+          "labelEn": "Show Motion Trail",
+          "group": "appearance"
+        }
+      ],
+      "webPreview": {
+        "supported": true
+      },
+      "interactiveOverlay": false,
+      "entry": "plugin.html",
+      "createdAt": "2026-12-22",
+      "manifestPath": "./community-plugins/paw-retract-bounce/manifest.json",
+      "entryPath": "./community-plugins/paw-retract-bounce/plugin.html",
+      "previewPath": null,
+      "sizeBytes": 5724
+    },
+    {
+      "slug": "tail-key-trigger",
+      "id": "tail-key-trigger",
+      "name": "尾巴按键自定义触发",
+      "nameEn": "Tail Key Trigger",
+      "version": "1.0.0",
+      "author": "KuroCat 社区",
+      "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+      "category": "fx",
+      "description": "按下 Space、Enter 或 Tab 等指定功能键时立即驱动舞台真猫尾巴活力甩动，并弹出极简按键徽章与尾尖闪光粒子，只接收脱敏按键类别，不采集输入内容。",
+      "descriptionEn": "Wags KuroCat's real tail dynamically whenever Space, Enter, or Tab is pressed, paired with a minimal corner keycap badge and tail-tip sparks using sanitized key categories only.",
+      "tags": [
+        "尾巴触发",
+        "按键互动",
+        "物理摆尾",
+        "特效"
+      ],
+      "tagsEn": [
+        "Tail Wag",
+        "Key Trigger",
+        "Motion",
+        "FX"
+      ],
+      "permissions": [
+        "events:typing-rhythm",
+        "overlay:render",
+        "cat:visual-state"
+      ],
+      "defaultConfig": {
+        "triggerPreset": "space-enter",
+        "wagStyle": "swish",
+        "wagSpeed": 1.4,
+        "showKeyBadge": true
+      },
+      "settingsSchema": [
+        {
+          "key": "triggerPreset",
+          "type": "select",
+          "label": "触发按键规则",
+          "labelEn": "Trigger Key Rule",
+          "group": "main",
+          "options": [
+            {
+              "value": "space-enter",
+              "label": "Space / Enter / Tab",
+              "labelEn": "Space / Enter / Tab"
+            },
+            {
+              "value": "space-only",
+              "label": "仅 Space 空格键",
+              "labelEn": "Space Only"
+            },
+            {
+              "value": "any",
+              "label": "任意敲击节拍",
+              "labelEn": "Any Typing Beat"
+            }
+          ]
+        },
+        {
+          "key": "wagStyle",
+          "type": "select",
+          "label": "甩尾动态风格",
+          "labelEn": "Tail Wag Style",
+          "group": "main",
+          "options": [
+            {
+              "value": "swish",
+              "label": "开心大幅甩尾",
+              "labelEn": "Happy Swish"
+            },
+            {
+              "value": "bounce",
+              "label": "俏皮轻弹尾尖",
+              "labelEn": "Playful Bounce"
+            },
+            {
+              "value": "metronome",
+              "label": "节拍器左右摆",
+              "labelEn": "Metronome Swing"
+            }
+          ]
+        },
+        {
+          "key": "wagSpeed",
+          "type": "number",
+          "label": "摆尾速度倍率",
+          "labelEn": "Wag Speed",
+          "group": "main",
+          "min": 0.6,
+          "max": 2.2,
+          "step": 0.2,
+          "unit": "x"
+        },
+        {
+          "key": "showKeyBadge",
+          "type": "boolean",
+          "label": "触发时显示按键徽章",
+          "labelEn": "Show Trigger Key Badge",
+          "group": "appearance"
+        }
+      ],
+      "webPreview": {
+        "supported": true
+      },
+      "interactiveOverlay": false,
+      "entry": "plugin.html",
+      "createdAt": "2026-12-22",
+      "manifestPath": "./community-plugins/tail-key-trigger/manifest.json",
+      "entryPath": "./community-plugins/tail-key-trigger/plugin.html",
+      "previewPath": null,
+      "sizeBytes": 8958
+    },
+    {
+      "slug": "voice-mouth-sync",
+      "id": "voice-mouth-sync",
+      "name": "麦克风说话张嘴同步",
+      "nameEn": "Voice Mouth Sync",
+      "version": "1.0.0",
+      "author": "KuroCat 社区",
+      "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+      "category": "stream",
+      "description": "随说话音量实时驱动舞台真猫嘴巴张合，并在嘴畔绽放柔和声波涟漪，绝不自动弹窗申请麦克风权限；网页端支持底部滑块与自动演示，桌面实麦采集待宿主接口接入。",
+      "descriptionEn": "Drives KuroCat's real mouth open/close in sync with voice level plus subtle sound-wave arcs, never auto-prompting for microphone permission. Web preview uses slider/demo; desktop mic capture awaits host APIs.",
+      "tags": [
+        "直播互动",
+        "说话张嘴",
+        "声波",
+        "口型同步"
+      ],
+      "tagsEn": [
+        "Stream",
+        "Mouth Sync",
+        "Voice",
+        "Lip Sync"
+      ],
+      "permissions": [
+        "overlay:render",
+        "cat:visual-state"
+      ],
+      "defaultConfig": {
+        "sensitivity": 1.1,
+        "threshold": 0.12,
+        "showWaves": true,
+        "accentColor": "#10B981"
+      },
+      "settingsSchema": [
+        {
+          "key": "sensitivity",
+          "type": "number",
+          "label": "张嘴灵敏度",
+          "labelEn": "Mouth Gain",
+          "group": "main",
+          "min": 0.5,
+          "max": 2,
+          "step": 0.1,
+          "unit": "x"
+        },
+        {
+          "key": "threshold",
+          "type": "number",
+          "label": "静音门限",
+          "labelEn": "Noise Gate",
+          "group": "main",
+          "min": 0.04,
+          "max": 0.4,
+          "step": 0.04
+        },
+        {
+          "key": "showWaves",
+          "type": "boolean",
+          "label": "显示嘴畔声波涟漪",
+          "labelEn": "Show Voice Wave Arcs",
+          "group": "appearance"
+        },
+        {
+          "key": "accentColor",
+          "type": "color",
+          "label": "电平与声波主题色",
+          "labelEn": "Meter Accent Color",
+          "group": "appearance"
+        }
+      ],
+      "webPreview": {
+        "supported": true,
+        "reason": "网页端默认通过底部滑块或自动语音演示实时驱动真猫嘴型，绝不自动申请麦克风；桌面端低延迟系统麦克风电平采集待桌面宿主接口接入。",
+        "reasonEn": "Web preview drives the real cat's mouth via slider or auto-demo without auto-prompting mic access; native low-latency microphone capture awaits desktop host APIs."
+      },
+      "interactiveOverlay": false,
+      "entry": "plugin.html",
+      "createdAt": "2026-12-22",
+      "manifestPath": "./community-plugins/voice-mouth-sync/manifest.json",
+      "entryPath": "./community-plugins/voice-mouth-sync/plugin.html",
+      "previewPath": null,
+      "sizeBytes": 9039
+    },
     {
       "slug": "app-focus-mood",
       "id": "app-focus-mood",
