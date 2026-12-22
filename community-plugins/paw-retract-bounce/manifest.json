@@ -1,0 +1,82 @@
+{
+  "formatVersion": 1,
+  "id": "paw-retract-bounce",
+  "name": "打字爪子起落回胸",
+  "nameEn": "Paw Retract & Chest Tuck",
+  "version": "1.0.0",
+  "author": "KuroCat 社区",
+  "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+  "category": "visual",
+  "description": "模拟小猫试探性敲键盘的萌态：按完键帽后双爪自然抬起并沿弧线收回胸前，而非平铺停在键盘上，支持抬爪高度、回胸延迟、弹回曲线与轨迹线调节。",
+  "descriptionEn": "Gives KuroCat a tentative typing rhythm: after tapping a keycap, each paw lifts off and arcs neatly back to the chest instead of resting flat, with tunable lift height, delay, curve, and trails.",
+  "tags": ["打字动作", "收爪回胸", "物理轨迹", "萌态"],
+  "tagsEn": ["Typing Pose", "Paw Retract", "Arc Motion", "Cute"],
+  "permissions": [
+    "events:typing-rhythm",
+    "overlay:render",
+    "cat:visual-state"
+  ],
+  "interactiveOverlay": true,
+  "defaultConfig": {
+    "liftHeight": 28,
+    "retractDelayMs": 140,
+    "returnCurve": "playful",
+    "demoTyping": true,
+    "showTrail": true
+  },
+  "settingsSchema": [
+    {
+      "key": "liftHeight",
+      "type": "number",
+      "label": "起爪抬升高度",
+      "labelEn": "Paw Lift Height",
+      "group": "main",
+      "min": 12,
+      "max": 48,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "key": "retractDelayMs",
+      "type": "number",
+      "label": "回胸停顿延迟",
+      "labelEn": "Retract Delay",
+      "group": "main",
+      "min": 40,
+      "max": 420,
+      "step": 20,
+      "unit": "ms"
+    },
+    {
+      "key": "returnCurve",
+      "type": "select",
+      "label": "收回弧线手感",
+      "labelEn": "Return Curve",
+      "group": "main",
+      "options": [
+        { "value": "snappy", "label": "利落快收", "labelEn": "Snappy" },
+        { "value": "soft", "label": "轻柔缓收", "labelEn": "Soft" },
+        { "value": "playful", "label": "弹跳回胸", "labelEn": "Playful" }
+      ]
+    },
+    {
+      "key": "demoTyping",
+      "type": "boolean",
+      "label": "自动演示打字",
+      "labelEn": "Auto Demo Typing",
+      "group": "main"
+    },
+    {
+      "key": "showTrail",
+      "type": "boolean",
+      "label": "显示起落弧线轨迹",
+      "labelEn": "Show Motion Trail",
+      "group": "appearance"
+    }
+  ],
+  "webPreview": {
+    "supported": true
+  },
+  "entry": "plugin.html",
+  "createdAt": "2026-12-22"
+}

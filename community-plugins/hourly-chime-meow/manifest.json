@@ -1,0 +1,104 @@
+{
+  "formatVersion": 1,
+  "id": "hourly-chime-meow",
+  "name": "整点喵呜报时",
+  "nameEn": "Hourly Chime Meow",
+  "version": "1.0.0",
+  "author": "KuroCat 社区",
+  "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+  "category": "productivity",
+  "description": "源自 KuroCat 桌面端极简瘦身迁出的经典整点报时：每逢整点小猫头从顶部角落探出气泡「15:00 喵～」，支持 12/24 小时制、夜间免打扰时段与三种气泡样式，零自动发声不扰人。",
+  "descriptionEn": "Classic hourly chime as an optional plugin: a peeking cat head pops out on the hour with a friendly meow bubble, supporting 12/24h time, quiet hours, and three bubble styles with zero auto-audio.",
+  "tags": ["整点报时", "经典迁出", "免打扰", "气泡"],
+  "tagsEn": ["Hourly Chime", "Classic", "Quiet Hours", "Bubble"],
+  "permissions": [
+    "overlay:render",
+    "cat:visual-state"
+  ],
+  "interactiveOverlay": true,
+  "defaultConfig": {
+    "hourFormat": "24h",
+    "quietHoursStart": "23:00",
+    "quietHoursEnd": "08:00",
+    "bubbleStyle": "soft",
+    "showCustomMessage": true,
+    "accentColor": "#D97706"
+  },
+  "settingsSchema": [
+    {
+      "key": "hourFormat",
+      "type": "select",
+      "label": "时间制式",
+      "labelEn": "Hour Format",
+      "group": "main",
+      "options": [
+        { "value": "24h", "label": "24 小时制 (15:00)", "labelEn": "24-Hour (15:00)" },
+        { "value": "12h", "label": "12 小时制 (3:00 PM)", "labelEn": "12-Hour (3:00 PM)" }
+      ]
+    },
+    {
+      "key": "quietHoursStart",
+      "type": "select",
+      "label": "免打扰开始时间",
+      "labelEn": "Quiet Hours Start",
+      "group": "main",
+      "options": [
+        { "value": "off", "label": "关闭免打扰", "labelEn": "Off" },
+        { "value": "21:00", "label": "21:00", "labelEn": "21:00" },
+        { "value": "22:00", "label": "22:00", "labelEn": "22:00" },
+        { "value": "23:00", "label": "23:00", "labelEn": "23:00" },
+        { "value": "00:00", "label": "00:00", "labelEn": "00:00" },
+        { "value": "01:00", "label": "01:00", "labelEn": "01:00" }
+      ]
+    },
+    {
+      "key": "quietHoursEnd",
+      "type": "select",
+      "label": "免打扰结束时间",
+      "labelEn": "Quiet Hours End",
+      "group": "main",
+      "visibleWhen": {
+        "key": "quietHoursStart",
+        "in": ["21:00", "22:00", "23:00", "00:00", "01:00"]
+      },
+      "options": [
+        { "value": "06:00", "label": "06:00", "labelEn": "06:00" },
+        { "value": "07:00", "label": "07:00", "labelEn": "07:00" },
+        { "value": "08:00", "label": "08:00", "labelEn": "08:00" },
+        { "value": "09:00", "label": "09:00", "labelEn": "09:00" },
+        { "value": "10:00", "label": "10:00", "labelEn": "10:00" }
+      ]
+    },
+    {
+      "key": "bubbleStyle",
+      "type": "select",
+      "label": "报时气泡风格",
+      "labelEn": "Bubble Style",
+      "group": "appearance",
+      "options": [
+        { "value": "soft", "label": "软萌云朵", "labelEn": "Soft Cloud" },
+        { "value": "pixel", "label": "复古像素", "labelEn": "Retro Pixel" },
+        { "value": "minimal", "label": "极简胶囊", "labelEn": "Minimal Pill" }
+      ]
+    },
+    {
+      "key": "showCustomMessage",
+      "type": "boolean",
+      "label": "显示时段暖心寄语",
+      "labelEn": "Show Hourly Greeting",
+      "group": "appearance"
+    },
+    {
+      "key": "accentColor",
+      "type": "color",
+      "label": "气泡强调色",
+      "labelEn": "Accent Color",
+      "group": "appearance"
+    }
+  ],
+  "webPreview": {
+    "supported": true
+  },
+  "entry": "plugin.html",
+  "createdAt": "2026-12-22"
+}

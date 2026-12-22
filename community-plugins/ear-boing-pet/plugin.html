@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    :root {
+      --accent: #EC4899;
+      --ink: #17191E;
+      --muted: #596070;
+      --surface: rgba(255, 253, 249, 0.95);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .wrap {
+      width: 100%;
+      height: 100%;
+      padding: 8px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+    }
+    .card {
+      width: min(256px, calc(100vw - 16px));
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(23, 25, 30, 0.12);
+      border-radius: 15px;
+      padding: 10px 11px;
+      box-shadow: 0 6px 18px rgba(23, 25, 30, 0.12);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .title {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .counter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 14%, #FFFFFF);
+      border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+      flex-shrink: 0;
+    }
+    .counter-pill.pop {
+      transform: scale(1.12);
+    }
+    .counter-heart {
+      color: var(--accent);
+      font-size: 10.5px;
+    }
+    .canvas-box {
+      position: relative;
+      width: 100%;
+      height: 146px;
+      border-radius: 11px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #FAF4EA 0%, #EDE3D4 100%);
+      border: 1px solid rgba(23, 25, 30, 0.10);
+      touch-action: manipulation;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .hint-tag {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 253, 249, 0.88);
+      border: 1px solid rgba(23, 25, 30, 0.10);
+      color: #4B5563;
+      font-size: 9.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .ear-btn {
+      border: 1px solid rgba(23, 25, 30, 0.13);
+      border-radius: 9px;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5.5px 8px;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .ear-btn:hover {
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 8%, #FFFFFF);
+    }
+    .ear-btn:active {
+      transform: scale(0.96);
+    }
+    .ear-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--muted);
+      gap: 4px;
+    }
+    .chips {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .chip {
+      padding: 1.5px 6px;
+      border-radius: 999px;
+      background: rgba(23, 25, 30, 0.06);
+      color: #3F4654;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" id="card">
+      <div class="head">
+        <span class="title" id="title-text">摸耳朵弹弹弹</span>
+        <span class="counter-pill" id="counter-pill">
+          <span class="counter-heart">♥</span>
+          <span id="pet-count">0</span>
+        </span>
+      </div>
+
+      <div class="canvas-box" id="canvas-box">
+        <canvas id="stage"></canvas>
+        <div class="hint-tag" id="hint-tag">滑过或点击左右耳试试</div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="ear-btn" id="btn-left">揉左耳</button>
+        <button type="button" class="ear-btn" id="btn-right">揉右耳</button>
+      </div>
+
+      <div class="meta-row">
+        <div class="chips">
+          <span class="chip" id="chip-strength">弹力 1.0x</span>
+          <span class="chip" id="chip-mode">轻触+点击</span>
+        </div>
+        <span id="chip-ripple">波纹关</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      const api = window.KuroPlugin || null;
+      const reducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+      let locale = 'zh';
+      let cfg = {
+        bounceStrength: 1.0,
+        particleStyle: 'hearts',
+        sensitivity: 'hover',
+        enableSoundHint: false,
+        accentColor: '#EC4899'
+      };
+
+      const card = document.getElementById('card');
+      const titleText = document.getElementById('title-text');
+      const counterPill = document.getElementById('counter-pill');
+      const petCountEl = document.getElementById('pet-count');
+      const canvasBox = document.getElementById('canvas-box');
+      const canvas = document.getElementById('stage');
+      const ctx = canvas.getContext('2d');
+      const hintTag = document.getElementById('hint-tag');
+      const btnLeft = document.getElementById('btn-left');
+      const btnRight = document.getElementById('btn-right');
+      const chipStrength = document.getElementById('chip-strength');
+      const chipMode = document.getElementById('chip-mode');
+      const chipRipple = document.getElementById('chip-ripple');
+
+      let cw = 234;
+      let ch = 146;
+      let petCount = 0;
+      let popTimer = 0;
+      let moodTimer = 0;
+      let timeSec = 0;
+      let happyHold = 0;
+      let headTilt = 0;
+      let headTiltVel = 0;
+      let pointerX = 117;
+      let pointerY = 82;
+      let pointerInside = false;
+      let hoveredEar = null; // 'left' | 'right' | null
+      let lastHoverTriggerMs = { left: 0, right: 0 };
+      let lastHostHeadHit = false;
+      let rafId = 0;
+      let lastFrameMs = 0;
+      let lastReportedW = 0;
+      let lastReportedH = 0;
+
+      // Independent spring-damper physics for left & right ears
+      const ears = {
+        left: { angle: 0, vel: 0, bend: 0, bendVel: 0, squash: 0, squashVel: 0 },
+        right: { angle: 0, vel: 0, bend: 0, bendVel: 0, squash: 0, squashVel: 0 }
+      };
+
+      const particles = [];
+      const ripples = [];
+      const MAX_PARTICLES = 48;
+
+      function isEn() { return locale === 'en'; }
+
+      function reportBounds() {
+        if (!api || typeof api.requestResize !== 'function') return;
+        const rect = card.getBoundingClientRect();
+        const w = Math.ceil(rect.width + 16);
+        const h = Math.ceil(rect.height + 16);
+        if (Math.abs(w - lastReportedW) >= 2 || Math.abs(h - lastReportedH) >= 2) {
+          lastReportedW = w;
+          lastReportedH = h;
+          api.requestResize({ width: w, height: h });
+        }
+      }
+
+      function resizeCanvas() {
+        const rect = canvasBox.getBoundingClientRect();
+        cw = Math.max(180, Math.round(rect.width || 234));
+        ch = Math.max(120, Math.round(rect.height || 146));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(cw * dpr);
+        canvas.height = Math.round(ch * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function updateUi() {
+        const accent = cfg.accentColor || '#EC4899';
+        document.documentElement.style.setProperty('--accent', accent);
+        titleText.textContent = isEn() ? 'Bouncy Ear Petting' : '摸耳朵弹弹弹';
+        btnLeft.textContent = isEn() ? 'Boing Left Ear' : '揉左耳';
+        btnRight.textContent = isEn() ? 'Boing Right Ear' : '揉右耳';
+        hintTag.textContent = cfg.sensitivity === 'click'
+          ? (isEn() ? 'Click left or right ear' : '点击猫猫左右耳触发')
+          : (isEn() ? 'Hover or click either ear' : '滑过或点击左右耳试试');
+        chipStrength.textContent = (isEn() ? 'Spring ' : '弹力 ') + (Number(cfg.bounceStrength) || 1.0).toFixed(1) + 'x';
+        chipMode.textContent = cfg.sensitivity === 'click'
+          ? (isEn() ? 'Click' : '仅点击')
+          : (isEn() ? 'Hover+Click' : '轻触+点击');
+        chipRipple.textContent = cfg.enableSoundHint
+          ? (isEn() ? 'Ripple On' : '波纹开')
+          : (isEn() ? 'Ripple Off' : '波纹关');
+        reportBounds();
+      }
+
+      function getEarAnchor(side) {
+        const cx = cw * 0.5;
+        const cy = ch * 0.62;
+        return {
+          x: cx + (side === 'left' ? -30 : 30),
+          y: cy - 30,
+          tipX: cx + (side === 'left' ? -44 : 44),
+          tipY: cy - 68
+        };
+      }
+
+      function hitTestEar(x, y) {
+        for (const side of ['left', 'right']) {
+          const a = getEarAnchor(side);
+          const dx = x - (a.x + (side === 'left' ? -8 : 8));
+          const dy = y - (a.y - 16);
+          if (dx * dx + dy * dy <= 28 * 28) {
+            return side;
+          }
+        }
+        return null;
+      }
+
+      function spawnParticles(side, power) {
+        if (reducedMotion || cfg.particleStyle === 'none') return;
+        const anchor = getEarAnchor(side);
+        const dir = side === 'left' ? -1 : 1;
+        const baseColor = cfg.accentColor || '#EC4899';
+        const palette = [baseColor, '#F59E0B', '#F472B6', '#38BDF8'];
+        const count = Math.max(4, Math.min(11, Math.round(5 + power * 3)));
+
+        for (let i = 0; i < count; i++) {
+          const spread = (Math.random() - 0.5) * 1.4;
+          const angle = -Math.PI * 0.5 + dir * 0.35 + spread;
+          const speed = (55 + Math.random() * 85) * (0.8 + power * 0.3);
+          particles.push({
+            x: anchor.tipX + (Math.random() - 0.5) * 14,
+            y: anchor.tipY + (Math.random() - 0.5) * 10,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 18,
+            size: 4.5 + Math.random() * 3.8,
+            rot: (Math.random() - 0.5) * 0.6,
+            vrot: (Math.random() - 0.5) * 3.2,
+            life: 1,
+            decay: 0.9 + Math.random() * 0.6,
+            color: i % 2 === 0 ? baseColor : palette[i % palette.length],
+            style: cfg.particleStyle
+          });
+        }
+        if (particles.length > MAX_PARTICLES) {
+          particles.splice(0, particles.length - MAX_PARTICLES);
+        }
+      }
+
+      function spawnRipple(side) {
+        if (!cfg.enableSoundHint) return;
+        const anchor = getEarAnchor(side);
+        ripples.push({
+          x: anchor.tipX,
+          y: anchor.tipY + 4,
+          dir: side === 'left' ? -1 : 1,
+          age: 0,
+          maxAge: 0.62,
+          label: isEn() ? 'boing~' : 'duang~'
+        });
+        if (ripples.length > 6) ripples.shift();
+      }
+
+      function triggerEarBoing(side, intensityMul) {
+        const ear = ears[side];
+        const other = ears[side === 'left' ? 'right' : 'left'];
+        if (!ear) return;
+
+        const dir = side === 'left' ? -1 : 1;
+        const strength = Math.max(0.4, Math.min(2.0, Number(cfg.bounceStrength) || 1.0)) * (intensityMul || 1.0);
+
+        if (!reducedMotion) {
+          ear.vel += dir * 13.5 * strength;
+          ear.bendVel += dir * 24 * strength;
+          ear.squashVel += 7.5 * strength;
+          // Sympathetic secondary wobble on opposite ear and head
+          other.vel += -dir * 2.6 * strength;
+          headTiltVel += dir * 2.1 * strength;
+        }
+
+        happyHold = 0.85;
+        petCount += 1;
+        petCountEl.textContent = String(petCount);
+        counterPill.classList.add('pop');
+        clearTimeout(popTimer);
+        popTimer = setTimeout(() => counterPill.classList.remove('pop'), 150);
+
+        spawnParticles(side, strength);
+        spawnRipple(side);
+
+        if (api && typeof api.setCatState === 'function') {
+          api.setCatState({
+            mood: 'happy',
+            earFold: Math.min(0.65, 0.25 * strength),
+            bounce: true
+          });
+          clearTimeout(moodTimer);
+          moodTimer = setTimeout(() => {
+            api.setCatState({ mood: 'normal', earFold: 0 });
+          }, 720);
+        }
+      }
+
+      function drawFlexibleEar(side, earState) {
+        const cx = cw * 0.5;
+        const cy = ch * 0.62;
+        const dir = side === 'left' ? -1 : 1;
+        const isHovered = hoveredEar === side;
+
+        ctx.save();
+        ctx.translate(cx + dir * 29, cy - 28);
+        const baseRot = dir * 0.28 + earState.angle;
+        const sq = Math.max(-0.24, Math.min(0.28, earState.squash));
+        ctx.rotate(baseRot);
+        ctx.scale(1 + sq * 0.45, 1 - sq * 0.42);
+
+        const tipOffset = earState.bend * 14;
+
+        // Soft hover halo
+        if (isHovered) {
+          ctx.save();
+          ctx.strokeStyle = cfg.accentColor || '#EC4899';
+          ctx.globalAlpha = 0.45;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(-15, 10);
+          ctx.quadraticCurveTo(-8 + tipOffset * 0.4, -22, tipOffset, -38);
+          ctx.quadraticCurveTo(10 + tipOffset * 0.4, -22, 15, 10);
+          ctx.closePath();
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Outer black fur ear
+        ctx.fillStyle = '#1B1F28';
+        ctx.beginPath();
+        ctx.moveTo(-15, 12);
+        ctx.quadraticCurveTo(-9 + tipOffset * 0.35, -18, tipOffset, -36);
+        ctx.quadraticCurveTo(9 + tipOffset * 0.35, -18, 15, 12);
+        ctx.closePath();
+        ctx.fill();
+
+        // Inner rosy ear
+        ctx.fillStyle = '#F7A8C4';
+        ctx.beginPath();
+        ctx.moveTo(-8.5, 8);
+        ctx.quadraticCurveTo(-4.5 + tipOffset * 0.3, -12, tipOffset * 0.72, -25);
+        ctx.quadraticCurveTo(4.5 + tipOffset * 0.3, -12, 8.5, 8);
+        ctx.closePath();
+        ctx.fill();
+
+        // Subtle ear rim highlight
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(-13, 8);
+        ctx.quadraticCurveTo(-7 + tipOffset * 0.32, -16, tipOffset, -34);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function drawCatHead() {
+        const cx = cw * 0.5;
+        const cy = ch * 0.62;
+        const breath = Math.sin(timeSec * 2.5) * 1.1;
+
+        ctx.save();
+        ctx.translate(cx, cy + breath);
+        ctx.rotate(headTilt);
+        ctx.translate(-cx, -cy);
+
+        // Soft studio floor shadow
+        ctx.fillStyle = 'rgba(23, 25, 30, 0.09)';
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + 40, 48, 9, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Shoulders hint
+        ctx.fillStyle = '#191D26';
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + 36, 40, 20, 0, Math.PI, Math.PI * 2);
+        ctx.fill();
+
+        // Left & Right ears (behind skull contour blend)
+        drawFlexibleEar('left', ears.left);
+        drawFlexibleEar('right', ears.right);
+
+        // Round KuroCat head
+        ctx.fillStyle = '#1B1F28';
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, 46, 39, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Subtle top rim sheen
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(cx, cy - 1, 41, Math.PI * 1.22, Math.PI * 1.78);
+        ctx.stroke();
+
+        // Whiskers
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.34)';
+        ctx.lineWidth = 1.1;
+        ctx.lineCap = 'round';
+        for (const dir of [-1, 1]) {
+          ctx.beginPath();
+          ctx.moveTo(cx + dir * 28, cy + 5);
+          ctx.lineTo(cx + dir * 50, cy + 2);
+          ctx.moveTo(cx + dir * 28, cy + 10);
+          ctx.lineTo(cx + dir * 49, cy + 12);
+          ctx.stroke();
+        }
+
+        // Gaze offset toward cursor
+        const gx = pointerInside ? Math.max(-2.6, Math.min(2.6, (pointerX - cx) * 0.035)) : 0;
+        const gy = pointerInside ? Math.max(-2.0, Math.min(2.0, (pointerY - cy) * 0.035)) : 0;
+
+        // Eyes: happy squinted crescents right after ear boing, wide bright eyes otherwise
+        for (const dir of [-1, 1]) {
+          const ex = cx + dir * 16.5;
+          const ey = cy - 2;
+          if (happyHold > 0.1) {
+            ctx.strokeStyle = '#E4F9A6';
+            ctx.lineWidth = 3;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.arc(ex, ey + 2.5, 6.8, Math.PI * 1.14, Math.PI * 1.86);
+            ctx.stroke();
+          } else {
+            ctx.fillStyle = '#D9F99D';
+            ctx.beginPath();
+            ctx.ellipse(ex, ey, 8.2, 8.8, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#111318';
+            ctx.beginPath();
+            ctx.ellipse(ex + gx, ey + gy + 0.3, 4.0, 5.4, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath();
+            ctx.arc(ex + gx * 0.6 - 2.3, ey + gy * 0.6 - 2.6, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(ex + gx * 0.5 + 1.8, ey + gy * 0.5 + 2.1, 1.0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Cheek blush (intensifies when happy!)
+        ctx.fillStyle = cfg.accentColor || '#EC4899';
+        ctx.globalAlpha = happyHold > 0.1 ? 0.36 : 0.18;
+        ctx.beginPath();
+        ctx.ellipse(cx - 26, cy + 8, 6.5, 3.4, 0, 0, Math.PI * 2);
+        ctx.ellipse(cx + 26, cy + 8, 6.5, 3.4, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        // Tiny nose & mouth
+        ctx.fillStyle = '#F9A8D4';
+        ctx.beginPath();
+        ctx.moveTo(cx - 3.4, cy + 5.5);
+        ctx.lineTo(cx + 3.4, cy + 5.5);
+        ctx.lineTo(cx, cy + 9.2);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+        ctx.lineWidth = 1.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(cx - 6.8, cy + 12.2);
+        ctx.quadraticCurveTo(cx - 3.2, cy + 15.6, cx, cy + 11.2);
+        ctx.quadraticCurveTo(cx + 3.2, cy + 15.6, cx + 6.8, cy + 12.2);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function drawHeart(size) {
+        const s = size * 0.55;
+        ctx.beginPath();
+        ctx.moveTo(0, s * 0.9);
+        ctx.bezierCurveTo(-s * 1.4, -s * 0.1, -s * 1.1, -s * 1.35, 0, -s * 0.45);
+        ctx.bezierCurveTo(s * 1.1, -s * 1.35, s * 1.4, -s * 0.1, 0, s * 0.9);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function drawSparkle(size) {
+        ctx.beginPath();
+        for (let i = 0; i < 8; i++) {
+          const r = i % 2 === 0 ? size : size * 0.35;
+          const a = (i * Math.PI) / 4;
+          if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+          else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+        }
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function drawNote(size) {
+        ctx.beginPath();
+        ctx.ellipse(-size * 0.25, size * 0.35, size * 0.42, size * 0.3, -0.35, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.lineWidth = Math.max(1.3, size * 0.22);
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(size * 0.1, size * 0.25);
+        ctx.lineTo(size * 0.1, -size * 0.78);
+        ctx.quadraticCurveTo(size * 0.72, -size * 0.55, size * 0.65, -size * 0.12);
+        ctx.stroke();
+      }
+
+      function drawEffects(dt) {
+        // Acoustic visual ripples (if enabled)
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i];
+          rp.age += dt;
+          if (rp.age >= rp.maxAge) {
+            ripples.splice(i, 1);
+            continue;
+          }
+          const prog = rp.age / rp.maxAge;
+          const alpha = (1 - prog) * 0.85;
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.strokeStyle = cfg.accentColor || '#EC4899';
+          ctx.lineWidth = 1.8;
+          for (let ring = 0; ring < 2; ring++) {
+            const r = 8 + prog * 26 + ring * 7;
+            const startA = rp.dir < 0 ? Math.PI * 0.75 : -Math.PI * 0.35;
+            const endA = rp.dir < 0 ? Math.PI * 1.35 : Math.PI * 0.25;
+            ctx.beginPath();
+            ctx.arc(rp.x + rp.dir * 4, rp.y, r, startA, endA);
+            ctx.stroke();
+          }
+          ctx.fillStyle = cfg.accentColor || '#EC4899';
+          ctx.font = '800 10px -apple-system, BlinkMacSystemFont, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(rp.label, rp.x + rp.dir * (16 + prog * 10), rp.y - 8 - prog * 12);
+          ctx.restore();
+        }
+
+        // Particles
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += 42 * dt;
+          p.vx *= Math.pow(0.45, dt);
+          p.rot += p.vrot * dt;
+          p.life -= p.decay * dt;
+          if (p.life <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, Math.min(1, p.life));
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.strokeStyle = p.color;
+          const sz = p.size * (0.65 + p.life * 0.45);
+          if (p.style === 'hearts') drawHeart(sz);
+          else if (p.style === 'sparkles') drawSparkle(sz);
+          else if (p.style === 'notes') drawNote(sz);
+          ctx.restore();
+        }
+      }
+
+      function stepEarSpring(ear, dt) {
+        // Angle spring (bouncy underdamped!)
+        const kA = 230;
+        const cA = 9.5;
+        ear.vel += (-kA * ear.angle - cA * ear.vel) * dt;
+        ear.angle += ear.vel * dt;
+        ear.angle = Math.max(-0.85, Math.min(0.85, ear.angle));
+
+        // Tip bend spring (slightly looser for whip-like Q-bounce!)
+        const kB = 180;
+        const cB = 8.2;
+        ear.bendVel += (-kB * ear.bend - cB * ear.bendVel) * dt;
+        ear.bend += ear.bendVel * dt;
+        ear.bend = Math.max(-1.4, Math.min(1.4, ear.bend));
+
+        // Squash spring
+        const kS = 260;
+        const cS = 12;
+        ear.squashVel += (-kS * ear.squash - cS * ear.squashVel) * dt;
+        ear.squash += ear.squashVel * dt;
+      }
+
+      function tick(now) {
+        rafId = 0;
+        const dt = lastFrameMs ? Math.min(0.05, Math.max(0.001, (now - lastFrameMs) / 1000)) : 0.016;
+        lastFrameMs = now;
+        timeSec += dt;
+        happyHold = Math.max(0, happyHold - dt);
+
+        stepEarSpring(ears.left, dt);
+        stepEarSpring(ears.right, dt);
+
+        headTiltVel += (-120 * headTilt - 11 * headTiltVel) * dt;
+        headTilt += headTiltVel * dt;
+        headTilt = Math.max(-0.18, Math.min(0.18, headTilt));
+
+        ctx.clearRect(0, 0, cw, ch);
+        drawCatHead();
+        drawEffects(dt);
+
+        if (!document.hidden) {
+          rafId = requestAnimationFrame(tick);
+        }
+      }
+
+      function ensureLoop() {
+        if (rafId || document.hidden) return;
+        lastFrameMs = 0;
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function getCanvasPoint(e) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: ((e.clientX - rect.left) / Math.max(1, rect.width)) * cw,
+          y: ((e.clientY - rect.top) / Math.max(1, rect.height)) * ch
+        };
+      }
+
+      canvas.addEventListener('pointermove', (e) => {
+        const pt = getCanvasPoint(e);
+        pointerX = pt.x;
+        pointerY = pt.y;
+        pointerInside = true;
+        const hit = hitTestEar(pt.x, pt.y);
+        canvas.style.cursor = hit ? 'pointer' : 'default';
+
+        if (hit && hit !== hoveredEar && cfg.sensitivity === 'hover') {
+          const now = performance.now();
+          if (now - lastHoverTriggerMs[hit] > 180) {
+            lastHoverTriggerMs[hit] = now;
+            triggerEarBoing(hit, 0.92);
+          }
+        }
+        hoveredEar = hit;
+      });
+
+      canvas.addEventListener('pointerleave', () => {
+        pointerInside = false;
+        hoveredEar = null;
+        canvas.style.cursor = 'default';
+      });
+
+      canvas.addEventListener('pointerdown', (e) => {
+        const pt = getCanvasPoint(e);
+        const hit = hitTestEar(pt.x, pt.y);
+        if (hit) {
+          triggerEarBoing(hit, 1.15);
+        } else {
+          // Clicking the cat's head picks nearest ear gently
+          triggerEarBoing(pt.x < cw * 0.5 ? 'left' : 'right', 0.8);
+        }
+      });
+
+      btnLeft.addEventListener('click', () => triggerEarBoing('left', 1.05));
+      btnRight.addEventListener('click', () => triggerEarBoing('right', 1.05));
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        } else if (!document.hidden) {
+          ensureLoop();
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        reportBounds();
+      });
+
+      function applyConfig(nextCfg) {
+        if (!nextCfg || typeof nextCfg !== 'object') return;
+        cfg = Object.assign({}, cfg, nextCfg);
+        updateUi();
+      }
+
+      if (api) {
+        api.onInit((ctxInfo) => {
+          locale = ctxInfo.locale === 'en' ? 'en' : 'zh';
+          applyConfig(ctxInfo.config || {});
+          resizeCanvas();
+          ensureLoop();
+        });
+        api.onConfigChange((next) => applyConfig(next));
+        if (typeof api.onStateSync === 'function') {
+          api.onStateSync((pkt) => {
+            if (pkt && pkt.config) applyConfig(pkt.config);
+          });
+        }
+        api.onLocaleChange((nextLocale) => {
+          locale = nextLocale === 'en' ? 'en' : 'zh';
+          updateUi();
+        });
+        api.onEvent('mouseHover', (ev) => {
+          const isHead = Boolean(ev && ev.catHit && ev.zone === 'head');
+          if (isHead && !lastHostHeadHit && cfg.sensitivity === 'hover') {
+            triggerEarBoing(petCount % 2 === 0 ? 'left' : 'right', 0.85);
+          }
+          lastHostHeadHit = isHead;
+        });
+      }
+
+      resizeCanvas();
+      updateUi();
+      ensureLoop();
+    })();
+  </script>
+</body>
+</html>
