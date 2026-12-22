@@ -1,0 +1,107 @@
+{
+  "formatVersion": 1,
+  "id": "tail-key-trigger",
+  "name": "尾巴按键自定义触发",
+  "nameEn": "Tail Key Trigger",
+  "version": "1.0.0",
+  "author": "KuroCat 社区",
+  "authorUrl": "https://github.com/chanke17/KuroCat-Workshop",
+  "category": "fx",
+  "description": "自定义任意键、指定键组合或修饰键触发小猫开心甩尾、弹跳抖尾与节拍摇尾动画；网页端支持预览区按键与快捷测试键，桌面端全局触发需 events:keyboard-global 宿主支持。",
+  "descriptionEn": "Trigger swish, bounce, or metronome cat-tail animations on any key, custom key sets, or modifiers. Web preview uses focused keys and test buttons; global desktop triggers require events:keyboard-global.",
+  "tags": ["摇尾巴", "按键触发", "摆尾动画", "特效"],
+  "tagsEn": ["Tail Wag", "Key Trigger", "Animation", "FX"],
+  "permissions": [
+    "overlay:render",
+    "events:typing-rhythm",
+    "cat:visual-state"
+  ],
+  "interactiveOverlay": true,
+  "defaultConfig": {
+    "triggerMode": "custom-keys",
+    "customKeys": "Space,Enter,Tab",
+    "wagStyle": "swish",
+    "wagSpeed": 1.2,
+    "showKeyBadge": true,
+    "accentColor": "#EA580C"
+  },
+  "settingsSchema": [
+    {
+      "key": "triggerMode",
+      "type": "select",
+      "label": "触发按键模式",
+      "labelEn": "Trigger Mode",
+      "group": "main",
+      "options": [
+        { "value": "any-key", "label": "任意按键触发", "labelEn": "Any Key" },
+        { "value": "custom-keys", "label": "自定义按键组合", "labelEn": "Custom Key Set" },
+        { "value": "modifier-only", "label": "仅修饰键触发", "labelEn": "Modifiers Only" }
+      ]
+    },
+    {
+      "key": "customKeys",
+      "type": "select",
+      "label": "自定义触发键位",
+      "labelEn": "Custom Trigger Keys",
+      "group": "main",
+      "visibleWhen": {
+        "key": "triggerMode",
+        "equals": "custom-keys"
+      },
+      "options": [
+        { "value": "Space,Enter,Tab", "label": "Space / Enter / Tab", "labelEn": "Space, Enter, Tab" },
+        { "value": "Space,Enter", "label": "Space / Enter", "labelEn": "Space, Enter" },
+        { "value": "Space,Tab,Shift", "label": "Space / Tab / Shift", "labelEn": "Space, Tab, Shift" },
+        { "value": "Enter,Backspace,Esc", "label": "Enter / Backspace / Esc", "labelEn": "Enter, Backspace, Esc" },
+        { "value": "Shift,Ctrl,Alt,Meta", "label": "Shift / Ctrl / Alt / Meta", "labelEn": "Shift, Ctrl, Alt, Meta" }
+      ]
+    },
+    {
+      "key": "wagStyle",
+      "type": "select",
+      "label": "摆尾动作风格",
+      "labelEn": "Tail Wag Style",
+      "group": "main",
+      "options": [
+        { "value": "swish", "label": "开心甩尾", "labelEn": "Happy Swish" },
+        { "value": "bounce", "label": "弹跳抖尾", "labelEn": "Playful Bounce" },
+        { "value": "metronome", "label": "节拍摇尾", "labelEn": "Metronome Sway" }
+      ]
+    },
+    {
+      "key": "wagSpeed",
+      "type": "number",
+      "label": "摆尾节奏倍率",
+      "labelEn": "Wag Speed",
+      "group": "main",
+      "min": 0.5,
+      "max": 2.5,
+      "step": 0.1,
+      "unit": "x"
+    },
+    {
+      "key": "showKeyBadge",
+      "type": "boolean",
+      "label": "显示命中按键徽章",
+      "labelEn": "Show Key Hit Badge",
+      "group": "appearance"
+    },
+    {
+      "key": "accentColor",
+      "type": "color",
+      "label": "摆尾高光色",
+      "labelEn": "Accent Color",
+      "group": "appearance"
+    }
+  ],
+  "webPreview": {
+    "supported": true,
+    "reason": "网页端支持聚焦预览区按键盘或点击快捷测试键驱动摆尾动画；桌面端全局按键触发需宿主提供 events:keyboard-global 能力支持。",
+    "reasonEn": "Web preview drives tail animations from focused preview keystrokes and quick test buttons; global desktop key triggers require host events:keyboard-global support.",
+    "requiredNativeCapabilities": [
+      "events:keyboard-global"
+    ]
+  },
+  "entry": "plugin.html",
+  "createdAt": "2026-12-22"
+}
