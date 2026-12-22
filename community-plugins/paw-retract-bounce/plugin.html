@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    :root {
+      --accent: #B45309;
+      --accent-bright: #F59E0B;
+      --ink: #17191E;
+      --muted: #596070;
+      --surface: rgba(255, 253, 249, 0.95);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .wrap {
+      width: 100%;
+      height: 100%;
+      padding: 8px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+    }
+    .card {
+      width: min(256px, calc(100vw - 16px));
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(23, 25, 30, 0.12);
+      border-radius: 15px;
+      padding: 10px 11px;
+      box-shadow: 0 6px 18px rgba(23, 25, 30, 0.12);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .title {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .demo-btn {
+      border: 1px solid rgba(23, 25, 30, 0.15);
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2.5px 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .demo-btn.active {
+      background: #FEF3C7;
+      border-color: var(--accent-bright);
+      color: #92400E;
+    }
+    .demo-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .canvas-box {
+      position: relative;
+      width: 100%;
+      height: 152px;
+      border-radius: 11px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #F8F2E8 0%, #EDE4D6 100%);
+      border: 1px solid rgba(23, 25, 30, 0.10);
+      touch-action: manipulation;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: pointer;
+    }
+    .phase-pill {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(23, 25, 30, 0.74);
+      color: #FFFDF9;
+      font-size: 9.5px;
+      font-weight: 700;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .chips {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .chip {
+      padding: 1.5px 6px;
+      border-radius: 999px;
+      background: rgba(23, 25, 30, 0.06);
+      color: #3F4654;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .foot-tip {
+      font-size: 10px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" id="card">
+      <div class="head">
+        <div class="title-wrap">
+          <span class="title" id="title-text">打字爪子起落回胸</span>
+        </div>
+        <button type="button" class="demo-btn active" id="demo-btn">自动演示: 开</button>
+      </div>
+
+      <div class="canvas-box" id="canvas-box">
+        <canvas id="stage"></canvas>
+        <div class="phase-pill" id="phase-pill">胸前待机</div>
+      </div>
+
+      <div class="meta-row">
+        <div class="chips">
+          <span class="chip" id="chip-lift">抬高 28px</span>
+          <span class="chip" id="chip-delay">140ms</span>
+          <span class="chip" id="chip-curve">弹跳</span>
+        </div>
+        <span id="chip-trail">轨迹开</span>
+      </div>
+
+      <div class="foot-tip" id="foot-tip">点击下方小键帽或敲键盘观察起落回胸</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      const api = window.KuroPlugin || null;
+      const reducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+      let locale = 'zh';
+      let cfg = {
+        liftHeight: 28,
+        retractDelayMs: 140,
+        returnCurve: 'playful',
+        demoTyping: true,
+        showTrail: true
+      };
+
+      const card = document.getElementById('card');
+      const titleText = document.getElementById('title-text');
+      const demoBtn = document.getElementById('demo-btn');
+      const canvasBox = document.getElementById('canvas-box');
+      const canvas = document.getElementById('stage');
+      const ctx = canvas.getContext('2d');
+      const phasePill = document.getElementById('phase-pill');
+      const chipLift = document.getElementById('chip-lift');
+      const chipDelay = document.getElementById('chip-delay');
+      const chipCurve = document.getElementById('chip-curve');
+      const chipTrail = document.getElementById('chip-trail');
+      const footTip = document.getElementById('foot-tip');
+
+      let cw = 234;
+      let ch = 152;
+      let timeSec = 0;
+      let rafId = 0;
+      let lastFrameMs = 0;
+      let lastReportedW = 0;
+      let lastReportedH = 0;
+      let nextDemoAt = 0.55;
+      let demoBurstLeft = 3;
+      let demoHandIdx = 0;
+      let hoveredKeyIdx = -1;
+      let moodTimer = 0;
+      let lastLocalKeyMs = 0;
+
+      // 10 clickable top-down mini keycaps (2 rows x 5 cols)
+      const KEY_LABELS = ['Q', 'W', 'E', 'R', 'T', 'A', 'S', 'D', 'F', 'G'];
+      const keys = [];
+      const ripples = [];
+
+      function buildKeyLayout() {
+        keys.length = 0;
+        const cols = 5;
+        const keyW = 34;
+        const keyH = 22;
+        const gapX = 6;
+        const gapY = 6;
+        const totalW = cols * keyW + (cols - 1) * gapX;
+        const startX = (cw - totalW) * 0.5;
+        const startY = ch - 58;
+        for (let i = 0; i < KEY_LABELS.length; i++) {
+          const row = Math.floor(i / cols);
+          const col = i % cols;
+          const rowShift = row === 1 ? 5 : 0;
+          const x = startX + col * (keyW + gapX) + rowShift - 2.5;
+          const y = startY + row * (keyH + gapY);
+          keys.push({
+            label: KEY_LABELS[i],
+            hand: col < 2 || (col === 2 && row === 1) ? 'left' : 'right',
+            x,
+            y,
+            w: keyW,
+            h: keyH,
+            cx: x + keyW * 0.5,
+            cy: y + keyH * 0.5,
+            press: 0,
+            glow: 0
+          });
+        }
+      }
+
+      function getChestRest(hand) {
+        return {
+          x: cw * 0.5 + (hand === 'left' ? -24 : 24),
+          y: 53
+        };
+      }
+
+      function createPaw(hand) {
+        const rest = getChestRest(hand);
+        return {
+          hand,
+          phase: 'idle', // 'idle' | 'strike' | 'hold' | 'retract'
+          phaseTime: 0,
+          x: rest.x,
+          y: rest.y,
+          z: 0, // visual lift height in px
+          startX: rest.x,
+          startY: rest.y,
+          targetX: rest.x,
+          targetY: rest.y,
+          targetKeyIdx: -1,
+          trail: []
+        };
+      }
+
+      const paws = {
+        left: createPaw('left'),
+        right: createPaw('right')
+      };
+
+      function isEn() { return locale === 'en'; }
+
+      function reportBounds() {
+        if (!api || typeof api.requestResize !== 'function') return;
+        const rect = card.getBoundingClientRect();
+        const w = Math.ceil(rect.width + 16);
+        const h = Math.ceil(rect.height + 16);
+        if (Math.abs(w - lastReportedW) >= 2 || Math.abs(h - lastReportedH) >= 2) {
+          lastReportedW = w;
+          lastReportedH = h;
+          api.requestResize({ width: w, height: h });
+        }
+      }
+
+      function resizeCanvas() {
+        const rect = canvasBox.getBoundingClientRect();
+        cw = Math.max(180, Math.round(rect.width || 234));
+        ch = Math.max(128, Math.round(rect.height || 152));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(cw * dpr);
+        canvas.height = Math.round(ch * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        buildKeyLayout();
+        for (const hand of ['left', 'right']) {
+          if (paws[hand].phase === 'idle') {
+            const rest = getChestRest(hand);
+            paws[hand].x = rest.x;
+            paws[hand].y = rest.y;
+          }
+        }
+      }
+
+      function curveLabel(curve) {
+        if (curve === 'snappy') return isEn() ? 'Snappy' : '利落';
+        if (curve === 'soft') return isEn() ? 'Soft' : '轻柔';
+        return isEn() ? 'Playful' : '弹跳';
+      }
+
+      function updatePhasePill() {
+        const lp = paws.left.phase;
+        const rp = paws.right.phase;
+        if (lp === 'strike' || rp === 'strike' || lp === 'hold' || rp === 'hold') {
+          phasePill.textContent = isEn() ? 'Tap Key' : '按下键帽';
+        } else if (lp === 'retract' || rp === 'retract') {
+          phasePill.textContent = isEn() ? 'Lift & Tuck' : '起爪回胸';
+        } else {
+          phasePill.textContent = isEn() ? 'Chest Rest' : '胸前待机';
+        }
+      }
+
+      function updateUi() {
+        titleText.textContent = isEn() ? 'Paw Retract Bounce' : '打字爪子起落回胸';
+        demoBtn.classList.toggle('active', Boolean(cfg.demoTyping));
+        demoBtn.textContent = cfg.demoTyping
+          ? (isEn() ? 'Auto: ON' : '自动演示: 开')
+          : (isEn() ? 'Auto: OFF' : '自动演示: 关');
+        chipLift.textContent = (isEn() ? 'Lift ' : '抬高 ') + Math.round(Number(cfg.liftHeight) || 28) + 'px';
+        chipDelay.textContent = Math.round(Number(cfg.retractDelayMs) || 140) + 'ms';
+        chipCurve.textContent = curveLabel(cfg.returnCurve);
+        chipTrail.textContent = cfg.showTrail
+          ? (isEn() ? 'Trail On' : '轨迹开')
+          : (isEn() ? 'Trail Off' : '轨迹关');
+        footTip.textContent = isEn()
+          ? 'Click keycaps or type to see chest-tuck arcs'
+          : '点击下方小键帽或敲键盘观察起落回胸';
+        updatePhasePill();
+        reportBounds();
+      }
+
+      function evalReturnCurve(t, curve) {
+        const u = Math.max(0, Math.min(1, t));
+        if (curve === 'snappy') {
+          return 1 - Math.pow(1 - u, 4);
+        }
+        if (curve === 'soft') {
+          return 0.5 - 0.5 * Math.cos(Math.PI * u);
+        }
+        // playful: slight elastic overshoot into cozy chest tuck
+        const c1 = 1.65;
+        const c3 = c1 + 1;
+        return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2);
+      }
+
+      function getRetractDurationSec(curve) {
+        if (curve === 'snappy') return 0.165;
+        if (curve === 'soft') return 0.34;
+        return 0.27;
+      }
+
+      function triggerKeyStrike(keyIdx, preferredHand) {
+        const idx = keyIdx >= 0 && keyIdx < keys.length
+          ? keyIdx
+          : Math.floor(Math.random() * keys.length);
+        const key = keys[idx];
+        if (!key) return;
+
+        const hand = preferredHand || key.hand;
+        const paw = paws[hand];
+        paw.phase = 'strike';
+        paw.phaseTime = 0;
+        paw.startX = paw.x;
+        paw.startY = paw.y;
+        paw.targetX = key.cx;
+        paw.targetY = key.cy - 2;
+        paw.targetKeyIdx = idx;
+
+        if (api && typeof api.setCatState === 'function') {
+          api.setCatState({ mood: 'focused' });
+          clearTimeout(moodTimer);
+          moodTimer = setTimeout(() => {
+            api.setCatState({ mood: 'normal' });
+          }, 800);
+        }
+      }
+
+      function stepPaw(paw, dt) {
+        const rest = getChestRest(paw.hand);
+        const liftMax = Math.max(12, Math.min(48, Number(cfg.liftHeight) || 28));
+        const holdSec = Math.max(0.04, Math.min(0.42, (Number(cfg.retractDelayMs) || 140) / 1000));
+        const curve = cfg.returnCurve || 'playful';
+
+        if (paw.phase === 'idle') {
+          const idleBob = Math.sin(timeSec * 2.7 + (paw.hand === 'left' ? 0 : 0.8)) * 1.1;
+          paw.x += (rest.x - paw.x) * Math.min(1, dt * 14);
+          paw.y += (rest.y + idleBob - paw.y) * Math.min(1, dt * 14);
+          paw.z += (2 - paw.z) * Math.min(1, dt * 12);
+        } else if (paw.phase === 'strike') {
+          const dur = reducedMotion ? 0.02 : 0.075;
+          paw.phaseTime += dt;
+          const u = Math.min(1, paw.phaseTime / dur);
+          const ease = u * u;
+          paw.x = paw.startX + (paw.targetX - paw.startX) * ease;
+          paw.y = paw.startY + (paw.targetY - paw.startY) * ease;
+          paw.z = Math.sin(u * Math.PI) * (liftMax * 0.35);
+
+          if (u >= 1) {
+            paw.phase = 'hold';
+            paw.phaseTime = 0;
+            paw.z = 0;
+            const k = keys[paw.targetKeyIdx];
+            if (k) {
+              k.press = 1;
+              k.glow = 1;
+              ripples.push({ x: k.cx, y: k.cy, age: 0, maxAge: 0.32 });
+              if (ripples.length > 8) ripples.shift();
+            }
+          }
+        } else if (paw.phase === 'hold') {
+          paw.phaseTime += dt;
+          paw.x = paw.targetX;
+          paw.y = paw.targetY;
+          paw.z = 0;
+          const k = keys[paw.targetKeyIdx];
+          if (k) k.press = Math.max(k.press, 0.85);
+          if (paw.phaseTime >= holdSec) {
+            paw.phase = 'retract';
+            paw.phaseTime = 0;
+            paw.startX = paw.x;
+            paw.startY = paw.y;
+          }
+        } else if (paw.phase === 'retract') {
+          const dur = reducedMotion ? 0.03 : getRetractDurationSec(curve);
+          paw.phaseTime += dt;
+          const u = Math.min(1, paw.phaseTime / dur);
+          const eased = evalReturnCurve(u, curve);
+          // Horizontal & depth return to chest
+          paw.x = paw.startX + (rest.x - paw.startX) * eased;
+          paw.y = paw.startY + (rest.y - paw.startY) * eased;
+          // Distinct upward arc peak governed by liftHeight!
+          const arcShape = curve === 'snappy'
+            ? Math.sin(Math.pow(u, 0.72) * Math.PI)
+            : Math.sin(u * Math.PI);
+          paw.z = Math.max(0, arcShape * liftMax);
+
+          if (u >= 1) {
+            paw.phase = 'idle';
+            paw.phaseTime = 0;
+            paw.x = rest.x;
+            paw.y = rest.y;
+            paw.z = 2;
+          }
+        }
+
+        // Record trail sample during active strike / retract motion
+        if (cfg.showTrail && !reducedMotion && (paw.phase === 'strike' || paw.phase === 'retract')) {
+          paw.trail.push({
+            x: paw.x,
+            y: paw.y - paw.z * 0.72,
+            z: paw.z,
+            life: 1,
+            isRetract: paw.phase === 'retract'
+          });
+          if (paw.trail.length > 26) paw.trail.shift();
+        }
+        for (let i = paw.trail.length - 1; i >= 0; i--) {
+          paw.trail[i].life -= dt * 2.4;
+          if (paw.trail[i].life <= 0) paw.trail.splice(i, 1);
+        }
+      }
+
+      function rrect(x, y, w, h, r) {
+        const rad = Math.min(r, w * 0.5, h * 0.5);
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rad);
+        ctx.arcTo(x + w, y + h, x, y + h, rad);
+        ctx.arcTo(x, y + h, x, y, rad);
+        ctx.arcTo(x, y, x + w, y, rad);
+        ctx.closePath();
+      }
+
+      function drawTopDownCatBody() {
+        const cx = cw * 0.5;
+        const bob = Math.sin(timeSec * 2.6) * 0.9;
+
+        // Cozy fluffy chest tuck zone (where paws return!)
+        ctx.save();
+        ctx.fillStyle = '#1E222C';
+        ctx.beginPath();
+        ctx.ellipse(cx, 48 + bob * 0.5, 46, 22, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Subtle dashed chest rest cushion outline
+        ctx.strokeStyle = 'rgba(255, 253, 249, 0.22)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.ellipse(cx, 53 + bob * 0.5, 34, 11, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Cute top-down ears
+        for (const dir of [-1, 1]) {
+          ctx.save();
+          ctx.translate(cx + dir * 21, 16 + bob);
+          ctx.rotate(dir * 0.42);
+          ctx.fillStyle = '#181C24';
+          ctx.beginPath();
+          ctx.moveTo(-7, 6);
+          ctx.quadraticCurveTo(0, -10, 2, -11);
+          ctx.quadraticCurveTo(7, -6, 7, 6);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = '#F5A3BE';
+          ctx.beginPath();
+          ctx.moveTo(-3.5, 4);
+          ctx.quadraticCurveTo(0, -5, 1, -6);
+          ctx.quadraticCurveTo(3.5, -2, 3.5, 4);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Top-down cat head dome
+        ctx.fillStyle = '#181C24';
+        ctx.beginPath();
+        ctx.ellipse(cx, 25 + bob, 27, 20, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Soft fur sheen
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(cx, 24 + bob, 22, Math.PI * 1.2, Math.PI * 1.8);
+        ctx.stroke();
+
+        // Peeking eyes looking down at the keys!
+        for (const dir of [-1, 1]) {
+          ctx.fillStyle = '#D9F99D';
+          ctx.beginPath();
+          ctx.ellipse(cx + dir * 10, 35 + bob, 4.1, 3.2, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#111318';
+          ctx.beginPath();
+          ctx.ellipse(cx + dir * 10, 36 + bob, 1.9, 1.9, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.arc(cx + dir * 10 - 1.1, 34.7 + bob, 0.9, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Tiny pink nose tip
+        ctx.fillStyle = '#F9A8D4';
+        ctx.beginPath();
+        ctx.ellipse(cx, 40.5 + bob, 2.2, 1.4, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawKeyboard(dt) {
+        // Keyboard tray
+        ctx.save();
+        rrect(12, ch - 65, cw - 24, 59, 9);
+        ctx.fillStyle = '#E4DBCC';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(23, 25, 30, 0.12)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        for (let i = 0; i < keys.length; i++) {
+          const k = keys[i];
+          k.press = Math.max(0, k.press - dt * 5.2);
+          k.glow = Math.max(0, k.glow - dt * 2.8);
+
+          const dy = k.press * 2.6;
+          const isHover = hoveredKeyIdx === i;
+
+          // Keycap base shadow
+          rrect(k.x, k.y + 2.5, k.w, k.h, 5);
+          ctx.fillStyle = k.glow > 0.1 ? 'rgba(217, 119, 6, 0.35)' : 'rgba(23, 25, 30, 0.14)';
+          ctx.fill();
+
+          // Sculpted keycap top
+          rrect(k.x, k.y + dy, k.w, k.h, 5);
+          if (k.glow > 0.05) {
+            ctx.fillStyle = 'rgba(254, 243, 199, 1)';
+          } else if (isHover) {
+            ctx.fillStyle = '#FFFDF9';
+          } else {
+            ctx.fillStyle = '#FAF6EE';
+          }
+          ctx.fill();
+          ctx.strokeStyle = k.glow > 0.08
+            ? '#D97706'
+            : (isHover ? 'rgba(180, 83, 9, 0.45)' : 'rgba(23, 25, 30, 0.14)');
+          ctx.lineWidth = k.glow > 0.08 ? 1.4 : 1;
+          ctx.stroke();
+
+          // Key legend
+          ctx.fillStyle = k.glow > 0.1 ? '#92400E' : '#596070';
+          ctx.font = '700 10px ui-monospace, "SF Mono", Menlo, monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(k.label, k.cx, k.cy + dy);
+        }
+
+        // Key impact rings
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i];
+          rp.age += dt;
+          if (rp.age >= rp.maxAge) {
+            ripples.splice(i, 1);
+            continue;
+          }
+          const prog = rp.age / rp.maxAge;
+          ctx.save();
+          ctx.globalAlpha = (1 - prog) * 0.55;
+          ctx.strokeStyle = '#D97706';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, 6 + prog * 14, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      function drawPawTrails() {
+        if (!cfg.showTrail) return;
+        for (const hand of ['left', 'right']) {
+          const tr = paws[hand].trail;
+          if (tr.length < 2) continue;
+          ctx.save();
+          ctx.lineCap = 'round';
+          for (let i = 1; i < tr.length; i++) {
+            const a = tr[i - 1];
+            const b = tr[i];
+            const alpha = Math.max(0, Math.min(0.85, b.life * 0.72));
+            ctx.strokeStyle = b.isRetract
+              ? 'rgba(217, 119, 6, ' + alpha.toFixed(3) + ')'
+              : 'rgba(100, 116, 139, ' + (alpha * 0.55).toFixed(3) + ')';
+            ctx.lineWidth = 1.8 + (b.z / 48) * 2.4;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+      }
+
+      function drawPaw(paw) {
+        const rest = getChestRest(paw.hand);
+        const lift = Math.max(0, paw.z);
+        const liftNorm = Math.min(1, lift / 44);
+        const visualY = paw.y - lift * 0.72;
+        const scale = 1 + liftNorm * 0.24;
+
+        // 1. Cast shadow on desk/keyboard surface (separates as paw lifts!)
+        ctx.save();
+        ctx.fillStyle = 'rgba(23, 25, 30, ' + (0.22 - liftNorm * 0.11).toFixed(3) + ')';
+        ctx.beginPath();
+        ctx.ellipse(paw.x, paw.y + 4, 10.5 * (1 - liftNorm * 0.18), 6.2 * (1 - liftNorm * 0.2), 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // 2. Foreleg arm connecting shoulder to paw
+        const shoulderX = rest.x + (paw.hand === 'left' ? -8 : 8);
+        const shoulderY = 44;
+        ctx.save();
+        ctx.strokeStyle = '#1B1F28';
+        ctx.lineWidth = 11.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(shoulderX, shoulderY);
+        ctx.quadraticCurveTo(
+          (shoulderX + paw.x) * 0.5,
+          (shoulderY + visualY) * 0.5 - lift * 0.25,
+          paw.x,
+          visualY - 2
+        );
+        ctx.stroke();
+        ctx.restore();
+
+        // 3. Cute paw head + peeking pink toe beans when lifted high
+        ctx.save();
+        ctx.translate(paw.x, visualY);
+        ctx.scale(scale, scale);
+
+        ctx.fillStyle = '#1B1F28';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 10.5, 8.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Subtle rim highlight
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(0, -1, 8.6, Math.PI * 1.15, Math.PI * 1.85);
+        ctx.stroke();
+
+        // Rosy toe beans peek subtly as the paw lifts upward!
+        const padAlpha = 0.22 + liftNorm * 0.72;
+        ctx.fillStyle = 'rgba(249, 168, 212, ' + padAlpha.toFixed(3) + ')';
+        ctx.beginPath();
+        ctx.ellipse(0, 1.5, 3.1, 2.3, 0, 0, Math.PI * 2);
+        ctx.fill();
+        for (const bx of [-4.2, 0, 4.2]) {
+          ctx.beginPath();
+          ctx.arc(bx, -2.5 + Math.abs(bx) * 0.15, 1.45, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function tick(now) {
+        rafId = 0;
+        const dt = lastFrameMs ? Math.min(0.05, Math.max(0.001, (now - lastFrameMs) / 1000)) : 0.016;
+        lastFrameMs = now;
+        timeSec += dt;
+
+        // Tentative auto-demo typing cadence (short bursts + clear chest-tuck pauses)
+        if (cfg.demoTyping) {
+          nextDemoAt -= dt;
+          if (nextDemoAt <= 0) {
+            const wantLeft = demoHandIdx % 2 === 0;
+            const pool = wantLeft ? [0, 1, 5, 6, 7] : [2, 3, 4, 8, 9];
+            const pick = pool[Math.floor(Math.random() * pool.length)];
+            triggerKeyStrike(pick, wantLeft ? 'left' : 'right');
+            demoHandIdx += 1;
+            demoBurstLeft -= 1;
+            if (demoBurstLeft <= 0) {
+              // Pause long enough to admire full lift + chest retract
+              nextDemoAt = 0.92 + Math.random() * 0.45;
+              demoBurstLeft = 2 + Math.floor(Math.random() * 3);
+            } else {
+              nextDemoAt = 0.24 + Math.random() * 0.18;
+            }
+          }
+        }
+
+        stepPaw(paws.left, dt);
+        stepPaw(paws.right, dt);
+        updatePhasePill();
+
+        ctx.clearRect(0, 0, cw, ch);
+        drawTopDownCatBody();
+        drawKeyboard(dt);
+        drawPawTrails();
+        drawPaw(paws.left);
+        drawPaw(paws.right);
+
+        if (!document.hidden) {
+          rafId = requestAnimationFrame(tick);
+        }
+      }
+
+      function ensureLoop() {
+        if (rafId || document.hidden) return;
+        lastFrameMs = 0;
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function findKeyAt(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const x = ((clientX - rect.left) / Math.max(1, rect.width)) * cw;
+        const y = ((clientY - rect.top) / Math.max(1, rect.height)) * ch;
+        for (let i = 0; i < keys.length; i++) {
+          const k = keys[i];
+          if (x >= k.x - 2 && x <= k.x + k.w + 2 && y >= k.y - 2 && y <= k.y + k.h + 4) {
+            return i;
+          }
+        }
+        return -1;
+      }
+
+      canvas.addEventListener('pointermove', (e) => {
+        hoveredKeyIdx = findKeyAt(e.clientX, e.clientY);
+      });
+      canvas.addEventListener('pointerleave', () => {
+        hoveredKeyIdx = -1;
+      });
+      canvas.addEventListener('pointerdown', (e) => {
+        const idx = findKeyAt(e.clientX, e.clientY);
+        if (idx >= 0) {
+          triggerKeyStrike(idx);
+        } else {
+          const rect = canvas.getBoundingClientRect();
+          const x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * cw;
+          const hand = x < cw * 0.5 ? 'left' : 'right';
+          const pool = hand === 'left' ? [0, 1, 5, 6] : [3, 4, 8, 9];
+          triggerKeyStrike(pool[Math.floor(Math.random() * pool.length)], hand);
+        }
+      });
+
+      demoBtn.addEventListener('click', () => {
+        const nextVal = !cfg.demoTyping;
+        cfg.demoTyping = nextVal;
+        if (nextVal) nextDemoAt = 0.25;
+        if (api && typeof api.patchConfig === 'function') {
+          api.patchConfig({ demoTyping: nextVal });
+        }
+        updateUi();
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+        const chKey = (e.key || '').toUpperCase();
+        const idx = KEY_LABELS.indexOf(chKey);
+        if (idx >= 0) {
+          lastLocalKeyMs = performance.now();
+          triggerKeyStrike(idx);
+        } else if (e.key && e.key.length === 1) {
+          lastLocalKeyMs = performance.now();
+          demoHandIdx += 1;
+          const hand = demoHandIdx % 2 === 0 ? 'left' : 'right';
+          const pool = hand === 'left' ? [0, 1, 5, 6] : [2, 3, 4, 8, 9];
+          triggerKeyStrike(pool[demoHandIdx % pool.length], hand);
+        }
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        } else if (!document.hidden) {
+          ensureLoop();
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        reportBounds();
+      });
+
+      function applyConfig(nextCfg) {
+        if (!nextCfg || typeof nextCfg !== 'object') return;
+        const wasDemo = cfg.demoTyping;
+        cfg = Object.assign({}, cfg, nextCfg);
+        if (cfg.demoTyping && !wasDemo) nextDemoAt = 0.25;
+        updateUi();
+      }
+
+      if (api) {
+        api.onInit((ctxInfo) => {
+          locale = ctxInfo.locale === 'en' ? 'en' : 'zh';
+          applyConfig(ctxInfo.config || {});
+          resizeCanvas();
+          ensureLoop();
+        });
+        api.onConfigChange((next) => applyConfig(next));
+        if (typeof api.onStateSync === 'function') {
+          api.onStateSync((pkt) => {
+            if (pkt && pkt.config) applyConfig(pkt.config);
+          });
+        }
+        api.onLocaleChange((nextLocale) => {
+          locale = nextLocale === 'en' ? 'en' : 'zh';
+          updateUi();
+        });
+        api.onEvent('typingBeat', (ev) => {
+          if (performance.now() - lastLocalKeyMs < 80) return;
+          const hand = ev && ev.hand === 'right' ? 'right' : 'left';
+          const pool = hand === 'left' ? [0, 1, 5, 6, 7] : [2, 3, 4, 8, 9];
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          triggerKeyStrike(pick, hand);
+        });
+      }
+
+      resizeCanvas();
+      updateUi();
+      ensureLoop();
+    })();
+  </script>
+</body>
+</html>
