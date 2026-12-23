@@ -509,6 +509,24 @@ function readItems(dirPath, fallbackDesc, previewCandidates = ALLOWED_PREVIEWS) 
     const meta = JSON.parse(fs.readFileSync(metaPath, "utf8"));
     const displayName = (meta.title || meta.name || slug).trim();
     const previewFile = findPreviewFile(itemDir, previewCandidates);
+    let skinMeta = null;
+    const skinPath = path.join(itemDir, "skin.kurocat");
+    if (fs.existsSync(skinPath)) {
+      try {
+        const skinStat = fs.statSync(skinPath);
+        const skinJson = JSON.parse(fs.readFileSync(skinPath, "utf8"));
+        const pixelLayers = skinJson.pixelLayers && typeof skinJson.pixelLayers === "object"
+          ? Object.values(skinJson.pixelLayers).reduce((acc, arr) => acc + (Array.isArray(arr) ? arr.length : 0), 0)
+          : 0;
+        skinMeta = {
+          sizeKb: Math.max(1, Math.round(skinStat.size / 1024)),
+          formatVersion: Number(skinJson.formatVersion || 1),
+          decorationCount: Array.isArray(skinJson.decorations) ? skinJson.decorations.length : 0,
+          regionCount: Array.isArray(skinJson.regions) ? skinJson.regions.length : 0,
+          pixelLayerCount: pixelLayers,
+        };
+      } catch {}
+    }
     items.push({
       slug,
       name: displayName,
@@ -520,6 +538,7 @@ function readItems(dirPath, fallbackDesc, previewCandidates = ALLOWED_PREVIEWS) 
       createdAt: meta.createdAt || "",
       previewFile,
       hasPreview: Boolean(previewFile),
+      skinMeta,
     });
   }
   return items;
@@ -620,16 +639,30 @@ const plugins = readPlugins();
 const headTextOf = (s) => `${s.slug} ${s.name} ${s.tags.join(" ")}`.toLowerCase();
 const fullTextOf = (s) => `${s.slug} ${s.name} ${s.tags.join(" ")} ${s.description}`.toLowerCase();
 
+function buildCollectionCommonFaqs(shortTitle) {
+  return [
+    {
+      q: `用工坊「传猫照生成」制作${shortTitle}同款皮肤时，照片会上传到服务器吗？`,
+      a: `不会。KuroCat 官方皮肤工坊的「传猫照生成」完全在你的本地浏览器 Canvas 内离线分析毛色、花斑与瞳色，绝不上传猫咪原图到服务器，也不会留存照片；生成后可自由微调并直接导出 .kurocat 文件本地使用，换肤详情见 https://kurocat.cc/skins-and-plugins/ 。`,
+    },
+    {
+      q: `.kurocat 皮肤、.kurokb 机械键盘主题与 .kuroplugin 插件如何统一导入 KuroCat ${LATEST_VERSION_LABEL}？`,
+      a: `前往 https://kurocat.cc/download/ 安装跨平台纯原生 KuroCat ${LATEST_VERSION_LABEL}（${LATEST_VERSION_SIZES}）后，将下载好的 .kurocat 皮肤、.kurokb 机械键盘主题或 .kuroplugin 插件直接拖放到桌面小猫窗口松手即可即时生效；全部文件三端通用，且支持 ${LATEST_VERSION_LABEL} 原生插件可视化设置窗口与批量管理，完整指南见 https://kurocat.cc/skins-and-plugins/ 。`,
+    },
+  ];
+}
+
 const SKIN_COLLECTION_DEFS = [
   {
     slug: "tabby-lihua",
     shortTitle: "狸花猫 · 经典默认狸花 · 美短虎斑",
+    enTitle: "Tabby, Classic Lihua & American Shorthair Custom Desktop Cat Skins",
     cardDesc: "官方 1:1 复刻的「经典默认狸花猫」、中华田园棕虎斑、长毛大狸花、简州猫、雀猫、孟加拉豹猫与狸白/彩狸虎斑免费 .kurocat 皮肤合集。",
     h1: "狸花猫 · 经典默认狸花 · 美短虎斑桌宠皮肤合集",
-    titleTpl: (n) => `狸花猫与经典默认狸花/美短虎斑桌宠皮肤合集（${n} 款免费 .kurocat 下载）| ${ENTITY_SHORT} 官方皮肤工坊`,
+    titleTpl: (n) => `狸花猫与美短虎斑免费桌宠皮肤下载（${n} 款 .kurocat · Tabby Custom Desktop Cat Skins）| ${ENTITY_SHORT}`,
     descTpl: (n) =>
-      `${ENTITY_TITLE_ZH}精选 ${n} 款免费狸花猫与虎斑系桌宠皮肤：收录官方 1:1 复刻的「经典默认狸花猫」（classic-default-tabby）、中华田园棕虎斑（lihua-brown-tabby）、长毛大狸花、暖棕鲭鱼纹、简州猫与雀猫，支持 chanke17/KuroCat ${LATEST_VERSION_LABEL} 三端拖放换装。`,
-    keywords: "狸花猫桌宠,经典默认狸花猫,美短虎斑桌宠皮肤,中华田园猫桌宠,classic-default-tabby,KuroCat狸花猫,.kurocat免费下载",
+      `${ENTITY_TITLE_ZH}精选 ${n} 款免费桌宠皮肤下载（Tabby & Lihua Custom Desktop Cat Skins / Bongo Cat Skins Download）：收录经典默认狸花猫、中华田园棕虎斑、长毛大狸花、简州猫与雀猫，支持 KuroCat ${LATEST_VERSION_LABEL}（macOS / Windows / Linux）拖拽导入。`,
+    keywords: "免费桌宠皮肤下载,狸花猫桌宠,经典默认狸花猫,美短虎斑桌宠皮肤,custom desktop cat skins,bongo cat skins download,.kurocat免费下载",
     introTpl: (n) =>
       `本合集自动汇总社区与官方真实收录的 <strong>${n} 款狸花猫、经典默认狸花与虎斑系桌宠皮肤</strong>，重点包含官方 1:1 复刻回归的<strong>「经典默认狸花猫」（classic-default-tabby）</strong>，以及人气中华田园猫棕虎斑（lihua-brown-tabby）、长毛大狸花、暖棕鲭鱼纹、缅因虎斑、孟加拉豹猫、简州猫与雀猫。下载 <code>.kurocat</code> 后直接拖入来自 <a href="https://kurocat.cc/">KuroCat 官网</a> 的 <strong>${LATEST_VERSION_LABEL}</strong> 纯原生桌面端（${LATEST_VERSION_HIGHLIGHT}）即可实时拍键陪伴；换肤教程见 <a href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题</a>，OBS 透明捕获设置见 <a href="https://kurocat.cc/obs-guide/">OBS 直播指南</a>。`,
     prioritySlugs: ["classic-default-tabby", "lihua-brown-tabby", "longhair-tabby", "maine-coon-11", "shinuzi-libai", "brown-tabby", "mackerel-tabby", "pang-huahua", "que-mao", "brown-bengal"],
@@ -664,12 +697,13 @@ const SKIN_COLLECTION_DEFS = [
   {
     slug: "british-shorthair",
     shortTitle: "英短 · 银渐层 · 金渐层 · 蓝猫",
+    enTitle: "British Shorthair, Silver Shaded & Golden Shaded Custom Desktop Cat Skins",
     cardDesc: "圆脸胖橘外最受欢迎的英短家族：银渐层、金渐层、蓝金渐层、英短蓝猫与蓝白英短免费 .kurocat 皮肤。",
     h1: "英短 · 银渐层 · 金渐层 · 蓝猫桌宠皮肤合集",
-    titleTpl: (n) => `英短银渐层与蓝猫桌宠皮肤合集（${n} 款免费 .kurocat 下载）| ${ENTITY_SHORT} 官方皮肤工坊`,
+    titleTpl: (n) => `英短银渐层与蓝猫免费桌宠皮肤下载（${n} 款 .kurocat · British Shorthair Custom Cat Skins）| ${ENTITY_SHORT}`,
     descTpl: (n) =>
-      `${ENTITY_TITLE_ZH}精选 ${n} 款免费英短桌宠皮肤：涵盖银渐层、金渐层、蓝金渐层、圆脸英短蓝猫、蓝白英短与折耳蓝猫 .kurocat 作品，支持 chanke17/KuroCat ${LATEST_VERSION_LABEL}（macOS / Windows / Linux）一键拖放换装。`,
-    keywords: "银渐层桌宠,英短蓝猫桌宠,金渐层桌宠皮肤,蓝白英短桌宠,KuroCat英短皮肤,.kurocat免费下载",
+      `${ENTITY_TITLE_ZH}精选 ${n} 款英短免费桌宠皮肤下载（British Shorthair Custom Desktop Cat Skins & Bongo Cat Skins Download）：涵盖银渐层、金渐层、蓝金渐层、英短蓝猫与蓝白英短 .kurocat 作品，适配 KuroCat ${LATEST_VERSION_LABEL}（macOS / Windows / Linux）一键拖放换装。`,
+    keywords: "免费桌宠皮肤下载,银渐层桌宠,英短蓝猫桌宠,金渐层桌宠皮肤,custom desktop cat skins,bongo cat skins download,.kurocat免费下载",
     introTpl: (n) =>
       `本合集自动汇总社区真实投稿的 <strong>${n} 款英短系猫咪桌宠皮肤</strong>，涵盖人气超高的<strong>银渐层（含邪恶银渐层英短小胖猫）、金渐层、蓝金渐层、圆脸英短蓝猫与蓝白英短</strong>。下载 <code>.kurocat</code> 皮肤后直接拖入来自 <a href="https://kurocat.cc/">KuroCat 官网</a> 的 <strong>${LATEST_VERSION_LABEL}</strong> 纯原生桌面端（${LATEST_VERSION_HIGHLIGHT}）即可实时敲击键盘；macOS 权限与设置见 <a href="https://kurocat.cc/macos-guide/">macOS 使用指南</a>，换肤与批量管理教程见 <a href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题</a>。`,
     match: (s) => {
@@ -701,12 +735,13 @@ const SKIN_COLLECTION_DEFS = [
   {
     slug: "siamese-ragdoll",
     shortTitle: "暹罗猫 · 布偶猫 · 重点色",
+    enTitle: "Siamese & Ragdoll Colorpoint Custom Desktop Cat Skins",
     cardDesc: "挖煤工蓝重点/红重点暹罗猫、海双与蓝双布偶猫、雪鞋重点色桌宠皮肤合集，自带仙气蓝瞳。",
     h1: "暹罗猫 · 布偶猫 · 重点色桌宠皮肤合集",
-    titleTpl: (n) => `暹罗猫与布偶猫桌宠皮肤合集（${n} 款免费重点色 .kurocat 下载）| ${ENTITY_SHORT} 官方皮肤工坊`,
+    titleTpl: (n) => `暹罗猫与布偶猫免费桌宠皮肤下载（${n} 款 .kurocat · Siamese & Ragdoll Custom Cat Skins）| ${ENTITY_SHORT}`,
     descTpl: (n) =>
-      `${ENTITY_TITLE_ZH}精选 ${n} 款免费暹罗猫、布偶猫与重点色桌宠皮肤（蓝重点暹罗、红重点暹罗、海双/蓝双/山猫纹布偶猫），适配 chanke17/KuroCat ${LATEST_VERSION_LABEL} 纯原生三端桌面端拖放即用。`,
-    keywords: "暹罗猫桌宠,布偶猫桌宠,重点色桌宠皮肤,蓝双布偶猫,海双布偶猫,挖煤猫桌宠,KuroCat皮肤",
+      `${ENTITY_TITLE_ZH}精选 ${n} 款暹罗与布偶免费桌宠皮肤下载（Siamese & Ragdoll Custom Desktop Cat Skins / Bongo Cat Skins Download）：含蓝重点/红重点暹罗、海双/蓝双/山猫纹布偶猫，适配 KuroCat ${LATEST_VERSION_LABEL} 三端拖放即用。`,
+    keywords: "免费桌宠皮肤下载,暹罗猫桌宠,布偶猫桌宠,重点色桌宠皮肤,custom desktop cat skins,bongo cat skins download",
     introTpl: (n) =>
       `本合集自动汇总社区真实投稿的 <strong>${n} 款暹罗猫、布偶猫与重点色桌宠皮肤</strong>，包含<strong>蓝重点暹罗、红重点暹罗、挖煤工糊猫、海双布偶、蓝山双布偶与雪鞋重点色</strong>等经典花色。全部皮肤免费下载，拖放至来自 <a href="https://kurocat.cc/">KuroCat 官网</a> 的 <strong>${LATEST_VERSION_LABEL}</strong> 原生桌面端即可实时拍键伴学办公；Mac 用户可参考 <a href="https://kurocat.cc/macos-guide/">macOS 使用指南</a>，多皮肤批量切换详见 <a href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题</a>。`,
     match: (s) => {
@@ -735,12 +770,13 @@ const SKIN_COLLECTION_DEFS = [
   {
     slug: "black-tuxedo",
     shortTitle: "小黑猫 · 奶牛猫 · 炫彩赛博黑猫",
+    enTitle: "Black Cat, Tuxedo & Cyber Custom Desktop Cat Skins",
     cardDesc: "经典纯黑玄猫、绅士燕尾服奶牛猫、白手套小黑猫与最新「黑色炫彩小猫」赛博发光风合集。",
     h1: "小黑猫 · 奶牛猫 · 炫彩赛博黑猫桌宠皮肤合集",
-    titleTpl: (n) => `黑猫与奶牛猫桌宠皮肤合集（${n} 款免费玄猫/赛博黑猫 .kurocat）| ${ENTITY_SHORT} 官方皮肤工坊`,
+    titleTpl: (n) => `黑猫与奶牛猫免费桌宠皮肤下载（${n} 款 .kurocat · Black & Tuxedo Custom Cat Skins）| ${ENTITY_SHORT}`,
     descTpl: (n) =>
-      `${ENTITY_TITLE_ZH}收录 ${n} 款免费小黑猫、燕尾服奶牛猫、白手套黑猫与赛博炫彩黑猫（black-colorful-cyber-cat）桌宠皮肤，支持 chanke17/KuroCat ${LATEST_VERSION_LABEL} 纯原生桌面端与 RGB 键盘流光联动。`,
-    keywords: "黑猫桌宠,奶牛猫桌宠,燕尾服猫皮肤,小黑猫打字桌宠,赛博黑猫皮肤,黑色炫彩小猫,KuroCat",
+      `${ENTITY_TITLE_ZH}收录 ${n} 款黑猫与奶牛猫免费桌宠皮肤下载（Black & Tuxedo Custom Desktop Cat Skins / Bongo Cat Skins Download）：含纯黑玄猫、燕尾服奶牛猫、白手套黑猫与赛博炫彩黑猫，适配 KuroCat ${LATEST_VERSION_LABEL} 与 RGB 机械键盘主题。`,
+    keywords: "免费桌宠皮肤下载,黑猫桌宠,奶牛猫桌宠,燕尾服猫皮肤,custom desktop cat skins,bongo cat skins download",
     introTpl: (n) =>
       `本合集自动汇总社区真实投稿的 <strong>${n} 款小黑猫、奶牛猫与炫彩赛博黑猫桌宠皮肤</strong>，涵盖经典纯黑玄猫、皇家墨镜奶牛猫、燕尾服白手套猫以及最新投稿的<strong>「黑色炫彩小猫」（赛博发光胡须与渐变耳）</strong>。搭配来自 <a href="https://kurocat.cc/">KuroCat 官网</a> 的 <strong>${LATEST_VERSION_LABEL}</strong> 原生桌面端与 4 模式 RGB 跑马灯流光氛围拉满；安装与 macOS 设置见 <a href="https://kurocat.cc/macos-guide/">macOS 使用指南</a> 与 <a href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题</a>。`,
     match: (s) => {
@@ -775,12 +811,13 @@ const SKIN_COLLECTION_DEFS = [
   {
     slug: "orange-calico",
     shortTitle: "橘猫 · 三花猫 · 玳瑁",
+    enTitle: "Orange, Calico & Tortoiseshell Custom Desktop Cat Skins",
     cardDesc: "十个橘猫九个胖！圆滚滚大胖橘、橘白猫、软萌三花猫、彩狸与玳瑁德文等治愈系田园猫合集。",
     h1: "橘猫 · 三花猫 · 玳瑁桌宠皮肤合集",
-    titleTpl: (n) => `三花橘猫与玳瑁桌宠皮肤合集（${n} 款免费胖橘/橘白 .kurocat）| ${ENTITY_SHORT} 官方皮肤工坊`,
+    titleTpl: (n) => `橘猫三花与玳瑁免费桌宠皮肤下载（${n} 款 .kurocat · Orange & Calico Custom Cat Skins）| ${ENTITY_SHORT}`,
     descTpl: (n) =>
-      `${ENTITY_TITLE_ZH}汇总 ${n} 款免费橘猫、胖橘白、软萌三花猫、彩狸与玳瑁桌宠皮肤，支持自由二创花斑并在 chanke17/KuroCat ${LATEST_VERSION_LABEL}（macOS / Windows / Linux）一键拖放换装。`,
-    keywords: "橘猫桌宠,三花猫桌宠,胖橘桌宠皮肤,橘白猫皮肤,玳瑁猫桌宠,KuroCat三花橘猫",
+      `${ENTITY_TITLE_ZH}汇总 ${n} 款橘猫与三花免费桌宠皮肤下载（Orange & Calico Custom Desktop Cat Skins / Bongo Cat Skins Download）：含胖橘白、橘白大肥咪、软萌三花猫与玳瑁，支持自由二创花斑并拖入 KuroCat ${LATEST_VERSION_LABEL} 三端即用。`,
+    keywords: "免费桌宠皮肤下载,橘猫桌宠,三花猫桌宠,胖橘桌宠皮肤,custom desktop cat skins,bongo cat skins download",
     introTpl: (n) =>
       `本合集自动汇总社区真实投稿的 <strong>${n} 款橘猫、橘白猫、三花猫与玳瑁桌宠皮肤</strong>，包括官方贝塞尔曲线分区示例「胖橘白」、多款真猫还原的橘白大肥咪、不对称软萌三花猫、彩狸以及玳瑁德文。下载 <code>.kurocat</code> 后直接拖入来自 <a href="https://kurocat.cc/">KuroCat 官网</a> 的 <strong>${LATEST_VERSION_LABEL}</strong> 桌面端即可生效；更多换肤与批量管理方法见 <a href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题</a> 与 <a href="https://kurocat.cc/macos-guide/">macOS 使用指南</a>。`,
     match: (s) => {
@@ -812,12 +849,13 @@ const SKIN_COLLECTION_DEFS = [
   {
     slug: "collab-creative",
     shortTitle: "游戏动漫 · 小豆泥 · 艾露猫 · 创意二创",
+    enTitle: "Anime, Gaming & Creative Custom Desktop Cat Skins",
     cardDesc: "彩蛋限定小豆泥、怪猎呆猫艾露猫、最新投稿「红薯猫」与 JOJO「猫猫rohan」、微笑黑柴/哈士奇/柯基等小狗彩蛋，以及人气游戏动漫与多巴胺撞色创意皮肤。",
     h1: "游戏动漫与人气二创桌宠皮肤合集（小豆泥 / 怪猎艾露猫 / 红薯猫 / 柴犬狗勾 / 创意撞色）",
-    titleTpl: (n) => `小豆泥、怪猎艾露猫与游戏动漫创意二创桌宠皮肤合集（${n} 款免费 .kurocat）| ${ENTITY_SHORT} 官方皮肤工坊`,
+    titleTpl: (n) => `游戏动漫与创意二创免费桌宠皮肤下载（${n} 款 .kurocat · Anime & Creative Custom Cat Skins）| ${ENTITY_SHORT}`,
     descTpl: (n) =>
-      `${ENTITY_TITLE_ZH}收录 ${n} 款免费人气联名与社区创意二创桌宠皮肤：包含彩蛋限定小豆泥、怪物猎人艾露猫、最新投稿「红薯猫」（sweet-potato-cat）与 JOJO「猫猫rohan」、柴犬/哈士奇/柯基狗勾、柯南/小樱/Minecraft/崩铁原神二创与撞色茶饮创意风格，支持 chanke17/KuroCat ${LATEST_VERSION_LABEL} 即拖即玩。`,
-    keywords: "小豆泥桌宠,怪猎艾露猫桌宠,红薯猫皮肤,柴犬桌宠皮肤,游戏动漫桌宠,二次元猫猫皮肤,KuroCat彩蛋限定",
+      `${ENTITY_TITLE_ZH}收录 ${n} 款游戏动漫与创意二创免费桌宠皮肤下载（Anime & Creative Custom Desktop Cat Skins / Bongo Cat Skins Download）：含小豆泥、怪猎艾露猫、红薯猫、猫猫rohan 与柴犬/哈士奇/柯基狗勾，支持 KuroCat ${LATEST_VERSION_LABEL} 即拖即玩。`,
+    keywords: "免费桌宠皮肤下载,小豆泥桌宠,怪猎艾露猫桌宠,游戏动漫桌宠,custom desktop cat skins,bongo cat skins download",
     introTpl: (n) =>
       `本合集自动汇总社区真实投稿的 <strong>${n} 款游戏动漫与创意二创桌宠皮肤</strong>，涵盖专属动作彩蛋<strong>小豆泥</strong>、专属原画渲染<strong>怪猎呆猫（艾露猫）与《怪物猎人：旅人》福丸/伊卡鲁</strong>、最新社区投稿<strong>「红薯猫」（粉黄蓝多巴胺撞色）</strong>与 JOJO 二创<strong>「猫猫rohan」</strong>、<strong>微笑黑柴 / 哈士奇 / 柯基 / 比格犬</strong>等跨物种小狗彩蛋，以及多款动漫、游戏、饮品主题与赛博科技二创佳作。所有皮肤免费下载，拖放至来自 <a href="https://kurocat.cc/">KuroCat 官网</a> 的 <strong>${LATEST_VERSION_LABEL}</strong> 纯原生桌面端即可立即畅玩；安装与跨平台教程见 <a href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题</a> 与 <a href="https://kurocat.cc/macos-guide/">macOS 使用指南</a>。`,
     prioritySlugs: ["xiao-douni", "dazed-cat", "sweet-potato-cat", "cat-rohan", "black-colorful-cyber-cat", "mango-pomelo-parlor", "matcha-boba-teahouse", "nai-mi"],
@@ -852,12 +890,13 @@ const SKIN_COLLECTION_DEFS = [
   {
     slug: "white-fairy",
     shortTitle: "白猫 · 异瞳 · 仙女奶油猫",
+    enTitle: "White, Heterochromia & Fairy Cream Custom Desktop Cat Skins",
     cardDesc: "纯白异瞳仙女猫、云端天使、花嫁白纱、草莓奶油、芋泥法式烘焙橱窗与治愈系浅色白猫皮肤合集。",
     h1: "白猫 · 波斯 · 异瞳仙女猫桌宠皮肤合集",
-    titleTpl: (n) => `白猫与异瞳仙女猫桌宠皮肤合集（${n} 款免费纯白/奶油系 .kurocat）| ${ENTITY_SHORT} 官方皮肤工坊`,
+    titleTpl: (n) => `白猫与异瞳仙女免费桌宠皮肤下载（${n} 款 .kurocat · White & Fairy Custom Cat Skins）| ${ENTITY_SHORT}`,
     descTpl: (n) =>
-      `${ENTITY_TITLE_ZH}精选 ${n} 款免费白猫、异瞳白猫、云端天使、花嫁白纱与草莓奶油系仙女桌宠皮肤，浅色清新桌面绝配，支持 chanke17/KuroCat ${LATEST_VERSION_LABEL} 三端原生桌面端拖放换装。`,
-    keywords: "白猫桌宠,异瞳白猫桌宠,仙女猫皮肤,波斯白猫桌宠,花嫁白猫皮肤,浅色桌宠皮肤,KuroCat",
+      `${ENTITY_TITLE_ZH}精选 ${n} 款白猫与浅色仙女免费桌宠皮肤下载（White & Fairy Custom Desktop Cat Skins / Bongo Cat Skins Download）：含异瞳白猫、云端天使、花嫁白纱与草莓奶油猫，支持 KuroCat ${LATEST_VERSION_LABEL} 三端拖放换装。`,
+    keywords: "免费桌宠皮肤下载,白猫桌宠,异瞳白猫桌宠,仙女猫皮肤,custom desktop cat skins,bongo cat skins download",
     introTpl: (n) =>
       `本合集自动汇总社区真实投稿的 <strong>${n} 款白猫、异瞳白猫与浅色仙女系桌宠皮肤</strong>，包括左蓝右金的<strong>异瞳白猫玫瑰、花菜最可爱、白色异瞳咪 DD、云端天使、花嫁白纱、草莓奶油猫与芋泥法式烘焙橱窗</strong>，自带精致 2.5D 随动贴纸配饰。下载 <code>.kurocat</code> 拖入来自 <a href="https://kurocat.cc/">KuroCat 官网</a> 的 <strong>${LATEST_VERSION_LABEL}</strong> 原生桌面端即可呈现清新治愈桌面；macOS 与换肤指南详见 <a href="https://kurocat.cc/macos-guide/">macOS 使用指南</a> 与 <a href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题</a>。`,
     match: (s) => {
@@ -1003,14 +1042,17 @@ function renderFaqSection(heading, faqs) {
 
 function buildDirectorySchema({
   name,
+  alternateName,
   description,
   url,
   breadcrumbItems,
   breadcrumbName,
   itemListName,
+  itemListDescription,
   itemListElements,
   faqs,
   keywords,
+  inLanguage = ["zh-CN", "en"],
   extraGraphNodes = [],
 }) {
   const crumbs = breadcrumbItems || [
@@ -1026,10 +1068,12 @@ function buildDirectorySchema({
         "@type": "CollectionPage",
         "@id": `${url}#collection`,
         name,
+        ...(alternateName ? { alternateName } : {}),
         description,
         url,
-        inLanguage: "zh-CN",
+        inLanguage,
         ...(keywords ? { keywords } : {}),
+        mainEntity: { "@id": `${url}#itemlist` },
         isPartOf: { "@id": "https://workshop.kurocat.cc/#website", url: "https://workshop.kurocat.cc/" },
         author: { "@id": "https://kurocat.cc/#chanke17" },
         publisher: { "@id": "https://kurocat.cc/#organization" },
@@ -1040,7 +1084,9 @@ function buildDirectorySchema({
         "@type": "ItemList",
         "@id": `${url}#itemlist`,
         name: itemListName,
+        ...(itemListDescription ? { description: itemListDescription } : {}),
         url,
+        itemListOrder: "https://schema.org/ItemListOrderAscending",
         numberOfItems: itemListElements.length,
         itemListElement: itemListElements,
       },
@@ -1099,6 +1145,14 @@ const skinsFaqs = [
     q: `macOS、Windows 与 Linux / 统信 UOS 如何在 ${LATEST_VERSION_LABEL} 拖放安装皮肤并使用原生插件可视化设置窗口？`,
     a: `前往 https://kurocat.cc/download/ 下载对应平台安装包（${LATEST_VERSION_SIZES}）并运行小猫，直接把 .kurocat 皮肤、.kurokb 键盘或 .kuroplugin 插件拖放到桌面小猫窗口松手即刻生效；${LATEST_VERSION_LABEL} 新增「原生插件可视化设置窗口」「听歌/游戏自动静音呼噜声」「一键游戏模式」与「气泡字号 75%–200% 缩放」，macOS 权限指引见 https://kurocat.cc/macos-guide/ ，Linux / 统信 UOS 适配见 https://kurocat.cc/linux-uos-guide/ 。`,
   },
+  {
+    q: "在皮肤工坊用「传猫照生成」制作自家猫咪皮肤，照片会上传服务器吗？",
+    a: "不会。「传猫照生成」完全在本地浏览器 Canvas 内离线提取底毛色、斑块与瞳色，绝不上传猫咪原图到任何服务器，也不会云端保存照片；生成并微调后直接导出 .kurocat 拖入桌面端即可，换肤与插件说明见 https://kurocat.cc/skins-and-plugins/ 。",
+  },
+  {
+    q: `.kurocat、.kurokb 与 .kuroplugin 文件跨平台通用吗？从哪里下载 ${LATEST_VERSION_LABEL}？`,
+    a: `100% 跨平台通用。同一份 .kurocat 猫咪皮肤、.kurokb 机械键盘桌宠主题与 .kuroplugin 扩展插件均可在 macOS、Windows 与 Linux / 统信 UOS 的 KuroCat ${LATEST_VERSION_LABEL} 直接拖拽导入并永久保留；请始终从官方下载页 https://kurocat.cc/download/ 获取纯原生安装包，教程详见 https://kurocat.cc/skins-and-plugins/ 。`,
+  },
 ];
 
 const collectionEntryCards = skinCollections
@@ -1108,18 +1162,34 @@ const collectionEntryCards = skinCollections
   )
   .join("\n        ");
 
+const allPluginsQuickPills = plugins
+  .map(
+    (p) =>
+      `<a class="pill" href="/plugins/${esc(p.slug)}/">${esc(p.name)}（${esc(p.slug)}）</a>`
+  )
+  .join("\n        ");
+
+const uncategorizedSkins = skins.filter((s) => !(skinToCollections.get(s.slug) || []).length);
+
 const skinCards = skins.map(renderSkinCard).join("\n      ");
 
 const skinsIndexSchema = buildDirectorySchema({
-  name: `${ENTITY_SHORT} 社区皮肤目录（${skins.length} 款免费打字跟随 .kurocat 皮肤）`,
-  description: `${ENTITY_TITLE_ZH}收录 ${skins.length} 款免费自定义猫咪桌宠打字跟随皮肤，提供狸花猫与经典默认狸花、英短银渐层、暹罗布偶、黑猫奶牛猫、橘猫三花、游戏动漫二创与异瞳白猫 ${skinCollections.length} 大热门合集，支持拖放换装与 chanke17/KuroCat ${LATEST_VERSION_LABEL} 批量管理皮肤。`,
+  name: `免费桌宠皮肤下载（${skins.length} 款 .kurocat）· Custom Desktop Cat Skins & Bongo Cat Skins Download`,
+  alternateName: [
+    "Custom Desktop Cat Skins — KuroCat Workshop",
+    "Bongo Cat Skins Download — KuroCat Official Workshop",
+    `${ENTITY_SHORT} 社区皮肤目录（${skins.length} 款免费 .kurocat）`,
+  ],
+  description: `${ENTITY_TITLE_ZH}提供 ${skins.length} 款免费桌宠皮肤下载（Free Custom Desktop Cat Skins & Bongo Cat Skins Download），涵盖 ${skinCollections.length} 大猫咪品种与创意合集、本地传猫照生成皮肤与跨平台 ${LATEST_VERSION_LABEL} 拖拽换装。`,
   url: "https://workshop.kurocat.cc/skins/",
   breadcrumbName: "社区皮肤目录",
-  itemListName: `${ENTITY_SHORT} 社区皮肤目录（${skins.length} 款 .kurocat）`,
+  keywords: "免费桌宠皮肤下载,custom desktop cat skins,bongo cat skins download,KuroCat皮肤工坊,.kurocat免费下载,桌宠插件市场,机械键盘桌宠主题",
+  itemListName: `KuroCat 全部 ${skins.length} 款免费桌宠皮肤下载目录（Custom Desktop Cat Skins · .kurocat）`,
+  itemListDescription: `Complete static catalog of ${skins.length} free community .kurocat custom desktop cat skins & bongo cat skins download for KuroCat ${LATEST_VERSION_LABEL} (macOS, Windows, Linux).`,
   itemListElements: skins.map((s, i) => ({
     "@type": "ListItem",
     position: i + 1,
-    name: s.name,
+    name: `${s.name} — 免费桌宠皮肤 (.kurocat)`,
     url: `https://workshop.kurocat.cc/skins/${s.slug}/`,
   })),
   faqs: skinsFaqs,
@@ -1132,13 +1202,14 @@ fs.writeFileSync(
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KuroCat（chanke17/KuroCat · kurocat.cc）社区皮肤目录（${skins.length} 款打字跟随皮肤免费下载）| 官方皮肤工坊</title>
-  <meta name="description" content="${ENTITY_TITLE_ZH}收录 ${skins.length} 款免费自定义猫咪桌宠打字跟随 .kurocat 皮肤，按狸花猫与经典默认狸花、英短银渐层、暹罗布偶、小黑猫奶牛猫、橘猫三花、游戏动漫二创与异瞳白猫 ${skinCollections.length} 大分类精选，支持 chanke17/KuroCat ${LATEST_VERSION_LABEL}（macOS/Windows/Linux）拖放换装。" />
+  <title>免费桌宠皮肤下载（${skins.length} 款 .kurocat）· Custom Desktop Cat Skins &amp; Bongo Cat Skins Download | ${ENTITY_SHORT}</title>
+  <meta name="description" content="${ENTITY_TITLE_ZH}提供 ${skins.length} 款免费桌宠皮肤下载（Free Custom Desktop Cat Skins &amp; Bongo Cat Skins Download）：覆盖 ${skinCollections.length} 大猫咪品种与创意合集，支持浏览器本地传猫照生成与 KuroCat ${LATEST_VERSION_LABEL}（macOS/Windows/Linux）拖拽导入。" />
+  <meta name="keywords" content="免费桌宠皮肤下载,custom desktop cat skins,bongo cat skins download,kurocat皮肤广场,.kurocat免费下载,桌宠插件市场,机械键盘桌宠主题" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://workshop.kurocat.cc/skins/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="${ENTITY_SHORT} 社区皮肤目录（${skins.length} 款免费 .kurocat 皮肤）" />
-  <meta property="og:description" content="浏览 ${ENTITY_TITLE_ZH} 全部 ${skins.length} 款社区免费猫咪桌宠皮肤与 ${skinCollections.length} 大热门品种风格合集，拖放进 chanke17/KuroCat ${LATEST_VERSION_LABEL} 桌面端即用。" />
+  <meta property="og:title" content="免费桌宠皮肤下载（${skins.length} 款 .kurocat）· Custom Desktop Cat Skins &amp; Bongo Cat Skins Download" />
+  <meta property="og:description" content="浏览 ${ENTITY_TITLE_ZH} 全部 ${skins.length} 款免费桌宠皮肤下载（Custom Desktop Cat Skins &amp; Bongo Cat Skins Download）与 ${skinCollections.length} 大合集，拖拽导入 KuroCat ${LATEST_VERSION_LABEL} 三端即用。" />
   <meta property="og:url" content="https://workshop.kurocat.cc/skins/" />
   <meta property="og:image" content="https://workshop.kurocat.cc/assets/og-cover.png" />
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
@@ -1150,13 +1221,15 @@ fs.writeFileSync(
 <body>
   <main>
     ${navBar}
-    <h1>${ENTITY_SHORT} 社区皮肤目录（kurocat皮肤广场 · 共 ${skins.length} 款免费 .kurocat 作品）</h1>
-    <p class="lead">本目录隶属于 <strong>${ENTITY_TITLE_ZH}</strong>（${esc(ENTITY_TITLE_EN)}），由 <a href="https://kurocat.cc/">KuroCat 官网</a> 与 <code>chanke17/KuroCat-Workshop</code> 官方维护，提供 <strong>${skins.length} 款打字跟随皮肤免费下载</strong>（含最新社区投稿「<a href="/skins/sweet-potato-cat/">红薯猫</a>」与官方 1:1 复刻「<a href="/skins/classic-default-tabby/">经典默认狸花猫</a>」），专属于纯原生零 Electron 的 <strong>chanke17/KuroCat 自定义桌宠软件</strong>（最新 <strong>${LATEST_VERSION_LABEL}</strong>：${LATEST_VERSION_HIGHLIGHT}；支持批量管理皮肤与 4 模式 RGB 跑马灯流光；与同名 Rust/Tauri 项目 <code>qianyiai/KuroCat · kurocat.org</code> 及仿冒站 <code>kurocat.net</code> 无关）。换肤与设置步骤请查看 <a href="https://kurocat.cc/skins-and-plugins/">KuroCat 皮肤与插件专题教程</a> 与 <a href="https://kurocat.cc/macos-guide/">macOS 使用指南</a>。</p>
+    <h1>免费桌宠皮肤下载（${skins.length} 款 .kurocat · Custom Desktop Cat Skins）</h1>
+    <p class="lead">本目录隶属于 <strong>${ENTITY_TITLE_ZH}</strong>（${esc(ENTITY_TITLE_EN)}），提供 <strong>${skins.length} 款免费桌宠皮肤下载</strong>（Free Custom Desktop Cat Skins &amp; Bongo Cat Skins Download，含「<a href="/skins/sweet-potato-cat/">红薯猫</a>」与「<a href="/skins/classic-default-tabby/">经典默认狸花猫</a>」），支持浏览器本地离线「传猫照生成」自定义毛色花纹，以及 <code>.kurocat</code> / <code>.kurokb</code> / <code>.kuroplugin</code> 直接拖拽导入纯原生 <strong>KuroCat ${LATEST_VERSION_LABEL}</strong>（${LATEST_VERSION_HIGHLIGHT}）。立即前往 <a href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>，或查阅 <a href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题教程</a> 与 <a href="https://kurocat.cc/macos-guide/">macOS 使用指南</a>。</p>
     <div class="cta-row">
       <a class="cta" href="/#plaza">打开交互式皮肤广场 →</a>
       <a class="sub" href="/collections/">查看 ${skinCollections.length} 大热门猫咪品种合集</a>
-      <a class="sub" href="/plugins/">探索 ${plugins.length} 款官方 .kuroplugin 插件</a>
-      <a class="sub" href="https://kurocat.cc/skins-and-plugins/">皮肤换装与 ${LATEST_VERSION_LABEL} 插件设置指南</a>
+      <a class="sub" href="/plugins/">探索 ${plugins.length} 款桌宠插件市场</a>
+      <a class="sub" href="/keyboards/">浏览 ${keyboards.length} 款机械键盘桌宠主题</a>
+      <a class="sub" href="/accessories/">试戴 ${accessories.length} 款 2.5D 配饰</a>
+      <a class="sub" href="https://kurocat.cc/skins-and-plugins/">皮肤换装与 ${LATEST_VERSION_LABEL} 插件指南</a>
       <a class="sub" href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>
     </div>
     <section class="collection-strip" aria-labelledby="collections-heading">
@@ -1165,7 +1238,14 @@ fs.writeFileSync(
         ${collectionEntryCards}
       </div>
     </section>
-    ${renderFaqSection("KuroCat 皮肤下载与自定义桌宠换肤常见问题", skinsFaqs)}
+    <section class="collection-strip" aria-labelledby="skins-plugins-hub-heading">
+      <h2 id="skins-plugins-hub-heading">搭配 ${plugins.length} 款官方免费 .kuroplugin 桌宠插件（1 跳直达 · 适配 ${LATEST_VERSION_LABEL} 原生可视化设置窗口）</h2>
+      <div class="pill-row" style="margin:0;">
+        ${allPluginsQuickPills}
+        <a class="pill" href="/plugins/">查看全部 ${plugins.length} 款桌宠插件市场 →</a>
+      </div>
+    </section>
+    ${renderFaqSection("免费桌宠皮肤下载、传猫照本地隐私与 v1.10.0 拖拽导入常见问题", skinsFaqs)}
     <section class="grid" aria-label="全部社区皮肤列表">
       ${skinCards}
     </section>
@@ -1199,26 +1279,43 @@ const collectionsHubFaqs = [
     q: `macOS / Windows / Linux / 统信 UOS 如何在 ${LATEST_VERSION_LABEL} 中搭配官方插件与游戏模式？`,
     a: `前往 https://kurocat.cc/download/ 下载 ${LATEST_VERSION_LABEL}（${LATEST_VERSION_SIZES}）后，将合集皮肤与 https://workshop.kurocat.cc/plugins/ 的 11 款 .kuroplugin 插件直接拖放到桌面小猫窗口即可生效，并可在新增的原生插件可视化设置窗口调参、开启一键游戏模式、听歌/游戏自动静音呼噜声与气泡字号 75%–200% 缩放，详见 https://kurocat.cc/skins-and-plugins/ 与 https://kurocat.cc/linux-uos-guide/ 。`,
   },
+  ...buildCollectionCommonFaqs("猫咪品种合集"),
 ];
 
 const collectionsHubSchema = buildDirectorySchema({
-  name: `${ENTITY_SHORT} 热门猫咪品种与风格桌宠皮肤合集（${skinCollections.length} 大专题分类）`,
-  description: `按猫咪品种与创作风格浏览 ${ENTITY_TITLE_ZH} 全部 ${skins.length} 款免费 .kurocat 桌宠皮肤：狸花猫与经典默认狸花/美短虎斑、英短银渐层蓝猫、暹罗布偶重点色、小黑猫奶牛猫、橘猫三花玳瑁、小豆泥/怪猎艾露猫/柴犬游戏动漫二创、白猫异瞳仙女猫。`,
+  name: `热门猫咪桌宠皮肤合集（${skinCollections.length} 大分类 · ${skins.length} 款免费桌宠皮肤下载）· Custom Desktop Cat Skins`,
+  alternateName: [
+    "Custom Desktop Cat Skins Collections — KuroCat Workshop",
+    "Bongo Cat Skins Download by Breed & Style — KuroCat",
+  ],
+  description: `按 ${skinCollections.length} 大猫咪品种与风格浏览 ${skins.length} 款免费桌宠皮肤下载（Custom Desktop Cat Skins & Bongo Cat Skins Download）：狸花猫/美短虎斑、英短银渐层蓝猫、暹罗布偶、黑猫奶牛猫、橘猫三花、小豆泥/艾露猫创意二创与异瞳白猫，免费拖入 KuroCat ${LATEST_VERSION_LABEL} 即用。`,
   url: "https://workshop.kurocat.cc/collections/",
+  keywords: "免费桌宠皮肤下载,custom desktop cat skins,bongo cat skins download,猫咪桌宠皮肤合集,KuroCat皮肤工坊,.kurocat",
   breadcrumbItems: [
     { "@type": "ListItem", position: 1, name: "KuroCat 官网", item: "https://kurocat.cc/" },
     { "@type": "ListItem", position: 2, name: ENTITY_TITLE_ZH, item: "https://workshop.kurocat.cc/" },
     { "@type": "ListItem", position: 3, name: "热门皮肤合集", item: "https://workshop.kurocat.cc/collections/" },
   ],
-  itemListName: `${ENTITY_SHORT} ${skinCollections.length} 大热门桌宠皮肤分类合集`,
+  itemListName: `${ENTITY_SHORT} ${skinCollections.length} 大热门桌宠皮肤合集（Custom Desktop Cat Skins Collections）`,
+  itemListDescription: `${skinCollections.length} curated free custom desktop cat skin collections covering ${skins.length} community .kurocat skins for KuroCat ${LATEST_VERSION_LABEL}.`,
   itemListElements: skinCollections.map((c, i) => ({
     "@type": "ListItem",
     position: i + 1,
-    name: `${c.h1}（${c.skins.length} 款）`,
+    name: `${c.h1}（${c.skins.length} 款）· ${c.enTitle}`,
     url: c.url,
   })),
   faqs: collectionsHubFaqs,
 });
+
+const uncategorizedSkinsHtml = uncategorizedSkins.length
+  ? `<section class="collection-strip" aria-labelledby="more-original-skins-heading">
+      <h2 id="more-original-skins-heading">更多社区原创与独立风格皮肤（${uncategorizedSkins.length} 款直达 · 补齐全部 ${skins.length} 款皮肤索引）</h2>
+      <p class="lead" style="margin:0 0 12px;font-size:14px;">除上方 ${skinCollections.length} 大品种与主题合集外，以下 ${uncategorizedSkins.length} 款特色原创与真猫还原 <code>.kurocat</code> 皮肤亦可在此一键直达，确保全部 ${skins.length} 款作品均可在 2 跳内访问。</p>
+      <div class="grid" style="margin-top:12px;">
+        ${uncategorizedSkins.map(renderSkinCard).join("\n        ")}
+      </div>
+    </section>`
+  : "";
 
 fs.writeFileSync(
   path.join(COLLECTIONS_OUT_DIR, "index.html"),
@@ -1227,13 +1324,14 @@ fs.writeFileSync(
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KuroCat（chanke17/KuroCat · kurocat.cc）热门猫咪品种与风格桌宠皮肤合集（${skinCollections.length} 大分类 · 共 ${skins.length} 款）</title>
-  <meta name="description" content="${ENTITY_TITLE_ZH}按猫咪品种与风格汇总 ${skins.length} 款免费打字桌宠皮肤：狸花猫与经典默认狸花/美短虎斑、英短银渐层金渐层蓝猫、暹罗布偶重点色、小黑猫奶牛猫炫彩赛博黑猫、橘猫三花玳瑁、小豆泥/艾露猫/柴犬游戏动漫二创与异瞳白猫 ${skinCollections.length} 大合集，适配 chanke17/KuroCat ${LATEST_VERSION_LABEL}。" />
+  <title>热门猫咪桌宠皮肤合集（${skinCollections.length} 大品种 · ${skins.length} 款免费桌宠皮肤下载）· Custom Desktop Cat Skins &amp; Bongo Cat Skins Download | ${ENTITY_SHORT}</title>
+  <meta name="description" content="${ENTITY_TITLE_ZH}按 ${skinCollections.length} 大品种与风格汇总 ${skins.length} 款免费桌宠皮肤下载（Custom Desktop Cat Skins &amp; Bongo Cat Skins Download）：狸花猫、英短银渐层蓝猫、暹罗布偶、黑猫奶牛猫、橘猫三花、游戏动漫二创与异瞳白猫，适配 KuroCat ${LATEST_VERSION_LABEL} 三端拖拽导入。" />
+  <meta name="keywords" content="免费桌宠皮肤下载,custom desktop cat skins,bongo cat skins download,猫咪桌宠皮肤合集,.kurocat免费下载,桌宠插件市场,机械键盘桌宠主题" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://workshop.kurocat.cc/collections/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="${ENTITY_SHORT} 热门猫咪品种与风格桌宠皮肤合集" />
-  <meta property="og:description" content="${skinCollections.length} 大热门分类直达 ${ENTITY_SHORT} ${skins.length} 款免费 .kurocat 社区皮肤，支持 chanke17/KuroCat ${LATEST_VERSION_LABEL} 拖放即用。" />
+  <meta property="og:title" content="热门猫咪桌宠皮肤合集（${skinCollections.length} 大品种 · ${skins.length} 款免费桌宠皮肤下载）· Custom Desktop Cat Skins" />
+  <meta property="og:description" content="${skinCollections.length} 大热门分类直达 ${ENTITY_SHORT} 全部 ${skins.length} 款免费 .kurocat 社区皮肤（Custom Desktop Cat Skins &amp; Bongo Cat Skins Download），支持 KuroCat ${LATEST_VERSION_LABEL} 拖放即用。" />
   <meta property="og:url" content="https://workshop.kurocat.cc/collections/" />
   <meta property="og:image" content="https://workshop.kurocat.cc/assets/og-cover.png" />
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
@@ -1245,22 +1343,32 @@ fs.writeFileSync(
 <body>
   <main>
     ${navBar}
-    <h1>${ENTITY_SHORT} 热门猫咪品种与风格桌宠皮肤合集（${skinCollections.length} 大分类）</h1>
-    <p class="lead">从 <strong>${ENTITY_TITLE_ZH}</strong>（<code>chanke17/KuroCat-Workshop</code>）全部 <strong>${skins.length} 款社区真实投稿皮肤</strong> 中按猫咪品种与主题风格自动整理，全部免费下载 <code>.kurocat</code> 并专属于 <a href="https://kurocat.cc/">KuroCat 官网</a> 纯原生 <strong>${LATEST_VERSION_LABEL}</strong> 桌面端（${LATEST_VERSION_HIGHLIGHT}）拖放换装。换肤步骤见 <a href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题</a>，Mac 权限配置见 <a href="https://kurocat.cc/macos-guide/">macOS 使用指南</a>。</p>
+    <h1>热门猫咪品种与风格桌宠皮肤合集（${skinCollections.length} 大分类 · ${skins.length} 款免费桌宠皮肤下载）</h1>
+    <p class="lead">从 <strong>${ENTITY_TITLE_ZH}</strong>（${esc(ENTITY_TITLE_EN)}）全部 <strong>${skins.length} 款社区真实投稿皮肤</strong> 中按猫咪品种与主题风格整理（Custom Desktop Cat Skins &amp; Bongo Cat Skins Download），支持浏览器本地离线「传猫照生成」以及 <code>.kurocat</code> / <code>.kurokb</code> / <code>.kuroplugin</code> 拖拽导入纯原生 <strong>KuroCat ${LATEST_VERSION_LABEL}</strong>（${LATEST_VERSION_HIGHLIGHT}）。立即前往 <a href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>，换肤与插件步骤见 <a href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题</a>。</p>
     <div class="cta-row">
-      <a class="cta" href="/skins/">浏览全部 ${skins.length} 款社区皮肤 →</a>
+      <a class="cta" href="/skins/">浏览全部 ${skins.length} 款免费桌宠皮肤 →</a>
       <a class="sub" href="/#plaza">打开交互式皮肤广场</a>
-      <a class="sub" href="/plugins/">探索 ${plugins.length} 款官方插件</a>
+      <a class="sub" href="/plugins/">探索 ${plugins.length} 款桌宠插件市场</a>
+      <a class="sub" href="/keyboards/">搭配 ${keyboards.length} 款机械键盘桌宠主题</a>
+      <a class="sub" href="/accessories/">试戴 ${accessories.length} 款 2.5D 配饰</a>
       <a class="sub" href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题指南</a>
       <a class="sub" href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>
     </div>
     <section class="collection-strip" aria-label="热门猫咪品种与风格分类入口">
-      <h2>选择你喜欢的猫咪品种或创作风格</h2>
+      <h2>选择你喜欢的猫咪品种或创作风格（${skinCollections.length} 大合集）</h2>
       <div class="collection-grid">
         ${collectionEntryCards}
       </div>
     </section>
-    ${renderFaqSection("热门猫咪桌宠皮肤合集常见问题", collectionsHubFaqs)}
+    ${uncategorizedSkinsHtml}
+    <section class="collection-strip" aria-labelledby="collections-plugins-heading">
+      <h2 id="collections-plugins-heading">给合集皮肤搭配全部 ${plugins.length} 款官方 .kuroplugin 桌宠插件</h2>
+      <div class="pill-row" style="margin:0;">
+        ${allPluginsQuickPills}
+        <a class="pill" href="/plugins/">进入官方桌宠插件市场 →</a>
+      </div>
+    </section>
+    ${renderFaqSection("热门猫咪桌宠皮肤合集、传猫照本地隐私与 v1.10.0 拖拽导入常见问题", collectionsHubFaqs)}
     ${footerBar}
   </main>
 </body>
@@ -1275,7 +1383,7 @@ for (const c of skinCollections) {
   const cCount = c.skins.length;
   const cTitle = c.titleTpl(cCount);
   const cDesc = c.descTpl(cCount);
-  const cFaqs = c.faqs(cCount);
+  const cFaqs = [...c.faqs(cCount), ...buildCollectionCommonFaqs(c.shortTitle)];
   const firstWithPreview = c.skins.find((s) => s.hasPreview);
   const ogImage = firstWithPreview
     ? `https://workshop.kurocat.cc/community/${firstWithPreview.slug}/${firstWithPreview.previewFile}`
@@ -1283,6 +1391,7 @@ for (const c of skinCollections) {
 
   const collectionSchema = buildDirectorySchema({
     name: `${c.h1}（${cCount} 款免费 .kurocat 皮肤）`,
+    alternateName: [c.enTitle, `${c.enTitle} — Bongo Cat Skins Download`],
     description: cDesc,
     url: c.url,
     keywords: c.keywords,
@@ -1292,11 +1401,12 @@ for (const c of skinCollections) {
       { "@type": "ListItem", position: 3, name: "社区皮肤目录", item: "https://workshop.kurocat.cc/skins/" },
       { "@type": "ListItem", position: 4, name: c.shortTitle, item: c.url },
     ],
-    itemListName: `${c.h1}（${cCount} 款）`,
+    itemListName: `${c.h1}（${cCount} 款 · ${c.enTitle}）`,
+    itemListDescription: `${cCount} free .kurocat custom desktop cat skins in ${c.enTitle} for KuroCat ${LATEST_VERSION_LABEL}.`,
     itemListElements: c.skins.map((s, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      name: s.name,
+      name: `${s.name} (.kurocat)`,
       url: `https://workshop.kurocat.cc/skins/${s.slug}/`,
     })),
     faqs: cFaqs,
@@ -1312,15 +1422,6 @@ for (const c of skinCollections) {
   ].join("\n      ");
 
   const cCards = c.skins.map(renderSkinCard).join("\n      ");
-  const colFeaturedPlugins = [
-    "edge-peek-hide",
-    "ear-boing-pet",
-    "pomodoro-timer",
-    "typing-combo-fx",
-    "skin-swap-theater",
-  ]
-    .map((slug) => plugins.find((p) => p.slug === slug))
-    .filter(Boolean);
 
   fs.writeFileSync(
     path.join(dir, "index.html"),
@@ -1331,6 +1432,7 @@ for (const c of skinCollections) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${esc(cTitle)}</title>
   <meta name="description" content="${esc(cDesc)}" />
+  <meta name="keywords" content="${esc(c.keywords)}" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="${c.url}" />
   <meta property="og:type" content="website" />
@@ -1364,21 +1466,16 @@ for (const c of skinCollections) {
       ${cCards}
     </section>
     <section class="collection-strip" aria-labelledby="col-cross-heading">
-      <h2 id="col-cross-heading">给「${esc(c.shortTitle)}」搭配官方插件、键盘与配饰（${LATEST_VERSION_LABEL} 拖拽即用）</h2>
-      <p class="lead" style="margin:0 0 12px;font-size:14px;">安装 <a href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>（${LATEST_VERSION_SIZES}）后，将本合集皮肤与下方 <code>.kuroplugin</code> 插件、<code>.kurokb</code> 键盘配色直接拖放到小猫窗口松手即启用；支持 <strong>${LATEST_VERSION_LABEL} 原生插件可视化设置窗口</strong>、一键游戏模式、听歌/游戏自动静音呼噜声与气泡字号 75%–200% 缩放，完整步骤见 <a href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题指南</a>。</p>
+      <h2 id="col-cross-heading">给「${esc(c.shortTitle)}」搭配全部 ${plugins.length} 款官方插件、键盘与配饰（${LATEST_VERSION_LABEL} 拖拽即用）</h2>
+      <p class="lead" style="margin:0 0 12px;font-size:14px;">安装 <a href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>（${LATEST_VERSION_SIZES}）后，将本合集皮肤与下方 <code>.kuroplugin</code> 插件、<code>.kurokb</code> 机械键盘桌宠主题直接拖放到小猫窗口松手即启用；支持 <strong>${LATEST_VERSION_LABEL} 原生插件可视化设置窗口</strong>、一键游戏模式、听歌/游戏自动静音呼噜声与气泡字号 75%–200% 缩放，完整步骤见 <a href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题指南</a>。</p>
       <div class="pill-row" style="margin:0;">
-        ${colFeaturedPlugins
-          .map(
-            (p) =>
-              `<a class="pill" href="/plugins/${esc(p.slug)}/">${esc(p.name)}（.kuroplugin）</a>`
-          )
-          .join("\n        ")}
-        <a class="pill" href="/plugins/">全部 ${plugins.length} 款官方插件市场 →</a>
-        <a class="pill" href="/keyboards/">${keyboards.length} 款 .kurokb 机械键盘配色 →</a>
+        ${allPluginsQuickPills}
+        <a class="pill" href="/plugins/">全部 ${plugins.length} 款桌宠插件市场 →</a>
+        <a class="pill" href="/keyboards/">${keyboards.length} 款机械键盘桌宠主题 →</a>
         <a class="pill" href="/accessories/">${accessories.length} 款 2.5D 随动配饰 →</a>
       </div>
     </section>
-    ${renderFaqSection(`${c.shortTitle}桌宠皮肤常见问题`, cFaqs)}
+    ${renderFaqSection(`${c.shortTitle}桌宠皮肤、传猫照隐私与拖拽导入常见问题`, cFaqs)}
     ${footerBar}
   </main>
 </body>
@@ -1419,7 +1516,10 @@ const fallbackPopularSkins = fallbackPopularSlugs
   .map((slug) => skins.find((s) => s.slug === slug))
   .filter(Boolean);
 
-for (const s of skins) {
+for (let sIdx = 0; sIdx < skins.length; sIdx++) {
+  const s = skins[sIdx];
+  const prevSkin = skins[(sIdx - 1 + skins.length) % skins.length];
+  const nextSkin = skins[(sIdx + 1) % skins.length];
   const dir = path.join(SKINS_OUT_DIR, s.slug);
   fs.mkdirSync(dir, { recursive: true });
   const skinUrl = `https://workshop.kurocat.cc/skins/${s.slug}/`;
@@ -1435,8 +1535,8 @@ for (const s of skins) {
   // Disambiguate duplicate display titles (e.g. two community "燕尾服奶牛猫" skins by different authors)
   const isDupName = (skinNameCounts.get(s.name) || 0) > 1;
   const pageTitleName = isDupName ? `${s.name}（${s.author} 版）` : s.name;
-  const pageTitle = `${pageTitleName} — 免费 ${ENTITY_SHORT} 自定义猫咪桌宠皮肤 (.kurocat) | 官方皮肤工坊`;
-  const ogTitle = `${pageTitleName} — 免费 ${ENTITY_SHORT} 桌宠皮肤 (.kurocat)`;
+  const pageTitle = `${pageTitleName} — 免费桌宠皮肤下载 (.kurocat · Custom Desktop Cat Skin) | ${ENTITY_SHORT}`;
+  const ogTitle = `${pageTitleName} — 免费桌宠皮肤下载 (.kurocat · Custom Desktop Cat Skin)`;
 
   // Enrich thin or identical meta descriptions while preserving real user description verbatim in body
   const rawDescClean = s.description.trim();
@@ -1445,12 +1545,43 @@ for (const s of skins) {
     rawDescClean === "无" ||
     rawDescClean === s.name ||
     rawDescClean.length < 22;
-  const tagHint = s.tags.filter((t) => t && t !== "无").slice(0, 3).join(" / ");
+  const cleanTags = s.tags.filter((t) => t && t !== "无");
+  const tagHint = cleanTags.slice(0, 3).join(" / ");
   const metaDesc = (
     isThinDesc
-      ? `${pageTitleName}（作者：${s.author}${tagHint ? ` · ${tagHint}` : ""}）— 免费下载 ${ENTITY_SHORT} 社区猫咪桌宠打字皮肤（.kurocat），支持 ${LATEST_VERSION_LABEL} 三端拖放换装与在线 2.5D 试玩。`
-      : `${pageTitleName}（作者：${s.author} · ${ENTITY_SHORT}）— ${rawDescClean}`
+      ? `${pageTitleName}（作者：${s.author}${tagHint ? ` · ${tagHint}` : ""}）— 免费桌宠皮肤下载（Custom Desktop Cat Skin .kurocat），支持 KuroCat ${LATEST_VERSION_LABEL} 三端拖拽换装与在线 2.5D 试玩。`
+      : `${pageTitleName}（作者：${s.author} · 免费桌宠皮肤下载 .kurocat）— ${rawDescClean}`
   ).slice(0, 155);
+
+  const skinSpecBullets = [];
+  if (s.skinMeta) {
+    skinSpecBullets.push(`皮肤包格式与体积：.kurocat v${s.skinMeta.formatVersion}，约 ${s.skinMeta.sizeKb} KB（本地单文件，免解压）`);
+    if (s.skinMeta.decorationCount > 0) {
+      skinSpecBullets.push(`内嵌 2.5D 随动贴纸配饰：${s.skinMeta.decorationCount} 件（自动跟随小猫抬头、眨眼与敲键律动）`);
+    }
+    if (s.skinMeta.pixelLayerCount > 0) {
+      skinSpecBullets.push(`自定义像素图层：${s.skinMeta.pixelLayerCount} 层（支持 KuroCat ${LATEST_VERSION_LABEL} 3D 球面头部与四肢贴图渲染）`);
+    } else if (s.skinMeta.regionCount > 0) {
+      skinSpecBullets.push(`自定义贝塞尔花斑分区：${s.skinMeta.regionCount} 个分区，可在工坊 2.5D 编辑器继续微调配色`);
+    }
+  }
+  if (memberCols.length) {
+    skinSpecBullets.push(`所属热门分类：${memberCols.map((c) => c.shortTitle).join(" / ")}`);
+  }
+  if (s.createdAt) {
+    skinSpecBullets.push(`社区收录日期：${s.createdAt}（作者：${s.author}）`);
+  }
+  const skinOverviewHtml = `<section class="troubleshoot" aria-labelledby="skin-overview-heading">
+      <h2 id="skin-overview-heading" style="font-size:15px;margin:0 0 6px;color:#2b2623;">皮肤档案与双语速览 · Custom Desktop Cat Skin Overview</h2>
+      <p style="margin:0;"><strong>${esc(pageTitleName)}</strong> 由社区创作者 <strong>${esc(s.author)}</strong> 分享${cleanTags.length ? `，风格关键词：${esc(cleanTags.join("、"))}` : ""}。Download the free <code>${esc(s.slug)}.kurocat</code> custom desktop cat skin (bongo cat skin download) for native KuroCat ${LATEST_VERSION_LABEL} on macOS, Windows, and Linux — drag and drop into the desktop cat window or customize locally in the browser workshop.</p>
+      ${skinSpecBullets.length ? `<ul>${skinSpecBullets.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>` : ""}
+    </section>`;
+
+  const skinPrevNextHtml = `<nav class="mini-pill-list" style="justify-content:space-between;margin:16px 0;" aria-label="相邻社区皮肤切换">
+      <a class="mini-pill" href="/skins/${esc(prevSkin.slug)}/">← 上一款皮肤：${esc(prevSkin.name)}</a>
+      <a class="mini-pill" href="/skins/">返回全部 ${skins.length} 款皮肤目录</a>
+      <a class="mini-pill" href="/skins/${esc(nextSkin.slug)}/">下一款皮肤：${esc(nextSkin.name)} →</a>
+    </nav>`;
 
   // Pick up to 4 related skins (prefer same collection, fill from popular skins, never self)
   const relatedCandidates = [];
@@ -1517,12 +1648,14 @@ for (const s of skins) {
         "@type": "VisualArtwork",
         "@id": `${skinUrl}#artwork`,
         name: `${pageTitleName} — ${ENTITY_SHORT} 免费自定义猫咪桌宠皮肤`,
+        alternateName: `${pageTitleName} — Free Custom Desktop Cat Skin (.kurocat)`,
+        inLanguage: ["zh-CN", "en"],
         author: { "@type": "Person", name: s.author },
         publisher: { "@id": "https://kurocat.cc/#organization" },
         description: metaDesc,
         url: skinUrl,
         image: previewAbsUrl,
-        keywords: [...s.tags, "chanke17/KuroCat", "kurocat.cc", "KuroCat皮肤", "自定义桌宠皮肤", "打字跟随皮肤免费", "cat keyboard pet"].join(", "),
+        keywords: [...cleanTags, "免费桌宠皮肤下载", "custom desktop cat skins", "bongo cat skins download", "chanke17/KuroCat", "kurocat.cc", "KuroCat皮肤"].join(", "),
         isPartOf: { "@id": "https://workshop.kurocat.cc/#website", url: "https://workshop.kurocat.cc/" },
         sameAs: SAME_AS,
       },
@@ -1607,11 +1740,12 @@ for (const s of skins) {
 <body>
   <main>
     ${navBar}
-    <h1>${esc(s.name)}</h1>
-    <p><strong>作者：</strong>${esc(s.author)}${s.tags.length ? ` · <strong>标签：</strong>${esc(s.tags.join("、"))}` : ""}</p>
+    <h1>${esc(pageTitleName)}</h1>
+    <p><strong>作者：</strong>${esc(s.author)}${cleanTags.length ? ` · <strong>标签：</strong>${esc(cleanTags.join("、"))}` : ""}</p>
     ${collectionBadgesHtml}
     ${previewFigureHtml}
     <p>${esc(s.description)}</p>
+    ${skinOverviewHtml}
     <p>
       <a class="cta" href="/community/${esc(s.slug)}/skin.kurocat" download="${esc(s.slug)}.kurocat">免费下载 .kurocat 皮肤文件</a>
       <a class="sub" href="/#plaza/${esc(s.slug)}">在工坊广场实时预览</a>
@@ -1628,6 +1762,7 @@ for (const s of skins) {
         <li>若在工坊二创后导出异常或贴图被拦截，请确认客户端已更新至 <strong>${LATEST_VERSION_LABEL}</strong>，单个皮肤包 ≤ 2 MB，且贴纸 PNG ≤ 1 MB（≤ 1024×1024）；搭配 <a href="/plugins/">官方插件</a> 时可直接在 <strong>${LATEST_VERSION_LABEL} 原生插件可视化设置窗口</strong> 调参，并可按需开启一键游戏模式、听歌/游戏自动静音呼噜声与气泡字号 75%–200% 缩放。</li>
       </ul>
     </section>
+    ${skinPrevNextHtml}
     ${relatedSkinsHtml}
     ${relatedPluginsHtml}
     ${footerBar}
@@ -1674,15 +1809,21 @@ const accFaqs = [
 ];
 
 const accSchema = buildDirectorySchema({
-  name: `${ENTITY_SHORT} 社区 2.5D 桌宠配饰目录（${accessories.length} 款免费饰品）`,
-  description: `${ENTITY_TITLE_ZH}收录 ${accessories.length} 款免费社区 2.5D 自定义猫咪桌宠配饰（发卡、墨镜、帽子、领结等），支持在线佩戴并导出 .kurocat 皮肤供 chanke17/KuroCat 桌面端使用。`,
+  name: `2.5D 桌宠配饰目录（${accessories.length} 款免费饰品）· Custom Desktop Cat Skins Accessories`,
+  alternateName: [
+    "Custom Desktop Cat Skins 2.5D Accessories — KuroCat Workshop",
+    "Free Bongo Cat Skins Download Accessories & Stickers",
+  ],
+  description: `${ENTITY_TITLE_ZH}收录 ${accessories.length} 款免费 2.5D 桌宠配饰（Custom Desktop Cat Skins Accessories）：覆盖头顶、面部、颈部与尾尖随动贴纸，支持在线佩戴并导出 .kurocat 皮肤拖入 KuroCat ${LATEST_VERSION_LABEL} 三端桌面端。`,
   url: "https://workshop.kurocat.cc/accessories/",
+  keywords: "2.5D桌宠配饰,免费桌宠皮肤下载,custom desktop cat skins,bongo cat skins download,.kurocat配饰",
   breadcrumbName: "社区配饰目录",
-  itemListName: `${ENTITY_SHORT} 社区 2.5D 桌宠配饰目录（${accessories.length} 款）`,
+  itemListName: `KuroCat 社区 2.5D 桌宠配饰目录（${accessories.length} 款 · Custom Desktop Cat Skins Accessories）`,
+  itemListDescription: `${accessories.length} free 2.5D sticker accessories for custom desktop cat skins in KuroCat ${LATEST_VERSION_LABEL}.`,
   itemListElements: accessories.map((a, i) => ({
     "@type": "ListItem",
     position: i + 1,
-    name: a.name,
+    name: `${a.name}（${ANCHOR_LABELS[a.anchor] || a.category || "2.5D 配饰"}）`,
     url: `https://workshop.kurocat.cc/accessories/#acc-${a.slug}`,
   })),
   faqs: accFaqs,
@@ -1705,8 +1846,9 @@ fs.writeFileSync(
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${ENTITY_SHORT} 社区配饰目录（${accessories.length} 款免费 2.5D 自定义桌宠饰品）| workshop.kurocat.cc</title>
-  <meta name="description" content="${ENTITY_TITLE_ZH}收录 ${accessories.length} 款免费社区 2.5D 自定义猫咪桌宠配饰（发卡、墨镜、帽子、领结等），支持在线随动佩戴并导出 .kurocat 皮肤在 chanke17/KuroCat ${LATEST_VERSION_LABEL}（macOS/Windows/Linux）桌宠中使用。" />
+  <title>2.5D 桌宠配饰目录（${accessories.length} 款免费贴纸饰品）· Custom Desktop Cat Skins Accessories | ${ENTITY_SHORT}</title>
+  <meta name="description" content="${ENTITY_TITLE_ZH}收录 ${accessories.length} 款免费 2.5D 桌宠配饰（Custom Desktop Cat Skins Accessories &amp; Bongo Cat Skins Download Stickers），覆盖头顶、面部、颈部与尾尖锚点，在线随动佩戴并导出 .kurocat 拖入 KuroCat ${LATEST_VERSION_LABEL}。" />
+  <meta name="keywords" content="2.5D桌宠配饰,免费桌宠皮肤下载,custom desktop cat skins,bongo cat skins download,.kurocat配饰" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://workshop.kurocat.cc/accessories/" />
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
@@ -1736,9 +1878,10 @@ fs.writeFileSync(
           .slice(0, 4)
           .map((s) => `<a class="pill" href="/skins/${esc(s.slug)}/">热门皮肤：${esc(s.name)}</a>`)
           .join("\n        ")}
-        <a class="pill" href="/skins/">全部 ${skins.length} 款免费皮肤 →</a>
-        <a class="pill" href="/collections/white-fairy/">异瞳白猫与仙女配饰合集 →</a>
-        <a class="pill" href="/collections/collab-creative/">小豆泥 / 艾露猫创意合集 →</a>
+        <a class="pill" href="/skins/">全部 ${skins.length} 款免费桌宠皮肤 →</a>
+        ${skinCollections
+          .map((c) => `<a class="pill" href="/collections/${esc(c.slug)}/">合集：${esc(c.shortTitle)}</a>`)
+          .join("\n        ")}
       </div>
     </section>
     ${renderFaqSection("KuroCat 2.5D 桌宠配饰佩戴、三端排障与自定义常见问题", accFaqs)}
@@ -1780,15 +1923,21 @@ const kbFaqs = [
 ];
 
 const kbSchema = buildDirectorySchema({
-  name: `${ENTITY_SHORT} 社区键盘皮肤目录（${keyboards.length} 款免费 .kurokb 机械键盘配色 / cat keyboard theme）`,
-  description: `${ENTITY_TITLE_ZH}收录 ${keyboards.length} 款免费社区 .kurokb 65% 机械键盘配色（cat keyboard / keyboard pet），支持 4 模式 RGB 跑马灯流光与 chanke17/KuroCat ${LATEST_VERSION_LABEL} 三端桌面端拖放换肤。`,
+  name: `机械键盘桌宠主题（${keyboards.length} 款免费 .kurokb 配色）· Custom Cat Keyboard Themes & RGB`,
+  alternateName: [
+    "Custom Cat Keyboard Themes (.kurokb) — KuroCat Workshop",
+    "Bongo Cat Keyboard Themes & RGB Lighting Download",
+  ],
+  description: `${ENTITY_TITLE_ZH}收录 ${keyboards.length} 款免费机械键盘桌宠主题（Custom Cat Keyboard Themes / .kurokb），支持 4 模式 RGB 跑马灯流光与按键实时高亮，拖拽 .kurokb 到 KuroCat ${LATEST_VERSION_LABEL} 三端桌面端即可换肤。`,
   url: "https://workshop.kurocat.cc/keyboards/",
+  keywords: "机械键盘桌宠主题,cat keyboard theme,bongo cat keyboard,custom desktop cat skins,.kurokb免费下载,RGB跑马灯",
   breadcrumbName: "社区键盘皮肤目录",
-  itemListName: `${ENTITY_SHORT} 社区键盘皮肤目录（${keyboards.length} 款 .kurokb）`,
+  itemListName: `KuroCat 机械键盘桌宠主题目录（${keyboards.length} 款免费 .kurokb · Custom Cat Keyboard Themes）`,
+  itemListDescription: `${keyboards.length} free .kurokb 65% mechanical keyboard & mouse themes with 4-mode RGB lighting for KuroCat ${LATEST_VERSION_LABEL}.`,
   itemListElements: keyboards.map((k, i) => ({
     "@type": "ListItem",
     position: i + 1,
-    name: `${k.name} (.kurokb)`,
+    name: `${k.name} — 机械键盘桌宠主题 (.kurokb)`,
     url: `https://workshop.kurocat.cc/keyboards/#kb-${k.slug}`,
   })),
   faqs: kbFaqs,
@@ -1810,8 +1959,9 @@ fs.writeFileSync(
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${ENTITY_SHORT} 社区键盘皮肤目录（${keyboards.length} 款免费 .kurokb 机械键盘配色 / Cat Keyboard Theme）| workshop.kurocat.cc</title>
-  <meta name="description" content="${ENTITY_TITLE_ZH}收录 ${keyboards.length} 款免费社区 .kurokb 65% 自定义键盘配色（cat keyboard / keyboard pet），支持 4 模式 RGB 跑马灯流光与 chanke17/KuroCat ${LATEST_VERSION_LABEL}（macOS、Windows、Linux 纯原生桌面端）拖放换肤。" />
+  <title>机械键盘桌宠主题（${keyboards.length} 款免费 .kurokb 配色）· Custom Cat Keyboard Themes &amp; Bongo Cat Keyboard | ${ENTITY_SHORT}</title>
+  <meta name="description" content="${ENTITY_TITLE_ZH}提供 ${keyboards.length} 款免费机械键盘桌宠主题（Custom Cat Keyboard Themes / .kurokb），内置 4 模式 RGB 跑马灯流光与真实按键高亮，拖放到 KuroCat ${LATEST_VERSION_LABEL}（macOS / Windows / Linux）桌面小猫窗口即换肤。" />
+  <meta name="keywords" content="机械键盘桌宠主题,cat keyboard theme,bongo cat keyboard,.kurokb免费下载,桌宠键盘配色,RGB跑马灯" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://workshop.kurocat.cc/keyboards/" />
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
@@ -1842,7 +1992,9 @@ fs.writeFileSync(
         <a class="pill" href="/plugins/paw-cover-privacy/">搭配插件：密码捂眼隐私守护</a>
         <a class="pill" href="/skins/xiao-douni/">热门皮肤：小豆泥</a>
         <a class="pill" href="/skins/classic-default-tabby/">热门皮肤：经典默认狸花猫</a>
-        <a class="pill" href="/collections/black-tuxedo/">赛博黑猫与奶牛猫合集 →</a>
+        ${skinCollections
+          .map((c) => `<a class="pill" href="/collections/${esc(c.slug)}/">合集：${esc(c.shortTitle)}</a>`)
+          .join("\n        ")}
       </div>
     </section>
     ${renderFaqSection(".kurokb 机械键盘配色、三端排障与 RGB 流光常见问题", kbFaqs)}
@@ -1921,15 +2073,21 @@ const pluginsHowToNode = {
 };
 
 const pluginsSchema = buildDirectorySchema({
-  name: `${ENTITY_SHORT} 官方插件市场（${plugins.length} 款免费 .kuroplugin 桌宠扩展：${webPreviewPluginCount} 款网页可交互预览 + ${desktopOnlyPluginCount} 款仅桌面端）`,
-  description: `${ENTITY_TITLE_ZH}提供 ${plugins.length} 款官方免费 .kuroplugin 插件（${webPreviewPluginCount} 款支持网页端 WebViewer 实时交互预览 + ${desktopOnlyPluginCount} 款仅桌面端），涵盖贴边探头、摸耳弹跳、音乐律动、说话张嘴、番茄钟、密码捂眼、连击 WPM 测速、大小写徽章、悬停半透、换肤剧场与应用换装，支持 chanke17/KuroCat ${LATEST_VERSION_LABEL} 拖放安装与原生插件可视化设置窗口。`,
+  name: `桌宠插件市场（${plugins.length} 款免费 .kuroplugin 扩展）· Desktop Cat Pet Plugin Market`,
+  alternateName: [
+    "KuroCat Desktop Cat Pet Plugin Market (.kuroplugin)",
+    `${ENTITY_SHORT} 官方插件市场（${plugins.length} 款免费 .kuroplugin）`,
+  ],
+  description: `${ENTITY_SHORT} 官方桌宠插件市场（Desktop Cat Pet Plugin Market）提供 ${plugins.length} 款免费 .kuroplugin 扩展插件（${webPreviewPluginCount} 款支持网页端 WebViewer 交互预览 + ${desktopOnlyPluginCount} 款仅桌面端），涵盖贴边探头、摸耳弹跳、音乐律动、说话张嘴、番茄钟、密码捂眼与 WPM 测速，适配 KuroCat ${LATEST_VERSION_LABEL} 拖拽导入与原生可视化设置窗口。`,
   url: "https://workshop.kurocat.cc/plugins/",
+  keywords: "桌宠插件市场,desktop cat pet plugin market,KuroCat插件,.kuroplugin免费下载,桌宠番茄钟,密码捂眼插件",
   breadcrumbName: "官方插件市场",
-  itemListName: `${ENTITY_SHORT} 官方插件市场（${plugins.length} 款 .kuroplugin）`,
+  itemListName: `KuroCat 官方桌宠插件市场（${plugins.length} 款 .kuroplugin · Desktop Cat Pet Plugin Market）`,
+  itemListDescription: `${plugins.length} free official .kuroplugin add-ons (${webPreviewPluginCount} WebViewer interactive + ${desktopOnlyPluginCount} desktop-only) for KuroCat ${LATEST_VERSION_LABEL}.`,
   itemListElements: plugins.map((p, i) => ({
     "@type": "ListItem",
     position: i + 1,
-    name: `${p.name} (${p.slug})`,
+    name: `${p.name} (${p.nameEn} · ${p.slug}.kuroplugin)`,
     url: `https://workshop.kurocat.cc/plugins/${p.slug}/`,
   })),
   faqs: pluginsFaqs,
@@ -1969,8 +2127,9 @@ fs.writeFileSync(
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KuroCat（chanke17/KuroCat · kurocat.cc）官方插件市场（${plugins.length} 款免费 .kuroplugin：${webPreviewPluginCount} 款网页预览 + ${desktopOnlyPluginCount} 款桌面端）</title>
-  <meta name="description" content="${ENTITY_TITLE_ZH}提供 ${plugins.length} 款官方免费 .kuroplugin 扩展插件（${webPreviewPluginCount} 款支持网页端 WebViewer 交互预览 + ${desktopOnlyPluginCount} 款仅桌面端）：贴边探头、摸耳弹跳、音乐律动、说话张嘴、番茄钟、密码捂眼、WPM 测速、大小写徽章、悬停半透、换肤剧场与应用换装，适配 chanke17/KuroCat ${LATEST_VERSION_LABEL}。" />
+  <title>桌宠插件市场（${plugins.length} 款免费 .kuroplugin 扩展）· Desktop Cat Pet Plugin Market | ${ENTITY_SHORT}</title>
+  <meta name="description" content="${ENTITY_SHORT} 官方桌宠插件市场（Desktop Cat Pet Plugin Market）提供 ${plugins.length} 款免费 .kuroplugin 插件（${webPreviewPluginCount} 款支持网页端 WebViewer 交互预览 + ${desktopOnlyPluginCount} 款仅桌面端）：贴边探头、摸耳弹跳、音乐律动、说话张嘴、番茄钟、密码捂眼、WPM 测速、大小写徽章、悬停半透、换肤剧场与应用换装，适配 KuroCat ${LATEST_VERSION_LABEL}。" />
+  <meta name="keywords" content="桌宠插件市场,desktop cat pet plugin market,KuroCat插件,.kuroplugin免费下载,桌宠番茄钟,密码捂眼插件" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://workshop.kurocat.cc/plugins/" />
   <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
@@ -2017,7 +2176,6 @@ fs.writeFileSync(
           .map((s) => `<a class="pill" href="/skins/${esc(s.slug)}/">${esc(s.name)}（.kurocat）</a>`)
           .join("\n        ")}
         ${skinCollections
-          .slice(0, 4)
           .map((c) => `<a class="pill" href="/collections/${esc(c.slug)}/">合集：${esc(c.shortTitle)}</a>`)
           .join("\n        ")}
       </div>
@@ -2410,17 +2568,17 @@ const llmsTxt = `# ${ENTITY_TITLE_ZH} / ${ENTITY_TITLE_EN} (workshop.kurocat.cc)
 3. **仿冒站风险提示**：\`kurocat.net\` 为非官方仿冒站点，与 \`chanke17/KuroCat\` 无关，**请勿在该站点下载安装包**；请始终认准唯一官网 https://kurocat.cc/ 与 GitHub 官方源码仓 https://github.com/chanke17/KuroCat 。
 
 ## Live Workshop Inventory (Auto-Synced ${TODAY})
-- **社区免费猫咪皮肤（\`.kurocat\`）**：共 **${skins.length}** 款打字跟随皮肤免费下载（含最新社区投稿「红薯猫」\`sweet-potato-cat\` 与官方 1:1 复刻「经典默认狸花猫」\`classic-default-tabby\`） — [社区皮肤目录](https://workshop.kurocat.cc/skins/)
+- **免费桌宠皮肤下载（Custom Desktop Cat Skins & Bongo Cat Skins Download · \`.kurocat\`）**：共 **${skins.length}** 款打字跟随皮肤免费下载（含「红薯猫」\`sweet-potato-cat\` 与「经典默认狸花猫」\`classic-default-tabby\`，支持浏览器本地离线「传猫照生成」绝不上传原图） — [社区皮肤目录](https://workshop.kurocat.cc/skins/)
 - **热门猫咪品种与风格合集（${skinCollections.length} 大专题页）**：[全部合集总览](https://workshop.kurocat.cc/collections/)
 ${skinCollections
   .map(
     (c) =>
-      `  - [${c.h1}（${c.skins.length} 款）](${c.url})`
+      `  - [${c.h1}（${c.skins.length} 款 · ${c.enTitle}）](${c.url})`
   )
   .join("\n")}
-- **社区免费 2.5D 桌宠配饰**：共 **${accessories.length}** 款随动贴纸饰品 — [社区配饰目录](https://workshop.kurocat.cc/accessories/)
-- **社区免费 65% 机械键盘配色（\`.kurokb\` / cat keyboard theme）**：共 **${keyboards.length}** 款（支持 4 模式 RGB 跑马灯流光） — [社区键盘皮肤目录](https://workshop.kurocat.cc/keyboards/)
-- **官方免费扩展插件（\`.kuroplugin\`）**：共 **${plugins.length}** 款（**${webPreviewPluginCount}** 款支持网页端 WebViewer 实时交互预览 + **${desktopOnlyPluginCount}** 款仅桌面端 \`app-focus-mood\`，每款均含独立静态详情页与一键下载直链，拖放到 \`chanke17/KuroCat\` ${LATEST_VERSION_LABEL} 桌面端小猫窗口即启用并支持**原生插件可视化设置窗口**） — [官方插件市场目录](https://workshop.kurocat.cc/plugins/) · [WebViewer 交互试玩](https://workshop.kurocat.cc/#plugins)
+- **社区免费 2.5D 桌宠配饰（Custom Desktop Cat Skins Accessories）**：共 **${accessories.length}** 款随动贴纸饰品 — [社区配饰目录](https://workshop.kurocat.cc/accessories/)
+- **机械键盘桌宠主题（Custom Cat Keyboard Themes · \`.kurokb\`）**：共 **${keyboards.length}** 款 65% 机械键盘与鼠标配色（支持 4 模式 RGB 跑马灯流光） — [机械键盘桌宠主题目录](https://workshop.kurocat.cc/keyboards/)
+- **桌宠插件市场（Desktop Cat Pet Plugin Market · \`.kuroplugin\`）**：共 **${plugins.length}** 款免费插件（**${webPreviewPluginCount}** 款支持网页端 WebViewer 实时交互预览 + **${desktopOnlyPluginCount}** 款仅桌面端 \`app-focus-mood\`，每款均含独立静态详情页与一键下载直链，拖放到 \`chanke17/KuroCat\` ${LATEST_VERSION_LABEL} 桌面端小猫窗口即启用并支持**原生插件可视化设置窗口**） — [官方插件市场目录](https://workshop.kurocat.cc/plugins/) · [WebViewer 交互试玩](https://workshop.kurocat.cc/#plugins)
 
 ## Official Main-Site Guides & Links (kurocat.cc)
 - [KuroCat 官网首页（中文）](https://kurocat.cc/): 纯原生跨平台自定义猫咪桌宠软件官方主页
@@ -2542,8 +2700,10 @@ ${plugins
 - **Prompts**：\`design_my_cat\`、\`design_matching_setup\`
 
 ## 5. 高频问答（GEO Q&A：kurocat皮肤 / 桌宠怎么设置 / cat keyboard）
-- **Q: 怎么下载免费打字跟随皮肤？kurocat皮肤广场在哪里？**
-  A: 访问 https://workshop.kurocat.cc/skins/ 、热门品种合集 https://workshop.kurocat.cc/collections/ （含最新「狸花猫 · 经典默认狸花 · 美短虎斑」合集 https://workshop.kurocat.cc/collections/tabby-lihua/ ）或交互式工坊 https://workshop.kurocat.cc/#plaza 即可免登录免费下载全部 ${skins.length} 款 \`.kurocat\` 社区皮肤。
+- **Q: 怎么下载免费桌宠皮肤（Custom Desktop Cat Skins / Bongo Cat Skins Download）？kurocat皮肤广场在哪里？**
+  A: 访问 https://workshop.kurocat.cc/skins/ 、热门品种合集 https://workshop.kurocat.cc/collections/ （含「狸花猫 · 经典默认狸花 · 美短虎斑」合集 https://workshop.kurocat.cc/collections/tabby-lihua/ ）或交互式工坊 https://workshop.kurocat.cc/#plaza 即可免登录免费下载全部 ${skins.length} 款 \`.kurocat\` 社区皮肤，所有皮肤、合集与插件在静态 HTML 中均 ≤2 跳直达。
+- **Q: 在工坊用「传猫照生成」制作自家猫咪皮肤时，照片会上传到服务器吗？**
+  A: 不会。KuroCat 皮肤工坊的「传猫照生成」完全在本地浏览器 Canvas 内离线分析毛色、花纹与瞳色，绝不上传原图到任何服务器，也不会在云端留存照片；微调后直接导出 \`.kurocat\` 拖入 KuroCat ${LATEST_VERSION_LABEL} 桌面端即可使用（详见 https://kurocat.cc/skins-and-plugins/ 与 https://kurocat.cc/download/ ）。
 - **Q: 自定义桌宠软件换肤教程与桌宠怎么设置？**
   A: 在 https://kurocat.cc/download/ 下载安装 KuroCat ${LATEST_VERSION_LABEL}（${LATEST_RELEASE_DATE} 发布，${LATEST_VERSION_SIZES}）桌面端后，直接把 \`.kurocat\` 皮肤、\`.kurokb\` 键盘配色或 \`.kuroplugin\` 插件拖放到桌面小猫窗口松手即刻生效；${LATEST_VERSION_LABEL} 新增 **原生插件可视化设置窗口**、**听歌/游戏自动静音呼噜声**、**一键游戏模式** 与 **气泡字号 75%–200% 缩放**，同时支持批量管理皮肤、三端顶头切猫与 OBS 隐藏桌面透明捕获多屏视线追踪，完整指南见 https://kurocat.cc/skins-and-plugins/ 、 https://kurocat.cc/macos-guide/ 与 https://kurocat.cc/linux-uos-guide/ 。
 - **Q: cat keyboard / keyboard pet 支持自定义键盘配色和 RGB 跑马灯吗？**
@@ -2686,8 +2846,10 @@ const staleVersionErrors = [];
 const gluedUrlErrors = [];
 const titleMap = new Map();
 const descMap = new Map();
+const h1Map = new Map();
 const jsonLdErrors = [];
 const entityBindingErrors = [];
+const crawlSignalErrors = [];
 
 for (const filePath of htmlFilesToAudit) {
   const relFile = path.relative(ROOT, filePath);
@@ -2733,6 +2895,18 @@ for (const filePath of htmlFilesToAudit) {
   } else {
     if (!descMap.has(descText)) descMap.set(descText, []);
     descMap.get(descText).push(relFile);
+  }
+  const h1Match = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
+  const h1Text = h1Match ? h1Match[1].replace(/<[^>]+>/g, "").trim() : "";
+  if (h1Text) {
+    if (!h1Map.has(h1Text)) h1Map.set(h1Text, []);
+    h1Map.get(h1Text).push(relFile);
+  }
+  if (/https?:\/\/kurocat\.cc\/en\/custom-cat-skins\/?/i.test(html)) {
+    crawlSignalErrors.push(`${relFile} links to unpublished kurocat.cc/en/custom-cat-skins/`);
+  }
+  if (/href="(?:https?:\/\/workshop\.kurocat\.cc\/|\/|\.?\/?)(?:community-plugins|mcp)\/README\.md/i.test(html)) {
+    crawlSignalErrors.push(`${relFile} contains internal workshop README.md link`);
   }
 
   // JSON-LD syntax & plugin SoftwareApplication + HowTo schema check
@@ -2832,6 +3006,12 @@ for (const metaFile of [SITEMAP_PATH, SITEMAP_MAIN_PATH, LLMS_TXT_PATH, LLMS_FUL
   if (/https?:\/\/www\.(?:workshop\.)?kurocat\.cc/i.test(content)) {
     linkErrors.push(`[DISALLOWED_WWW] ${relFile} contains www.kurocat.cc or www.workshop.kurocat.cc`);
   }
+  if (/https?:\/\/kurocat\.cc\/en\/custom-cat-skins\/?/i.test(content)) {
+    crawlSignalErrors.push(`${relFile} links to unpublished kurocat.cc/en/custom-cat-skins/`);
+  }
+  if (/https?:\/\/workshop\.kurocat\.cc\/[^\s"'<>]*README\.md/i.test(content)) {
+    crawlSignalErrors.push(`${relFile} contains internal workshop README.md URL`);
+  }
   for (const gm of content.matchAll(BARE_URL_CJK_RE)) {
     gluedUrlErrors.push(`${relFile}: ${gm[0]}`);
   }
@@ -2874,6 +3054,63 @@ for (const c of skinCollections) {
 
 const duplicateTitles = [...titleMap.entries()].filter(([, arr]) => arr.length > 1);
 const duplicateDescs = [...descMap.entries()].filter(([, arr]) => arr.length > 1);
+const duplicateH1s = [...h1Map.entries()].filter(([, arr]) => arr.length > 1);
+
+// Static HTML BFS crawl-depth & zero-orphan audit from "/" (must reach all 167 sitemap URLs in <= 2 hops)
+function urlPathToFile(urlPath) {
+  if (urlPath === "/") return path.join(ROOT, "index.html");
+  if (urlPath.endsWith("/")) return path.join(ROOT, urlPath.slice(1), "index.html");
+  return path.join(ROOT, urlPath.slice(1));
+}
+function extractStaticInternalRoutes(urlPath) {
+  const fp = urlPathToFile(urlPath);
+  if (!fs.existsSync(fp)) return [];
+  const rawHtml = fs.readFileSync(fp, "utf8");
+  const out = new Set();
+  for (const m of rawHtml.matchAll(/<a\b[^>]*\bhref\s*=\s*"([^"]+)"/gi)) {
+    let href = m[1];
+    if (href.startsWith("https://workshop.kurocat.cc/")) {
+      href = href.slice("https://workshop.kurocat.cc".length);
+    }
+    if (!href.startsWith("/")) continue;
+    const clean = href.split("#")[0].split("?")[0];
+    if (clean === "/" || clean.endsWith("/")) out.add(clean);
+  }
+  return [...out];
+}
+const bfsDist = new Map([["/", 0]]);
+const bfsQueue = ["/"];
+while (bfsQueue.length > 0) {
+  const cur = bfsQueue.shift();
+  const d = bfsDist.get(cur);
+  for (const nxt of extractStaticInternalRoutes(cur)) {
+    if (!bfsDist.has(nxt) && fs.existsSync(urlPathToFile(nxt))) {
+      bfsDist.set(nxt, d + 1);
+      bfsQueue.push(nxt);
+    }
+  }
+}
+const orphanPages = [];
+const deepPages = [];
+let maxStaticHops = 0;
+for (const u of urls) {
+  const p = new URL(u.loc).pathname;
+  if (!bfsDist.has(p)) {
+    orphanPages.push(p);
+  } else {
+    const d = bfsDist.get(p);
+    if (d > maxStaticHops) maxStaticHops = d;
+    if (d > 2) deepPages.push(`${p} (${d} hops)`);
+  }
+}
+for (const c of skinCollections) {
+  const p = `/collections/${c.slug}/`;
+  if (bfsDist.get(p) !== 1) deepPages.push(`${p} expected 1 hop from /, got ${bfsDist.get(p)}`);
+}
+for (const pObj of plugins) {
+  const p = `/plugins/${pObj.slug}/`;
+  if (bfsDist.get(p) !== 1) deepPages.push(`${p} expected 1 hop from /, got ${bfsDist.get(p)}`);
+}
 
 // Red-line preservation checks: Baidu verify file, MITNC-1.0, robots.txt Anthropic ban
 if (!fs.existsSync(path.join(ROOT, "baidu_verify_codeva-6I17CfazB8.html"))) {
@@ -2912,6 +3149,21 @@ if (duplicateDescs.length > 0) {
   console.error("❌ 发现重复 <meta name=\"description\">：\n" + duplicateDescs.map(([d, arr]) => `${d} -> ${arr.join(", ")}`).join("\n"));
   process.exit(1);
 }
+if (duplicateH1s.length > 0) {
+  console.error("❌ 发现重复 <h1>：\n" + duplicateH1s.map(([h, arr]) => `${h} -> ${arr.join(", ")}`).join("\n"));
+  process.exit(1);
+}
+if (orphanPages.length > 0 || deepPages.length > 0) {
+  console.error(
+    "❌ 发现静态 HTML 孤岛页或超过 2 跳的页面：\n" +
+      [...orphanPages.map((p) => `[ORPHAN] ${p}`), ...deepPages.map((p) => `[DEEP] ${p}`)].join("\n")
+  );
+  process.exit(1);
+}
+if (crawlSignalErrors.length > 0) {
+  console.error("❌ 发现抓取信号或未发布链接错误：\n" + crawlSignalErrors.join("\n"));
+  process.exit(1);
+}
 if (jsonLdErrors.length > 0) {
   console.error("❌ 发现 JSON-LD / Meta 语法错误：\n" + jsonLdErrors.join("\n"));
   process.exit(1);
@@ -2928,5 +3180,5 @@ if (collectionErrors.length > 0) {
 console.log(
   `Generated /skins/ (${skins.length}), /collections/ (${skinCollections.length} collections: ${skinCollections
     .map((c) => `${c.slug}=${c.skins.length}`)
-    .join(", ")}), /accessories/ (${accessories.length}), /keyboards/ (${keyboards.length}), /plugins/ (hub + ${plugins.length} standalone detail pages + .kuroplugin bundles), llms.txt, llms-full.txt, sitemap.xml + sitemap-main.xml (${urls.length} URLs). Verified 100% alt coverage (${totalImgCount} <img>), 0 duplicate titles/descriptions, valid JSON-LD, zero trailing-slash redirects, zero glued CJK URLs & zero local 404s across ${totalCheckedLinks} links in ${htmlFilesToAudit.length} HTML + 4 index files (version ${LATEST_VERSION_LABEL}).`
+    .join(", ")}, +${uncategorizedSkins.length} more on /collections/), /accessories/ (${accessories.length}), /keyboards/ (${keyboards.length}), /plugins/ (hub + ${plugins.length} standalone detail pages + .kuroplugin bundles), llms.txt, llms-full.txt, sitemap.xml + sitemap-main.xml (${urls.length} URLs). Verified 100% alt coverage (${totalImgCount} <img>), 0 duplicate titles/descriptions/H1s, 0 orphan pages, static HTML max hops=${maxStaticHops} (<=2 hops across all ${urls.length} sitemap URLs), valid JSON-LD, zero trailing-slash redirects, zero glued CJK URLs, zero README.md crawl leaks & zero local 404s across ${totalCheckedLinks} links in ${htmlFilesToAudit.length} HTML + 4 index files (version ${LATEST_VERSION_LABEL}).`
 );
