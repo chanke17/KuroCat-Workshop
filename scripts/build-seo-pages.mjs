@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
+import { validateSeo404 } from "./validate-seo-404.mjs";
 
 const ROOT = process.cwd();
 const COMMUNITY_DIR = path.join(ROOT, "community");
@@ -2796,6 +2797,107 @@ fs.writeFileSync(SITEMAP_PATH, sitemapXml, "utf8");
 fs.writeFileSync(SITEMAP_MAIN_PATH, sitemapXml, "utf8");
 
 // ============================================================
+// 7b. Generate root /404.html (bilingual, noindex/follow, disables Cloudflare Pages SPA 200 fallback)
+// ============================================================
+const NOT_FOUND_PATH = path.join(ROOT, "404.html");
+const notFoundHtml = `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 页面未找到 / Page Not Found | ${ENTITY_SHORT} 官方皮肤工坊与插件市场</title>
+  <meta name="description" content="您访问的页面不存在或网址包含多余字符。返回 KuroCat（chanke17/KuroCat · kurocat.cc）官方皮肤工坊首页、免费皮肤目录、官方插件市场、热门品种合集或 KuroCat 官网。Page not found on KuroCat Official Workshop." />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+  <style>${baseStyles}
+    .nf-card { background: #fff; border: 1px solid #e7dfd5; border-radius: 20px; padding: 34px 28px; margin: 18px 0 24px; }
+    .nf-head { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-bottom: 14px; }
+    .nf-cat { width: 72px; height: 72px; border-radius: 18px; background: #f3ede4; border: 1px solid #e7dfd5; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .nf-code { display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #524a44; background: #f3ede4; border: 1px solid #e7dfd5; border-radius: 999px; padding: 3px 10px; margin-bottom: 8px; }
+    .nf-card h1 { font-size: clamp(24px, 3.4vw, 32px); line-height: 1.28; margin: 0; color: #2b2623; }
+    .nf-sub { font-size: 15px; color: #524a44; margin: 10px 0 0; }
+    .nf-en { font-size: 14px; color: #6e655f; margin: 6px 0 0; }
+    .nf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 22px; }
+    .nf-link { display: block; background: #fbf8f3; border: 1px solid #e7dfd5; border-radius: 14px; padding: 14px 16px; text-decoration: none; transition: border-color 0.15s ease, transform 0.15s ease; }
+    .nf-link:hover { border-color: #2b2623; transform: translateY(-1px); }
+    .nf-link strong { display: block; font-size: 15px; color: #2b2623; margin-bottom: 4px; }
+    .nf-link span { display: block; font-size: 12.5px; color: #6e655f; line-height: 1.5; }
+    @media (max-width: 600px) {
+      body { padding: 20px 14px; }
+      .nf-card { padding: 24px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    ${navBar}
+    <section class="nf-card" aria-labelledby="not-found-heading">
+      <div class="nf-head">
+        <div class="nf-cat" aria-hidden="true">
+          <svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 28L17 11L29 20C31 19.6 33 19.6 35 20L47 11L50 28C53 32.5 54 37.5 53 43C51.5 51 43 56 32 56C21 56 12.5 51 11 43C10 37.5 11 32.5 14 28Z" fill="#2b2623"/>
+            <path d="M18.5 23.5L20 15.5L26.5 20.5L18.5 23.5Z" fill="#d99a9e"/>
+            <path d="M45.5 23.5L44 15.5L37.5 20.5L45.5 23.5Z" fill="#d99a9e"/>
+            <circle cx="23.5" cy="35.5" r="3.4" fill="#fbf8f3"/>
+            <circle cx="40.5" cy="35.5" r="3.4" fill="#fbf8f3"/>
+            <circle cx="24.4" cy="35.2" r="1.5" fill="#2b2623"/>
+            <circle cx="41.4" cy="35.2" r="1.5" fill="#2b2623"/>
+            <path d="M29.5 41.2L32 43.2L34.5 41.2" stroke="#f3ede4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M27.5 46C29.5 44.5 34.5 44.5 36.5 46" stroke="#f3ede4" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="nf-code">HTTP 404 · Not Found</span>
+          <h1 id="not-found-heading">页面未找到 · 小猫迷路了 / Page Not Found</h1>
+        </div>
+      </div>
+      <p class="nf-sub">你访问的页面不存在、已迁移，或链接末尾意外附带了多余标点/编码字符。请通过下方官方入口继续浏览 KuroCat 皮肤工坊与插件市场。</p>
+      <p class="nf-en">The page you requested could not be found on KuroCat Official Workshop (workshop.kurocat.cc). It may have moved, never existed, or included stray punctuation in the URL. Use the official links below to get back on track.</p>
+      <div class="cta-row">
+        <a class="cta" href="/">返回皮肤工坊首页 / Workshop Home</a>
+        <a class="sub" href="/skins/">浏览 ${skins.length} 款免费皮肤 / Skins</a>
+        <a class="sub" href="/plugins/">探索 ${plugins.length} 款官方插件 / Plugins</a>
+        <a class="sub" href="/collections/">热门猫咪合集 / Collections</a>
+        <a class="sub" href="https://kurocat.cc/">KuroCat 官网 / Official Site</a>
+      </div>
+      <div class="nf-grid" aria-label="推荐入口 / Recommended Destinations">
+        <a class="nf-link" href="/">
+          <strong>皮肤工坊与捏猫编辑器 / Workshop Home</strong>
+          <span>在线 2.5D 捏猫、本地传猫照生成皮肤与交互式广场。</span>
+        </a>
+        <a class="nf-link" href="/skins/">
+          <strong>社区皮肤目录（${skins.length} 款） / Skins Catalog</strong>
+          <span>全部免费 .kurocat 桌面小猫皮肤，免登录一键下载。</span>
+        </a>
+        <a class="nf-link" href="/plugins/">
+          <strong>官方插件市场（${plugins.length} 款） / Plugin Market</strong>
+          <span>下载 .kuroplugin 扩展插件，支持网页端 WebViewer 试玩。</span>
+        </a>
+        <a class="nf-link" href="/collections/">
+          <strong>热门猫咪品种合集（${skinCollections.length} 大合集） / Collections</strong>
+          <span>狸花、英短、暹罗布偶、小黑猫、橘猫三花、创意二创与白猫。</span>
+        </a>
+        <a class="nf-link" href="https://kurocat.cc/">
+          <strong>KuroCat 官网 / kurocat.cc</strong>
+          <span>下载纯原生三端 KuroCat ${LATEST_VERSION_LABEL}（macOS / Windows / Linux）。</span>
+        </a>
+        <a class="nf-link" href="https://kurocat.cc/download/">
+          <strong>下载 KuroCat ${LATEST_VERSION_LABEL} / Download</strong>
+          <span>官方直链下载与 Homebrew Tap 安装说明。</span>
+        </a>
+      </div>
+    </section>
+    ${footerBar}
+  </main>
+</body>
+</html>
+`;
+fs.writeFileSync(NOT_FOUND_PATH, notFoundHtml, "utf8");
+
+// ============================================================
 // 8. Comprehensive Integrity Audit:
 //    (a) 100% <img alt> coverage
 //    (b) Zero missing trailing-slash redirects on all kurocat.cc & workshop.kurocat.cc URLs
@@ -3123,6 +3225,12 @@ if (!licenseText.includes("MITNC-1.0")) {
 const robotsText = fs.existsSync(path.join(ROOT, "robots.txt")) ? fs.readFileSync(path.join(ROOT, "robots.txt"), "utf8") : "";
 if (!robotsText.includes("ClaudeBot") || !robotsText.includes("Disallow: /")) {
   entityBindingErrors.push("robots.txt missing Anthropic crawler Disallow rules");
+}
+
+// 404 / No-Soft-404 / Routing regression audit
+const seo404Audit = validateSeo404(ROOT);
+if (seo404Audit.errors.length > 0) {
+  crawlSignalErrors.push(...seo404Audit.errors.map((e) => `[404_AUDIT] ${e}`));
 }
 
 if (missingAlt.length > 0) {
