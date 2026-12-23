@@ -18,10 +18,15 @@ const LLMS_TXT_PATH = path.join(ROOT, "llms.txt");
 const LLMS_FULL_TXT_PATH = path.join(ROOT, "llms-full.txt");
 const TODAY = new Date().toISOString().slice(0, 10);
 
-const LATEST_VERSION = "1.9.2";
+const LATEST_VERSION = "1.10.0";
 const LATEST_VERSION_LABEL = `v${LATEST_VERSION}`;
+const LATEST_RELEASE_DATE = "2026-12-22";
+const LATEST_VERSION_SIZES =
+  "Windows 单文件 1.69 MB / zip 853 KB、macOS Universal 2.11 MB、Linux .deb 448–513 KB";
+const LATEST_VERSION_FEATURES =
+  "原生插件可视化设置窗口、听歌/游戏自动静音呼噜声、一键游戏模式与气泡字号 75%–200% 缩放";
 const LATEST_VERSION_HIGHLIGHT =
-  "三端顶头切换猫咪换肤加固、OBS 隐藏桌面透明捕获多屏视线精准追踪，Windows 纯原生单文件约 1.65 MB（< 2 MB，零 Electron / 零 Tauri）";
+  `${LATEST_RELEASE_DATE} 发布，${LATEST_VERSION_SIZES}，新增${LATEST_VERSION_FEATURES}（零 Electron / 零 Tauri）`;
 
 const ENTITY_TITLE_ZH = "KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）官方皮肤工坊与插件市场";
 const ENTITY_TITLE_EN = "Official Workshop & Plugin Market for KuroCat by chanke17 (kurocat.cc)";
@@ -112,6 +117,8 @@ const OFFICIAL_DESKTOP_APP_NODE = {
   applicationCategory: "DesktopEnhancementApplication",
   operatingSystem: "macOS, Windows, Linux",
   softwareVersion: LATEST_VERSION,
+  datePublished: LATEST_RELEASE_DATE,
+  fileSize: "1.69 MB",
   isAccessibleForFree: true,
   author: { "@id": "https://kurocat.cc/#chanke17" },
   publisher: { "@id": "https://kurocat.cc/#organization" },
@@ -168,11 +175,11 @@ const PLUGIN_HIGHLIGHTS = {
     seoTitle: "贴边探头桌宠插件（edge-peek-hide .kuroplugin 免费下载）| KuroCat（chanke17/KuroCat · kurocat.cc）官方插件市场",
     h1: "贴边探头 · 四方位边缘防遮挡桌宠插件（edge-peek-hide）",
     metaDesc:
-      "免费下载 KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）官方贴边探头桌宠插件（edge-peek-hide .kuroplugin）：一键藏起键鼠与尾巴让真猫贴在屏幕右/下/左/上四边扒边探头，支持网页端 WebViewer 实时试玩与 chanke17/KuroCat v1.9.2 桌面端联动。",
+      "免费下载 KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）官方贴边探头桌宠插件（edge-peek-hide .kuroplugin）：一键藏起键鼠与尾巴让真猫贴在屏幕右/下/左/上四边扒边探头，支持网页端 WebViewer 实时试玩与 chanke17/KuroCat v1.10.0 原生插件可视化设置窗口。",
     keywords: "贴边探头桌宠插件,屏幕边缘探头桌宠,edge-peek-hide,chanke17/KuroCat,kurocat.cc,KuroCat插件,.kuroplugin免费下载",
     features: [
-      "四方位贴边探头：支持屏幕右侧、底部、左侧与顶部四个边缘自由切换，隐藏键鼠与尾巴不挡全屏代码或视频。",
-      "可调扒边粉肉爪与弹性回弹：支持调节探头缩放比例（0.45x–0.95x）、透明度（0.4–1.0）、肉爪开关与弹性回弹动效。",
+      "四方位贴边探头：支持屏幕右侧、底部、左侧与顶部四个边缘自由切换，隐藏键鼠与尾巴不挡全屏代码或视频，绝配 v1.10.0 一键游戏模式。",
+      "可调扒边粉肉爪与弹性回弹：在 v1.10.0 原生插件可视化设置窗口中实时调节探头缩放比例（0.45x–0.95x）、透明度（0.4–1.0）、肉爪开关与弹性回弹动效。",
       "网页端 WebViewer 实时真猫预览：无需下载即可在浏览器切换四方位实时体验，桌面端全局热键与原生贴边持续接入 chanke17/KuroCat 宿主。",
     ],
     faqs: [
@@ -181,12 +188,12 @@ const PLUGIN_HIGHLIGHTS = {
         a: "本插件隶属 KuroCat（chanke17/KuroCat · 唯一官网 https://kurocat.cc/ ）官方插件市场（11 款免费 .kuroplugin 插件之一，与 qianyiai/KuroCat kurocat.org 无关）。前往 https://workshop.kurocat.cc/#plugins/edge-peek-hide 即可在网页端 WebViewer 免安装切换右/下/左/上四方位实时体验。",
       },
       {
-        q: "如何将 edge-peek-hide.kuroplugin 安装到 chanke17/KuroCat v1.9.2 桌面端？",
-        a: "在 https://kurocat.cc/download/ 下载安装纯原生桌面端 chanke17/KuroCat v1.9.2 后，点击本页按钮下载 edge-peek-hide.kuroplugin 并直接拖放到桌面小猫窗口松手即可导入；完整教程见 https://kurocat.cc/skins-and-plugins/ 。",
+        q: "如何将 edge-peek-hide.kuroplugin 安装到 chanke17/KuroCat v1.10.0 桌面端并调参？",
+        a: "在 https://kurocat.cc/download/ 下载安装纯原生桌面端 chanke17/KuroCat v1.10.0（Windows 单文件 1.69 MB / zip 853 KB、macOS Universal 2.11 MB、Linux .deb 448–513 KB）后，下载 edge-peek-hide.kuroplugin 直接拖放到桌面小猫窗口松手即可导入，并在 v1.10.0 新增的原生插件可视化设置窗口中调整探头方向与透明度；完整教程见 https://kurocat.cc/skins-and-plugins/ 。",
       },
       {
         q: "贴边探头插件在网页端与桌面端的能力边界是什么？",
-        a: "网页端 WebViewer 可完整驱动 2.5D 真猫在四方位贴边探头并隐藏键鼠尾巴；系统级全局热键与原生窗口贴边停靠由 chanke17/KuroCat 桌面宿主接口提供。",
+        a: "网页端 WebViewer 可完整驱动 2.5D 真猫在四方位贴边探头并隐藏键鼠尾巴；系统级全局热键与原生窗口贴边停靠由 chanke17/KuroCat 桌面宿主接口提供，全屏打游戏时还可配合 v1.10.0 一键游戏模式与听歌/游戏自动静音呼噜声。",
       },
     ],
   },
@@ -196,21 +203,21 @@ const PLUGIN_HIGHLIGHTS = {
     seoTitle: "摸耳弹跳桌宠互动插件（ear-boing-pet .kuroplugin 免费下载）| KuroCat（chanke17/KuroCat · kurocat.cc）官方插件市场",
     h1: "摸耳弹跳 · 折耳回弹与爱心互动桌宠插件（ear-boing-pet）",
     metaDesc:
-      "免费下载 KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）官方摸耳弹跳桌宠插件（ear-boing-pet .kuroplugin）：轻抚或点击真猫左右耳触发柔软折耳回弹、动效弧线与淡粉小爱心，支持网页端 WebViewer 实时试玩与 chanke17/KuroCat v1.9.2 拖放安装。",
+      "免费下载 KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）官方摸耳弹跳桌宠插件（ear-boing-pet .kuroplugin）：轻抚或点击真猫左右耳触发柔软折耳回弹、动效弧线与淡粉小爱心，支持网页端 WebViewer 实时试玩与 chanke17/KuroCat v1.10.0 拖放安装及可视化设置。",
     keywords: "摸耳弹跳桌宠插件,撸猫折耳回弹插件,ear-boing-pet,chanke17/KuroCat,kurocat.cc,KuroCat插件,.kuroplugin",
     features: [
       "真猫左右耳独立弹性物理：悬停或点击小猫左右耳实时触发柔软折耳回弹，完整保留 65% 机械键盘与鼠标场景。",
-      "四套耳畔特效与配色：支持淡粉小爱心、暖金星芒、俏皮音符与纯动效弧线，并可自由调节耳尖弹力强度（0.5x–1.6x）。",
-      "零侵入最小权限：仅使用 events:hover、overlay:render 与 cat:visual-state，在网页端 WebViewer 与 chanke17/KuroCat 桌面端均可流畅互动。",
+      "四套耳畔特效与可视化调参：支持淡粉小爱心、暖金星芒、俏皮音符与纯动效弧线，可在 v1.10.0 原生插件可视化设置窗口直接微调耳尖弹力强度（0.5x–1.6x）。",
+      "零侵入最小权限：仅使用 events:hover、overlay:render 与 cat:visual-state，在网页端 WebViewer 与 chanke17/KuroCat v1.10.0 桌面端均可流畅互动。",
     ],
     faqs: [
       {
         q: "摸耳弹跳插件（ear-boing-pet）支持哪些触发方式与特效？",
-        a: "支持「悬停 / 点击触发」与「仅点击触发」两种模式，提供淡粉小爱心、暖金星芒、俏皮音符与仅折耳动效线 4 种耳畔特效，弹力强度可在 0.5x–1.6x 间自由微调。",
+        a: "支持「悬停 / 点击触发」与「仅点击触发」两种模式，提供淡粉小爱心、暖金星芒、俏皮音符与仅折耳动效线 4 种耳畔特效，在 v1.10.0 原生插件可视化设置窗口中可实时将弹力强度在 0.5x–1.6x 间自由微调。",
       },
       {
-        q: "如何安装 ear-boing-pet.kuroplugin 到 KuroCat（chanke17/KuroCat · kurocat.cc）桌面端？",
-        a: "从 https://kurocat.cc/download/ 安装纯原生 chanke17/KuroCat v1.9.2（macOS Swift / Windows Win32 C++17 / Linux GTK3）后，下载本页 ear-boing-pet.kuroplugin 拖放到桌面小猫窗口松手即可启用。",
+        q: "如何安装 ear-boing-pet.kuroplugin 到 KuroCat（chanke17/KuroCat · kurocat.cc）v1.10.0 桌面端？",
+        a: "从 https://kurocat.cc/download/ 安装纯原生 chanke17/KuroCat v1.10.0（macOS Universal 2.11 MB / Windows 单文件 1.69 MB · zip 853 KB / Linux .deb 448–513 KB）后，下载本页 ear-boing-pet.kuroplugin 拖放到桌面小猫窗口松手即可启用，无需手工改 JSON。",
       },
       {
         q: "下载前可以先在浏览器摸耳朵试玩吗？",
@@ -224,21 +231,21 @@ const PLUGIN_HIGHLIGHTS = {
     seoTitle: "音乐律动头戴耳机桌宠插件（music-beat-pulse .kuroplugin 免费下载）| KuroCat（chanke17/KuroCat · kurocat.cc）官方插件市场",
     h1: "音乐律动 · 头戴耳机与低音波纹桌宠插件（music-beat-pulse）",
     metaDesc:
-      "免费下载 KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）官方音乐律动桌宠插件（music-beat-pulse .kuroplugin）：为桌面真猫戴上头戴耳机并随 BPM 低音节拍泛起同心圆波纹与漂浮音符，支持网页端 WebViewer 实时试玩。",
+      "免费下载 KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）官方音乐律动桌宠插件（music-beat-pulse .kuroplugin）：为桌面真猫戴上头戴耳机并随 BPM 低音节拍泛起同心圆波纹与漂浮音符，搭配 v1.10.0 听歌/游戏自动静音呼噜声与原生插件可视化设置窗口。",
     keywords: "音乐律动桌宠插件,桌宠戴耳机打节拍,music-beat-pulse,chanke17/KuroCat,kurocat.cc,KuroCat插件,.kuroplugin",
     features: [
       "三款头戴耳机配色：内置珊瑚暖橙、琥珀暖金与雾蓝电青配色，精准贴合真猫双耳与头顶轮廓。",
-      "可调 BPM 与低音波纹：支持 70–170 BPM 节拍调节、低音波纹强度（0.4x–1.6x）、漂浮小音符与随节拍轻点头联动。",
+      "可调 BPM 与 v1.10.0 听歌绝配：在 v1.10.0 原生插件可视化设置窗口直接调节 70–170 BPM 节拍、低音波纹强度（0.4x–1.6x）与轻点头联动，配合 v1.10.0 听歌/游戏自动静音呼噜声不打扰音乐氛围。",
       "网页实时演示 + 桌面端联动规划：网页端 WebViewer 通过模拟节拍即时体验，桌面端系统音频 FFT 实时采集持续对接 chanke17/KuroCat 宿主。",
     ],
     faqs: [
       {
         q: "音乐律动插件（music-beat-pulse）支持自定义节拍与耳机颜色吗？",
-        a: "支持。可在 70–170 BPM 间微调节拍速度，切换珊瑚暖橙、琥珀暖金、雾蓝电青三种耳机配色，并控制低音波纹强度、漂浮小音符与随节拍轻点头。",
+        a: "支持。可在 v1.10.0 原生插件可视化设置窗口中于 70–170 BPM 间微调节拍速度，切换珊瑚暖橙、琥珀暖金、雾蓝电青三种耳机配色，并控制低音波纹强度、漂浮小音符与随节拍轻点头；同时 v1.10.0 新增听歌/游戏自动静音呼噜声，听歌时不抢戏。",
       },
       {
-        q: "如何在 KuroCat（chanke17/KuroCat · kurocat.cc）桌面端安装 music-beat-pulse.kuroplugin？",
-        a: "在 https://kurocat.cc/download/ 安装纯原生 chanke17/KuroCat v1.9.2 后，点击本页下载 music-beat-pulse.kuroplugin 并拖放到桌面小猫窗口松手即可启用；详见 https://kurocat.cc/skins-and-plugins/ 。",
+        q: "如何在 KuroCat（chanke17/KuroCat · kurocat.cc）v1.10.0 桌面端安装 music-beat-pulse.kuroplugin？",
+        a: "在 https://kurocat.cc/download/ 安装纯原生 chanke17/KuroCat v1.10.0 后，点击本页下载 music-beat-pulse.kuroplugin 并拖放到桌面小猫窗口松手即可启用，随后右键打开原生插件可视化设置窗口调参；详见 https://kurocat.cc/skins-and-plugins/ 。",
       },
       {
         q: "这款插件支持在浏览器先试玩吗？会收集系统音频吗？",
@@ -252,12 +259,12 @@ const PLUGIN_HIGHLIGHTS = {
     seoTitle: "说话张嘴口型同步直播桌宠插件（voice-mouth-sync .kuroplugin 免费下载）| KuroCat（chanke17/KuroCat · kurocat.cc）官方插件市场",
     h1: "说话张嘴 · 口型同步与轻声波直播桌宠插件（voice-mouth-sync）",
     metaDesc:
-      "免费下载 KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）官方说话张嘴桌宠插件（voice-mouth-sync .kuroplugin）：随说话音量实时张合胡须间小嘴并绽放 3 道珊瑚橙声波，绝不自动申请麦克风权限，适配 OBS 直播与网页端 WebViewer 试玩。",
+      "免费下载 KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）官方说话张嘴桌宠插件（voice-mouth-sync .kuroplugin）：随说话音量实时张合胡须间小嘴并绽放 3 道珊瑚橙声波，绝不自动申请麦克风权限，适配 v1.10.0 OBS 直播、可视化设置窗口与网页端 WebViewer 试玩。",
     keywords: "说话张嘴桌宠插件,直播口型同步桌宠,voice-mouth-sync,OBS桌宠插件,chanke17/KuroCat,kurocat.cc,.kuroplugin",
     features: [
       "实时口型同步与声波弧线：随音量大小在真猫胡须间平滑张合粉嫩小嘴，脸颊旁同步绽放 3 道柔和声波，直播连麦节目效果拉满。",
       "隐私优先零弹窗：网页端通过音量滑块与内置模拟说话演示交互，绝不自动弹窗申请浏览器麦克风权限。",
-      "可调灵敏度与静音门限：支持 0.5x–2.0x 张嘴灵敏度、0.04–0.40 静音门限与声波配色自定义，完美配合 chanke17/KuroCat v1.9.2 OBS 透明捕获。",
+      "可调灵敏度与 v1.10.0 直播搭档：可在 v1.10.0 原生插件可视化设置窗口调整 0.5x–2.0x 张嘴灵敏度、0.04–0.40 静音门限与声波配色，完美配合 OBS 透明捕获与气泡字号 75%–200% 缩放。",
     ],
     faqs: [
       {
@@ -266,11 +273,11 @@ const PLUGIN_HIGHLIGHTS = {
       },
       {
         q: "适合配合 OBS 直播间透明叠加使用吗？",
-        a: "非常适合。KuroCat（chanke17/KuroCat · kurocat.cc）v1.9.2 支持 OBS 隐藏桌面透明捕获与多屏视线精准追踪，叠加本插件即可在直播说话时让桌面小猫同步张嘴，配置见 https://kurocat.cc/obs-guide/ 。",
+        a: "非常适合。KuroCat（chanke17/KuroCat · kurocat.cc）v1.10.0 支持 OBS 隐藏桌面透明捕获、多屏视线精准追踪、气泡字号 75%–200% 缩放与听歌/游戏自动静音呼噜声，叠加本插件即可在直播说话时让桌面小猫同步张嘴，配置见 https://kurocat.cc/obs-guide/ 。",
       },
       {
-        q: "如何将 voice-mouth-sync.kuroplugin 安装到 chanke17/KuroCat 桌面端？",
-        a: "在 https://kurocat.cc/download/ 下载安装 chanke17/KuroCat v1.9.2 后，点击本页下载 voice-mouth-sync.kuroplugin 拖放到桌面小猫窗口松手即可启用。",
+        q: "如何将 voice-mouth-sync.kuroplugin 安装到 chanke17/KuroCat v1.10.0 桌面端？",
+        a: "在 https://kurocat.cc/download/ 下载安装 chanke17/KuroCat v1.10.0 后，点击本页下载 voice-mouth-sync.kuroplugin 拖放到桌面小猫窗口松手即可启用，并通过原生插件可视化设置窗口微调灵敏度与静音门限。",
       },
     ],
   },
@@ -280,17 +287,17 @@ const PLUGIN_HIGHLIGHTS = {
     seoTitle: "桌面番茄专注钟桌宠插件（pomodoro-timer .kuroplugin 免费下载）| KuroCat（chanke17/KuroCat · kurocat.cc）官方插件市场",
     h1: "番茄专注钟 · 倒计时桌宠插件（pomodoro-timer）",
     metaDesc:
-      "免费下载 KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）官方桌面番茄专注钟桌宠插件（pomodoro-timer .kuroplugin）：支持番茄钟、最长 12 小时倒计时与计次秒表，到点轻风铃提醒、滚轮直调与原位抽屉调时，支持网页端 WebViewer 实时试玩与三端拖放安装。",
+      "免费下载 KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）官方桌面番茄专注钟桌宠插件（pomodoro-timer .kuroplugin）：支持番茄钟、最长 12 小时倒计时与计次秒表，到点轻风铃提醒、滚轮直调与 v1.10.0 原生插件可视化设置窗口，支持网页端 WebViewer 试玩。",
     keywords: "桌面番茄专注钟桌宠插件,桌宠番茄钟,KuroCat番茄钟插件,chanke17/KuroCat,kurocat.cc,桌面悬浮倒计时,pomodoro-timer,.kuroplugin免费下载",
     features: [
       "三模式合一：内置 25/5 番茄专注钟、最长 12 小时自由倒计时与带计次列表的桌面秒表。",
       "打字节拍呼吸脉动：专注期间随键盘节奏轻柔呼吸，阶段结束时播放清脆轻风铃提醒并让小猫开心庆祝。",
-      "不抢焦点高效调时：支持鼠标滚轮直调与原位展开调时抽屉，提供紧凑迷你模式与四角停靠自定义。",
+      "不抢焦点高效调时：支持鼠标滚轮直调、原位展开调时抽屉与 v1.10.0 原生插件可视化设置窗口，提供紧凑迷你模式与四角停靠自定义。",
     ],
     faqs: [
       {
         q: "桌面番茄专注钟桌宠插件（pomodoro-timer）怎么在电脑上使用？",
-        a: "在本页免费下载 pomodoro-timer.kuroplugin 后，直接拖放到运行中的 KuroCat（chanke17/KuroCat · 唯一官网 https://kurocat.cc/ ）v1.9.2 桌面小猫窗口即可立即启用；也支持在网页端 WebViewer 免安装实时试玩全部番茄钟、倒计时与秒表模式。",
+        a: "在本页免费下载 pomodoro-timer.kuroplugin 后，直接拖放到运行中的 KuroCat（chanke17/KuroCat · 唯一官网 https://kurocat.cc/ ）v1.10.0 桌面小猫窗口即可立即启用，并在 v1.10.0 原生插件可视化设置窗口自由微调专注时长与停靠位置；也支持在网页端 WebViewer 免安装实时试玩。",
       },
       {
         q: "这款桌宠番茄钟支持多长的倒计时和声音提醒吗？",
@@ -308,12 +315,12 @@ const PLUGIN_HIGHLIGHTS = {
     seoTitle: "密码输入小猫捂眼桌宠插件（paw-cover-privacy .kuroplugin 免费下载）| KuroCat（chanke17/KuroCat · kurocat.cc）官方插件市场",
     h1: "密码捂眼隐私守护桌宠插件（paw-cover-privacy）",
     metaDesc:
-      "免费下载 KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）官方密码输入小猫捂眼桌宠插件（paw-cover-privacy .kuroplugin）：检测密码框聚焦时小猫自动双爪捂眼、害羞偷瞄或乖巧闭眼，仅接收布尔状态信号绝不采集密码字符，支持网页端 WebViewer 试玩。",
+      "免费下载 KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）官方密码输入小猫捂眼桌宠插件（paw-cover-privacy .kuroplugin）：检测密码框聚焦时小猫自动双爪捂眼、害羞偷瞄或乖巧闭眼，仅接收布尔状态信号绝不采集密码字符，支持 v1.10.0 可视化设置窗口与网页试玩。",
     keywords: "密码输入小猫捂眼桌宠插件,桌宠隐私保护插件,小猫捂眼动画,paw-cover-privacy,chanke17/KuroCat,kurocat.cc,.kuroplugin",
     features: [
       "三种可爱回避动作：支持双爪捂眼、害羞偷瞄与乖巧闭眼三种触发姿态，仪式感满满。",
       "极致隐私边界：仅接收操作系统安全输入框的布尔开关信号，绝不读取、缓存或上报任何密码字符。",
-      "可定制守护徽章：支持四方位停靠、自定义守护主题色、空闲自动隐藏与保护态光环波纹。",
+      "v1.10.0 可视化定制守护徽章：在原生插件可视化设置窗口一键配置四方位停靠、守护主题色、空闲自动隐藏与保护态光环波纹。",
     ],
     faqs: [
       {
@@ -322,7 +329,7 @@ const PLUGIN_HIGHLIGHTS = {
       },
       {
         q: "可以自定义小猫捂眼的动作样式吗？",
-        a: "可以。在插件设置面板中可一键切换「双爪捂眼」「害羞偷瞄」「乖巧闭眼」三种姿态，并自定义隐私守护徽章的颜色、位置与空闲隐藏策略。",
+        a: "可以。在 KuroCat v1.10.0 原生插件可视化设置窗口（或网页端 WebViewer 面板）中可一键切换「双爪捂眼」「害羞偷瞄」「乖巧闭眼」三种姿态，并自定义隐私守护徽章的颜色、位置与空闲隐藏策略。",
       },
       {
         q: "下载前可以先体验密码输入小猫捂眼效果吗？",
@@ -336,17 +343,17 @@ const PLUGIN_HIGHLIGHTS = {
     seoTitle: "打字连击特效与 WPM 测速桌宠插件（typing-combo-fx .kuroplugin 免费下载）| KuroCat（chanke17/KuroCat · kurocat.cc）官方插件市场",
     h1: "连击计数与星光粒子 · WPM 测速桌宠插件（typing-combo-fx）",
     metaDesc:
-      "免费下载 KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）官方打字连击特效与 WPM 测速桌宠插件（typing-combo-fx .kuroplugin）：敲击键盘绽放星光、赛博霓虹、樱花与炽热余烬粒子，实时统计连击数与打字速度，只收节拍不记录文本，支持网页端试玩。",
+      "免费下载 KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）官方打字连击特效与 WPM 测速桌宠插件（typing-combo-fx .kuroplugin）：敲击键盘绽放星光、赛博霓虹、樱花与炽热余烬粒子，实时统计连击数与打字速度，适配 v1.10.0 原生可视化设置窗口与网页试玩。",
     keywords: "打字连击特效与WPM测速桌宠插件,桌面打字特效插件,打字速度WPM插件,typing-combo-fx,chanke17/KuroCat,kurocat.cc,.kuroplugin",
     features: [
-      "四大粒子主题：内置星光流金、赛博霓虹、樱花飘落与炽热余烬四套轻量粒子特效，键帽上方实时绽放。",
+      "四大粒子主题：内置星光流金、赛博霓虹、樱花飘落与炽热余烬四套轻量粒子特效，可在 v1.10.0 原生插件可视化设置窗口实时切换。",
       "实时连击与打字测速：同步统计当前连续击键 Combo 数与实时 KPM / WPM 打字速度，码字写代码更有节奏感。",
       "零明文安全设计：仅接收打字节拍脉冲事件，绝不记录、存储或上传具体输入文字。",
     ],
     faqs: [
       {
         q: "打字连击特效与 WPM 测速插件（typing-combo-fx）支持哪些粒子风格？",
-        a: "内置星光流金（starlight）、赛博霓虹（neon）、樱花飘落（sakura）与炽热余烬（ember）4 套主题，并可自由调节单次击键粒子数量、连击保持时长以及是否显示连击数与 KPM/WPM 速度徽章。",
+        a: "内置星光流金（starlight）、赛博霓虹（neon）、樱花飘落（sakura）与炽热余烬（ember）4 套主题，在 v1.10.0 原生插件可视化设置窗口可自由调节单次击键粒子数量、连击保持时长以及是否显示连击数与 KPM/WPM 速度徽章。",
       },
       {
         q: "统计打字速度（WPM/KPM）时会记录我打的文字内容吗？",
@@ -354,7 +361,7 @@ const PLUGIN_HIGHLIGHTS = {
       },
       {
         q: "开启粒子特效会让桌宠变卡或占用大量 CPU 吗？",
-        a: "不会。KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）v1.9.2 本体为纯原生零 Electron 架构（Windows 单文件约 1.65 MB），插件粒子数量支持在 4–24 间按需微调，日常编程写作与 OBS 直播均可丝滑运行。",
+        a: "不会。KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）v1.10.0 本体为纯原生零 Electron 架构（Windows 单文件 1.69 MB / zip 853 KB、macOS Universal 2.11 MB、Linux .deb 448–513 KB），插件粒子数量支持在 4–24 间按需微调，打游戏时还可开启 v1.10.0 一键游戏模式。",
       },
     ],
   },
@@ -364,21 +371,21 @@ const PLUGIN_HIGHLIGHTS = {
     seoTitle: "大小写 CapsLock 桌面提示插件（caps-lock-indicator .kuroplugin 免费下载）| KuroCat（chanke17/KuroCat · kurocat.cc）官方插件市场",
     h1: "大小写锁定极简徽章桌宠插件（caps-lock-indicator）",
     metaDesc:
-      "免费下载 KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）官方大小写 CapsLock 桌面提示桌宠插件（caps-lock-indicator .kuroplugin）：实时同步物理键盘大写锁定状态，提供机械键帽、极简圆点与霓虹指示灯三种样式，避免输密码与写代码误开大写。",
+      "免费下载 KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）官方大小写 CapsLock 桌面提示桌宠插件（caps-lock-indicator .kuroplugin）：实时同步物理键盘大写锁定状态，提供机械键帽、极简圆点与霓虹指示灯三种样式，适配 v1.10.0 原生插件可视化设置窗口。",
     keywords: "大小写CapsLock桌面提示插件,CapsLock状态指示器,桌面大写锁定提示,caps-lock-indicator,chanke17/KuroCat,kurocat.cc,.kuroplugin",
     features: [
       "实时响应物理键盘：精准同步系统 Caps Lock 开关，远离输错密码与代码变量大小写误触的烦恼。",
-      "三种精致风格：支持机械键帽、极简圆点与霓虹指示灯样式，可自由调整缩放比例（0.8x–1.5x）与强调色。",
+      "三种精致风格与可视化配置：支持机械键帽、极简圆点与霓虹指示灯样式，可在 v1.10.0 原生插件可视化设置窗口自由调整缩放比例（0.8x–1.5x）与强调色。",
       "四角自由停靠：支持左上/右上/左下/右下灵活摆放，并可设置关闭大写时自动隐藏或保留柔和待机态。",
     ],
     faqs: [
       {
         q: "大小写 CapsLock 桌面提示插件（caps-lock-indicator）支持哪些显示样式？",
-        a: "提供「机械键帽」「极简圆点」「霓虹指示灯」三种风格，可自定义点亮强调色、停靠角落、缩放倍率以及关闭大写时是否保持柔和待机显示。",
+        a: "提供「机械键帽」「极简圆点」「霓虹指示灯」三种风格，可在 v1.10.0 原生插件可视化设置窗口自定义点亮强调色、停靠角落、缩放倍率以及关闭大写时是否保持柔和待机显示。",
       },
       {
         q: "无灯机械键盘或 MacBook 配合外接键盘能用这个大小写提示插件吗？",
-        a: "非常适合！很多客制化 65% 机械键盘没有独立 CapsLock 指示灯，开启本插件后 chanke17/KuroCat 小猫角落会第一时间高亮提示当前大小写状态，支持 Windows、macOS 与 Linux 三端。",
+        a: "非常适合！很多客制化 65% 机械键盘没有独立 CapsLock 指示灯，开启本插件后 chanke17/KuroCat v1.10.0 小猫角落会第一时间高亮提示当前大小写状态，支持 Windows、macOS 与 Linux / 统信 UOS 三端。",
       },
       {
         q: "这款插件需要什么权限？",
@@ -392,21 +399,21 @@ const PLUGIN_HIGHLIGHTS = {
     seoTitle: "鼠标悬停半透明防遮挡桌宠插件（hover-transparent .kuroplugin 免费下载）| KuroCat（chanke17/KuroCat · kurocat.cc）官方插件市场",
     h1: "悬停半透明躲避桌宠插件（hover-transparent）",
     metaDesc:
-      "免费下载 KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）官方鼠标悬停半透明防遮挡桌宠插件（hover-transparent .kuroplugin）：指针靠近小猫自动平滑淡出为半透明，不遮挡底层代码、IDE 按钮与文档文字，移开后自动恢复，支持网页端实时试玩。",
+      "免费下载 KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）官方鼠标悬停半透明防遮挡桌宠插件（hover-transparent .kuroplugin）：指针靠近小猫自动平滑淡出为半透明，不遮挡底层代码、IDE 按钮与文档文字，适配 v1.10.0 可视化设置窗口与一键游戏模式。",
     keywords: "鼠标悬停半透明桌宠插件,桌宠防遮挡透明插件,hover-transparent,chanke17/KuroCat,kurocat.cc,.kuroplugin免费下载",
     features: [
       "平滑防遮挡：鼠标悬停到小猫身上时自动淡出至设定透明度（0.15–0.85），一眼看清底层按钮与代码行。",
-      "精细手感调节：可自定义淡入淡出时长（60–800 ms）、移开恢复延迟，以及是否连带机械键盘区域一起半透明。",
-      "小屏笔记本救星：让 13/14 寸笔记本或单屏办公用户在全天候挂着桌面小猫的同时完全不被遮挡。",
+      "v1.10.0 可视化精细手感调节：在原生插件可视化设置窗口调节淡入淡出时长（60–800 ms）、移开恢复延迟，以及是否连带机械键盘区域一起半透明。",
+      "小屏笔记本与游戏绝配：让 13/14 寸笔记本或单屏办公用户在全天候挂着桌面小猫的同时完全不被遮挡，全屏娱乐时还可一键切入 v1.10.0 游戏模式。",
     ],
     faqs: [
       {
         q: "悬停半透明躲避插件（hover-transparent）可以调透明度数值吗？",
-        a: "可以。在设置面板中支持 0.15 至 0.85 精细调节悬停透明度、60 至 800 ms 渐变过渡时长与移开后的恢复延迟，还能选择是否包含键盘与鼠标区域。",
+        a: "可以。在 KuroCat v1.10.0 原生插件可视化设置窗口中支持 0.15 至 0.85 精细调节悬停透明度、60 至 800 ms 渐变过渡时长与移开后的恢复延迟，还能选择是否包含键盘与鼠标区域。",
       },
       {
-        q: "和 chanke17/KuroCat 自带的窗口置顶功能冲突吗？",
-        a: "完全不冲突，反而是黄金搭档：保持桌宠常驻置顶陪伴的同时，只要光标经过小猫区域就会柔和变淡让出视野，移开鼠标即刻恢复清晰。",
+        q: "和 chanke17/KuroCat 自带的窗口置顶及一键游戏模式冲突吗？",
+        a: "完全不冲突，反而是黄金搭档：日常办公开启窗口置顶与悬停半透明，光标经过小猫即柔和让出视野；进入全屏游戏时可启用 v1.10.0 一键游戏模式与听歌/游戏自动静音呼噜声。",
       },
       {
         q: "如何先在浏览器里预览悬停半透明效果？",
@@ -420,25 +427,25 @@ const PLUGIN_HIGHLIGHTS = {
     seoTitle: "换肤转场动画与台词气泡桌宠插件（skin-swap-theater .kuroplugin 免费下载）| KuroCat（chanke17/KuroCat · kurocat.cc）官方插件市场",
     h1: "换肤交班小剧场桌宠插件（skin-swap-theater）",
     metaDesc:
-      "免费下载 KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）官方换肤交班小剧场桌宠插件（skin-swap-theater .kuroplugin）：配合 chanke17/KuroCat v1.9.2 顶头切换猫咪与 143 款免费皮肤库，每次换肤演绎剧场帷幕、星光闪变或弹跳登场动画与漫画台词气泡。",
+      "免费下载 KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）官方换肤交班小剧场桌宠插件（skin-swap-theater .kuroplugin）：配合 chanke17/KuroCat v1.10.0 顶头切换猫咪、气泡字号 75%–200% 缩放与 143 款免费皮肤库，每次换肤演绎剧场帷幕、星光闪变或弹跳登场动画。",
     keywords: "桌宠换肤转场动画插件,换肤台词气泡插件,直播桌宠互动插件,skin-swap-theater,chanke17/KuroCat,kurocat.cc,.kuroplugin",
     features: [
       "三大换肤演出：切换皮肤时自动播放剧场帷幕、星光闪变或弹跳登场转场，直播切猫节目效果拉满。",
-      "三款漫画气泡主题：支持暖纸漫画、剧场暗夜与蜜桃糖果台词气泡，停留时长 2–8 秒自由调节。",
-      "绝配 v1.9.2 顶头切猫：与 chanke17/KuroCat v1.9.2 三端顶头切换猫咪与 143 款社区免费皮肤库无缝配合，每次交班都有仪式感。",
+      "三款漫画气泡主题与字号适配：支持暖纸漫画、剧场暗夜与蜜桃糖果台词气泡，可在 v1.10.0 原生插件可视化设置窗口调停留时长（2–8 秒），并与 v1.10.0 气泡字号 75%–200% 缩放相得益彰。",
+      "绝配 v1.10.0 顶头切猫：与 chanke17/KuroCat v1.10.0 三端顶头切换猫咪与 143 款社区免费皮肤库无缝配合，每次交班都有仪式感。",
     ],
     faqs: [
       {
         q: "换肤交班小剧场插件（skin-swap-theater）如何触发转场动画？",
-        a: "安装后，每当你通过 KuroCat（chanke17/KuroCat · kurocat.cc）v1.9.2 顶头切换猫咪、右键换装或拖入新的 .kurocat 皮肤时，插件会自动监听 events:skin-swap 事件并播放转场与漫画交班台词。",
+        a: "安装后，每当你通过 KuroCat（chanke17/KuroCat · kurocat.cc）v1.10.0 顶头切换猫咪、右键换装或拖入新的 .kurocat 皮肤时，插件会自动监听 events:skin-swap 事件并播放转场与漫画交班台词。",
       },
       {
         q: "支持 OBS 直播透明捕获叠加展示吗？",
-        a: "支持。chanke17/KuroCat v1.9.2 进一步优化了 OBS 隐藏桌面透明捕获与多屏视线精准追踪，配合本插件在直播间切换小豆泥、艾露猫或经典默认狸花猫时互动感极佳，详见 https://kurocat.cc/obs-guide/ 。",
+        a: "支持。chanke17/KuroCat v1.10.0 支持 OBS 隐藏桌面透明捕获、多屏视线精准追踪与气泡字号 75%–200% 缩放，配合本插件在直播间切换小豆泥、艾露猫或经典默认狸花猫时互动感极佳，详见 https://kurocat.cc/obs-guide/ 。",
       },
       {
         q: "可以自定义台词气泡风格和停留时间吗？",
-        a: "可以。内置暖纸漫画、剧场暗夜、蜜桃糖果三种气泡样式，支持 2–8 秒停留时长调节以及开场欢迎台词开关。",
+        a: "可以。内置暖纸漫画、剧场暗夜、蜜桃糖果三种气泡样式，在 v1.10.0 原生插件可视化设置窗口支持 2–8 秒停留时长调节以及开场欢迎台词开关。",
       },
     ],
   },
@@ -448,11 +455,11 @@ const PLUGIN_HIGHLIGHTS = {
     seoTitle: "前台应用自动联动桌宠插件（app-focus-mood .kuroplugin 桌面端专属）| KuroCat（chanke17/KuroCat · kurocat.cc）官方插件市场",
     h1: "前台应用自动换装 · 桌面端联动插件（app-focus-mood）",
     metaDesc:
-      "了解并下载 KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）官方前台应用自动联动桌宠插件示例（app-focus-mood .kuroplugin）：11 款官方插件中 1 款仅桌面端联动示例，根据前台应用自动呼应小猫氛围状态，含权限隔离与开发者参考。",
+      "了解并下载 KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）官方前台应用自动联动桌宠插件示例（app-focus-mood .kuroplugin）：11 款官方插件中 1 款仅桌面端联动示例，适配 v1.10.0 原生插件可视化设置窗口与一键游戏模式。",
     keywords: "前台应用联动桌宠插件,自动切换桌宠氛围,app-focus-mood,chanke17/KuroCat,kurocat.cc,KuroCat桌面端插件,.kuroplugin开发者示例",
     features: [
-      "场景化桌面联动：识别编程 IDE、设计软件、音乐播放器与浏览器等前台应用类别，让 chanke17/KuroCat 小猫状态自然呼应当前工作流。",
-      "清晰声明桌面原生能力：作为 `.kuroplugin` v1 桌面端专属能力示范，显式声明 `os:active-window-process` 与 `desktop:auto-skin-switcher`。",
+      "场景化桌面联动：识别编程 IDE、设计软件、音乐播放器与浏览器等前台应用类别，让 chanke17/KuroCat v1.10.0 小猫状态自然呼应当前工作流。",
+      "清晰声明桌面原生能力：作为 `.kuroplugin` v1 桌面端专属能力示范，显式声明 `os:active-window-process` 与 `desktop:auto-skin-switcher`，并可通过 v1.10.0 原生插件可视化设置窗口管理参数。",
       "透明浏览器边界说明：11 款官方插件中 10 款支持网页端 WebViewer 交互预览，本款作为 1 款仅桌面端插件会诚实标识原因。",
     ],
     faqs: [
@@ -462,7 +469,7 @@ const PLUGIN_HIGHLIGHTS = {
       },
       {
         q: "如何查看或下载 app-focus-mood 插件源码作为开发参考？",
-        a: "可以直接点击本页按钮下载 app-focus-mood.kuroplugin 插件包，或在 GitHub 仓库 chanke17/KuroCat-Workshop 查看 community-plugins/app-focus-mood/ 目录与完整开发规范。",
+        a: "可以直接点击本页按钮下载 app-focus-mood.kuroplugin 插件包并拖入 chanke17/KuroCat v1.10.0（支持原生插件可视化设置窗口），或在 GitHub 仓库 chanke17/KuroCat-Workshop 查看 community-plugins/app-focus-mood/ 目录与完整开发规范。",
       },
       {
         q: "哪些官方插件支持在网页端 WebViewer 直接免费试玩？",
@@ -641,12 +648,16 @@ const SKIN_COLLECTION_DEFS = [
         a: `在本合集页即可免费免登录下载全部 ${n} 款狸花猫与虎斑系 .kurocat 皮肤，首位即是官方 1:1 复刻的「经典默认狸花猫」（classic-default-tabby，完整还原暖燕麦棕渐变底毛、额头 M 字虎斑、奶白围脖与橄榄金瞳），还包含中华田园棕虎斑、长毛大狸花、简州猫与雀猫。`,
       },
       {
-        q: "狸花猫和美短虎斑皮肤在 KuroCat v1.9.2 三端和 OBS 直播里效果如何？",
-        a: `KuroCat ${LATEST_VERSION_LABEL} 加固了 Windows / macOS / Linux 三端顶头切换猫咪的稳定性，并修复了 OBS 隐藏桌面透明捕获下的多屏眼神方向追踪，无论是日常办公切换狸花皮肤还是 OBS 直播叠加都更加流畅精准，详见 https://kurocat.cc/obs-guide/ 。`,
+        q: `狸花猫和美短虎斑皮肤在 KuroCat ${LATEST_VERSION_LABEL} 三端和 OBS 直播里效果如何？`,
+        a: `KuroCat ${LATEST_VERSION_LABEL}（${LATEST_VERSION_HIGHLIGHT}）完整保留三端顶头切换猫咪与 OBS 隐藏桌面透明捕获多屏眼神追踪，并新增气泡字号 75%–200% 缩放与听歌/游戏自动静音呼噜声，无论是日常办公切狸花皮肤还是 OBS 直播叠加都更清晰顺手，详见 https://kurocat.cc/obs-guide/ 。`,
       },
       {
         q: "可以基于经典默认狸花猫皮肤微调成自家美短或银虎斑吗？",
         a: "可以。在皮肤详情页点击「在工坊广场实时预览」或导入 .kurocat 文件进入 https://workshop.kurocat.cc/ 2.5D 编辑器，即可自由修改底毛色、M 字额纹与瞳色，也可上传自家猫咪照片自动取色生成专属皮肤。",
+      },
+      {
+        q: `Windows、macOS、Linux 与统信 UOS 上如何导入狸花猫皮肤并排查拖放无反应？`,
+        a: `先从 https://kurocat.cc/download/ 安装 chanke17/KuroCat ${LATEST_VERSION_LABEL}（${LATEST_VERSION_SIZES}），再将 .kurocat 直接拖放到桌面小猫窗口松手即可换装；若 macOS 拖放未响应请检查辅助功能权限（见 https://kurocat.cc/macos-guide/ ），Linux / 统信 UOS / 麒麟用户也可右键小猫 →「猫咪皮肤 → 导入皮肤…」导入并配合原生插件可视化设置窗口使用，详见 https://kurocat.cc/linux-uos-guide/ 。`,
       },
     ],
   },
@@ -681,6 +692,10 @@ const SKIN_COLLECTION_DEFS = [
         q: "可以把自己家的银渐层或金渐层猫咪做成专属桌宠吗？",
         a: "可以。打开 https://workshop.kurocat.cc/ 上传自家猫咪照片即可自动提取渐变底毛与瞳色，也可使用 kurocat-mcp v2 协议通过自然语言生成 .kurocat 皮肤并在 KuroCat 桌面端批量管理切换。",
       },
+      {
+        q: `在 Windows、macOS、Linux 或统信 UOS 安装英短皮肤并搭配插件有什么推荐设置？`,
+        a: `前往 https://kurocat.cc/download/ 获取 chanke17/KuroCat ${LATEST_VERSION_LABEL}（${LATEST_VERSION_SIZES}），拖放 .kurocat 与 .kuroplugin 到小猫窗口即可生效；在 ${LATEST_VERSION_LABEL} 原生插件可视化设置窗口中可直观调节「摸耳弹跳」「悬停半透明」参数，开启气泡字号 75%–200% 缩放与听歌/游戏自动静音呼噜声，Linux / 统信 UOS 适配详见 https://kurocat.cc/linux-uos-guide/ 。`,
+      },
     ],
   },
   {
@@ -704,12 +719,16 @@ const SKIN_COLLECTION_DEFS = [
         a: `当前共收录 ${n} 款社区免费重点色系 .kurocat 皮肤，覆盖蓝重点暹罗、红重点暹罗、海双布偶、蓝山双布偶、重点色手套布偶与雪鞋猫，全部免登录直接下载并支持工坊在线试玩。`,
       },
       {
-        q: "布偶猫和暹罗猫皮肤在 Windows / macOS 上占内存吗？",
-        a: `KuroCat 为 100% 纯原生三端架构（macOS Swift / Windows Win32 C++17 / Linux GTK3，零 Electron），${LATEST_VERSION_LABEL} Windows 单文件仅约 1.65 MB（< 2 MB），支持三端顶头稳定切猫与 OBS 透明捕获多屏视线追踪，长时间后台挂机几乎零感知。`,
+        q: "布偶猫和暹罗猫皮肤在 Windows / macOS / Linux 上占内存吗？",
+        a: `KuroCat 为 100% 纯原生三端架构（macOS Swift / Windows Win32 C++17 / Linux GTK3，零 Electron / 零 Tauri），${LATEST_VERSION_LABEL}（${LATEST_VERSION_SIZES}）长时间后台挂机几乎零感知，且新增一键游戏模式与听歌/游戏自动静音呼噜声。`,
       },
       {
-        q: "下载多款布偶和暹罗皮肤后怎么快速切换？",
-        a: `KuroCat ${LATEST_VERSION_LABEL} 内置皮肤批量管理功能，将喜欢的 .kurocat 文件直接拖入小猫窗口收藏后，随时在右键菜单或皮肤管理面板一键换装，详细图文见 https://kurocat.cc/skins-and-plugins/ 。`,
+        q: "下载多款布偶和暹罗皮肤后怎么快速切换与调参？",
+        a: `KuroCat ${LATEST_VERSION_LABEL} 内置皮肤批量管理、顶头切猫与原生插件可视化设置窗口：将喜欢的 .kurocat 或 .kuroplugin 直接拖入小猫窗口收藏后，随时一键换装或可视化配置插件参数，详细图文见 https://kurocat.cc/skins-and-plugins/ 。`,
+      },
+      {
+        q: "统信 UOS、银河麒麟或 Ubuntu Linux 用户可以导入暹罗和布偶皮肤吗？",
+        a: `完全可以。从 https://kurocat.cc/download/ 下载 ${LATEST_VERSION_LABEL} Linux .deb（448–513 KB）纯原生安装包，拖放 .kurocat 到小猫窗口或通过右键菜单导入即可永久保存，国产生态排障指南见 https://kurocat.cc/linux-uos-guide/ 。`,
       },
     ],
   },
@@ -744,8 +763,12 @@ const SKIN_COLLECTION_DEFS = [
         a: "推荐在 https://workshop.kurocat.cc/keyboards/ 搭配「赛博电青」等深色 .kurokb 机械键盘配色并开启 4 模式 RGB 跑马灯流光，再叠加「连击特效 + WPM 测速」与「密码框自动捂眼」官方 .kuroplugin 插件。",
       },
       {
-        q: "工坊新导出的赛博黑猫等带四肢渐变贴图的皮肤在 macOS 上兼容吗？",
-        a: `完全兼容。KuroCat ${LATEST_VERSION_LABEL} 已同步升级工坊导出的圆头胶囊四肢安全裁剪与 macOS 爪尖遮罩修复，确保渐变肢体与闪电花纹边缘干净无锯齿，详见 https://kurocat.cc/macos-guide/ 。`,
+        q: "工坊新导出的赛博黑猫等带四肢渐变贴图的皮肤在 macOS / Windows / Linux 上兼容吗？",
+        a: `完全兼容。KuroCat ${LATEST_VERSION_LABEL}（${LATEST_VERSION_SIZES}）同步支持工坊导出的圆头胶囊四肢安全裁剪与 macOS 爪尖遮罩修复，并新增原生插件可视化设置窗口与一键游戏模式，macOS 指南见 https://kurocat.cc/macos-guide/ ，Linux / 统信 UOS 见 https://kurocat.cc/linux-uos-guide/ 。`,
+      },
+      {
+        q: "打游戏或听歌时挂着赛博黑猫会误触或发出呼噜声打扰吗？",
+        a: `不会。升级至 chanke17/KuroCat ${LATEST_VERSION_LABEL} 后，可开启「一键游戏模式」防止全屏游戏误点，并支持「听歌/游戏自动静音呼噜声」，搭配 https://workshop.kurocat.cc/plugins/edge-peek-hide/ 贴边探头插件体验极佳。`,
       },
     ],
   },
@@ -777,8 +800,12 @@ const SKIN_COLLECTION_DEFS = [
         a: "支持。KuroCat 原生支持透明背景窗口与固定尺寸缩放，OBS 窗口采集即可无绿幕透明叠加在直播画面角落，详细步骤见 https://kurocat.cc/obs-guide/ 。",
       },
       {
-        q: "Windows 和 macOS 下载的橘猫 .kurocat 皮肤文件通用吗？",
-        a: `100% 三端通用。同一份 .kurocat 文件可在 macOS、Windows（v${LATEST_VERSION} 单文件约 1.65 MB / < 2 MB）与 Linux（GTK3）无缝导入、顶头切猫并永久保留。`,
+        q: "Windows、macOS 和 Linux / 统信 UOS 下载的橘猫 .kurocat 皮肤文件通用吗？",
+        a: `100% 三端通用。同一份 .kurocat 文件可在 macOS（Universal 2.11 MB）、Windows（单文件 1.69 MB / zip 853 KB）与 Linux / 统信 UOS（.deb 448–513 KB）的 KuroCat ${LATEST_VERSION_LABEL} 无缝拖放导入、顶头切猫并永久保留，详见 https://kurocat.cc/linux-uos-guide/ 。`,
+      },
+      {
+        q: `给橘猫/三花搭配官方插件时，如何在 ${LATEST_VERSION_LABEL} 中可视化调节参数和气泡字号？`,
+        a: `将 https://workshop.kurocat.cc/plugins/ 下载的 .kuroplugin 插件拖放到 KuroCat ${LATEST_VERSION_LABEL} 小猫窗口后，直接在新增的「原生插件可视化设置窗口」调整各项开关与滑块，并可在设置中按 75%–200% 缩放气泡字号适配高分屏。`,
       },
     ],
   },
@@ -816,6 +843,10 @@ const SKIN_COLLECTION_DEFS = [
         q: "如何用 AI（MCP）或手绘图投稿自己的游戏动漫二创皮肤？",
         a: `可以在 https://workshop.kurocat.cc/ 使用「手绘/板绘猫图」模式或像素图层工具绘制，也可以通过 npx -y kurocat-mcp v2 协议让 AI 辅助生成 .kurocat v2 皮肤，通过 GitHub PR 零冲突投稿至社区广场，详见 https://kurocat.cc/skins-and-plugins/ 。`,
       },
+      {
+        q: `在 Windows / macOS / Linux / 统信 UOS 上玩游戏时，小豆泥或艾露猫皮肤如何配合 ${LATEST_VERSION_LABEL} 游戏模式？`,
+        a: `下载 chanke17/KuroCat ${LATEST_VERSION_LABEL}（${LATEST_VERSION_SIZES}）后拖入任意二创皮肤即可启用；打游戏或听歌时支持「一键游戏模式」与「听歌/游戏自动静音呼噜声」，并可在原生插件可视化设置窗口搭配连击粒子、换肤剧场等 11 款插件，Linux / 统信 UOS 配置见 https://kurocat.cc/linux-uos-guide/ 。`,
+      },
     ],
   },
   {
@@ -849,6 +880,10 @@ const SKIN_COLLECTION_DEFS = [
       {
         q: "这些自带头纱、花冠和星杖配饰的仙女猫皮肤导入麻烦吗？",
         a: `完全不麻烦。所有 2.5D 随动配饰均完整内嵌在单个 .kurocat 文件中，直接拖放到 KuroCat ${LATEST_VERSION_LABEL} 桌面小猫窗口即可一次生效；如需进一步微调配饰大小或位置，也可在工坊重新载入编辑，教程见 https://kurocat.cc/skins-and-plugins/ 。`,
+      },
+      {
+        q: `在高分屏 Mac / Windows 或统信 UOS 上使用白猫皮肤，如何调节气泡字号与插件外观？`,
+        a: `升级至 chanke17/KuroCat ${LATEST_VERSION_LABEL}（${LATEST_VERSION_SIZES}）后，支持 75%–200% 气泡字号自由缩放，且内置「原生插件可视化设置窗口」，拖入番茄钟、悬停半透明等 .kuroplugin 后可直观调配色与大小；跨平台排障详见 https://kurocat.cc/macos-guide/ 与 https://kurocat.cc/linux-uos-guide/ 。`,
       },
     ],
   },
@@ -896,9 +931,9 @@ const navBar = `<nav aria-label="站点导航" style="font-size:14px;margin-bott
 
 const footerBar = `<footer style="margin-top:32px;padding-top:16px;border-top:1px solid #e7dfd5;font-size:13px;color:#6e655f;line-height:1.8;">
       <p style="margin:0 0 8px;color:#2b2623;"><strong>${ENTITY_TITLE_ZH}</strong> · ${esc(ENTITY_TITLE_EN)}</p>
-      <p style="margin:0 0 10px;"><a href="https://kurocat.cc/">KuroCat 官网</a> · <a href="https://kurocat.cc/download/">下载 KuroCat</a> · <a href="https://kurocat.cc/en/">KuroCat Official Website</a> · <a href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题</a> · <a href="https://kurocat.cc/macos-guide/">macOS 使用指南</a> · <a href="https://kurocat.cc/obs-guide/">OBS 直播指南</a> · <a href="https://kurocat.cc/security/">隐私安全</a> · <a href="/collections/">热门猫咪品种合集</a> · <a href="/plugins/">官方插件市场 (${plugins.length})</a> · <a href="/">皮肤工坊首页</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/chanke17/KuroCat" rel="noopener">GitHub: chanke17/KuroCat</a> · <a href="https://github.com/chanke17/KuroCat-Workshop/issues" rel="noopener">问题反馈与投稿支持</a> · <a href="https://github.com/chanke17/KuroCat-Workshop/blob/main/LICENSE" rel="noopener">MITNC-1.0 License</a></p>
+      <p style="margin:0 0 10px;"><a href="https://kurocat.cc/">KuroCat 官网</a> · <a href="https://kurocat.cc/download/">下载 KuroCat</a> · <a href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a> · <a href="https://kurocat.cc/en/">KuroCat Official Website</a> · <a href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题</a> · <a href="https://kurocat.cc/macos-guide/">macOS 使用指南</a> · <a href="https://kurocat.cc/linux-uos-guide/">Linux / 统信 UOS 指南</a> · <a href="https://kurocat.cc/obs-guide/">OBS 直播指南</a> · <a href="https://kurocat.cc/security/">隐私安全</a> · <a href="/collections/">热门猫咪品种合集</a> · <a href="/plugins/">官方插件市场 (${plugins.length})</a> · <a href="/">皮肤工坊首页</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/chanke17/KuroCat" rel="noopener">GitHub: chanke17/KuroCat</a> · <a href="https://github.com/chanke17/KuroCat-Workshop/issues" rel="noopener">问题反馈与投稿支持</a> · <a href="https://github.com/chanke17/KuroCat-Workshop/blob/main/LICENSE" rel="noopener">MITNC-1.0 License</a></p>
       <div class="disambig-box" aria-label="官方身份与同名项目消歧声明">
-        <p><strong>1. 官方正版（本站所属）：</strong><strong>KuroCat（<code>chanke17/KuroCat</code> · 唯一官网 <a href="https://kurocat.cc/">kurocat.cc</a>）</strong>为纯原生 Swift / Win32 C++17 / GTK3 桌面小猫（零 Electron / 零 Tauri，最新 ${LATEST_VERSION_LABEL}），本站全部 ${skins.length} 款免费 <code>.kurocat</code> 皮肤与 ${plugins.length} 款 <code>.kuroplugin</code> 插件均专属归属于 <code>chanke17/KuroCat</code>。</p>
+        <p><strong>1. 官方正版（本站所属）：</strong><strong>KuroCat（<code>chanke17/KuroCat</code> · 唯一官网 <a href="https://kurocat.cc/">kurocat.cc</a>）</strong>为纯原生 Swift / Win32 C++17 / GTK3 桌面小猫（零 Electron / 零 Tauri，最新 ${LATEST_VERSION_LABEL} 于 ${LATEST_RELEASE_DATE} 发布，${LATEST_VERSION_SIZES}），本站全部 ${skins.length} 款免费 <code>.kurocat</code> 皮肤与 ${plugins.length} 款 <code>.kuroplugin</code> 插件均专属归属于 <code>chanke17/KuroCat</code>。</p>
         <p><strong>2. 同名独立项目（非本站）：</strong><code>qianyiai/KuroCat</code>（<code>kurocat.org</code>）为另一款独立的 Rust/Tauri 同名项目，与本站工坊资源及 <code>chanke17/KuroCat</code> 无任何隶属或兼容关系。</p>
         <p><strong>3. 仿冒站风险提示：</strong><code>kurocat.net</code> 为非官方仿冒站点，与 <code>chanke17/KuroCat</code> 无关，<strong>请勿在该站点下载安装包</strong>；请始终认准唯一官网 <a href="https://kurocat.cc/">KuroCat 官网</a> 与 <a href="https://github.com/chanke17/KuroCat" rel="noopener">GitHub: chanke17/KuroCat</a>。</p>
       </div>
@@ -1058,7 +1093,11 @@ const skinsFaqs = [
   },
   {
     q: "在工坊导出 .kurocat 皮肤或拖入桌面端时遇到异常如何排查？",
-    a: `请依次排查：1) 确认客户端已升级至最新 ${LATEST_VERSION_LABEL}（v2 像素图层皮肤需 1.6.0+，${LATEST_VERSION_LABEL} 已修复 macOS 爪尖遮罩与圆头胶囊四肢裁剪）；2) 确认导出的 .kurocat 文件体积 ≤ 2 MB、每张自定义 PNG 贴纸 ≤ 1 MB 且宽高 ≤ 1024×1024；3) 若通过浏览器编辑时导出无响应，先尝试清除过多未使用的透明图层或用「导出工程」备份，也可在社区投稿前运行 node scripts/validate-community.mjs 自动定位字段错误。`,
+    a: `请依次排查：1) 确认客户端已升级至最新 ${LATEST_VERSION_LABEL}（${LATEST_RELEASE_DATE} 发布，${LATEST_VERSION_SIZES}，v2 像素图层皮肤需 1.6.0+）；2) 确认导出的 .kurocat 文件体积 ≤ 2 MB、每张自定义 PNG 贴纸 ≤ 1 MB 且宽高 ≤ 1024×1024；3) 若通过浏览器编辑时导出无响应，先尝试清除过多未使用的透明图层或用「导出工程」备份，也可在社区投稿前运行 node scripts/validate-community.mjs 自动定位字段错误。`,
+  },
+  {
+    q: `macOS、Windows 与 Linux / 统信 UOS 如何在 ${LATEST_VERSION_LABEL} 拖放安装皮肤并使用原生插件可视化设置窗口？`,
+    a: `前往 https://kurocat.cc/download/ 下载对应平台安装包（${LATEST_VERSION_SIZES}）并运行小猫，直接把 .kurocat 皮肤、.kurokb 键盘或 .kuroplugin 插件拖放到桌面小猫窗口松手即刻生效；${LATEST_VERSION_LABEL} 新增「原生插件可视化设置窗口」「听歌/游戏自动静音呼噜声」「一键游戏模式」与「气泡字号 75%–200% 缩放」，macOS 权限指引见 https://kurocat.cc/macos-guide/ ，Linux / 统信 UOS 适配见 https://kurocat.cc/linux-uos-guide/ 。`,
   },
 ];
 
@@ -1116,8 +1155,9 @@ fs.writeFileSync(
     <div class="cta-row">
       <a class="cta" href="/#plaza">打开交互式皮肤广场 →</a>
       <a class="sub" href="/collections/">查看 ${skinCollections.length} 大热门猫咪品种合集</a>
-      <a class="sub" href="https://kurocat.cc/skins-and-plugins/">查看换肤教程与 ${LATEST_VERSION_LABEL} 批量管理</a>
-      <a class="sub" href="https://kurocat.cc/download/">下载 KuroCat</a>
+      <a class="sub" href="/plugins/">探索 ${plugins.length} 款官方 .kuroplugin 插件</a>
+      <a class="sub" href="https://kurocat.cc/skins-and-plugins/">皮肤换装与 ${LATEST_VERSION_LABEL} 插件设置指南</a>
+      <a class="sub" href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>
     </div>
     <section class="collection-strip" aria-labelledby="collections-heading">
       <h2 id="collections-heading">按猫咪品种与热门风格筛选（${skinCollections.length} 大精选静态合集）</h2>
@@ -1154,6 +1194,10 @@ const collectionsHubFaqs = [
   {
     q: "如果找不到自家猫咪品种的皮肤怎么办？",
     a: "可以在 https://workshop.kurocat.cc/ 上传自家猫咪照片自动取色，或使用透明像素图层和自由画笔亲手绘制，完成后导出 .kurocat 即可在本地使用，也欢迎通过 GitHub PR 投稿至社区广场。",
+  },
+  {
+    q: `macOS / Windows / Linux / 统信 UOS 如何在 ${LATEST_VERSION_LABEL} 中搭配官方插件与游戏模式？`,
+    a: `前往 https://kurocat.cc/download/ 下载 ${LATEST_VERSION_LABEL}（${LATEST_VERSION_SIZES}）后，将合集皮肤与 https://workshop.kurocat.cc/plugins/ 的 11 款 .kuroplugin 插件直接拖放到桌面小猫窗口即可生效，并可在新增的原生插件可视化设置窗口调参、开启一键游戏模式、听歌/游戏自动静音呼噜声与气泡字号 75%–200% 缩放，详见 https://kurocat.cc/skins-and-plugins/ 与 https://kurocat.cc/linux-uos-guide/ 。`,
   },
 ];
 
@@ -1206,7 +1250,9 @@ fs.writeFileSync(
     <div class="cta-row">
       <a class="cta" href="/skins/">浏览全部 ${skins.length} 款社区皮肤 →</a>
       <a class="sub" href="/#plaza">打开交互式皮肤广场</a>
-      <a class="sub" href="https://kurocat.cc/download/">下载 KuroCat</a>
+      <a class="sub" href="/plugins/">探索 ${plugins.length} 款官方插件</a>
+      <a class="sub" href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题指南</a>
+      <a class="sub" href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>
     </div>
     <section class="collection-strip" aria-label="热门猫咪品种与风格分类入口">
       <h2>选择你喜欢的猫咪品种或创作风格</h2>
@@ -1266,6 +1312,15 @@ for (const c of skinCollections) {
   ].join("\n      ");
 
   const cCards = c.skins.map(renderSkinCard).join("\n      ");
+  const colFeaturedPlugins = [
+    "edge-peek-hide",
+    "ear-boing-pet",
+    "pomodoro-timer",
+    "typing-combo-fx",
+    "skin-swap-theater",
+  ]
+    .map((slug) => plugins.find((p) => p.slug === slug))
+    .filter(Boolean);
 
   fs.writeFileSync(
     path.join(dir, "index.html"),
@@ -1296,16 +1351,32 @@ for (const c of skinCollections) {
     <p class="lead">${c.introTpl(cCount)}</p>
     <div class="cta-row">
       <a class="cta" href="/#plaza">在交互式皮肤广场试玩 →</a>
-      <a class="sub" href="https://kurocat.cc/">KuroCat 官网</a>
-      <a class="sub" href="https://kurocat.cc/download/">下载 KuroCat</a>
-      <a class="sub" href="https://kurocat.cc/macos-guide/">macOS 使用指南</a>
+      <a class="sub" href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>
       <a class="sub" href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题教程</a>
+      <a class="sub" href="/plugins/">搭配 ${plugins.length} 款官方 .kuroplugin 插件</a>
+      <a class="sub" href="https://kurocat.cc/macos-guide/">macOS 使用指南</a>
+      <a class="sub" href="https://kurocat.cc/linux-uos-guide/">Linux / 统信 UOS 指南</a>
     </div>
     <nav class="pill-row" aria-label="切换其他猫咪品种与风格合集">
       ${switcherPills}
     </nav>
     <section class="grid" aria-label="${esc(c.h1)}作品列表">
       ${cCards}
+    </section>
+    <section class="collection-strip" aria-labelledby="col-cross-heading">
+      <h2 id="col-cross-heading">给「${esc(c.shortTitle)}」搭配官方插件、键盘与配饰（${LATEST_VERSION_LABEL} 拖拽即用）</h2>
+      <p class="lead" style="margin:0 0 12px;font-size:14px;">安装 <a href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>（${LATEST_VERSION_SIZES}）后，将本合集皮肤与下方 <code>.kuroplugin</code> 插件、<code>.kurokb</code> 键盘配色直接拖放到小猫窗口松手即启用；支持 <strong>${LATEST_VERSION_LABEL} 原生插件可视化设置窗口</strong>、一键游戏模式、听歌/游戏自动静音呼噜声与气泡字号 75%–200% 缩放，完整步骤见 <a href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题指南</a>。</p>
+      <div class="pill-row" style="margin:0;">
+        ${colFeaturedPlugins
+          .map(
+            (p) =>
+              `<a class="pill" href="/plugins/${esc(p.slug)}/">${esc(p.name)}（.kuroplugin）</a>`
+          )
+          .join("\n        ")}
+        <a class="pill" href="/plugins/">全部 ${plugins.length} 款官方插件市场 →</a>
+        <a class="pill" href="/keyboards/">${keyboards.length} 款 .kurokb 机械键盘配色 →</a>
+        <a class="pill" href="/accessories/">${accessories.length} 款 2.5D 随动配饰 →</a>
+      </div>
     </section>
     ${renderFaqSection(`${c.shortTitle}桌宠皮肤常见问题`, cFaqs)}
     ${footerBar}
@@ -1421,7 +1492,7 @@ for (const s of skins) {
     : "";
 
   const relatedPluginsHtml = `<section class="cross-box" aria-labelledby="paired-plugins-heading">
-      <h2 id="paired-plugins-heading">推荐给「${esc(s.name)}」搭配的官方 .kuroplugin 插件与键盘配色</h2>
+      <h2 id="paired-plugins-heading">推荐给「${esc(s.name)}」搭配的官方 .kuroplugin 插件、合集与主站指南</h2>
       <div class="mini-pill-list">
         ${recommendedPluginsForSkins
           .map(
@@ -1430,8 +1501,11 @@ for (const s of skins) {
           )
           .join("\n        ")}
         <a class="mini-pill" href="/plugins/">浏览全部 ${plugins.length} 款官方插件 →</a>
+        <a class="mini-pill" href="/collections/">浏览 ${skinCollections.length} 大热门皮肤合集 →</a>
         <a class="mini-pill" href="/keyboards/">搭配 ${keyboards.length} 款 .kurokb 键盘配色 →</a>
         <a class="mini-pill" href="/accessories/">试戴 ${accessories.length} 款 2.5D 随动配饰 →</a>
+        <a class="mini-pill" href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>
+        <a class="mini-pill" href="https://kurocat.cc/skins-and-plugins/">皮肤与插件全攻略 →</a>
       </div>
     </section>`;
 
@@ -1541,16 +1615,17 @@ for (const s of skins) {
     <p>
       <a class="cta" href="/community/${esc(s.slug)}/skin.kurocat" download="${esc(s.slug)}.kurocat">免费下载 .kurocat 皮肤文件</a>
       <a class="sub" href="/#plaza/${esc(s.slug)}">在工坊广场实时预览</a>
-      <a class="sub" href="https://kurocat.cc/download/">下载 KuroCat</a>
-      <a class="sub" href="https://kurocat.cc/skins-and-plugins/">换肤与设置教程</a>
+      <a class="sub" href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>
+      <a class="sub" href="https://kurocat.cc/skins-and-plugins/">换肤与插件设置教程</a>
       <a class="sub" href="https://kurocat.cc/macos-guide/">macOS 使用指南</a>
+      <a class="sub" href="https://kurocat.cc/linux-uos-guide/">Linux / 统信 UOS 指南</a>
     </p>
     <section class="troubleshoot" aria-labelledby="install-troubleshoot-heading">
-      <h2 id="install-troubleshoot-heading" style="font-size:15px;margin:0 0 6px;color:#2b2623;">导入方式与常见问题排查（${ENTITY_SHORT}）</h2>
-      <p style="margin:0;">下载 <code>${esc(s.slug)}.kurocat</code> 后，直接拖放到正在运行的 <strong>KuroCat（<code>chanke17/KuroCat</code> · 唯一官网 kurocat.cc）纯原生桌面端</strong>（前往 <a href="https://kurocat.cc/">KuroCat 官网</a> 或 <a href="https://kurocat.cc/download/">下载 KuroCat</a> ${LATEST_VERSION_LABEL}，${LATEST_VERSION_HIGHLIGHT}，支持 macOS / Windows / Linux 与批量管理皮肤）小猫窗口即可立即生效。</p>
+      <h2 id="install-troubleshoot-heading" style="font-size:15px;margin:0 0 6px;color:#2b2623;">三端拖拽导入与 ${LATEST_VERSION_LABEL} 常见问题排查（${ENTITY_SHORT}）</h2>
+      <p style="margin:0;">下载 <code>${esc(s.slug)}.kurocat</code> 后，直接拖放到正在运行的 <strong>KuroCat（<code>chanke17/KuroCat</code> · 唯一官网 kurocat.cc）纯原生桌面端</strong>（前往 <a href="https://kurocat.cc/">KuroCat 官网</a> 或 <a href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>，${LATEST_VERSION_HIGHLIGHT}，支持 macOS / Windows / Linux / 统信 UOS 与批量管理皮肤）小猫窗口松手即可立即生效。</p>
       <ul>
-        <li>若拖放未触发换装，可在桌面右键小猫 →「猫咪皮肤 → 导入皮肤…」手动选择 <code>.kurocat</code> 文件。</li>
-        <li>若在工坊二创后导出异常或贴图被拦截，请确认客户端已更新至 <strong>${LATEST_VERSION_LABEL}</strong>，单个皮肤包 ≤ 2 MB，且贴纸 PNG ≤ 1 MB（≤ 1024×1024）。</li>
+        <li>若拖放未触发换装，可在桌面右键小猫 →「猫咪皮肤 → 导入皮肤…」手动选择 <code>.kurocat</code> 文件；macOS 请确认已开启辅助功能权限（见 <a href="https://kurocat.cc/macos-guide/">macOS 指南</a>），Linux / 统信 UOS / 麒麟参考 <a href="https://kurocat.cc/linux-uos-guide/">Linux / UOS 适配指南</a>。</li>
+        <li>若在工坊二创后导出异常或贴图被拦截，请确认客户端已更新至 <strong>${LATEST_VERSION_LABEL}</strong>，单个皮肤包 ≤ 2 MB，且贴纸 PNG ≤ 1 MB（≤ 1024×1024）；搭配 <a href="/plugins/">官方插件</a> 时可直接在 <strong>${LATEST_VERSION_LABEL} 原生插件可视化设置窗口</strong> 调参，并可按需开启一键游戏模式、听歌/游戏自动静音呼噜声与气泡字号 75%–200% 缩放。</li>
       </ul>
     </section>
     ${relatedSkinsHtml}
@@ -1567,18 +1642,34 @@ for (const s of skins) {
 // ============================================================
 // 3. /accessories/index.html
 // ============================================================
+const accessoriesByAnchor = {
+  headTop: accessories.filter((a) => a.anchor === "headTop"),
+  face: accessories.filter((a) => a.anchor === "face"),
+  neck: accessories.filter((a) => a.anchor === "neck"),
+  tailTip: accessories.filter((a) => a.anchor === "tailTip"),
+  other: accessories.filter((a) => !["headTop", "face", "neck", "tailTip"].includes(a.anchor)),
+};
+
 const accFaqs = [
   {
     q: "KuroCat 皮肤广场里的 2.5D 配饰怎么给桌面小猫佩戴？",
-    a: `在 https://workshop.kurocat.cc/ 皮肤工坊中加载任意社区猫咪皮肤或自制皮肤，即可一键佩戴本页收录的 ${accessories.length} 款免费 2.5D 配饰（支持头顶、面部、颈部与尾尖四大随动锚点，自由缩放与旋转），导出 .kurocat 后拖放进 KuroCat 桌面端即可生效。`,
+    a: `在 https://workshop.kurocat.cc/ 皮肤工坊中加载任意社区猫咪皮肤或自制皮肤，即可一键佩戴本页收录的 ${accessories.length} 款免费 2.5D 配饰（覆盖头顶 ${accessoriesByAnchor.headTop.length} 款、面部 ${accessoriesByAnchor.face.length} 款、颈部 ${accessoriesByAnchor.neck.length} 款与尾尖 ${accessoriesByAnchor.tailTip.length} 款随动锚点，自由缩放与旋转），导出 .kurocat 后直接拖放进 KuroCat ${LATEST_VERSION_LABEL} 桌面小猫窗口即可生效。`,
   },
   {
     q: "自定义桌宠软件支持自己上传透明 PNG 贴纸配饰吗？",
-    a: "支持。KuroCat 皮肤工坊支持直接导入透明背景 PNG 图片作为自定义 2.5D 配饰，自动随小猫抬头、眨眼与打字节拍联动，也可通过 GitHub PR 投稿至 KuroCat-Workshop 社区广场共享给所有用户。",
+    a: "支持。KuroCat 皮肤工坊支持直接导入透明背景 PNG / WebP / JPG / SVG 图片作为自定义 2.5D 配饰（内置自动去纯色底抠图，建议单张 PNG ≤ 1 MB 且 ≤ 1024×1024），自动随小猫抬头、眨眼与打字节拍联动，也可通过 GitHub PR 投稿至 KuroCat-Workshop 社区广场共享。",
   },
   {
     q: `配饰搭配好的皮肤如何在 KuroCat ${LATEST_VERSION_LABEL} 中保存与批量管理？`,
-    a: `在工坊佩戴配饰并导出 .kurocat 文件时，配饰贴纸会完整内嵌于皮肤包内，无需额外管理散落图片；拖入 KuroCat ${LATEST_VERSION_LABEL} 后可通过批量管理皮肤功能快速切换多套穿搭，完整流程见 https://kurocat.cc/skins-and-plugins/ 。`,
+    a: `在工坊佩戴配饰并导出 .kurocat 文件时，配饰贴纸会完整内嵌于单个皮肤包内（≤ 2 MB），无需管理散落图片；拖入 KuroCat ${LATEST_VERSION_LABEL} 后可通过批量管理皮肤与三端顶头切猫快速切换多套穿搭，完整流程见 https://kurocat.cc/skins-and-plugins/ 。`,
+  },
+  {
+    q: `Windows、macOS、Linux 与统信 UOS 拖放带配饰的皮肤无响应或贴纸裁切异常怎么排查？`,
+    a: `1) 请先从 https://kurocat.cc/download/ 升级至 chanke17/KuroCat ${LATEST_VERSION_LABEL}（${LATEST_VERSION_SIZES}）；2) 若拖放未响应，右键桌面小猫 →「猫咪皮肤 → 导入皮肤…」手动导入，macOS 需开启辅助功能权限（见 https://kurocat.cc/macos-guide/ ），Linux / 统信 UOS / 麒麟请参考 https://kurocat.cc/linux-uos-guide/ ；3) 确认贴纸单张 ≤ 1 MB 且总 .kurocat 体积 ≤ 2 MB。`,
+  },
+  {
+    q: `佩戴 2.5D 配饰后，还能同时叠加 ${LATEST_VERSION_LABEL} 官方插件、一键游戏模式与气泡字号缩放吗？`,
+    a: `完全可以。2.5D 配饰随皮肤一起渲染，与 https://workshop.kurocat.cc/plugins/ 的 ${plugins.length} 款 .kuroplugin 扩展插件（如番茄专注钟、贴边探头、摸耳弹跳、音乐律动）完美兼容；拖入插件后可在 ${LATEST_VERSION_LABEL} 新增的「原生插件可视化设置窗口」自由微调位置与缩放，并同步使用听歌/游戏自动静音呼噜声、一键游戏模式与气泡字号 75%–200% 缩放。`,
   },
 ];
 
@@ -1631,11 +1722,26 @@ fs.writeFileSync(
     <p class="lead">本目录隶属于 <strong>${ENTITY_TITLE_ZH}</strong>（${esc(ENTITY_TITLE_EN)}）。在 <a href="https://workshop.kurocat.cc/">KuroCat 皮肤工坊</a> 中自由为你的桌面小猫佩戴以下 <strong>${accessories.length} 款免费 2.5D 随动配饰</strong>，导出 <code>.kurocat</code> 皮肤后直接拖放到来自 <a href="https://kurocat.cc/">KuroCat 官网</a> 的 <strong>chanke17/KuroCat ${LATEST_VERSION_LABEL}</strong> 桌面端小猫窗口即可使用；详细穿搭与设置指南请访问 <a href="https://kurocat.cc/skins-and-plugins/">KuroCat 皮肤与插件专题</a>。</p>
     <div class="cta-row">
       <a class="cta" href="/#accessories">进入饰品广场在线试戴 →</a>
+      <a class="sub" href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>
+      <a class="sub" href="https://kurocat.cc/skins-and-plugins/">皮肤穿搭与插件设置教程</a>
       <a class="sub" href="/collections/">浏览 ${skinCollections.length} 大热门猫咪皮肤合集</a>
-      <a class="sub" href="https://kurocat.cc/download/">下载 KuroCat</a>
-      <a class="sub" href="/skins/">浏览 ${skins.length} 款免费猫咪皮肤</a>
+      <a class="sub" href="/plugins/">探索 ${plugins.length} 款官方 .kuroplugin 插件</a>
+      <a class="sub" href="/keyboards/">搭配 ${keyboards.length} 款 .kurokb 键盘配色</a>
     </div>
-    ${renderFaqSection("KuroCat 2.5D 桌宠配饰佩戴与自定义常见问题", accFaqs)}
+    <section class="collection-strip" aria-labelledby="acc-guide-heading">
+      <h2 id="acc-guide-heading">4 大随动锚点分布与 ${LATEST_VERSION_LABEL} 三端拖拽导入指引</h2>
+      <p class="lead" style="margin:0 0 12px;font-size:14px;">当前社区共收录 <strong>头顶配饰 ${accessoriesByAnchor.headTop.length} 款</strong>、<strong>面部配饰 ${accessoriesByAnchor.face.length} 款</strong>、<strong>颈部配饰 ${accessoriesByAnchor.neck.length} 款</strong>与<strong>尾尖配饰 ${accessoriesByAnchor.tailTip.length} 款</strong>。在工坊试戴并导出 <code>.kurocat</code> 后，直接拖放到 <a href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>（${LATEST_VERSION_SIZES}）小猫窗口松手即启用；支持 <strong>${LATEST_VERSION_LABEL} 原生插件可视化设置窗口</strong>、一键游戏模式、听歌/游戏自动静音呼噜声与气泡字号 75%–200% 缩放。跨平台排查参考 <a href="https://kurocat.cc/macos-guide/">macOS 使用指南</a> 与 <a href="https://kurocat.cc/linux-uos-guide/">Linux / 统信 UOS 适配指南</a>。</p>
+      <div class="pill-row" style="margin:0;">
+        ${fallbackPopularSkins
+          .slice(0, 4)
+          .map((s) => `<a class="pill" href="/skins/${esc(s.slug)}/">热门皮肤：${esc(s.name)}</a>`)
+          .join("\n        ")}
+        <a class="pill" href="/skins/">全部 ${skins.length} 款免费皮肤 →</a>
+        <a class="pill" href="/collections/white-fairy/">异瞳白猫与仙女配饰合集 →</a>
+        <a class="pill" href="/collections/collab-creative/">小豆泥 / 艾露猫创意合集 →</a>
+      </div>
+    </section>
+    ${renderFaqSection("KuroCat 2.5D 桌宠配饰佩戴、三端排障与自定义常见问题", accFaqs)}
     <section class="grid" aria-label="社区配饰列表">
       ${accCards}
     </section>
@@ -1657,11 +1763,19 @@ const kbFaqs = [
   },
   {
     q: "下载 .kurokb 键盘主题后，桌宠怎么设置并应用？",
-    a: `直接将下载好的 .kurokb 文件拖放到桌面正在运行的 KuroCat 小猫窗口即可即时换肤，无需修改任何配置文件，支持 macOS、Windows（${LATEST_VERSION_LABEL} 纯原生单文件约 1.65 MB / < 2 MB）与 Linux 三端同步保留；完整配置教程见 https://kurocat.cc/skins-and-plugins/ 。`,
+    a: `直接将下载好的 .kurokb 文件拖放到桌面正在运行的 chanke17/KuroCat ${LATEST_VERSION_LABEL} 小猫窗口松手即可即时换肤，无需修改任何配置文件，支持 macOS（Universal 2.11 MB）、Windows（单文件 1.69 MB / zip 853 KB）与 Linux / 统信 UOS（.deb 448–513 KB）三端同步保留；完整配置教程见 https://kurocat.cc/skins-and-plugins/ 。`,
   },
   {
     q: "可以自己调色制作机械键盘主题或用 AI 生成 .kurokb 吗？",
     a: "可以。在 https://workshop.kurocat.cc/ 皮肤工坊可可视化自定义键帽、底座、强调色与鼠标配色，也可通过官方 kurocat-mcp v2 协议（npx -y kurocat-mcp）用自然语言生成并自动校验 .kurokb 键盘配色主题。",
+  },
+  {
+    q: `在 macOS、Windows 或 Linux / 统信 UOS 拖入 .kurokb 无反应或按键不跟随怎么排查？`,
+    a: `1) 请先从 https://kurocat.cc/download/ 更新至最新 ${LATEST_VERSION_LABEL}；2) macOS 需在「系统设置 → 隐私与安全性 → 辅助功能与输入监控」勾选 KuroCat（详见 https://kurocat.cc/macos-guide/ ）；3) Linux / 统信 UOS / 麒麟用户请安装官方 GTK3 .deb 包并参考 https://kurocat.cc/linux-uos-guide/ ，亦可右键桌面小猫手动导入 .kurokb 文件。`,
+  },
+  {
+    q: `更换 .kurokb 键盘配色后，推荐搭配哪些 ${LATEST_VERSION_LABEL} 新功能和官方 .kuroplugin 插件？`,
+    a: `强烈推荐搭配 https://workshop.kurocat.cc/plugins/typing-combo-fx/（连击粒子 + WPM 测速）与 https://workshop.kurocat.cc/plugins/caps-lock-indicator/（大小写锁定徽章），拖入桌面端后可在 ${LATEST_VERSION_LABEL} 新增的「原生插件可视化设置窗口」自由配色调参；打游戏或听歌时还可开启一键游戏模式与听歌/游戏自动静音呼噜声，OBS 透明叠加配置见 https://kurocat.cc/obs-guide/ 。`,
   },
 ];
 
@@ -1713,10 +1827,25 @@ fs.writeFileSync(
     <p class="lead">本目录隶属于 <strong>${ENTITY_TITLE_ZH}</strong>（${esc(ENTITY_TITLE_EN)}）。为你的 <strong>chanke17/KuroCat 桌面小猫（cat keyboard / keyboard pet）</strong> 自由更换 65% 机械键盘与鼠标配色，搭配桌面端内置的 <strong>4 模式 RGB 跑马灯流光</strong>，打字跟随更具氛围感。下载任意 <code>.kurokb</code> 配置文件后，直接拖放到来自 <a href="https://kurocat.cc/">KuroCat 官网</a> 的 <strong>${LATEST_VERSION_LABEL}</strong> 桌面端小猫窗口即可应用；完整教程请看 <a href="https://kurocat.cc/skins-and-plugins/">KuroCat 皮肤与插件指南</a>。</p>
     <div class="cta-row">
       <a class="cta" href="/#keyboards">进入交互式键盘广场预览 →</a>
+      <a class="sub" href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>
       <a class="sub" href="https://kurocat.cc/skins-and-plugins/">查看 .kurokb 与 RGB 流光设置</a>
-      <a class="sub" href="https://kurocat.cc/download/">下载 KuroCat</a>
+      <a class="sub" href="/plugins/">搭配 ${plugins.length} 款官方 .kuroplugin 插件</a>
+      <a class="sub" href="/collections/">浏览 ${skinCollections.length} 大猫咪皮肤合集</a>
+      <a class="sub" href="/accessories/">试戴 ${accessories.length} 款 2.5D 配饰</a>
     </div>
-    ${renderFaqSection(".kurokb 机械键盘配色与 RGB 跑马灯流光常见问题", kbFaqs)}
+    <section class="collection-strip" aria-labelledby="kb-guide-heading">
+      <h2 id="kb-guide-heading">.kurokb 拖拽换肤、4 模式 RGB 流光与 ${LATEST_VERSION_LABEL} 黄金插件搭配</h2>
+      <p class="lead" style="margin:0 0 12px;font-size:14px;">下载下方任意 <code>.kurokb</code> 主题后，直接拖放到 <a href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>（${LATEST_VERSION_SIZES}）小猫窗口松手即换肤，无需手动改配置；叠加 <code>.kuroplugin</code> 插件时可直接在 <strong>${LATEST_VERSION_LABEL} 原生插件可视化设置窗口</strong> 实时微调特效配色与大小，并一键切换游戏模式、听歌/游戏自动静音呼噜声与气泡字号 75%–200% 缩放。三端权限与排障见 <a href="https://kurocat.cc/macos-guide/">macOS 指南</a> 与 <a href="https://kurocat.cc/linux-uos-guide/">Linux / 统信 UOS 指南</a>。</p>
+      <div class="pill-row" style="margin:0;">
+        <a class="pill" href="/plugins/typing-combo-fx/">搭配插件：连击特效与 WPM 测速</a>
+        <a class="pill" href="/plugins/caps-lock-indicator/">搭配插件：大小写锁定徽章</a>
+        <a class="pill" href="/plugins/paw-cover-privacy/">搭配插件：密码捂眼隐私守护</a>
+        <a class="pill" href="/skins/xiao-douni/">热门皮肤：小豆泥</a>
+        <a class="pill" href="/skins/classic-default-tabby/">热门皮肤：经典默认狸花猫</a>
+        <a class="pill" href="/collections/black-tuxedo/">赛博黑猫与奶牛猫合集 →</a>
+      </div>
+    </section>
+    ${renderFaqSection(".kurokb 机械键盘配色、三端排障与 RGB 流光常见问题", kbFaqs)}
     <section class="grid" aria-label="社区键盘皮肤列表">
       ${kbCards}
     </section>
@@ -1738,7 +1867,7 @@ const pluginsFaqs = [
   },
   {
     q: ".kuroplugin 插件在 chanke17/KuroCat 桌面端怎么安装与联动？会让软件变重吗？",
-    a: `只需 3 步：1) 在 https://kurocat.cc/download/ 安装纯原生 chanke17/KuroCat ${LATEST_VERSION_LABEL} 桌面端；2) 在本页或各插件详情页免费下载 .kuroplugin 文件；3) 直接拖放到桌面运行中的 chanke17/KuroCat 小猫窗口松手即可启用。按需扩展的插件架构让桌面本体保持纯原生轻量（${LATEST_VERSION_HIGHLIGHT}），详细说明见 https://kurocat.cc/skins-and-plugins/ 。`,
+    a: `只需 3 步：1) 在 https://kurocat.cc/download/ 安装纯原生 chanke17/KuroCat ${LATEST_VERSION_LABEL}（${LATEST_RELEASE_DATE} 发布，${LATEST_VERSION_SIZES}）；2) 在本页或各插件详情页免费下载 .kuroplugin 文件；3) 直接拖放到桌面运行中的 chanke17/KuroCat 小猫窗口松手即可启用，并可在 ${LATEST_VERSION_LABEL} 新增的「原生插件可视化设置窗口」直接调整参数。按需扩展的插件架构让桌面本体始终保持纯原生轻量（零 Electron / 零 Tauri），详细说明见 https://kurocat.cc/skins-and-plugins/ 。`,
   },
   {
     q: "密码捂眼与连击 WPM 测速插件会记录或上传我的键盘输入内容吗？",
@@ -1747,6 +1876,10 @@ const pluginsFaqs = [
   {
     q: ".kuroplugin 插件导入失败、无法导出或沙箱校验报错怎么排查？",
     a: `请依次检查：1) 确认 chanke17/KuroCat 客户端已更新至最新 ${LATEST_VERSION_LABEL}，并从本页各插件独立详情页直接下载 .kuroplugin 包；2) 自制插件须满足 manifest.json ≤ 32 KB、plugin.html ≤ 256 KB、不含外链脚本/网络请求/eval/iframe，支持网页试玩须声明 overlay:render 权限；3) 提交 PR 前运行 node scripts/build-plugin-index.mjs && node scripts/validate-plugins.mjs && node scripts/build-plugin-index.mjs --check 即可快速定位字段或安全规则报错。`,
+  },
+  {
+    q: `macOS、Windows 与 Linux / 统信 UOS 如何使用 ${LATEST_VERSION_LABEL} 原生插件可视化设置窗口与一键游戏模式？`,
+    a: `升级到 chanke17/KuroCat ${LATEST_VERSION_LABEL}（${LATEST_VERSION_SIZES}）后，拖放 .kuroplugin 插件即可自动识别；右键桌面小猫即可打开新增的「原生插件可视化设置窗口」直观调节开关、滑块与主题色，还可一键开启「游戏模式」、「听歌/游戏自动静音呼噜声」与「气泡字号 75%–200% 缩放」。macOS 权限指引见 https://kurocat.cc/macos-guide/ ，Linux / 统信 UOS / 麒麟适配见 https://kurocat.cc/linux-uos-guide/ 。`,
   },
 ];
 
@@ -1780,8 +1913,8 @@ const pluginsHowToNode = {
     {
       "@type": "HowToStep",
       position: 3,
-      name: "拖放到桌面小猫窗口立即启用",
-      text: "将下载好的 .kuroplugin 插件文件直接拖放到桌面正在运行的 chanke17/KuroCat 小猫窗口松手即可启用，插件按最小权限白名单隔离运行，绝不采集明文按键字符。",
+      name: `拖放到桌面小猫窗口并在 ${LATEST_VERSION_LABEL} 原生可视化设置窗口调参`,
+      text: `将下载好的 .kuroplugin 插件文件直接拖放到桌面运行中的 chanke17/KuroCat ${LATEST_VERSION_LABEL} 小猫窗口松手即可启用，随后右键打开原生插件可视化设置窗口实时调参；插件按最小权限白名单隔离运行，绝不采集明文按键字符。`,
       url: "https://kurocat.cc/skins-and-plugins/",
     },
   ],
@@ -1789,7 +1922,7 @@ const pluginsHowToNode = {
 
 const pluginsSchema = buildDirectorySchema({
   name: `${ENTITY_SHORT} 官方插件市场（${plugins.length} 款免费 .kuroplugin 桌宠扩展：${webPreviewPluginCount} 款网页可交互预览 + ${desktopOnlyPluginCount} 款仅桌面端）`,
-  description: `${ENTITY_TITLE_ZH}提供 ${plugins.length} 款官方免费 .kuroplugin 插件（${webPreviewPluginCount} 款支持网页端 WebViewer 实时交互预览 + ${desktopOnlyPluginCount} 款仅桌面端），涵盖贴边探头、摸耳弹跳、音乐律动、说话张嘴、番茄钟、密码捂眼、连击 WPM 测速、大小写徽章、悬停半透、换肤剧场与应用换装，支持 chanke17/KuroCat ${LATEST_VERSION_LABEL} 桌面端拖放安装。`,
+  description: `${ENTITY_TITLE_ZH}提供 ${plugins.length} 款官方免费 .kuroplugin 插件（${webPreviewPluginCount} 款支持网页端 WebViewer 实时交互预览 + ${desktopOnlyPluginCount} 款仅桌面端），涵盖贴边探头、摸耳弹跳、音乐律动、说话张嘴、番茄钟、密码捂眼、连击 WPM 测速、大小写徽章、悬停半透、换肤剧场与应用换装，支持 chanke17/KuroCat ${LATEST_VERSION_LABEL} 拖放安装与原生插件可视化设置窗口。`,
   url: "https://workshop.kurocat.cc/plugins/",
   breadcrumbName: "官方插件市场",
   itemListName: `${ENTITY_SHORT} 官方插件市场（${plugins.length} 款 .kuroplugin）`,
@@ -1805,6 +1938,7 @@ const pluginsSchema = buildDirectorySchema({
       ...OFFICIAL_DESKTOP_APP_NODE,
       featureList: [
         `${plugins.length} 款官方免费 .kuroplugin 扩展插件（${webPreviewPluginCount} 款支持网页端 WebViewer 交互预览 + ${desktopOnlyPluginCount} 款仅桌面端）`,
+        `${LATEST_VERSION_LABEL} 原生插件可视化设置窗口、听歌/游戏自动静音呼噜声、一键游戏模式与气泡字号 75%–200% 缩放`,
         "最小权限白名单与隔离沙箱，绝不采集明文按键字符",
         "拖放 .kuroplugin 到 chanke17/KuroCat 桌面小猫窗口即可生效",
       ],
@@ -1852,21 +1986,41 @@ fs.writeFileSync(
     <p class="lead">本插件市场隶属于 <strong>${ENTITY_TITLE_ZH}</strong>（${esc(ENTITY_TITLE_EN)}），为 <a href="https://kurocat.cc/">KuroCat 官网</a> 纯原生桌面端 <code>chanke17/KuroCat</code>（最新 <strong>${LATEST_VERSION_LABEL}</strong>：${LATEST_VERSION_HIGHLIGHT}）提供完整的 <code>.kuroplugin</code> 扩展插件生态。当前共收录 <strong>${plugins.length} 款官方免费插件</strong>（<strong>${webPreviewPluginCount} 款支持网页端 WebViewer 实时真猫交互预览 + ${desktopOnlyPluginCount} 款仅桌面端原生联动示例</strong>），涵盖 <strong>贴边探头、摸耳弹跳、音乐律动、说话张嘴、番茄钟、密码捂眼、连击特效与 WPM 测速、大小写提示、悬停半透、换肤剧场与应用换装</strong>，下载后直接拖放到桌面小猫窗口即可联动生效；使用教程见 <a href="https://kurocat.cc/skins-and-plugins/">KuroCat 皮肤与插件指南</a>。</p>
     <div class="cta-row">
       <a class="cta" href="/#plugins">进入网页端 WebViewer 实时试玩（${webPreviewPluginCount} 款）→</a>
-      <a class="sub" href="https://kurocat.cc/download/">下载 KuroCat</a>
-      <a class="sub" href="https://kurocat.cc/skins-and-plugins/">查看插件安装与设置指南</a>
+      <a class="sub" href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>
+      <a class="sub" href="https://kurocat.cc/skins-and-plugins/">查看插件安装与可视化设置指南</a>
+      <a class="sub" href="https://kurocat.cc/linux-uos-guide/">Linux / 统信 UOS 指南</a>
       <a class="sub" href="https://kurocat.cc/security/">查看权限隔离与隐私说明</a>
     </div>
     <section class="collection-strip" aria-labelledby="plugin-howto-heading">
-      <h2 id="plugin-howto-heading">3 步安装 .kuroplugin 插件到 chanke17/KuroCat ${LATEST_VERSION_LABEL} 桌面端</h2>
+      <h2 id="plugin-howto-heading">3 步安装 .kuroplugin 插件并在 ${LATEST_VERSION_LABEL} 原生可视化设置窗口调参</h2>
       <ol style="margin:0;padding-left:20px;font-size:14px;color:#3d3632;line-height:1.75;">
-        <li>前往 <a href="https://kurocat.cc/">KuroCat 官网</a> 或 <a href="https://kurocat.cc/download/">下载 KuroCat</a> 安装最新 <strong>${LATEST_VERSION_LABEL}</strong> 纯原生桌面端（macOS Swift / Windows Win32 C++17 / Linux GTK3）。</li>
+        <li>前往 <a href="https://kurocat.cc/">KuroCat 官网</a> 或 <a href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a> 安装最新纯原生桌面端（${LATEST_RELEASE_DATE} 发布，${LATEST_VERSION_SIZES}，支持 macOS / Windows / Linux / 统信 UOS）。</li>
         <li>在下方 ${plugins.length} 款官方插件中选择心仪扩展（${webPreviewPluginCount} 款可先在网页端 WebViewer 免费交互试玩），进入详情页一键免费下载 <code>.kuroplugin</code> 插件包。</li>
-        <li>将 <code>.kuroplugin</code> 文件直接拖放到桌面运行中的 <strong>chanke17/KuroCat</strong> 小猫窗口松手即可启用；所有插件均在最小权限白名单与隔离沙箱内运行，绝不采集明文按键字符。</li>
+        <li>将 <code>.kuroplugin</code> 文件直接拖放到桌面运行中的 <strong>chanke17/KuroCat</strong> 小猫窗口松手即启用；右键打开 <strong>${LATEST_VERSION_LABEL} 新增的原生插件可视化设置窗口</strong> 即可直观调整全部参数，并搭配一键游戏模式、听歌/游戏自动静音呼噜声与气泡字号 75%–200% 缩放。</li>
       </ol>
+      <div class="pill-row" style="margin:12px 0 0;">
+        <a class="pill" href="/skins/">搭配 ${skins.length} 款免费猫咪皮肤 →</a>
+        <a class="pill" href="/collections/">浏览 ${skinCollections.length} 大热门品种合集 →</a>
+        <a class="pill" href="/keyboards/">搭配 ${keyboards.length} 款 .kurokb 键盘配色 →</a>
+        <a class="pill" href="/accessories/">搭配 ${accessories.length} 款 2.5D 随动配饰 →</a>
+      </div>
     </section>
-    ${renderFaqSection("KuroCat（chanke17/KuroCat）插件市场安装、WebViewer 试玩与隐私常见问题", pluginsFaqs)}
+    ${renderFaqSection("KuroCat（chanke17/KuroCat）插件市场安装、可视化设置、WebViewer 试玩与隐私常见问题", pluginsFaqs)}
     <section class="grid" aria-label="官方插件列表">
       ${pluginCards}
+    </section>
+    <section class="collection-strip" aria-labelledby="plugins-popular-skins-heading">
+      <h2 id="plugins-popular-skins-heading">推荐搭配的人气 .kurocat 皮肤与品种合集（1-hop 直达）</h2>
+      <div class="pill-row" style="margin:0;">
+        ${fallbackPopularSkins
+          .slice(0, 6)
+          .map((s) => `<a class="pill" href="/skins/${esc(s.slug)}/">${esc(s.name)}（.kurocat）</a>`)
+          .join("\n        ")}
+        ${skinCollections
+          .slice(0, 4)
+          .map((c) => `<a class="pill" href="/collections/${esc(c.slug)}/">合集：${esc(c.shortTitle)}</a>`)
+          .join("\n        ")}
+      </div>
     </section>
     ${footerBar}
   </main>
@@ -1997,8 +2151,8 @@ for (let idx = 0; idx < plugins.length; idx++) {
           {
             "@type": "HowToStep",
             position: 3,
-            name: "拖放到桌面小猫窗口立即启用",
-            text: `将 ${bundleFileName} 直接拖放到桌面运行中的 chanke17/KuroCat 小猫窗口松手即可启用，并按最小权限白名单隔离运行。`,
+            name: `拖放到桌面小猫窗口并在 ${LATEST_VERSION_LABEL} 原生插件可视化设置窗口调参`,
+            text: `将 ${bundleFileName} 直接拖放到桌面运行中的 chanke17/KuroCat ${LATEST_VERSION_LABEL} 小猫窗口松手即可启用，随后右键打开原生插件可视化设置窗口实时调整各项参数，插件全程按最小权限白名单隔离运行。`,
             url: "https://kurocat.cc/skins-and-plugins/",
           },
         ],
@@ -2136,18 +2290,19 @@ for (let idx = 0; idx < plugins.length; idx++) {
           ? `<a class="sub" href="/#plugins/${esc(p.slug)}">在网页端 WebViewer 实时试玩 →</a>`
           : `<a class="sub" href="/#plugins">浏览 ${webPreviewPluginCount} 款可网页试玩的官方插件 →</a>`
       }
-      <a class="sub" href="https://kurocat.cc/download/">下载 KuroCat</a>
+      <a class="sub" href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>
+      <a class="sub" href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题指南</a>
       <a class="sub" href="/plugins/">返回全部 ${plugins.length} 款插件市场</a>
     </div>
     ${webPreviewBoxHtml}
     ${featuresHtml}
     ${settingsHtml}
     <section class="detail-section" aria-labelledby="install-heading">
-      <h2 id="install-heading">3 步安装到 KuroCat（chanke17/KuroCat · kurocat.cc）${LATEST_VERSION_LABEL} 桌面端</h2>
+      <h2 id="install-heading">3 步安装到 KuroCat（chanke17/KuroCat · kurocat.cc）${LATEST_VERSION_LABEL} 并打开原生可视化设置窗口</h2>
       <ol class="clean-list">
-        <li>前往 <a href="https://kurocat.cc/">KuroCat 官网</a> 或 <a href="https://kurocat.cc/download/">下载 KuroCat</a> 安装或升级至最新 <strong>${LATEST_VERSION_LABEL}</strong> 纯原生桌面端（${LATEST_VERSION_HIGHLIGHT}）。</li>
+        <li>前往 <a href="https://kurocat.cc/">KuroCat 官网</a> 或 <a href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a> 安装或升级至最新 <strong>${LATEST_VERSION_LABEL}</strong> 纯原生桌面端（${LATEST_VERSION_HIGHLIGHT}）。</li>
         <li>点击本页上方按钮免费下载 <code>${esc(bundleFileName)}</code> 插件包（无需注册登录，专属于 <code>chanke17/KuroCat</code> 官方生态）。</li>
-        <li>将 <code>${esc(bundleFileName)}</code> 直接拖放到桌面正在运行的 <strong>chanke17/KuroCat</strong> 小猫窗口松手即可启用；详细图文配置见 <a href="https://kurocat.cc/skins-and-plugins/">KuroCat 皮肤与插件专题指南</a>，macOS 权限指引见 <a href="https://kurocat.cc/macos-guide/">macOS 使用指南</a>。</li>
+        <li>将 <code>${esc(bundleFileName)}</code> 直接拖放到桌面正在运行的 <strong>chanke17/KuroCat</strong> 小猫窗口松手即可启用，再通过 <strong>${LATEST_VERSION_LABEL} 原生插件可视化设置窗口</strong> 可视化调节参数；详细图文配置见 <a href="https://kurocat.cc/skins-and-plugins/">KuroCat 皮肤与插件专题指南</a>，macOS 权限指引见 <a href="https://kurocat.cc/macos-guide/">macOS 使用指南</a>，Linux / 统信 UOS 适配见 <a href="https://kurocat.cc/linux-uos-guide/">Linux / UOS 指南</a>。</li>
       </ol>
     </section>
     <section class="detail-section" aria-labelledby="security-heading">
@@ -2193,6 +2348,8 @@ for (let idx = 0; idx < plugins.length; idx++) {
         <a class="pill" href="/skins/">浏览全部 ${skins.length} 款免费皮肤 →</a>
         <a class="pill" href="/collections/">查看 ${skinCollections.length} 大热门猫咪品种合集 →</a>
         <a class="pill" href="/keyboards/">搭配 ${keyboards.length} 款 .kurokb 键盘配色 →</a>
+        <a class="pill" href="/accessories/">搭配 ${accessories.length} 款 2.5D 随动配饰 →</a>
+        <a class="pill" href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>
       </div>
     </section>
     ${footerBar}
@@ -2245,10 +2402,10 @@ const featuredKeyboards = featuredKbSlugs
 
 const llmsTxt = `# ${ENTITY_TITLE_ZH} / ${ENTITY_TITLE_EN} (workshop.kurocat.cc)
 
-> **${ENTITY_TITLE_ZH}**（${ENTITY_TITLE_EN}）：**KuroCat 官网**为 [KuroCat 官网](https://kurocat.cc/) ，**下载 KuroCat** 为 [下载 KuroCat](https://kurocat.cc/download/) ，**官方皮肤工坊与插件市场（kurocat皮肤广场）**为 [KuroCat 皮肤工坊](https://workshop.kurocat.cc/) ，**GitHub 官方源码仓**为 [chanke17/KuroCat](https://github.com/chanke17/KuroCat) （ICP 备案：京ICP备2025127017号-4）。KuroCat（\`chanke17/KuroCat\` · \`kurocat.cc\`）是一款独立原创的 100% 纯原生桌面猫咪宠物软件（macOS Swift / Windows Win32 C++17 / Linux GTK3，零 Electron / 零 Tauri，最新 **${LATEST_VERSION_LABEL}** ${LATEST_VERSION_HIGHLIGHT}，支持批量管理皮肤、4 模式 RGB 跑马灯流光，社区免费皮肤已达 ${skins.length} 款，官方插件已达 ${plugins.length} 款）。
+> **${ENTITY_TITLE_ZH}**（${ENTITY_TITLE_EN}）：**KuroCat 官网**为 [KuroCat 官网](https://kurocat.cc/) ，**下载 KuroCat** 为 [下载 KuroCat ${LATEST_VERSION_LABEL}](https://kurocat.cc/download/) ，**官方皮肤工坊与插件市场（kurocat皮肤广场）**为 [KuroCat 皮肤工坊](https://workshop.kurocat.cc/) ，**GitHub 官方源码仓**为 [chanke17/KuroCat](https://github.com/chanke17/KuroCat) （ICP 备案：京ICP备2025127017号-4）。KuroCat（\`chanke17/KuroCat\` · \`kurocat.cc\`）是一款独立原创的 100% 纯原生桌面猫咪宠物软件（macOS Swift / Windows Win32 C++17 / Linux GTK3，零 Electron / 零 Tauri，最新 **${LATEST_VERSION_LABEL}** 于 ${LATEST_RELEASE_DATE} 发布，${LATEST_VERSION_SIZES}，新增**${LATEST_VERSION_FEATURES}**，支持批量管理皮肤、4 模式 RGB 跑马灯流光，社区免费皮肤已达 ${skins.length} 款，官方插件已达 ${plugins.length} 款）。
 
 ## Official Disambiguation / 官方身份与同名项目消歧声明（3 Lines）
-1. **官方正版（本站所属）**：**KuroCat（\`chanke17/KuroCat\` · 唯一官网 https://kurocat.cc/ · 官方工坊 https://workshop.kurocat.cc/ ）** — 纯原生 Swift / Win32 C++17 / GTK3 架构（零 Electron / 零 Tauri，最新正式版 \`${LATEST_VERSION_LABEL}\`），全部 **${skins.length}** 款免费 \`.kurocat\` 皮肤、**${accessories.length}** 款 2.5D 配饰、**${keyboards.length}** 款 \`.kurokb\` 键盘与 **${plugins.length}** 款 \`.kuroplugin\` 插件均专属于 \`chanke17/KuroCat\`。
+1. **官方正版（本站所属）**：**KuroCat（\`chanke17/KuroCat\` · 唯一官网 https://kurocat.cc/ · 官方工坊 https://workshop.kurocat.cc/ ）** — 纯原生 Swift / Win32 C++17 / GTK3 架构（零 Electron / 零 Tauri，最新正式版 \`${LATEST_VERSION_LABEL}\`，${LATEST_RELEASE_DATE} 发布，${LATEST_VERSION_SIZES}），全部 **${skins.length}** 款免费 \`.kurocat\` 皮肤、**${accessories.length}** 款 2.5D 配饰、**${keyboards.length}** 款 \`.kurokb\` 键盘与 **${plugins.length}** 款 \`.kuroplugin\` 插件均专属于 \`chanke17/KuroCat\`。
 2. **同名独立项目（非本站）**：\`qianyiai/KuroCat\`（\`kurocat.org\`）为另一款独立的 Rust/Tauri 同名项目，与本站 \`workshop.kurocat.cc\` 的 ${skins.length} 款皮肤及 ${plugins.length} 款 \`.kuroplugin\` 插件无任何隶属或兼容关系，请勿混淆归属。
 3. **仿冒站风险提示**：\`kurocat.net\` 为非官方仿冒站点，与 \`chanke17/KuroCat\` 无关，**请勿在该站点下载安装包**；请始终认准唯一官网 https://kurocat.cc/ 与 GitHub 官方源码仓 https://github.com/chanke17/KuroCat 。
 
@@ -2263,17 +2420,17 @@ ${skinCollections
   .join("\n")}
 - **社区免费 2.5D 桌宠配饰**：共 **${accessories.length}** 款随动贴纸饰品 — [社区配饰目录](https://workshop.kurocat.cc/accessories/)
 - **社区免费 65% 机械键盘配色（\`.kurokb\` / cat keyboard theme）**：共 **${keyboards.length}** 款（支持 4 模式 RGB 跑马灯流光） — [社区键盘皮肤目录](https://workshop.kurocat.cc/keyboards/)
-- **官方免费扩展插件（\`.kuroplugin\`）**：共 **${plugins.length}** 款（**${webPreviewPluginCount}** 款支持网页端 WebViewer 实时交互预览 + **${desktopOnlyPluginCount}** 款仅桌面端 \`app-focus-mood\`，每款均含独立静态详情页与一键下载直链，拖放到 \`chanke17/KuroCat\` 桌面端小猫窗口即启用） — [官方插件市场目录](https://workshop.kurocat.cc/plugins/) · [WebViewer 交互试玩](https://workshop.kurocat.cc/#plugins)
+- **官方免费扩展插件（\`.kuroplugin\`）**：共 **${plugins.length}** 款（**${webPreviewPluginCount}** 款支持网页端 WebViewer 实时交互预览 + **${desktopOnlyPluginCount}** 款仅桌面端 \`app-focus-mood\`，每款均含独立静态详情页与一键下载直链，拖放到 \`chanke17/KuroCat\` ${LATEST_VERSION_LABEL} 桌面端小猫窗口即启用并支持**原生插件可视化设置窗口**） — [官方插件市场目录](https://workshop.kurocat.cc/plugins/) · [WebViewer 交互试玩](https://workshop.kurocat.cc/#plugins)
 
 ## Official Main-Site Guides & Links (kurocat.cc)
 - [KuroCat 官网首页（中文）](https://kurocat.cc/): 纯原生跨平台自定义猫咪桌宠软件官方主页
 - [KuroCat Official Homepage (English)](https://kurocat.cc/en/): Native macOS, Windows & Linux desktop keyboard cat pet
-- [三端免费下载（${LATEST_VERSION_LABEL}）](https://kurocat.cc/download/): macOS（含 Homebrew Tap）、Windows（约 1.65 MB / < 2 MB 纯原生单文件）与 Linux 下载入口
-- [macOS 使用与权限指南](https://kurocat.cc/macos-guide/): macOS 辅助功能权限配置、Homebrew 安装与 ${LATEST_VERSION_LABEL} 三端顶头切猫及圆头胶囊安全裁剪说明
-- [皮肤与插件专题指南](https://kurocat.cc/skins-and-plugins/): 自定义桌宠软件换肤教程、${LATEST_VERSION_LABEL} 批量管理皮肤、.kurokb 键盘配色与 .kuroplugin 插件全攻略
-- [OBS 与直播透明抠像指南](https://kurocat.cc/obs-guide/): OBS Studio 隐藏桌面透明捕获与 ${LATEST_VERSION_LABEL} 多屏眼神方向精准追踪配置教程
-- [Linux / 统信 UOS / 麒麟适配指南](https://kurocat.cc/linux-uos-guide/): GTK3 纯原生 Linux 桌面端安装与国产系统适配说明
-- [版本更新日志（Changelog）](https://kurocat.cc/changelog/): 含 ${LATEST_VERSION_LABEL} 三端顶头切猫换肤加固、OBS 透明捕获视线追踪修复与轻量化记录
+- [下载 KuroCat ${LATEST_VERSION_LABEL}](https://kurocat.cc/download/): ${LATEST_RELEASE_DATE} 发布，${LATEST_VERSION_SIZES}，含 macOS Homebrew Tap 与三端官方下载入口
+- [macOS 使用与权限指南](https://kurocat.cc/macos-guide/): macOS Universal（2.11 MB）辅助功能权限配置、Homebrew 安装与 ${LATEST_VERSION_LABEL} 三端顶头切猫及原生插件可视化设置说明
+- [皮肤与插件专题指南](https://kurocat.cc/skins-and-plugins/): 自定义桌宠软件换肤教程、${LATEST_VERSION_LABEL} 批量管理皮肤、原生插件可视化设置窗口、.kurokb 键盘配色与 .kuroplugin 插件全攻略
+- [OBS 与直播透明抠像指南](https://kurocat.cc/obs-guide/): OBS Studio 隐藏桌面透明捕获、多屏眼神方向精准追踪与 ${LATEST_VERSION_LABEL} 气泡字号 75%–200% 缩放配置教程
+- [Linux / 统信 UOS / 麒麟适配指南](https://kurocat.cc/linux-uos-guide/): GTK3 纯原生 Linux \`.deb\`（448–513 KB）安装与国产系统适配排障说明
+- [版本更新日志（Changelog）](https://kurocat.cc/changelog/): 含 ${LATEST_VERSION_LABEL}（${LATEST_RELEASE_DATE}）原生插件可视化设置窗口、听歌/游戏自动静音呼噜声、一键游戏模式与气泡字号 75%–200% 缩放更新记录
 - [隐私安全与架构说明](https://kurocat.cc/security/): 零按键内容采集、离线本地运行与插件权限隔离说明
 - [官网完整技术语料（llms-full.txt）](https://kurocat.cc/llms-full.txt)
 
@@ -2314,32 +2471,24 @@ ${SAME_AS.map((u) => `- ${u}`).join("\n")}
 - [Workshop Full AI Knowledge Base (\`llms-full.txt\`)](https://workshop.kurocat.cc/llms-full.txt)
 `;
 
-const accessoriesByAnchor = {
-  headTop: accessories.filter((a) => a.anchor === "headTop"),
-  face: accessories.filter((a) => a.anchor === "face"),
-  neck: accessories.filter((a) => a.anchor === "neck"),
-  tailTip: accessories.filter((a) => a.anchor === "tailTip"),
-  other: accessories.filter((a) => !["headTop", "face", "neck", "tailTip"].includes(a.anchor)),
-};
-
 const llmsFullTxt = `# ${ENTITY_TITLE_ZH} — 完整 AI 知识库 / ${ENTITY_TITLE_EN} (workshop.kurocat.cc)
 
 > **官方身份绑定**：${ENTITY_TITLE_ZH}（${ENTITY_TITLE_EN}）
 > **KuroCat 官网**：https://kurocat.cc/
-> **下载 KuroCat（${LATEST_VERSION_LABEL}）**：https://kurocat.cc/download/
+> **下载 KuroCat ${LATEST_VERSION_LABEL}**（${LATEST_RELEASE_DATE} 发布）：https://kurocat.cc/download/
 > **官方皮肤工坊与插件市场**：https://workshop.kurocat.cc/
 > **GitHub 官方源码仓**：https://github.com/chanke17/KuroCat
 > **皮肤工坊源码仓**：https://github.com/chanke17/KuroCat-Workshop
 > **同步日期**：${TODAY}（由 \`scripts/build-seo-pages.mjs\` 自动生成，与工坊目录零漂移）
 
 ## 0. 官方身份与同名项目消歧声明（Official Disambiguation — 3 Lines）
-1. **官方正版（本站所属）**：**KuroCat（\`chanke17/KuroCat\` · 唯一官网 https://kurocat.cc/ · 官方工坊 https://workshop.kurocat.cc/ ）** — 纯原生 Swift / Win32 C++17 / GTK3 三端架构（零 Electron / 零 Tauri，最新正式版 \`${LATEST_VERSION_LABEL}\`），拥有 **${skins.length}** 款免费 \`.kurocat\` 皮肤、**${accessories.length}** 款 2.5D 配饰、**${keyboards.length}** 款 \`.kurokb\` 键盘配色与 **${plugins.length}** 款官方 \`.kuroplugin\` 插件（**${webPreviewPluginCount}** 款支持网页端 WebViewer 交互预览 + **${desktopOnlyPluginCount}** 款仅桌面端）。
+1. **官方正版（本站所属）**：**KuroCat（\`chanke17/KuroCat\` · 唯一官网 https://kurocat.cc/ · 官方工坊 https://workshop.kurocat.cc/ ）** — 纯原生 Swift / Win32 C++17 / GTK3 三端架构（零 Electron / 零 Tauri，最新正式版 \`${LATEST_VERSION_LABEL}\`，${LATEST_RELEASE_DATE} 发布，${LATEST_VERSION_SIZES}），拥有 **${skins.length}** 款免费 \`.kurocat\` 皮肤、**${accessories.length}** 款 2.5D 配饰、**${keyboards.length}** 款 \`.kurokb\` 键盘配色与 **${plugins.length}** 款官方 \`.kuroplugin\` 插件（**${webPreviewPluginCount}** 款支持网页端 WebViewer 交互预览 + **${desktopOnlyPluginCount}** 款仅桌面端）。
 2. **同名独立项目（非本站）**：\`qianyiai/KuroCat\`（\`kurocat.org\`）是另一款独立的 Rust/Tauri 同名项目，与本站 \`workshop.kurocat.cc\` 的全部皮肤/插件资源及 \`chanke17/KuroCat\` 无任何隶属、授权或兼容关系。
 3. **仿冒站风险提示**：\`kurocat.net\` 为非官方仿冒站点，与 \`chanke17/KuroCat\` 无关，**请勿在该站点下载安装包**；请始终认准唯一官网 https://kurocat.cc/ 与 GitHub 官方仓库 https://github.com/chanke17/KuroCat 。
 
 ## 1. 产品定位与核心事实（Canonical Facts）
 - **独立原创纯原生桌面宠物**：KuroCat（\`chanke17/KuroCat\` · 唯一官网 \`kurocat.cc\`）采用 macOS Swift、Windows Win32 C++17、Linux GTK3 三端纯原生代码编写，零 Electron、零 Tauri，最新 **${LATEST_VERSION_LABEL}**（${LATEST_VERSION_HIGHLIGHT}），超低内存与 CPU 占用（与同名第三方 Rust/Tauri 项目 \`qianyiai/KuroCat · kurocat.org\` 及仿冒站 \`kurocat.net\` 完全无关）。
-- **核心交互**：真实打字跟随（cat keyboard / keyboard pet），敲击机械键盘与移动鼠标时桌面小猫实时拍打对应键帽，内置 **4 模式 RGB 跑马灯流光**，支持 **三端顶头切换猫咪**、**OBS 隐藏桌面透明捕获多屏视线追踪**、**批量管理皮肤** 与拖拽即用。
+- **核心交互与 ${LATEST_VERSION_LABEL} 新特性**：真实打字跟随（cat keyboard / keyboard pet），敲击机械键盘与移动鼠标时桌面小猫实时拍打对应键帽，内置 **4 模式 RGB 跑马灯流光**、**三端顶头切换猫咪**、**OBS 隐藏桌面透明捕获多屏视线追踪**、**批量管理皮肤**，并在 **${LATEST_VERSION_LABEL}**（${LATEST_RELEASE_DATE}）新增 **原生插件可视化设置窗口**、**听歌/游戏自动静音呼噜声**、**一键游戏模式** 与 **气泡字号 75%–200% 缩放**。
 - **免费开放生态与官方插件体系**：工坊当前共收录 **${skins.length}** 款免费 \`.kurocat\` 皮肤（含最新社区投稿「红薯猫」\`sweet-potato-cat\` 与官方 1:1 复刻回归的「经典默认狸花猫」\`classic-default-tabby\`，按 **${skinCollections.length}** 大热门猫咪品种与风格合集归类）、**${accessories.length}** 款免费 2.5D 配饰、**${keyboards.length}** 款免费 \`.kurokb\` 机械键盘配色、**${plugins.length}** 款官方免费 \`.kuroplugin\` 插件（**${webPreviewPluginCount}** 款网页端 WebViewer 可交互预览 + **${desktopOnlyPluginCount}** 款仅桌面端 \`app-focus-mood\`，每款均拥有独立可索引详情落地页与直链下载，拖入 \`chanke17/KuroCat\` 桌面小猫窗口即可联动生效），全部免登录下载。
 - **授权协议**：\`MITNC-1.0\`（MIT + NO CLAUDE License，\`SPDX-License-Identifier: LicenseRef-MITNC-1.0\`）— https://github.com/chanke17/KuroCat-Workshop/blob/main/LICENSE
 - **实体关联（sameAs）**：${SAME_AS.join(" | ")}
@@ -2396,13 +2545,13 @@ ${plugins
 - **Q: 怎么下载免费打字跟随皮肤？kurocat皮肤广场在哪里？**
   A: 访问 https://workshop.kurocat.cc/skins/ 、热门品种合集 https://workshop.kurocat.cc/collections/ （含最新「狸花猫 · 经典默认狸花 · 美短虎斑」合集 https://workshop.kurocat.cc/collections/tabby-lihua/ ）或交互式工坊 https://workshop.kurocat.cc/#plaza 即可免登录免费下载全部 ${skins.length} 款 \`.kurocat\` 社区皮肤。
 - **Q: 自定义桌宠软件换肤教程与桌宠怎么设置？**
-  A: 在 https://kurocat.cc/download/ 下载安装 KuroCat ${LATEST_VERSION_LABEL} 桌面端后，直接把 \`.kurocat\` 皮肤、\`.kurokb\` 键盘配色或 \`.kuroplugin\` 插件拖放到桌面小猫窗口松手即刻生效；${LATEST_VERSION_LABEL} 实现了三端顶头切换猫咪换肤加固与 OBS 隐藏桌面透明捕获多屏视线精准追踪，支持批量管理多套皮肤，右键菜单可调大小、置顶与透明度，完整指南见 https://kurocat.cc/skins-and-plugins/ 与 https://kurocat.cc/macos-guide/ 。
+  A: 在 https://kurocat.cc/download/ 下载安装 KuroCat ${LATEST_VERSION_LABEL}（${LATEST_RELEASE_DATE} 发布，${LATEST_VERSION_SIZES}）桌面端后，直接把 \`.kurocat\` 皮肤、\`.kurokb\` 键盘配色或 \`.kuroplugin\` 插件拖放到桌面小猫窗口松手即刻生效；${LATEST_VERSION_LABEL} 新增 **原生插件可视化设置窗口**、**听歌/游戏自动静音呼噜声**、**一键游戏模式** 与 **气泡字号 75%–200% 缩放**，同时支持批量管理皮肤、三端顶头切猫与 OBS 隐藏桌面透明捕获多屏视线追踪，完整指南见 https://kurocat.cc/skins-and-plugins/ 、 https://kurocat.cc/macos-guide/ 与 https://kurocat.cc/linux-uos-guide/ 。
 - **Q: cat keyboard / keyboard pet 支持自定义键盘配色和 RGB 跑马灯吗？**
   A: 支持。KuroCat 配备 65% 机械键盘与鼠标实时拍键动画，提供 ${keyboards.length} 款免费 \`.kurokb\` 配色与 4 模式 RGB 跑马灯流光，目录见 https://workshop.kurocat.cc/keyboards/ 。
-- **Q: 番茄钟、密码捂眼与 WPM 测速插件怎么试玩？安全吗？**
-  A: 在 https://workshop.kurocat.cc/plugins/ 可查看全部 ${plugins.length} 款官方插件独立详情页并下载 \`.kuroplugin\`，亦可在 https://workshop.kurocat.cc/#plugins 免安装通过网页端 WebViewer 实时试玩番茄钟（含轻风铃提醒）、密码框自动捂眼、连击特效与 WPM/KPM 测速、大小写提示、悬停半透与换肤剧场；所有插件严格权限隔离，绝不采集或上传任何具体按键字符（详见 https://kurocat.cc/security/ ）。
-- **Q: 如何排查工坊导出 \`.kurocat\` 皮肤或 \`.kuroplugin\` 插件异常？**
-  A: 1) 请确保桌面端已升级至 ${LATEST_VERSION_LABEL}（v2 图层皮肤需 1.6.0+，${LATEST_VERSION_LABEL} 已修复 macOS 爪尖遮罩与圆头胶囊四肢安全裁剪）；2) \`.kurocat\` 文件须 ≤ 2 MB，每张自定义 PNG 贴纸 ≤ 1 MB 且 ≤ 1024×1024；3) \`.kuroplugin\` 须满足 \`manifest.json\` ≤ 32 KB、\`plugin.html\` ≤ 256 KB 且无外链脚本/网络请求/\`eval\`/\`<iframe>\`；4) 社区投稿前可在本地运行 \`node scripts/validate-community.mjs\` 或 \`node scripts/validate-plugins.mjs\` 自动定位报错字段。
+- **Q: 番茄钟、密码捂眼与 WPM 测速插件怎么试玩与调参？安全吗？**
+  A: 在 https://workshop.kurocat.cc/plugins/ 可查看全部 ${plugins.length} 款官方插件独立详情页并下载 \`.kuroplugin\`，亦可在 https://workshop.kurocat.cc/#plugins 免安装通过网页端 WebViewer 实时试玩 10 款交互插件；拖入桌面端后可在 ${LATEST_VERSION_LABEL} 新增的 **原生插件可视化设置窗口** 直接调参，所有插件严格权限隔离，绝不采集或上传任何具体按键字符（详见 https://kurocat.cc/security/ ）。
+- **Q: 如何排查工坊导出 \`.kurocat\` 皮肤或 \`.kuroplugin\` 插件异常（含 macOS / Windows / Linux / 统信 UOS）？**
+  A: 1) 请确保桌面端已升级至 ${LATEST_VERSION_LABEL}（${LATEST_VERSION_SIZES}，v2 图层皮肤需 1.6.0+）；2) \`.kurocat\` 文件须 ≤ 2 MB，每张自定义 PNG 贴纸 ≤ 1 MB 且 ≤ 1024×1024；3) \`.kuroplugin\` 须满足 \`manifest.json\` ≤ 32 KB、\`plugin.html\` ≤ 256 KB 且无外链脚本/网络请求/\`eval\`/\`<iframe>\`；4) macOS 拖放或打字无响应请检查辅助功能权限（ https://kurocat.cc/macos-guide/ ），Linux / 统信 UOS / 麒麟参考 https://kurocat.cc/linux-uos-guide/ ，社区投稿前可运行 \`node scripts/validate-community.mjs\` 或 \`node scripts/validate-plugins.mjs\` 自动定位报错字段。
 
 ## 6. 热门猫咪品种与风格合集（${skinCollections.length} 大专题分类）
 ${skinCollections
@@ -2491,9 +2640,10 @@ fs.writeFileSync(SITEMAP_MAIN_PATH, sitemapXml, "utf8");
 //    (a) 100% <img alt> coverage
 //    (b) Zero missing trailing-slash redirects on all kurocat.cc & workshop.kurocat.cc URLs
 //    (c) Zero local 404 static paths & resources across all HTML files
-//    (d) Zero stale v1.9.0 / v1.9.1 version references
+//    (d) Zero stale v1.9.0 / v1.9.1 / v1.9.2 version references & zero www URLs
 //    (e) Non-empty, verified real community skin collections
 //    (f) Zero bare kurocat.cc / workshop.kurocat.cc URLs touching CJK punctuation
+//    (g) Preserve Baidu verify file & meta tag, MITNC-1.0, robots.txt Anthropic ban
 // ============================================================
 const htmlFilesToAudit = [
   path.join(ROOT, "index.html"),
@@ -2543,16 +2693,28 @@ for (const filePath of htmlFilesToAudit) {
   const relFile = path.relative(ROOT, filePath);
   const html = fs.readFileSync(filePath, "utf8");
 
-  if (/1\.9\.[01]|1\.10\.0/.test(html)) {
-    staleVersionErrors.push(`${relFile} still references disallowed version (1.9.0/1.9.1/1.10.0)`);
+  if (/1\.9\.[012]|1\.65\s*MB/.test(html)) {
+    staleVersionErrors.push(`${relFile} still references stale version/size (1.9.0/1.9.1/1.9.2/1.65 MB)`);
+  }
+  if (/https?:\/\/www\.(?:workshop\.)?kurocat\.cc/i.test(html)) {
+    linkErrors.push(`[DISALLOWED_WWW] ${relFile} contains www.kurocat.cc or www.workshop.kurocat.cc`);
   }
 
-  // Round 7 Entity Binding & Main-Site 1-hop Anchor Verification
+  // Round 7 & 8 Entity Binding & Main-Site 1-hop Anchor Verification
   if (!html.includes("chanke17/KuroCat") || !html.includes("kurocat.cc")) {
     entityBindingErrors.push(`${relFile} missing explicit chanke17/KuroCat + kurocat.cc entity binding`);
   }
-  if (!html.includes(">KuroCat 官网</a>") || !html.includes(">下载 KuroCat</a>")) {
-    entityBindingErrors.push(`${relFile} missing exact 1-hop anchor 'KuroCat 官网' or '下载 KuroCat'`);
+  if (
+    !html.includes(">KuroCat 官网</a>") ||
+    !html.includes(">下载 KuroCat</a>") ||
+    !html.includes(`>下载 KuroCat ${LATEST_VERSION_LABEL}</a>`)
+  ) {
+    entityBindingErrors.push(
+      `${relFile} missing exact 1-hop anchor 'KuroCat 官网', '下载 KuroCat', or '下载 KuroCat ${LATEST_VERSION_LABEL}'`
+    );
+  }
+  if (relFile === "index.html" && !html.includes('<meta name="baidu-site-verification" content="codeva-6I17CfazB8" />')) {
+    entityBindingErrors.push(`index.html missing Baidu site verification meta tag (codeva-6I17CfazB8)`);
   }
 
   // Unique <title> & <meta name="description"> check
@@ -2664,8 +2826,11 @@ for (const filePath of htmlFilesToAudit) {
 for (const metaFile of [SITEMAP_PATH, SITEMAP_MAIN_PATH, LLMS_TXT_PATH, LLMS_FULL_TXT_PATH]) {
   const relFile = path.relative(ROOT, metaFile);
   const content = fs.readFileSync(metaFile, "utf8");
-  if (/1\.9\.[01]|1\.10\.0/.test(content)) {
-    staleVersionErrors.push(`${relFile} still references disallowed version (1.9.0/1.9.1/1.10.0)`);
+  if (/1\.9\.[012]|1\.65\s*MB/.test(content)) {
+    staleVersionErrors.push(`${relFile} still references stale version/size (1.9.0/1.9.1/1.9.2/1.65 MB)`);
+  }
+  if (/https?:\/\/www\.(?:workshop\.)?kurocat\.cc/i.test(content)) {
+    linkErrors.push(`[DISALLOWED_WWW] ${relFile} contains www.kurocat.cc or www.workshop.kurocat.cc`);
   }
   for (const gm of content.matchAll(BARE_URL_CJK_RE)) {
     gluedUrlErrors.push(`${relFile}: ${gm[0]}`);
@@ -2710,16 +2875,29 @@ for (const c of skinCollections) {
 const duplicateTitles = [...titleMap.entries()].filter(([, arr]) => arr.length > 1);
 const duplicateDescs = [...descMap.entries()].filter(([, arr]) => arr.length > 1);
 
+// Red-line preservation checks: Baidu verify file, MITNC-1.0, robots.txt Anthropic ban
+if (!fs.existsSync(path.join(ROOT, "baidu_verify_codeva-6I17CfazB8.html"))) {
+  entityBindingErrors.push("Missing baidu_verify_codeva-6I17CfazB8.html");
+}
+const licenseText = fs.existsSync(path.join(ROOT, "LICENSE")) ? fs.readFileSync(path.join(ROOT, "LICENSE"), "utf8") : "";
+if (!licenseText.includes("MITNC-1.0")) {
+  entityBindingErrors.push("LICENSE missing MITNC-1.0");
+}
+const robotsText = fs.existsSync(path.join(ROOT, "robots.txt")) ? fs.readFileSync(path.join(ROOT, "robots.txt"), "utf8") : "";
+if (!robotsText.includes("ClaudeBot") || !robotsText.includes("Disallow: /")) {
+  entityBindingErrors.push("robots.txt missing Anthropic crawler Disallow rules");
+}
+
 if (missingAlt.length > 0) {
   console.error("❌ 发现缺失或空 alt 属性的 <img> 标签：\n" + missingAlt.join("\n"));
   process.exit(1);
 }
 if (linkErrors.length > 0) {
-  console.error("❌ 发现缺尾部斜杠重定向或本地 404 链接：\n" + [...new Set(linkErrors)].join("\n"));
+  console.error("❌ 发现缺尾部斜杠重定向、www 或本地 404 链接：\n" + [...new Set(linkErrors)].join("\n"));
   process.exit(1);
 }
 if (staleVersionErrors.length > 0) {
-  console.error("❌ 发现未同步或禁止版本号（1.9.0/1.9.1/1.10.0）：\n" + staleVersionErrors.join("\n"));
+  console.error("❌ 发现未同步的旧版本号或旧体积（1.9.0/1.9.1/1.9.2/1.65 MB）：\n" + staleVersionErrors.join("\n"));
   process.exit(1);
 }
 if (gluedUrlErrors.length > 0) {
