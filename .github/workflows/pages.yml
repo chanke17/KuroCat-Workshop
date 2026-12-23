@@ -24,12 +24,13 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Validate community skins, plugins and build indexes
+      - name: Validate community skins, plugins, 404 routing and build indexes
         run: |
           node scripts/validate-community.mjs
           node scripts/build-plaza-index.mjs
           node scripts/validate-plugins.mjs
           node scripts/build-plugin-index.mjs
+          node scripts/validate-seo-404.mjs
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

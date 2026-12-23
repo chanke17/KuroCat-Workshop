@@ -17,6 +17,11 @@ on:
       - "i18n.js"
       - "app.js"
       - "plaza.js"
+      - "404.html"
+      - "_redirects"
+      - "_routes.json"
+      - "_headers"
+      - "functions/**"
       - "scripts/**"
       - ".github/workflows/validate-pr.yml"
 
@@ -51,3 +56,5 @@ jobs:
         run: node scripts/validate-plugins.mjs
       - name: Verify plugin index matches source manifests
         run: node scripts/build-plugin-index.mjs --check
+      - name: Validate 404 page & no-soft-404 routing
+        run: node scripts/validate-seo-404.mjs
