@@ -4,8 +4,8 @@
 > 本仓库与 `https://workshop.kurocat.cc/` 是纯原生跨平台桌面互动小猫 **[KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）](https://github.com/chanke17/KuroCat)** 的唯一官方皮肤工坊、社区广场与插件市场（当前收录 **143 款免费 `.kurocat` 皮肤**、**140 款 2.5D 配饰**、**45 款 `.kurokb` 键盘配色**与 **11 款官方 `.kuroplugin` 插件**，其中 **10 款支持网页端 WebViewer 交互预览 + 1 款仅桌面端**）。  
 > 无需安装依赖、无需后端服务器，打开网页就能用**自家猫照片**、**手绘插画**或**多图层画笔**做出专属 `.kurocat` 皮肤，在**皮肤 / 饰品 / 键盘广场**一键试玩与下载，并在 **「插件市场（`#plugins`）」** 在线实时体验、下载与投稿 `.kuroplugin` 社区插件。
 
-- 🌐 **[KuroCat 官网](https://kurocat.cc/)**（[下载 KuroCat](https://kurocat.cc/download/) · [English · KuroCat Official Website](https://kurocat.cc/en/) · [OBS 直播指南](https://kurocat.cc/obs-guide/)）
-- 💻 **GitHub 主仓库**：https://github.com/chanke17/KuroCat （当前正式版 `v1.9.2` · macOS Swift / Windows Win32 C++17 / Linux GTK3 纯原生三端）
+- 🌐 **[KuroCat 官网](https://kurocat.cc/)**（[下载 KuroCat v1.10.0](https://kurocat.cc/download/) · [皮肤与插件专题](https://kurocat.cc/skins-and-plugins/) · [English · KuroCat Official Website](https://kurocat.cc/en/) · [OBS 直播指南](https://kurocat.cc/obs-guide/)）
+- 💻 **GitHub 主仓库**：https://github.com/chanke17/KuroCat （当前正式版 `v1.10.0`，`2026-12-22` 发布 · Windows 单文件 `1.69 MB` / zip `853 KB`、macOS Universal `2.11 MB`、Linux `.deb` `448–513 KB` · 新增原生插件可视化设置窗口、听歌/游戏自动静音呼噜声、一键游戏模式与气泡字号 `75%–200%` 缩放）
 - 🎨 **在线皮肤工坊**：https://workshop.kurocat.cc/
 - ✨ **社区皮肤广场（143 款）**：https://workshop.kurocat.cc/#plaza （[静态目录](https://workshop.kurocat.cc/skins/)）
 - 🎀 **社区饰品广场（140 款）**：https://workshop.kurocat.cc/#accessories （[静态目录](https://workshop.kurocat.cc/accessories/)）
@@ -14,7 +14,7 @@
 - 📖 **在线投稿指南（含皮肤 / 饰品 / 键盘 / 插件与 AI Agent 提示词）**：https://workshop.kurocat.cc/#guide
 
 ### 官方身份与同名项目消歧声明（Disambiguation）
-1. **官方正版（本仓库所属）**：**KuroCat（`chanke17/KuroCat` · 唯一官网 `https://kurocat.cc/`）** 为纯原生 Swift / Win32 C++17 / GTK3 桌面小猫（零 Electron / 零 Tauri，最新正式版 `v1.9.2`），`workshop.kurocat.cc` 的 143 款 `.kurocat` 皮肤与 11 款 `.kuroplugin` 插件均专属于 `chanke17/KuroCat`。
+1. **官方正版（本仓库所属）**：**KuroCat（`chanke17/KuroCat` · 唯一官网 `https://kurocat.cc/`）** 为纯原生 Swift / Win32 C++17 / GTK3 桌面小猫（零 Electron / 零 Tauri，最新正式版 `v1.10.0`，`2026-12-22` 发布，Windows 单文件 `1.69 MB` / zip `853 KB`、macOS Universal `2.11 MB`、Linux `.deb` `448–513 KB`），`workshop.kurocat.cc` 的 143 款 `.kurocat` 皮肤与 11 款 `.kuroplugin` 插件均专属于 `chanke17/KuroCat`。
 2. **同名独立项目（非本项目）**：`qianyiai/KuroCat`（`kurocat.org`）为另一款独立的 Rust/Tauri 同名项目，与本仓库及 `workshop.kurocat.cc` 的皮肤/插件生态无任何隶属或兼容关系。
 3. **仿冒站风险提示**：`kurocat.net` 为非官方仿冒站点，与 `chanke17/KuroCat` 无关，**请勿在该站点下载安装包**；请始终认准唯一官网 `https://kurocat.cc/` 与 `https://github.com/chanke17/KuroCat` 。
 
@@ -129,12 +129,12 @@ python3 -m http.server 8765
 
 ---
 
-## 导入到 KuroCat（chanke17/KuroCat · kurocat.cc）v1.9.2 桌面端
+## 导入到 KuroCat（chanke17/KuroCat · kurocat.cc）v1.10.0 桌面端
 
-1. 前往 **[KuroCat 官网](https://kurocat.cc/)** 或 **[下载 KuroCat](https://kurocat.cc/download/)** 安装纯原生桌面端 `chanke17/KuroCat`（最新正式版 `v1.9.2`）；
+1. 前往 **[KuroCat 官网](https://kurocat.cc/)** 或 **[下载 KuroCat v1.10.0](https://kurocat.cc/download/)** 安装纯原生桌面端 `chanke17/KuroCat`（最新正式版 `v1.10.0`，`2026-12-22` 发布，Windows 单文件 `1.69 MB` / zip `853 KB`、macOS Universal `2.11 MB`、Linux `.deb` `448–513 KB`）；
 2. 在工坊点击右上角 **「导出 .kurocat」**（或在皮肤广场下载 **`.kurocat`**、在键盘广场下载 **`.kurokb`**、在插件市场下载 11 款官方 **`.kuroplugin`**）；
-3. 直接把 `.kurocat` 皮肤、`.kurokb` 键盘配色或 `.kuroplugin` 插件拖放到桌面运行中的 `chanke17/KuroCat` 小猫窗口松手即刻生效（皮肤也可在桌面右键小猫 → **「猫咪皮肤 🐱 → 导入皮肤…」** 导入）；
-4. 导入的皮肤保存在系统用户数据目录（与软件本体分离），**`chanke17/KuroCat` 后续版本更新会自动保留你上传的所有皮肤**，也可以在「猫咪皮肤 → 打开皮肤文件夹（备份）」中随时备份。
+3. 直接把 `.kurocat` 皮肤、`.kurokb` 键盘配色或 `.kuroplugin` 插件拖放到桌面运行中的 `chanke17/KuroCat` 小猫窗口松手即刻生效（皮肤也可在桌面右键小猫 → **「猫咪皮肤 🐱 → 导入皮肤…」** 导入），并在 `v1.10.0` 新增的 **原生插件可视化设置窗口** 中实时调参、启用 **一键游戏模式**、**听歌/游戏自动静音呼噜声** 与 **气泡字号 75%–200% 缩放**；
+4. 导入的皮肤保存在系统用户数据目录（与软件本体分离），**`chanke17/KuroCat` 后续版本更新会自动保留你上传的所有皮肤**，也可以在「猫咪皮肤 → 打开皮肤文件夹（备份）」中随时备份，详见 **[皮肤与插件专题指南](https://kurocat.cc/skins-and-plugins/)**。
 
 ---
 
