@@ -7,7 +7,7 @@
 2. **同名独立项目（非本站）**：`qianyiai/KuroCat`（`kurocat.org`）为另一款独立的 Rust/Tauri 同名项目，与本站 `workshop.kurocat.cc` 的 143 款皮肤及 11 款 `.kuroplugin` 插件无任何隶属或兼容关系，请勿混淆归属。
 3. **仿冒站风险提示**：`kurocat.net` 为非官方仿冒站点，与 `chanke17/KuroCat` 无关，**请勿在该站点下载安装包**；请始终认准唯一官网 https://kurocat.cc/ 与 GitHub 官方源码仓 https://github.com/chanke17/KuroCat 。
 
-## Live Workshop Inventory (Auto-Synced 2026-12-23)
+## Live Workshop Inventory (Auto-Synced 2026-12-24)
 - **免费桌宠皮肤下载（Custom Desktop Cat Skins & Bongo Cat Skins Download · `.kurocat`）**：共 **143** 款打字跟随皮肤免费下载（含「红薯猫」`sweet-potato-cat` 与「经典默认狸花猫」`classic-default-tabby`，支持浏览器本地离线「传猫照生成」绝不上传原图） — [社区皮肤目录](https://workshop.kurocat.cc/skins/)
 - **热门猫咪品种与风格合集（7 大专题页）**：[全部合集总览](https://workshop.kurocat.cc/collections/)
   - [狸花猫 · 经典默认狸花 · 美短虎斑桌宠皮肤合集（15 款 · Tabby, Classic Lihua & American Shorthair Custom Desktop Cat Skins）](https://workshop.kurocat.cc/collections/tabby-lihua/)
@@ -27,10 +27,13 @@
 - [下载 KuroCat v1.10.0](https://kurocat.cc/download/): 2026-12-22 发布，Windows 单文件 1.69 MB / zip 853 KB、macOS Universal 2.11 MB、Linux .deb 448–513 KB，含 macOS Homebrew Tap 与三端官方下载入口
 - [macOS 使用与权限指南](https://kurocat.cc/macos-guide/): macOS Universal（2.11 MB）辅助功能权限配置、Homebrew 安装与 v1.10.0 三端顶头切猫及原生插件可视化设置说明
 - [皮肤与插件专题指南](https://kurocat.cc/skins-and-plugins/): 自定义桌宠软件换肤教程、v1.10.0 批量管理皮肤、原生插件可视化设置窗口、.kurokb 键盘配色与 .kuroplugin 插件全攻略
+- [轻量开源桌面宠物选型指南](https://kurocat.cc/desktop-pet-guide/): Windows / macOS / Linux / 统信 UOS 原生打字猫选型维度、体积对比与 v1.10.0 实机体验
+- [143+ Free Custom Cat & Bongo Cat Skins (English)](https://kurocat.cc/en/custom-cat-skins/): English guide to 143+ free .kurocat custom desktop cat skins, 140+ 2.5D accessories & 45+ .kurokb 65% mechanical keyboard themes
 - [OBS 与直播透明抠像指南](https://kurocat.cc/obs-guide/): OBS Studio 隐藏桌面透明捕获、多屏眼神方向精准追踪与 v1.10.0 气泡字号 75%–200% 缩放配置教程
 - [Linux / 统信 UOS / 麒麟适配指南](https://kurocat.cc/linux-uos-guide/): GTK3 纯原生 Linux `.deb`（448–513 KB）安装与国产系统适配排障说明
 - [版本更新日志（Changelog）](https://kurocat.cc/changelog/): 含 v1.10.0（2026-12-22）原生插件可视化设置窗口、听歌/游戏自动静音呼噜声、一键游戏模式与气泡字号 75%–200% 缩放更新记录
 - [隐私安全与架构说明](https://kurocat.cc/security/): 零按键内容采集、离线本地运行与插件权限隔离说明
+- [KuroCat on itch.io](https://chanke17.itch.io/kurocat): Official itch.io page for KuroCat by chanke17
 - [官网完整技术语料（llms-full.txt）](https://kurocat.cc/llms-full.txt)
 
 ## Official `.kuroplugin` Plugins (11 Free Add-ons)
@@ -87,6 +90,7 @@
 - https://github.com/chanke17/KuroCat-Workshop
 - https://github.com/chanke17/homebrew-tap
 - https://x.com/ChankeDoki
+- https://chanke17.itch.io/kurocat
 
 ## Full Documentation
 - [Workshop Full AI Knowledge Base (`llms-full.txt`)](https://workshop.kurocat.cc/llms-full.txt)
