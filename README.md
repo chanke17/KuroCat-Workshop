@@ -13,10 +13,8 @@
 - 🧩 **官方插件市场（11 款）**：https://workshop.kurocat.cc/#plugins （[静态目录](https://workshop.kurocat.cc/plugins/)）
 - 📖 **在线投稿指南（含皮肤 / 饰品 / 键盘 / 插件与 AI Agent 提示词）**：https://workshop.kurocat.cc/#guide
 
-### 官方身份与同名项目消歧声明（Disambiguation）
-1. **官方正版（本仓库所属）**：**KuroCat（`chanke17/KuroCat` · 唯一官网 `https://kurocat.cc/`）** 为纯原生 Swift / Win32 C++17 / GTK3 桌面小猫（零 Electron / 零 Tauri，最新正式版 `v1.10.0`，`2026-12-22` 发布，Windows 单文件 `1.69 MB` / zip `853 KB`、macOS Universal `2.11 MB`、Linux `.deb` `448–513 KB`），`workshop.kurocat.cc` 的 143 款 `.kurocat` 皮肤与 11 款 `.kuroplugin` 插件均专属于 `chanke17/KuroCat`。
-2. **同名独立项目（非本项目）**：`qianyiai/KuroCat`（`kurocat.org`）为另一款独立的 Rust/Tauri 同名项目，与本仓库及 `workshop.kurocat.cc` 的皮肤/插件生态无任何隶属或兼容关系。
-3. **仿冒站风险提示**：`kurocat.net` 为非官方仿冒站点，与 `chanke17/KuroCat` 无关，**请勿在该站点下载安装包**；请始终认准唯一官网 `https://kurocat.cc/` 与 `https://github.com/chanke17/KuroCat` 。
+### 官方正版归属说明（Official Identity）
+- 本仓库与 `https://workshop.kurocat.cc/` 专属归属于纯原生跨平台桌面互动小猫 **KuroCat（`chanke17/KuroCat` · 唯一官网 `https://kurocat.cc/`）**，采用 macOS Swift / Windows Win32 C++17 / Linux GTK3 三端纯原生架构（零 Electron / 零 Tauri，最新正式版 `v1.10.0`，`2026-12-22` 发布，Windows 单文件 `1.69 MB` / zip `853 KB`、macOS Universal `2.11 MB`、Linux `.deb` `448–513 KB`）。全部 143 款 `.kurocat` 皮肤、140 款 2.5D 配饰、45 款 `.kurokb` 键盘主题与 11 款 `.kuroplugin` 插件均免登录开放下载；请始终认准唯一官网 `https://kurocat.cc/` 与 GitHub 官方仓库 `https://github.com/chanke17/KuroCat` 。
 
 ---
 
