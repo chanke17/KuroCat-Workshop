@@ -234,7 +234,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261222v3" />
+  <link rel="stylesheet" href="styles.css?v=20261225a" />
   <script>
     try {
       if (sessionStorage.getItem('kuro-sky-dismissed') === '1') {
@@ -1657,10 +1657,13 @@
   <!-- Interactive 7-Pose Skin Play Modal (Xiaohongshu-style Split Detail + Comments) -->
   <div class="modal-backdrop" id="plaza-play-modal" hidden>
     <div class="modal-card modal-play xhs-detail-modal" role="dialog" aria-modal="true" aria-labelledby="play-modal-title">
-      <!-- Left Column: Live 2.5D Cat Stage + Poses -->
+      <!-- Left Column: Static Cover Poster + Lazy Live 2.5D Cat Stage + Poses -->
       <div class="play-stage-col">
         <div class="play-stage-wrap" id="play-stage-wrap">
-          <canvas id="play-modal-canvas" width="540" height="480" tabindex="0" aria-label="皮肤试玩实时互动预览区"></canvas>
+          <div class="play-stage-viewport" id="play-stage-viewport">
+            <img id="play-modal-poster" class="play-modal-poster" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="540" height="480" decoding="async" alt="KuroCat 皮肤静态预览封面" />
+            <div class="play-modal-canvas-slot" id="play-modal-canvas-slot"></div>
+          </div>
           <p class="play-live-hint">敲键盘打字 · 狂甩鼠标晕倒 · 轻抚撸猫 · 按住拎起拖拽</p>
           <div class="play-pose-bar" id="play-pose-bar" role="group" aria-label="试玩动作预览">
             <button type="button" class="pose-pill active" data-play-pose="idle">自由互动</button>
@@ -2125,7 +2128,7 @@
         <h3 id="reward-modal-title">请作者喝杯咖啡</h3>
       </div>
       <div class="reward-modal-qr-frame">
-        <img src="assets/reward-qr.jpg" width="280" height="280" decoding="async" alt="KuroCat 纯原生自定义猫咪桌宠软件作者微信赞赏码" />
+        <img src="assets/reward-qr.jpg" width="280" height="280" loading="lazy" decoding="async" alt="KuroCat 纯原生自定义猫咪桌宠软件作者微信赞赏码" />
       </div>
       <p class="reward-modal-note">微信扫一扫 · 助力 KuroCat 持续更新</p>
     </div>
@@ -2275,12 +2278,12 @@
   <script src="pixel-layers.js?v=20261128l"></script>
   <script src="decorations.js?v=20261125b"></script>
   <script src="photo-analyzer.js?v=20261125b"></script>
-  <script src="app.js?v=20261217a"></script>
+  <script src="app.js?v=20261225a"></script>
   <script src="exploded-studio.js?v=20261217a"></script>
   <script src="comments.js?v=20261202a"></script>
   <script src="plugin-schema.js?v=20261212c"></script>
   <script src="plugin-viewer.js?v=20261222v3"></script>
-  <script src="plugins.js?v=20261222v3"></script>
-  <script src="plaza.js?v=20261222v3"></script>
+  <script src="plugins.js?v=20261225a"></script>
+  <script src="plaza.js?v=20261225a"></script>
 </body>
 </html>

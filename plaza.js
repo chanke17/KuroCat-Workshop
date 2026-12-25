@@ -306,9 +306,14 @@ My plugin files or idea:
   const searchInput = document.getElementById('plaza-search-input');
 
   const playModal = document.getElementById('plaza-play-modal');
-  const playCanvas = document.getElementById('play-modal-canvas');
-  const playCtx = playCanvas.getContext('2d');
+  const playStageViewport = document.getElementById('play-stage-viewport');
+  const playModalPoster = document.getElementById('play-modal-poster');
+  const playCanvasSlot = document.getElementById('play-modal-canvas-slot');
+  let playCanvas = null;
+  let playCtx = null;
+  let playModalAbortCtrl = null;
   const submitModal = document.getElementById('submit-modal');
+  const BLANK_GIF = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
   function toast(msg) {
     if (window.KuroWorkshopAPI && window.KuroWorkshopAPI.showToast) {
@@ -338,7 +343,7 @@ My plugin files or idea:
   function fetchSkinSpec(skinPath) {
     const url = resolveAssetUrl(skinPath);
     if (!skinSpecCache.has(url)) {
-      const p = fetch(url, { cache: 'no-cache' })
+      const p = fetch(url, { cache: 'default' })
         .then((res) => {
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           return res.json();
@@ -502,6 +507,10 @@ My plugin files or idea:
       updatePageHeadingMeta();
     }
 
+    if (window.KuroWorkshopAPI && typeof window.KuroWorkshopAPI.setActive === 'function') {
+      window.KuroWorkshopAPI.setActive(isWorkshop);
+    }
+
     if (window.KuroPaintStudio) {
       if (isPaint) window.KuroPaintStudio.onEnter();
       else window.KuroPaintStudio.onLeave();
@@ -613,7 +622,16 @@ My plugin files or idea:
         ? window.KuroComments.fetchCounts('skin').catch(() => {})
         : Promise.resolve()
     ]).then(() => {
-      if (activeRoute.startsWith('plaza-')) renderActivePlazaGrid();
+      // Update download badges in-place without tearing down/rebuilding the entire grid
+      document.querySelectorAll('.plaza-dl-badge[data-dl-key]').forEach((el) => {
+        const key = el.dataset.dlKey;
+        if (key && Object.prototype.hasOwnProperty.call(downloadCounts, key)) {
+          syncDownloadBadgeDom(key, downloadCounts[key]);
+        }
+      });
+      if (activeRoute.startsWith('plaza-') && activeSort === 'popular') {
+        renderActivePlazaGrid();
+      }
     });
     const pts = document.getElementById('plugins-tab-skins-count');
     const pta = document.getElementById('plugins-tab-accessories-count');
@@ -745,7 +763,110 @@ My plugin files or idea:
     return hay.includes(q);
   }
 
-  // --- 1. Skins Plaza ---
+  // --- 1. Skins Plaza (Zero-Canvas Static Covers + Lazy Offscreen Fallback for Future PRs) ---
+  function getSkinCoverUrl(item) {
+    if (!item) return '';
+    return resolveAssetUrl(item.coverPath || item.previewPath || '');
+  }
+
+  function getKeyboardCoverUrl(item) {
+    if (!item) return '';
+    return resolveAssetUrl(item.coverPath || item.previewPath || '');
+  }
+
+  const fallbackCoverTasks = new WeakMap();
+  const fallbackCoverObserver = typeof IntersectionObserver === 'function'
+    ? new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const img = entry.target;
+          fallbackCoverObserver.unobserve(img);
+          const task = fallbackCoverTasks.get(img);
+          fallbackCoverTasks.delete(img);
+          if (task) task();
+        }
+      }, { rootMargin: '240px 0px' })
+    : null;
+
+  function scheduleSkinFallbackCover(img, item) {
+    const run = async () => {
+      if (!img.isConnected) return;
+      try {
+        const raw = await fetchSkinSpec(item.skinPath);
+        if (!img.isConnected) return;
+        const resolved = Spec.resolveSkin(raw);
+        const off = document.createElement('canvas');
+        off.width = 450;
+        off.height = 400;
+        const ctx = off.getContext('2d');
+        if (!ctx) return;
+        const st = Renderer.createDefaultState();
+        st.time = 0.6;
+        st.tailPhase = 0.9;
+        const opts = {
+          kbTheme: 'classicMilk',
+          eyeTheme: resolved.colorpoint ? 'siameseBlue' : 'neonChartreuse'
+        };
+        const paint = () => {
+          if (!img.isConnected) return;
+          ctx.clearRect(0, 0, off.width, off.height);
+          Renderer.drawScene(ctx, resolved, st, opts);
+          try {
+            img.src = off.toDataURL('image/webp', 0.86);
+          } catch (_) {
+            img.src = off.toDataURL('image/png');
+          }
+        };
+        Renderer.preloadDecorations(resolved.decorations);
+        if (Renderer.preloadSpecialAssets) Renderer.preloadSpecialAssets(resolved.renderStyle, paint);
+        paint();
+        if (resolved.decorations && resolved.decorations.length) {
+          setTimeout(() => {
+            paint();
+            off.width = 0;
+            off.height = 0;
+          }, 360);
+        } else {
+          off.width = 0;
+          off.height = 0;
+        }
+      } catch (_) {}
+    };
+    if (fallbackCoverObserver) {
+      fallbackCoverTasks.set(img, run);
+      fallbackCoverObserver.observe(img);
+    } else {
+      run();
+    }
+  }
+
+  function scheduleKeyboardFallbackCover(img, item) {
+    const run = () => {
+      if (!img.isConnected || !item.colors) return;
+      try {
+        const off = document.createElement('canvas');
+        off.width = 480;
+        off.height = 220;
+        const ctx = off.getContext('2d');
+        if (!ctx) return;
+        Renderer.drawKeyboardCardPreview(ctx, item.colors);
+        try {
+          img.src = off.toDataURL('image/webp', 0.88);
+        } catch (_) {
+          img.src = off.toDataURL('image/png');
+        }
+        off.width = 0;
+        off.height = 0;
+      } catch (_) {}
+    };
+    if (fallbackCoverObserver) {
+      fallbackCoverTasks.set(img, run);
+      fallbackCoverObserver.observe(img);
+    } else {
+      run();
+    }
+  }
+
   function renderSkinsGrid() {
     const filtered = sortPlazaItems(skinsData.filter((item) => {
       if (activeSkinTag !== 'all' && !(item.tags || []).includes(activeSkinTag)) return false;
@@ -753,102 +874,45 @@ My plugin files or idea:
     }), 'skin');
     skinsGrid.innerHTML = '';
     skinsEmpty.hidden = filtered.length > 0;
-    for (const item of filtered) skinsGrid.appendChild(createSkinCard(item));
+    const frag = document.createDocumentFragment();
+    filtered.forEach((item, idx) => frag.appendChild(createSkinCard(item, idx)));
+    skinsGrid.appendChild(frag);
   }
 
-  function attachLiveCardCanvas(canvas, item) {
-    const ctx = canvas.getContext('2d');
-    let resolved = null;
-    let rafId = 0;
-    let hoverActive = false;
-    let pointer = { yaw: 0, pitch: 0 };
-    const st = Renderer.createDefaultState();
-    st.time = 0.6;
-    st.tailPhase = 0.9;
-
-    function drawOnce() {
-      if (!resolved) return;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      Renderer.drawScene(ctx, resolved, st, { kbTheme: 'classicMilk', eyeTheme: 'neonChartreuse' });
-    }
-
-    function animateHover() {
-      if (!hoverActive || !resolved) { rafId = 0; return; }
-      st.time += 0.016;
-      st.tailPhase += 0.045;
-      st.headYaw += (pointer.yaw - st.headYaw) * 0.16;
-      st.headPitch += (pointer.pitch - st.headPitch) * 0.16;
-      st.headTilt = st.headYaw * 0.06;
-      st.eyeGazeX = st.headYaw;
-      st.eyeGazeY = st.headPitch;
-      drawOnce();
-      rafId = requestAnimationFrame(animateHover);
-    }
-
-    fetchSkinSpec(item.skinPath).then((raw) => {
-      resolved = Spec.resolveSkin(raw);
-      Renderer.preloadDecorations(resolved.decorations);
-      if (Renderer.preloadSpecialAssets) {
-        Renderer.preloadSpecialAssets(resolved.renderStyle, drawOnce);
-      }
-      drawOnce();
-      if (resolved.decorations && resolved.decorations.length) {
-        setTimeout(drawOnce, 180);
-        setTimeout(drawOnce, 480);
-      }
-    }).catch(() => {});
-
-    canvas.addEventListener('pointerenter', () => {
-      hoverActive = true;
-      if (!rafId && resolved) rafId = requestAnimationFrame(animateHover);
-    });
-    canvas.addEventListener('pointermove', (e) => {
-      const rect = canvas.getBoundingClientRect();
-      pointer.yaw = Spec.clamp((((e.clientX - rect.left) / rect.width) * 2 - 1) * 0.9, -1, 1);
-      pointer.pitch = Spec.clamp((((e.clientY - rect.top) / rect.height) * 2 - 1) * 0.7, -1, 1);
-    });
-    canvas.addEventListener('pointerleave', () => {
-      hoverActive = false;
-      pointer = { yaw: 0, pitch: 0 };
-      st.headYaw = 0; st.headPitch = 0; st.headTilt = 0; st.eyeGazeX = 0; st.eyeGazeY = 0;
-      drawOnce();
-    });
-  }
-
-  function createSkinCard(item) {
+  function createSkinCard(item, index) {
     const card = document.createElement('article');
     card.className = 'plaza-card';
 
     const media = document.createElement('div');
     media.className = 'plaza-card-media';
 
-    const canvas = document.createElement('canvas');
-    canvas.width = 360;
-    canvas.height = 320;
-    canvas.className = 'plaza-live-canvas';
-    media.appendChild(canvas);
+    const img = document.createElement('img');
+    img.className = 'plaza-cover-img';
+    img.width = 450;
+    img.height = 400;
+    img.decoding = 'async';
+    img.loading = index < 6 ? 'eager' : 'lazy';
+    if (index < 6) img.fetchPriority = 'high';
+    img.alt = `${item.title}（作者：${item.author || 'KuroCat 社区'}）— KuroCat 免费 2.5D 自定义猫咪桌宠皮肤`;
 
-    const badge = document.createElement('span');
-    badge.className = 'media-badge live';
-    badge.textContent = '2.5D 互动';
-    media.appendChild(badge);
-    attachLiveCardCanvas(canvas, item);
-
-    const isEaster = (item.tags || []).includes('彩蛋限定');
-    if (isEaster) {
-      const easterBadge = document.createElement('span');
-      easterBadge.className = 'media-badge easter';
-      easterBadge.textContent = '彩蛋限定';
-      media.appendChild(easterBadge);
+    const coverUrl = getSkinCoverUrl(item);
+    if (coverUrl) {
+      img.src = coverUrl;
+      img.addEventListener('error', () => {
+        if (img.dataset.fallbackTried === '1') return;
+        img.dataset.fallbackTried = '1';
+        const altPreview = item.coverPath && item.previewPath ? resolveAssetUrl(item.previewPath) : '';
+        if (altPreview && altPreview !== coverUrl) {
+          img.src = altPreview;
+        } else {
+          scheduleSkinFallbackCover(img, item);
+        }
+      });
+    } else {
+      img.src = BLANK_GIF;
+      scheduleSkinFallbackCover(img, item);
     }
-
-    const decoCnt = item.decorationCount || 0;
-    if (decoCnt > 0) {
-      const decoBadge = document.createElement('span');
-      decoBadge.className = 'media-badge deco-count';
-      decoBadge.textContent = `含 ${decoCnt} 件配饰`;
-      media.appendChild(decoBadge);
-    }
+    media.appendChild(img);
 
     media.addEventListener('click', () => openPlayModal(item));
 
@@ -939,10 +1003,12 @@ My plugin files or idea:
     }), 'accessory');
     accessoriesGrid.innerHTML = '';
     accessoriesEmpty.hidden = filtered.length > 0;
-    for (const item of filtered) accessoriesGrid.appendChild(createAccessoryCard(item));
+    const frag = document.createDocumentFragment();
+    filtered.forEach((item, idx) => frag.appendChild(createAccessoryCard(item, idx)));
+    accessoriesGrid.appendChild(frag);
   }
 
-  function createAccessoryCard(item) {
+  function createAccessoryCard(item, index) {
     const card = document.createElement('article');
     card.className = 'plaza-acc-card';
 
@@ -952,15 +1018,16 @@ My plugin files or idea:
       : `<span>${escapeHtml(item.author)}</span>`;
     const tagsHtml = (item.tags || []).map((t) => `<span class="plaza-tag">#${escapeHtml(t)}</span>`).join('');
     const anchorName = ANCHOR_LABELS[item.anchor] || item.anchor;
+    const loadAttr = index < 8 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
 
     card.innerHTML = `
       <div class="plaza-acc-stage">
-        <img src="${escapeHtml(resolveAssetUrl(item.previewPath || item.pngPath))}" alt="${escapeHtml(item.title)}（作者：${escapeHtml(item.author || 'KuroCat 社区')}）— KuroCat 免费 2.5D 自定义猫咪桌宠配饰" loading="lazy" />
-        <span class="media-badge">${escapeHtml(anchorName)}</span>
+        <img src="${escapeHtml(resolveAssetUrl(item.previewPath || item.pngPath))}" alt="${escapeHtml(item.title)}（作者：${escapeHtml(item.author || 'KuroCat 社区')}）— KuroCat 免费 2.5D 自定义猫咪桌宠配饰" width="120" height="120" decoding="async" ${loadAttr} />
       </div>
       <div class="plaza-card-body">
         <div class="plaza-card-head">
           <h3>${escapeHtml(item.title)}</h3>
+          <span class="plaza-date">${escapeHtml(anchorName)}</span>
         </div>
         <div class="plaza-author-row">
           <span class="plaza-author-text">制作人：${authorHtml}</span>
@@ -1026,7 +1093,7 @@ My plugin files or idea:
     }
   }
 
-  // --- 3. Keyboards Plaza ---
+  // --- 3. Keyboards Plaza (Zero-Canvas Static Covers) ---
   function renderKeyboardsGrid() {
     const filtered = sortPlazaItems(keyboardsData.filter((item) => {
       if (activeKbTag !== 'all' && !(item.tags || []).includes(activeKbTag)) return false;
@@ -1034,41 +1101,45 @@ My plugin files or idea:
     }), 'keyboard');
     keyboardsGrid.innerHTML = '';
     keyboardsEmpty.hidden = filtered.length > 0;
-    for (const item of filtered) keyboardsGrid.appendChild(createKeyboardCard(item));
+    const frag = document.createDocumentFragment();
+    filtered.forEach((item, idx) => frag.appendChild(createKeyboardCard(item, idx)));
+    keyboardsGrid.appendChild(frag);
   }
 
-  function createKeyboardCard(item) {
+  function createKeyboardCard(item, index) {
     const card = document.createElement('article');
     card.className = 'plaza-kb-card';
 
     const stage = document.createElement('div');
     stage.className = 'plaza-kb-stage';
 
-    if (item.previewPath) {
-      const img = document.createElement('img');
-      img.src = resolveAssetUrl(item.previewPath);
-      img.alt = `${item.title}（作者：${item.author || 'KuroCat 社区'}）— KuroCat 免费 .kurokb 机械键盘主题（cat keyboard theme）`;
-      img.style.maxWidth = '100%';
-      img.style.maxHeight = '100%';
-      img.style.objectFit = 'contain';
-      stage.appendChild(img);
-    } else {
-      const canvas = document.createElement('canvas');
-      canvas.width = 480;
-      canvas.height = 220;
-      canvas.className = 'plaza-kb-canvas';
-      stage.appendChild(canvas);
-      const ctx = canvas.getContext('2d');
-      Renderer.drawKeyboardCardPreview(ctx, item.colors);
+    const img = document.createElement('img');
+    img.className = 'plaza-kb-img';
+    img.width = 480;
+    img.height = 220;
+    img.decoding = 'async';
+    img.loading = index < 6 ? 'eager' : 'lazy';
+    if (index < 6) img.fetchPriority = 'high';
+    img.alt = `${item.title}（作者：${item.author || 'KuroCat 社区'}）— KuroCat 免费 .kurokb 机械键盘主题（cat keyboard theme）`;
 
-      stage.addEventListener('pointerenter', () => {
-        const cap = Renderer.KEYCAPS[Math.floor(Math.random() * Renderer.KEYCAPS.length)];
-        Renderer.drawKeyboardCardPreview(ctx, item.colors, cap.id);
+    const kbCoverUrl = getKeyboardCoverUrl(item);
+    if (kbCoverUrl) {
+      img.src = kbCoverUrl;
+      img.addEventListener('error', () => {
+        if (img.dataset.fallbackTried === '1') return;
+        img.dataset.fallbackTried = '1';
+        const altPreview = item.coverPath && item.previewPath ? resolveAssetUrl(item.previewPath) : '';
+        if (altPreview && altPreview !== kbCoverUrl) {
+          img.src = altPreview;
+        } else {
+          scheduleKeyboardFallbackCover(img, item);
+        }
       });
-      stage.addEventListener('pointerleave', () => {
-        Renderer.drawKeyboardCardPreview(ctx, item.colors);
-      });
+    } else {
+      img.src = BLANK_GIF;
+      scheduleKeyboardFallbackCover(img, item);
     }
+    stage.appendChild(img);
 
     const c = item.colors || {};
     const swatchStrip = document.createElement('div');
@@ -1496,7 +1567,229 @@ My plugin files or idea:
 
   function setPlayDragClasses(active) {
     if (playStageWrap) playStageWrap.classList.toggle('is-dragging-cat', active);
-    playCanvas.classList.toggle('cat-dragging', active);
+    if (playCanvas) playCanvas.classList.toggle('cat-dragging', active);
+  }
+
+  function disposePlayModalPreview() {
+    if (playModalRaf) {
+      cancelAnimationFrame(playModalRaf);
+      playModalRaf = 0;
+    }
+    if (playModalAbortCtrl) {
+      playModalAbortCtrl.abort();
+      playModalAbortCtrl = null;
+    }
+    if (playStageViewport) {
+      playStageViewport.classList.remove('is-live-ready');
+    }
+    if (playCanvas) {
+      try {
+        const gl = playCanvas.getContext && (playCanvas._glContext || null);
+        if (gl && typeof gl.getExtension === 'function') {
+          const loseExt = gl.getExtension('WEBGL_lose_context');
+          if (loseExt) loseExt.loseContext();
+        }
+      } catch (_) {}
+      playCanvas.width = 0;
+      playCanvas.height = 0;
+      playCanvas.remove();
+      playCanvas = null;
+      playCtx = null;
+    }
+    if (playCanvasSlot) {
+      playCanvasSlot.innerHTML = '';
+    }
+    playPressedCaps.clear();
+    playLive.draggingCat = null;
+    playLive.dragOffsetX = 0;
+    playLive.dragOffsetY = 0;
+    playModalPointer = { yaw: 0, pitch: 0, gazeX: 0, gazeY: 0, active: false };
+    setPlayDragClasses(false);
+    playModalResolved = null;
+    playModalState = null;
+  }
+
+  function mountPlayModalCanvasAndListeners() {
+    if (!playCanvasSlot) return false;
+    const canvas = document.createElement('canvas');
+    canvas.id = 'play-modal-canvas';
+    canvas.width = 540;
+    canvas.height = 480;
+    canvas.tabIndex = 0;
+    canvas.setAttribute('aria-label', '皮肤试玩实时互动预览区');
+
+    let ctx = null;
+    try {
+      ctx = canvas.getContext('2d');
+    } catch (_) {
+      ctx = null;
+    }
+    if (!ctx) {
+      canvas.width = 0;
+      canvas.height = 0;
+      return false;
+    }
+
+    playCanvasSlot.innerHTML = '';
+    playCanvasSlot.appendChild(canvas);
+    playCanvas = canvas;
+    playCtx = ctx;
+
+    const ac = new AbortController();
+    playModalAbortCtrl = ac;
+    const sig = { signal: ac.signal };
+
+    canvas.addEventListener('contextmenu', (e) => e.preventDefault(), sig);
+    canvas.addEventListener('pointermove', (e) => {
+      if (!playModalResolved || !playModalState || !playCanvas) return;
+      const now = performance.now();
+      const rect = playCanvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const x = ((e.clientX - rect.left) / rect.width) * 360;
+      const y = ((e.clientY - rect.top) / rect.height) * 320;
+      if (playLive.draggingCat) {
+        const dist = Math.hypot(e.clientX - playLive.draggingCat.startClientX, e.clientY - playLive.draggingCat.startClientY);
+        if (!playLive.draggingCat.engaged && dist > 5) {
+          playLive.draggingCat.engaged = true;
+          setPlayDragClasses(true);
+        }
+        if (playLive.draggingCat.engaged) {
+          const dx = e.clientX - playLive.draggingCat.lastClientX;
+          const dy = e.clientY - playLive.draggingCat.lastClientY;
+          const dtMs = Math.max(8, now - playLive.draggingCat.lastTime);
+          const vx = (dx / dtMs) * 1000;
+          const vy = (dy / dtMs) * 1000;
+          playLive.dragOffsetX = e.clientX - playLive.draggingCat.startClientX;
+          playLive.dragOffsetY = e.clientY - playLive.draggingCat.startClientY;
+          playModalState.dragSwingTarget = Spec.clamp(-vx * 0.00052, -0.92, 0.92);
+          playModalState.dragSwingYTarget = Spec.clamp(-vy * 0.00046, -0.78, 0.78);
+        }
+        playLive.draggingCat.lastClientX = e.clientX;
+        playLive.draggingCat.lastClientY = e.clientY;
+        playLive.draggingCat.lastTime = now;
+        playLive.lastActivity = now;
+        return;
+      }
+      if (playLive.lastClientTime > 0) {
+        const dtSec = Math.max(0.008, (now - playLive.lastClientTime) / 1000);
+        const speed = Math.hypot(e.clientX - playLive.lastClientX, e.clientY - playLive.lastClientY) / dtSec;
+        if (speed > 1750 && playLive.petHead < 0.25) {
+          playLive.huntEnergy = Math.min(1.0, playLive.huntEnergy + Math.min(0.35, (speed - 1750) / 3600));
+        }
+      }
+      const moveDist = playLive.lastClientTime ? Math.hypot(e.clientX - playLive.lastClientX, e.clientY - playLive.lastClientY) : 0;
+      playLive.lastClientX = e.clientX;
+      playLive.lastClientY = e.clientY;
+      playLive.lastClientTime = now;
+      playLive.lastActivity = now;
+
+      playModalPointer.active = true;
+      playModalPointer.yaw = Spec.clamp((x - 184) / 145, -1, 1);
+      playModalPointer.pitch = Spec.clamp((y - 130) / 135, -1, 1);
+      playModalPointer.gazeX = Spec.clamp((x - 184) / 110, -1, 1);
+      playModalPointer.gazeY = Spec.clamp((y - 130) / 110, -1, 1);
+
+      const zone = Renderer.hitTestCat({ x, y }, playModalResolved, playModalState);
+      playCanvas.classList.toggle('cat-grabbable', zone === 'head' || zone === 'body');
+      if (moveDist > 0.8 && moveDist < 65) {
+        if (zone === 'head') playLive.petHead = Math.min(1, playLive.petHead + moveDist * 0.015);
+        else if (zone === 'body') playLive.petBody = Math.min(0.9, playLive.petBody + moveDist * 0.012);
+        else if (Renderer.updateTailHover) Renderer.updateTailHover(playModalState, playModalResolved, { x, y });
+      }
+    }, sig);
+
+    canvas.addEventListener('pointerleave', () => {
+      playModalPointer.active = false;
+      if (playCanvas) playCanvas.classList.remove('cat-grabbable');
+    }, sig);
+
+    canvas.addEventListener('pointerdown', (e) => {
+      if (!playModalResolved || !playModalState || !playCanvas) return;
+      const now = performance.now();
+      playLive.lastActivity = now;
+      const rect = playCanvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const x = ((e.clientX - rect.left) / rect.width) * 360;
+      const y = ((e.clientY - rect.top) / rect.height) * 320;
+      const zone = Renderer.hitTestCat({ x, y }, playModalResolved, playModalState);
+      if (e.button === 2) {
+        Renderer.triggerMouseClick(playModalState, playModalResolved, true);
+        playLive.lastMouseClickTime = now;
+        return;
+      }
+      if (zone === 'mouse') {
+        Renderer.triggerMouseClick(playModalState, playModalResolved, false);
+        playLive.lastMouseClickTime = now;
+        return;
+      }
+      if (zone === 'keyboard') {
+        const cap = Renderer.findNearestKeycap({ x, y }, playModalResolved);
+        Renderer.triggerKeyTap(playModalState, playModalResolved, cap);
+        playLive.lastKeyTime = now;
+        return;
+      }
+      if (zone === 'head' || zone === 'body') {
+        playLive.draggingCat = {
+          pointerId: e.pointerId,
+          startClientX: e.clientX,
+          startClientY: e.clientY,
+          lastClientX: e.clientX,
+          lastClientY: e.clientY,
+          lastTime: now,
+          downTime: now,
+          engaged: false,
+          startZone: zone
+        };
+        try { playCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+      playCanvas.focus({ preventScroll: true });
+    }, sig);
+
+    canvas.addEventListener('pointerup', () => {
+      const dc = playLive.draggingCat;
+      if (!dc) return;
+      playLive.draggingCat = null;
+      if (!dc.engaged && playModalState) {
+        if (dc.startZone === 'head') {
+          playModalState.earTwitch = 1.6;
+          playModalState.bodySquash = 0.94;
+          playLive.petHead = Math.min(1, playLive.petHead + 0.55);
+        } else {
+          playModalState.bodySquash = 0.95;
+          playLive.petBody = Math.min(0.85, playLive.petBody + 0.5);
+        }
+      }
+    }, sig);
+
+    canvas.addEventListener('pointercancel', () => { playLive.draggingCat = null; }, sig);
+
+    document.addEventListener('keydown', (e) => {
+      if (playModal.hidden || !playModalResolved || !playModalState) return;
+      const t = e.target;
+      const isEditing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
+      if (isEditing || e.key === 'Escape') return;
+      const isInteractiveControl = t && (t.tagName === 'BUTTON' || t.tagName === 'A' || t.getAttribute('role') === 'button');
+      if (isInteractiveControl && (e.code === 'Space' || e.key === 'Enter')) return;
+      if ((e.ctrlKey || e.metaKey || e.altKey) && !['ControlLeft', 'ControlRight', 'MetaLeft', 'MetaRight', 'AltLeft', 'AltRight'].includes(e.code)) return;
+      if (e.code === 'Space' || e.code.startsWith('Arrow')) e.preventDefault();
+      const now = performance.now();
+      playLive.lastActivity = now;
+      playLive.lastKeyTime = now;
+      if (!e.repeat) {
+        const cap = Renderer.mapKeyboardEventToCap(e);
+        playPressedCaps.set(e.code, cap);
+        Renderer.triggerKeyTap(playModalState, playModalResolved, cap);
+      }
+    }, sig);
+
+    document.addEventListener('keyup', (e) => { playPressedCaps.delete(e.code); }, sig);
+
+    window.addEventListener('blur', () => {
+      playPressedCaps.clear();
+      playLive.draggingCat = null;
+    }, sig);
+
+    return true;
   }
 
   function setPlayPose(pose) {
@@ -1525,24 +1818,22 @@ My plugin files or idea:
 
   async function openPlayModal(item, options) {
     const seq = ++playModalSeq;
+    disposePlayModalPreview();
     playModalItem = item;
-    cancelAnimationFrame(playModalRaf);
-    playModalRaf = 0;
-    playModalResolved = null;
-    playCtx.clearRect(0, 0, playCanvas.width, playCanvas.height);
     setPlayPose('idle');
-    playPressedCaps.clear();
     playLive.lastActivity = performance.now();
     playLive.lastKeyTime = 0;
     playLive.lastMouseClickTime = 0;
     playLive.huntEnergy = 0;
     playLive.petHead = 0;
     playLive.petBody = 0;
-    playLive.draggingCat = null;
-    playLive.dragOffsetX = 0;
-    playLive.dragOffsetY = 0;
-    playCanvas.style.transform = '';
-    setPlayDragClasses(false);
+
+    // Show crisp static cover poster immediately while the single live 2.5D preview initializes (zero blank flash!)
+    if (playModalPoster) {
+      const posterUrl = getSkinCoverUrl(item);
+      playModalPoster.src = posterUrl || BLANK_GIF;
+      playModalPoster.alt = `${item.title || '皮肤'} 静态预览封面`;
+    }
 
     const avatarEl = document.getElementById('play-modal-avatar');
     if (avatarEl && window.KuroComments && typeof window.KuroComments.setAvatarEl === 'function') {
@@ -1567,6 +1858,9 @@ My plugin files or idea:
 
     playModal.hidden = false;
     document.body.classList.add('modal-open');
+    if (window.KuroWorkshopAPI && typeof window.KuroWorkshopAPI.setActive === 'function') {
+      window.KuroWorkshopAPI.setActive(false);
+    }
 
     if (activeRoute === 'plaza-skins' && item.slug) {
       const targetHash = `#plaza/${item.slug}`;
@@ -1582,48 +1876,64 @@ My plugin files or idea:
     try {
       const raw = await fetchSkinSpec(item.skinPath);
       if (seq !== playModalSeq || playModal.hidden) return;
-      playModalResolved = Spec.resolveSkin(raw);
+      const resolved = Spec.resolveSkin(raw);
+      if (!mountPlayModalCanvasAndListeners()) {
+        // Graceful fallback: keep static cover poster visible if canvas cannot be initialized
+        toast('当前浏览器环境不支持实时互动画布，已保留静态预览');
+        return;
+      }
+      playModalResolved = resolved;
       Renderer.preloadDecorations(playModalResolved.decorations);
+      if (Renderer.preloadSpecialAssets) {
+        Renderer.preloadSpecialAssets(playModalResolved.renderStyle);
+      }
       playModalState = Renderer.createDefaultState();
       playModalLastTs = performance.now();
       playModalTypingTimer = 0;
       playModalNextBlink = 2.4;
+
+      // Paint first frame cleanly before revealing the live canvas over the static poster
+      Renderer.drawScene(playCtx, playModalResolved, playModalState, {
+        kbTheme: 'classicMilk',
+        eyeTheme: playModalResolved.colorpoint ? 'siameseBlue' : 'neonChartreuse'
+      });
+      if (playStageViewport) playStageViewport.classList.add('is-live-ready');
+
       cancelAnimationFrame(playModalRaf);
       playModalRaf = requestAnimationFrame(tickPlayModal);
-      if (!options || !options.focusComments) {
+      if (playCanvas && (!options || !options.focusComments)) {
         playCanvas.focus({ preventScroll: true });
       }
     } catch (err) {
       if (seq !== playModalSeq) return;
-      toast('载入试玩皮肤失败：' + err.message);
-      closePlayModal();
+      disposePlayModalPreview();
+      toast('互动预览加载失败，已保留静态预览：' + err.message);
     }
   }
 
   function closePlayModal(skipHashRestore) {
     playModalSeq += 1;
+    disposePlayModalPreview();
     playModal.hidden = true;
     document.body.classList.remove('modal-open');
+    if (playModalPoster) {
+      playModalPoster.src = BLANK_GIF;
+    }
     if (window.KuroComments && typeof window.KuroComments.unmount === 'function') {
       window.KuroComments.unmount();
     }
     if (!skipHashRestore && activeRoute === 'plaza-skins' && window.location.hash.startsWith('#plaza/')) {
       history.replaceState(null, '', '#plaza');
     }
-    playPressedCaps.clear();
-    playLive.draggingCat = null;
-    playLive.dragOffsetX = 0;
-    playLive.dragOffsetY = 0;
-    playCanvas.style.transform = '';
-    setPlayDragClasses(false);
-    cancelAnimationFrame(playModalRaf);
-    playModalRaf = 0;
     playModalItem = null;
-    playModalResolved = null;
+    if (activeRoute === 'workshop' && window.KuroWorkshopAPI && typeof window.KuroWorkshopAPI.setActive === 'function') {
+      window.KuroWorkshopAPI.setActive(true);
+    }
   }
 
   function tickPlayModal(ts) {
-    if (!playModalResolved || playModal.hidden) return;
+    playModalRaf = 0;
+    if (!playModalResolved || !playCanvas || !playCtx || playModal.hidden) return;
     const dt = Math.min(0.05, (ts - playModalLastTs) / 1000);
     playModalLastTs = ts;
     const nowMs = performance.now();
@@ -1814,150 +2124,19 @@ My plugin files or idea:
       st.rightPaw.y = lerp(st.rightPaw.y, Renderer.RIGHT_PAW_REST.y);
     }
 
-    Renderer.drawScene(playCtx, playModalResolved, st, {
-      kbTheme: 'classicMilk',
-      eyeTheme: playModalResolved.colorpoint ? 'siameseBlue' : 'neonChartreuse'
-    });
-    playModalRaf = requestAnimationFrame(tickPlayModal);
+    try {
+      Renderer.drawScene(playCtx, playModalResolved, st, {
+        kbTheme: 'classicMilk',
+        eyeTheme: playModalResolved.colorpoint ? 'siameseBlue' : 'neonChartreuse'
+      });
+    } catch (_) {
+      disposePlayModalPreview();
+      return;
+    }
+    if (!playModal.hidden && playModalResolved) {
+      playModalRaf = requestAnimationFrame(tickPlayModal);
+    }
   }
-
-  playCanvas.addEventListener('contextmenu', (e) => e.preventDefault());
-  playCanvas.addEventListener('pointermove', (e) => {
-    if (!playModalResolved || !playModalState) return;
-    const now = performance.now();
-    const rect = playCanvas.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 360;
-    const y = ((e.clientY - rect.top) / rect.height) * 320;
-    if (playLive.draggingCat) {
-      const dist = Math.hypot(e.clientX - playLive.draggingCat.startClientX, e.clientY - playLive.draggingCat.startClientY);
-      if (!playLive.draggingCat.engaged && dist > 5) {
-        playLive.draggingCat.engaged = true;
-        setPlayDragClasses(true);
-      }
-      if (playLive.draggingCat.engaged) {
-        const dx = e.clientX - playLive.draggingCat.lastClientX;
-        const dy = e.clientY - playLive.draggingCat.lastClientY;
-        const dtMs = Math.max(8, now - playLive.draggingCat.lastTime);
-        const vx = (dx / dtMs) * 1000;
-        const vy = (dy / dtMs) * 1000;
-        playLive.dragOffsetX = e.clientX - playLive.draggingCat.startClientX;
-        playLive.dragOffsetY = e.clientY - playLive.draggingCat.startClientY;
-        playModalState.dragSwingTarget = Spec.clamp(-vx * 0.00052, -0.92, 0.92);
-        playModalState.dragSwingYTarget = Spec.clamp(-vy * 0.00046, -0.78, 0.78);
-      }
-      playLive.draggingCat.lastClientX = e.clientX;
-      playLive.draggingCat.lastClientY = e.clientY;
-      playLive.draggingCat.lastTime = now;
-      playLive.lastActivity = now;
-      return;
-    }
-    if (playLive.lastClientTime > 0) {
-      const dtSec = Math.max(0.008, (now - playLive.lastClientTime) / 1000);
-      const speed = Math.hypot(e.clientX - playLive.lastClientX, e.clientY - playLive.lastClientY) / dtSec;
-      if (speed > 1750 && playLive.petHead < 0.25) {
-        playLive.huntEnergy = Math.min(1.0, playLive.huntEnergy + Math.min(0.35, (speed - 1750) / 3600));
-      }
-    }
-    const moveDist = playLive.lastClientTime ? Math.hypot(e.clientX - playLive.lastClientX, e.clientY - playLive.lastClientY) : 0;
-    playLive.lastClientX = e.clientX;
-    playLive.lastClientY = e.clientY;
-    playLive.lastClientTime = now;
-    playLive.lastActivity = now;
-
-    playModalPointer.active = true;
-    playModalPointer.yaw = Spec.clamp((x - 184) / 145, -1, 1);
-    playModalPointer.pitch = Spec.clamp((y - 130) / 135, -1, 1);
-    playModalPointer.gazeX = Spec.clamp((x - 184) / 110, -1, 1);
-    playModalPointer.gazeY = Spec.clamp((y - 130) / 110, -1, 1);
-
-    const zone = Renderer.hitTestCat({ x, y }, playModalResolved, playModalState);
-    playCanvas.classList.toggle('cat-grabbable', zone === 'head' || zone === 'body');
-    if (moveDist > 0.8 && moveDist < 65) {
-      if (zone === 'head') playLive.petHead = Math.min(1, playLive.petHead + moveDist * 0.015);
-      else if (zone === 'body') playLive.petBody = Math.min(0.9, playLive.petBody + moveDist * 0.012);
-      else if (Renderer.updateTailHover) Renderer.updateTailHover(playModalState, playModalResolved, { x, y });
-    }
-  });
-  playCanvas.addEventListener('pointerleave', () => {
-    playModalPointer.active = false;
-    playCanvas.classList.remove('cat-grabbable');
-  });
-  playCanvas.addEventListener('pointerdown', (e) => {
-    if (!playModalResolved || !playModalState) return;
-    const now = performance.now();
-    playLive.lastActivity = now;
-    const rect = playCanvas.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 360;
-    const y = ((e.clientY - rect.top) / rect.height) * 320;
-    const zone = Renderer.hitTestCat({ x, y }, playModalResolved, playModalState);
-    if (e.button === 2) {
-      Renderer.triggerMouseClick(playModalState, playModalResolved, true);
-      playLive.lastMouseClickTime = now;
-      return;
-    }
-    if (zone === 'mouse') {
-      Renderer.triggerMouseClick(playModalState, playModalResolved, false);
-      playLive.lastMouseClickTime = now;
-      return;
-    }
-    if (zone === 'keyboard') {
-      const cap = Renderer.findNearestKeycap({ x, y }, playModalResolved);
-      Renderer.triggerKeyTap(playModalState, playModalResolved, cap);
-      playLive.lastKeyTime = now;
-      return;
-    }
-    if (zone === 'head' || zone === 'body') {
-      playLive.draggingCat = {
-        pointerId: e.pointerId,
-        startClientX: e.clientX,
-        startClientY: e.clientY,
-        lastClientX: e.clientX,
-        lastClientY: e.clientY,
-        lastTime: now,
-        downTime: now,
-        engaged: false,
-        startZone: zone
-      };
-      playCanvas.setPointerCapture(e.pointerId);
-    }
-    playCanvas.focus({ preventScroll: true });
-  });
-  playCanvas.addEventListener('pointerup', () => {
-    const dc = playLive.draggingCat;
-    if (!dc) return;
-    playLive.draggingCat = null;
-    if (!dc.engaged && playModalState) {
-      if (dc.startZone === 'head') {
-        playModalState.earTwitch = 1.6;
-        playModalState.bodySquash = 0.94;
-        playLive.petHead = Math.min(1, playLive.petHead + 0.55);
-      } else {
-        playModalState.bodySquash = 0.95;
-        playLive.petBody = Math.min(0.85, playLive.petBody + 0.5);
-      }
-    }
-  });
-  playCanvas.addEventListener('pointercancel', () => { playLive.draggingCat = null; });
-
-  document.addEventListener('keydown', (e) => {
-    if (playModal.hidden || !playModalResolved || !playModalState) return;
-    const t = e.target;
-    const isEditing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
-    if (isEditing || e.key === 'Escape') return;
-    const isInteractiveControl = t && (t.tagName === 'BUTTON' || t.tagName === 'A' || t.getAttribute('role') === 'button');
-    if (isInteractiveControl && (e.code === 'Space' || e.key === 'Enter')) return;
-    if ((e.ctrlKey || e.metaKey || e.altKey) && !['ControlLeft', 'ControlRight', 'MetaLeft', 'MetaRight', 'AltLeft', 'AltRight'].includes(e.code)) return;
-    if (e.code === 'Space' || e.code.startsWith('Arrow')) e.preventDefault();
-    const now = performance.now();
-    playLive.lastActivity = now;
-    playLive.lastKeyTime = now;
-    if (!e.repeat) {
-      const cap = Renderer.mapKeyboardEventToCap(e);
-      playPressedCaps.set(e.code, cap);
-      Renderer.triggerKeyTap(playModalState, playModalResolved, cap);
-    }
-  });
-  document.addEventListener('keyup', (e) => { playPressedCaps.delete(e.code); });
 
   document.getElementById('btn-close-play-modal').addEventListener('click', () => closePlayModal());
   playModal.addEventListener('click', (e) => { if (e.target === playModal) closePlayModal(); });

@@ -164,11 +164,13 @@ export function scanAndValidateCommunity() {
     const decos = Array.isArray(skinObj.decorations) ? skinObj.decorations : [];
     const pal = skinObj.palette || {};
     const paletteSummary = [pal.body, pal.belly, pal.points, pal.iris].filter((c) => c && HEX_RE.test(c));
+    const hasStaticCover = fs.existsSync(path.join(ROOT, 'assets', 'covers', 'skins', `${slug}.webp`));
 
     entries.push({
       slug,
       ...meta,
       skinPath: `./community/${slug}/skin.kurocat`,
+      coverPath: hasStaticCover ? `./assets/covers/skins/${slug}.webp` : null,
       previewPath: previewFile ? `./community/${slug}/${previewFile}` : null,
       previewType,
       decorationCount: decos.length,
@@ -337,11 +339,13 @@ export function scanAndValidateKeyboards() {
       const pStat = fs.statSync(path.join(dirPath, previewFile));
       if (pStat.size > MAX_PREVIEW_BYTES) errors.push(`community-keyboards/${slug}/${previewFile}: 超过 5 MB 上限`);
     }
+    const hasKbCover = fs.existsSync(path.join(ROOT, 'assets', 'covers', 'keyboards', `${slug}.webp`));
 
     entries.push({
       slug,
       ...meta,
       keyboardPath: `./community-keyboards/${slug}/keyboard.json`,
+      coverPath: hasKbCover ? `./assets/covers/keyboards/${slug}.webp` : null,
       previewPath: previewFile ? `./community-keyboards/${slug}/${previewFile}` : null,
       colors: {
         mouseBody: kbObj.colors.mouseBody,

@@ -698,7 +698,7 @@
 
   function isWorkshopVisible() {
     const view = document.getElementById('workshop-view');
-    const playModal = document.getElementById('play-modal');
+    const playModal = document.getElementById('plaza-play-modal');
     if (view && view.hidden) return false;
     if (playModal && !playModal.hidden) return false;
     return true;
@@ -2545,13 +2545,40 @@
     if (file) handleDecorationUpload(file);
   });
 
-  // --- 60fps Interactive Animation Loop ---
+  // --- 60fps Interactive Animation Loop (runs ONLY when Workshop view is visible) ---
   let lastTs = performance.now();
+  let workshopRafId = 0;
+  let templatesLoaded = false;
+
   function lerp(a, b, k) {
     return a + (b - a) * k;
   }
 
+  function stopWorkshopLoop() {
+    if (workshopRafId) {
+      cancelAnimationFrame(workshopRafId);
+      workshopRafId = 0;
+    }
+  }
+
+  function startWorkshopLoop() {
+    if (!isWorkshopVisible()) {
+      stopWorkshopLoop();
+      return;
+    }
+    if (!templatesLoaded) {
+      templatesLoaded = true;
+      loadTemplatesUI();
+    }
+    if (!workshopRafId) {
+      lastTs = performance.now();
+      workshopRafId = requestAnimationFrame(tick);
+    }
+  }
+
   function tick(ts) {
+    workshopRafId = 0;
+    if (!isWorkshopVisible()) return;
     const dt = Math.min(0.05, (ts - lastTs) / 1000);
     lastTs = ts;
     animState.time += dt;
@@ -2802,7 +2829,9 @@
     });
 
     positionDecorationRemoveButton();
-    requestAnimationFrame(tick);
+    if (isWorkshopVisible()) {
+      workshopRafId = requestAnimationFrame(tick);
+    }
   }
 
   function switchTab(target) {
@@ -2857,6 +2886,10 @@
     },
     switchTab,
     showToast,
+    setActive: (active) => {
+      if (active) startWorkshopLoop();
+      else stopWorkshopLoop();
+    },
     commitHistoryNow,
     getRawSkin: () => rawSkin,
     getResolvedSkin: () => resolvedSkin,
@@ -3129,7 +3162,28 @@
   syncSkin();
   commitHistoryNow();
   updateHistoryButtons();
-  loadTemplatesUI();
+
+  // Only start the live workshop canvas loop & template thumbnails when Workshop is the active route.
+  // If user landed directly on #plaza / #accessories / #keyboards / #plugins / #guide, plaza.js will
+  // hide #workshop-view and call setActive(true) lazily if/when they switch to Workshop.
+  const initialHash = (window.location.hash || '').trim().toLowerCase();
+  const isNonWorkshopInitialHash = (
+    initialHash === '#plaza' ||
+    initialHash.startsWith('#plaza/') ||
+    initialHash === '#skins' ||
+    initialHash === '#accessories' ||
+    initialHash === '#keyboards' ||
+    initialHash === '#plugins' ||
+    initialHash.startsWith('#plugins/') ||
+    initialHash === '#plugin-market' ||
+    initialHash === '#guide' ||
+    initialHash === '#submit' ||
+    initialHash === '#paint'
+  );
+  if (!isNonWorkshopInitialHash) {
+    templatesLoaded = true;
+    loadTemplatesUI();
+  }
 
   // v1.6.0 Changelog Modal (auto-shown once per release, reopenable from top bar or help popover)
   (() => {
@@ -3188,5 +3242,7 @@
     } catch (_) {}
   })();
 
-  requestAnimationFrame(tick);
+  if (!isNonWorkshopInitialHash) {
+    startWorkshopLoop();
+  }
 })();
