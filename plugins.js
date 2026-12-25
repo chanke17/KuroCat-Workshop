@@ -315,24 +315,26 @@
       syncCounts();
       renderCategoryFilters();
       renderMarketGrid();
-
-      if (Viewer && typeof Viewer.preloadCoverSkins === 'function') {
-        Viewer.preloadCoverSkins().then(() => {
-          redrawVisibleCoverCanvases();
-        });
-      }
       return pluginsData;
     })();
 
     return loadingPromise;
   }
 
-  function redrawVisibleCoverCanvases() {
-    if (!Viewer) return;
-    document.querySelectorAll('canvas[data-cover-slug]').forEach((cv) => {
-      const plugin = findPlugin(cv.dataset.coverSlug);
-      if (plugin) Viewer.renderPluginCoverCanvas(cv, plugin);
-    });
+  function renderFallbackPluginCoverDataUrl(plugin) {
+    if (!Viewer || typeof Viewer.renderPluginCoverCanvas !== 'function') return '';
+    try {
+      const off = document.createElement('canvas');
+      off.width = 540;
+      off.height = 360;
+      Viewer.renderPluginCoverCanvas(off, plugin);
+      const url = off.toDataURL('image/webp', 0.88);
+      off.width = 0;
+      off.height = 0;
+      return url;
+    } catch (_) {
+      return '';
+    }
   }
 
   // --- Flat Marketplace Filters & Grid ---
@@ -383,7 +385,7 @@
     return hay.includes(q);
   }
 
-  function createMarketCard(plugin) {
+  function createMarketCard(plugin, index) {
     const supportsWeb = supportsWebPreview(plugin);
 
     const card = document.createElement('button');
@@ -395,13 +397,25 @@
     const media = document.createElement('div');
     media.className = 'pmarket-card-media';
 
-    const canvas = document.createElement('canvas');
-    canvas.width = 540;
-    canvas.height = 360;
-    canvas.className = 'pmarket-cover-canvas';
-    canvas.dataset.coverSlug = plugin.slug;
-    media.appendChild(canvas);
-    if (Viewer) Viewer.renderPluginCoverCanvas(canvas, plugin);
+    const img = document.createElement('img');
+    img.className = 'pmarket-cover-img';
+    img.width = 540;
+    img.height = 360;
+    img.decoding = 'async';
+    img.loading = index < 6 ? 'eager' : 'lazy';
+    if (index < 6) img.fetchPriority = 'high';
+    img.alt = `${cardShortTitle(plugin)} — ${cardShortSubtitle(plugin)}`;
+    const primarySrc = plugin.previewPath
+      ? (plugin.previewPath.startsWith('./') || plugin.previewPath.startsWith('/') ? plugin.previewPath : `./${plugin.previewPath}`)
+      : `./assets/covers/plugins/${plugin.slug}.webp`;
+    img.src = primarySrc;
+    img.addEventListener('error', () => {
+      if (img.dataset.fallbackDone === '1') return;
+      img.dataset.fallbackDone = '1';
+      const dataUrl = renderFallbackPluginCoverDataUrl(plugin);
+      if (dataUrl) img.src = dataUrl;
+    });
+    media.appendChild(img);
 
     const body = document.createElement('div');
     body.className = 'pmarket-card-body';
@@ -502,9 +516,11 @@
     }
 
     stateBox.hidden = true;
-    for (const item of filtered) {
-      grid.appendChild(createMarketCard(item));
-    }
+    const frag = document.createDocumentFragment();
+    filtered.forEach((item, idx) => {
+      frag.appendChild(createMarketCard(item, idx));
+    });
+    grid.appendChild(frag);
   }
 
   // --- Split Detail Modal (Left = Live 2.5D Real-Cat WebViewer, Right = Info + Guide + Actions) ---

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T11:22:35.066Z",
+  "generatedAt": "2026-12-25T05:05:57.664Z",
   "count": 45,
   "keyboards": [
     {
@@ -15,6 +15,7 @@
       ],
       "createdAt": "2026-12-17",
       "keyboardPath": "./community-keyboards/mint-nama-chocolate/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/mint-nama-chocolate.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#E2EFE8",
@@ -43,6 +44,7 @@
       ],
       "createdAt": "2026-12-15",
       "keyboardPath": "./community-keyboards/mango-pomelo-ice-bar/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/mango-pomelo-ice-bar.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#FFF6E8",
@@ -71,6 +73,7 @@
       ],
       "createdAt": "2026-12-15",
       "keyboardPath": "./community-keyboards/matcha-boba-tea-mat/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/matcha-boba-tea-mat.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#F8F3E6",
@@ -99,6 +102,7 @@
       ],
       "createdAt": "2026-12-15",
       "keyboardPath": "./community-keyboards/taro-gingham-bakery/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/taro-gingham-bakery.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#FFF7EC",
@@ -127,6 +131,7 @@
       ],
       "createdAt": "2026-12-13",
       "keyboardPath": "./community-keyboards/taro-cake/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/taro-cake.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#F5F2EE",
@@ -156,6 +161,7 @@
       ],
       "createdAt": "2026-12-02",
       "keyboardPath": "./community-keyboards/strawberry-apple-cream-65/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/strawberry-apple-cream-65.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#FBF6EA",
@@ -184,6 +190,7 @@
       ],
       "createdAt": "2026-12-01",
       "keyboardPath": "./community-keyboards/mint-blue-green/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/mint-blue-green.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#E3C7FF",
@@ -212,6 +219,7 @@
       ],
       "createdAt": "2026-12-01",
       "keyboardPath": "./community-keyboards/strawberry-cream-65/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/strawberry-cream-65.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#FF9EB5",
@@ -241,6 +249,7 @@
       ],
       "createdAt": "2026-11-30",
       "keyboardPath": "./community-keyboards/black-gold-geek-65/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/black-gold-geek-65.webp",
       "previewPath": "./community-keyboards/black-gold-geek-65/preview.png",
       "colors": {
         "mouseBody": "#0A0A0C",
@@ -270,6 +279,7 @@
       ],
       "createdAt": "2026-11-30",
       "keyboardPath": "./community-keyboards/dizzy-k98m-plus/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/dizzy-k98m-plus.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#D6DADF",
@@ -298,6 +308,7 @@
       ],
       "createdAt": "2026-11-30",
       "keyboardPath": "./community-keyboards/dopamine-candy-65/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/dopamine-candy-65.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#3DD6D0",
@@ -328,6 +339,7 @@
       ],
       "createdAt": "2026-11-30",
       "keyboardPath": "./community-keyboards/poinz-yellow-red-65/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/poinz-yellow-red-65.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#FFD400",
@@ -356,6 +368,7 @@
       ],
       "createdAt": "2026-11-29",
       "keyboardPath": "./community-keyboards/huacai-cute-keys/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/huacai-cute-keys.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#F7E7BE",
@@ -385,6 +398,7 @@
       ],
       "createdAt": "2026-11-29",
       "keyboardPath": "./community-keyboards/piano-noir-65/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/piano-noir-65.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#1A1A1A",
@@ -413,6 +427,7 @@
       ],
       "createdAt": "2026-11-29",
       "keyboardPath": "./community-keyboards/togawa-sakicat-bw/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/togawa-sakicat-bw.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#1C1C1C",
@@ -439,6 +454,7 @@
       ],
       "createdAt": "2026-11-28",
       "keyboardPath": "./community-keyboards/punishment-gp68/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/punishment-gp68.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#000000",
@@ -467,6 +483,7 @@
       ],
       "createdAt": "2026-11-28",
       "keyboardPath": "./community-keyboards/zhongguo-weiqi/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/zhongguo-weiqi.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#1B1C20",
@@ -494,6 +511,7 @@
       ],
       "createdAt": "2026-11-27",
       "keyboardPath": "./community-keyboards/angel-cloud-65/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/angel-cloud-65.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#F5FAFE",
@@ -521,6 +539,7 @@
       ],
       "createdAt": "2026-11-27",
       "keyboardPath": "./community-keyboards/blackberry/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/blackberry.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#F96282",
@@ -548,6 +567,7 @@
       ],
       "createdAt": "2026-11-27",
       "keyboardPath": "./community-keyboards/bridal-ivory-65/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/bridal-ivory-65.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#FFF9F7",
@@ -577,6 +597,7 @@
       ],
       "createdAt": "2026-11-27",
       "keyboardPath": "./community-keyboards/celadon-mist-65/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/celadon-mist-65.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#6FA6A1",
@@ -604,6 +625,7 @@
       ],
       "createdAt": "2026-11-27",
       "keyboardPath": "./community-keyboards/conan-detective-65/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/conan-detective-65.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#2F4666",
@@ -631,6 +653,7 @@
       ],
       "createdAt": "2026-11-27",
       "keyboardPath": "./community-keyboards/gemini-hajimi-65/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/gemini-hajimi-65.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#F7F5FF",
@@ -658,6 +681,7 @@
       ],
       "createdAt": "2026-11-27",
       "keyboardPath": "./community-keyboards/halloween-count-65/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/halloween-count-65.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#2E2638",
@@ -685,6 +709,7 @@
       ],
       "createdAt": "2026-11-27",
       "keyboardPath": "./community-keyboards/midnight-galaxy/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/midnight-galaxy.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#DDD6F2",
@@ -712,6 +737,7 @@
       ],
       "createdAt": "2026-11-27",
       "keyboardPath": "./community-keyboards/sakura-cardcaptor-65/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/sakura-cardcaptor-65.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#FFF6F8",
@@ -739,6 +765,7 @@
       ],
       "createdAt": "2026-11-27",
       "keyboardPath": "./community-keyboards/soft-meow/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/soft-meow.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#FFFFFF",
@@ -766,6 +793,7 @@
       ],
       "createdAt": "2026-11-26",
       "keyboardPath": "./community-keyboards/black-and-blue/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/black-and-blue.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#0B1123",
@@ -795,6 +823,7 @@
       ],
       "createdAt": "2026-11-26",
       "keyboardPath": "./community-keyboards/lavender-sky-milk/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/lavender-sky-milk.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#F4B9C0",
@@ -825,6 +854,7 @@
       ],
       "createdAt": "2026-11-26",
       "keyboardPath": "./community-keyboards/macaroon-cream/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/macaroon-cream.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#FCF8F4",
@@ -854,6 +884,7 @@
       ],
       "createdAt": "2026-11-26",
       "keyboardPath": "./community-keyboards/minimal-black/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/minimal-black.webp",
       "previewPath": "./community-keyboards/minimal-black/preview.png",
       "colors": {
         "mouseBody": "#000000",
@@ -883,6 +914,7 @@
       ],
       "createdAt": "2026-11-26",
       "keyboardPath": "./community-keyboards/minimal-white/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/minimal-white.webp",
       "previewPath": "./community-keyboards/minimal-white/preview.png",
       "colors": {
         "mouseBody": "#FFFFFF",
@@ -912,6 +944,7 @@
       ],
       "createdAt": "2026-11-26",
       "keyboardPath": "./community-keyboards/orange-dawn/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/orange-dawn.webp",
       "previewPath": "./community-keyboards/orange-dawn/preview.png",
       "colors": {
         "mouseBody": "#F5F6F6",
@@ -941,6 +974,7 @@
       ],
       "createdAt": "2026-11-26",
       "keyboardPath": "./community-keyboards/orange-dusk/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/orange-dusk.webp",
       "previewPath": "./community-keyboards/orange-dusk/preview.png",
       "colors": {
         "mouseBody": "#26282B",
@@ -969,6 +1003,7 @@
       ],
       "createdAt": "2026-11-26",
       "keyboardPath": "./community-keyboards/yuwan-cream-navy-65/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/yuwan-cream-navy-65.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#E5E3E4",
@@ -997,6 +1032,7 @@
       ],
       "createdAt": "2026-11-26",
       "keyboardPath": "./community-keyboards/yuwan-midnight-cream-fullsize/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/yuwan-midnight-cream-fullsize.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#2B333E",
@@ -1024,6 +1060,7 @@
       ],
       "createdAt": "2026-11-25",
       "keyboardPath": "./community-keyboards/douni-retro/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/douni-retro.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#D6D7D4",
@@ -1049,6 +1086,7 @@
       ],
       "createdAt": "2026-11-25",
       "keyboardPath": "./community-keyboards/ev63-ghost-shell/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/ev63-ghost-shell.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#746D6E",
@@ -1078,6 +1116,7 @@
       ],
       "createdAt": "2026-11-25",
       "keyboardPath": "./community-keyboards/sea-salt-blue/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/sea-salt-blue.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#4F9FD0",
@@ -1103,6 +1142,7 @@
       ],
       "createdAt": "2026-11-25",
       "keyboardPath": "./community-keyboards/twilight-caramel/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/twilight-caramel.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#734E4E",
@@ -1130,6 +1170,7 @@
       ],
       "createdAt": "2026-11-25",
       "keyboardPath": "./community-keyboards/zhongfen-gray-rainbow/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/zhongfen-gray-rainbow.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#F2F3F5",
@@ -1158,6 +1199,7 @@
       ],
       "createdAt": "2026-11-24",
       "keyboardPath": "./community-keyboards/sakura-milk/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/sakura-milk.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#FFF6F8",
@@ -1185,6 +1227,7 @@
       ],
       "createdAt": "2026-11-23",
       "keyboardPath": "./community-keyboards/matcha-latte/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/matcha-latte.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#F5F7F0",
@@ -1212,6 +1255,7 @@
       ],
       "createdAt": "2026-11-22",
       "keyboardPath": "./community-keyboards/cyber-vapor/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/cyber-vapor.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#23283A",
@@ -1239,6 +1283,7 @@
       ],
       "createdAt": "2026-11-21",
       "keyboardPath": "./community-keyboards/gameboy-retro/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/gameboy-retro.webp",
       "previewPath": null,
       "colors": {
         "mouseBody": "#DCD9CE",

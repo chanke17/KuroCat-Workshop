@@ -525,7 +525,12 @@ function findPreviewFile(dirPath, candidates) {
   return null;
 }
 
-function readItems(dirPath, fallbackDesc, previewCandidates = ALLOWED_PREVIEWS) {
+function findStaticCoverUrl(kind, slug) {
+  const rel = path.join("assets", "covers", kind, `${slug}.webp`);
+  return fs.existsSync(path.join(ROOT, rel)) ? `/assets/covers/${kind}/${slug}.webp` : null;
+}
+
+function readItems(dirPath, fallbackDesc, previewCandidates = ALLOWED_PREVIEWS, coverKind = null) {
   if (!fs.existsSync(dirPath)) return [];
   const slugs = fs
     .readdirSync(dirPath, { withFileTypes: true })
@@ -558,6 +563,7 @@ function readItems(dirPath, fallbackDesc, previewCandidates = ALLOWED_PREVIEWS) 
         };
       } catch {}
     }
+    const coverUrl = coverKind ? findStaticCoverUrl(coverKind, slug) : null;
     items.push({
       slug,
       name: displayName,
@@ -569,6 +575,7 @@ function readItems(dirPath, fallbackDesc, previewCandidates = ALLOWED_PREVIEWS) 
       createdAt: meta.createdAt || "",
       previewFile,
       hasPreview: Boolean(previewFile),
+      coverUrl,
       skinMeta,
     });
   }
@@ -645,13 +652,16 @@ function readPlugins() {
       faqs: Array.isArray(highlight.faqs) && highlight.faqs.length ? highlight.faqs : defaultFaqs,
       previewFile,
       hasPreview: Boolean(previewFile),
+      coverUrl: findStaticCoverUrl("plugins", slug),
     };
   });
 }
 
 const skins = readItems(
   COMMUNITY_DIR,
-  (n) => `${n} 社区自定义猫咪桌宠皮肤，支持 ${ENTITY_SHORT} 纯原生桌面端免费拖放换装。`
+  (n) => `${n} 社区自定义猫咪桌宠皮肤，支持 ${ENTITY_SHORT} 纯原生桌面端免费拖放换装。`,
+  ALLOWED_PREVIEWS,
+  "skins"
 );
 const accessories = readItems(
   ACC_DIR,
@@ -660,7 +670,9 @@ const accessories = readItems(
 );
 const keyboards = readItems(
   KB_DIR,
-  (n) => `${n} 社区自定义 .kurokb 机械键盘配色（cat keyboard theme），支持 ${ENTITY_SHORT} 三端桌面端拖放换肤与 4 模式 RGB 跑马灯流光。`
+  (n) => `${n} 社区自定义 .kurokb 机械键盘配色（cat keyboard theme），支持 ${ENTITY_SHORT} 三端桌面端拖放换肤与 4 模式 RGB 跑马灯流光。`,
+  ALLOWED_PREVIEWS,
+  "keyboards"
 );
 const plugins = readPlugins();
 
@@ -1142,10 +1154,12 @@ function buildDirectorySchema({
   };
 }
 
-function renderSkinCard(s) {
+function renderSkinCard(s, index = 99) {
+  const thumbSrc = s.coverUrl || (s.hasPreview ? `/community/${s.slug}/${s.previewFile}` : null);
+  const loadAttr = index < 4 ? 'fetchpriority="high"' : 'loading="lazy"';
   return `<article class="card" style="text-align:center;">${
-    s.hasPreview
-      ? `<img src="/community/${esc(s.slug)}/${esc(s.previewFile)}" alt="${esc(s.name)}（作者：${esc(s.author)}）— KuroCat 免费自定义猫咪桌宠皮肤预览（.kurocat / cat keyboard pet skin）" loading="lazy" decoding="async" width="180" height="160" />`
+    thumbSrc
+      ? `<img src="${esc(thumbSrc)}" alt="${esc(s.name)}（作者：${esc(s.author)}）— KuroCat 免费自定义猫咪桌宠皮肤预览（.kurocat / cat keyboard pet skin）" ${loadAttr} decoding="async" width="180" height="160" />`
       : ""
   }<h2><a href="/skins/${esc(s.slug)}/">${esc(s.name)}</a></h2><p>作者：${esc(s.author)}${
     s.tags.length ? ` · ${esc(s.tags.slice(0, 3).join(" / "))}` : ""
@@ -1562,11 +1576,14 @@ for (let sIdx = 0; sIdx < skins.length; sIdx++) {
   const dir = path.join(SKINS_OUT_DIR, s.slug);
   fs.mkdirSync(dir, { recursive: true });
   const skinUrl = `https://workshop.kurocat.cc/skins/${s.slug}/`;
-  const previewSrc = s.hasPreview
-    ? `/community/${s.slug}/${s.previewFile}`
-    : "/assets/og-cover.png";
+  const hasStaticVisual = Boolean(s.coverUrl || s.hasPreview);
+  const previewSrc = s.coverUrl
+    ? s.coverUrl
+    : s.hasPreview
+      ? `/community/${s.slug}/${s.previewFile}`
+      : "/assets/og-cover.png";
   const previewAbsUrl = `https://workshop.kurocat.cc${previewSrc}`;
-  const previewAlt = s.hasPreview
+  const previewAlt = hasStaticVisual
     ? `${s.name}（作者：${s.author}）— KuroCat 免费自定义猫咪桌宠皮肤实机预览图（.kurocat / cat keyboard skin）`
     : `${s.name}（作者：${s.author}）— KuroCat 免费自定义猫咪桌宠皮肤 2.5D 工坊实时预览入口（.kurocat / cat keyboard skin）`;
   const memberCols = skinToCollections.get(s.slug) || [];
@@ -1649,12 +1666,14 @@ for (let sIdx = 0; sIdx < skins.length; sIdx++) {
       <div class="mini-grid">
         ${relatedCandidates
           .map(
-            (r) =>
-              `<a class="mini-card" href="/skins/${esc(r.slug)}/">${
-                r.hasPreview
-                  ? `<img src="/community/${esc(r.slug)}/${esc(r.previewFile)}" alt="${esc(r.name)}（作者：${esc(r.author)}）— KuroCat 免费猫咪桌宠皮肤预览" loading="lazy" decoding="async" width="120" height="106" />`
+            (r) => {
+              const rThumb = r.coverUrl || (r.hasPreview ? `/community/${r.slug}/${r.previewFile}` : null);
+              return `<a class="mini-card" href="/skins/${esc(r.slug)}/">${
+                rThumb
+                  ? `<img src="${esc(rThumb)}" alt="${esc(r.name)}（作者：${esc(r.author)}）— KuroCat 免费猫咪桌宠皮肤预览" loading="lazy" decoding="async" width="120" height="106" />`
                   : ""
-              }<strong>${esc(r.name)}</strong><span>作者：${esc(r.author)}</span></a>`
+              }<strong>${esc(r.name)}</strong><span>作者：${esc(r.author)}</span></a>`;
+            }
           )
           .join("\n        ")}
       </div>
@@ -1698,8 +1717,8 @@ for (let sIdx = 0; sIdx < skins.length; sIdx++) {
         image: {
           "@type": "ImageObject",
           url: previewAbsUrl,
-          width: s.hasPreview ? 360 : 480,
-          height: s.hasPreview ? 320 : 252,
+          width: hasStaticVisual ? 360 : 480,
+          height: hasStaticVisual ? 320 : 252,
           caption: previewAlt,
         },
         keywords: [...cleanTags, "免费桌宠皮肤下载", "custom desktop cat skins", "bongo cat skins download", "chanke17/KuroCat", "kurocat.cc", "KuroCat皮肤"].join(", "),
@@ -1728,8 +1747,8 @@ for (let sIdx = 0; sIdx < skins.length; sIdx++) {
         .join("")}</p>`
     : `<p style="font-size:13.5px;margin:8px 0 14px;"><strong>浏览分类：</strong><a class="badge" style="text-decoration:none;margin-right:6px;" href="/collections/">查看 ${skinCollections.length} 大热门猫咪品种合集</a><a class="badge" style="text-decoration:none;" href="/skins/">全部 ${skins.length} 款免费皮肤</a></p>`;
 
-  const previewFigureHtml = s.hasPreview
-    ? `<figure style="margin:14px 0;"><img class="preview" src="${esc(previewSrc)}" alt="${esc(previewAlt)}" width="360" height="320" decoding="async" /><figcaption style="font-size:12.5px;color:#6e655f;margin-top:6px;">${esc(pageTitleName)}（作者：${esc(s.author)}）实机预览图 · 免费下载 <code>${esc(s.slug)}.kurocat</code> 并拖入 KuroCat ${LATEST_VERSION_LABEL} 桌面端即用。</figcaption></figure>`
+  const previewFigureHtml = hasStaticVisual
+    ? `<figure style="margin:14px 0;"><img class="preview" src="${esc(previewSrc)}" alt="${esc(previewAlt)}" width="360" height="320" decoding="async" fetchpriority="high" /><figcaption style="font-size:12.5px;color:#6e655f;margin-top:6px;">${esc(pageTitleName)}（作者：${esc(s.author)}）实机预览图 · 免费下载 <code>${esc(s.slug)}.kurocat</code> 并拖入 KuroCat ${LATEST_VERSION_LABEL} 桌面端即用。</figcaption></figure>`
     : `<figure style="margin:14px 0;"><img class="preview" src="${esc(previewSrc)}" alt="${esc(previewAlt)}" width="480" height="252" decoding="async" /><figcaption style="font-size:12.5px;color:#6e655f;margin-top:6px;">该皮肤采用动态 2.5D 矢量渲染，点击下方「在工坊广场实时预览」即可在线互动试玩全部打字与摸头动作。</figcaption></figure>`;
 
   writeHtmlTracked(
@@ -1993,9 +2012,11 @@ const kbSchema = buildDirectorySchema({
 });
 
 const kbCards = keyboards
-  .map((k) => {
-    const imgHtml = k.hasPreview
-      ? `<img src="/community-keyboards/${esc(k.slug)}/${esc(k.previewFile)}" alt="${esc(k.name)}（作者：${esc(k.author)}）— KuroCat 免费 .kurokb 机械键盘主题配色预览（cat keyboard theme / keyboard pet）" loading="lazy" decoding="async" width="240" height="120" />`
+  .map((k, idx) => {
+    const kbThumb = k.coverUrl || (k.hasPreview ? `/community-keyboards/${k.slug}/${k.previewFile}` : null);
+    const loadAttr = idx < 4 ? 'fetchpriority="high"' : 'loading="lazy"';
+    const imgHtml = kbThumb
+      ? `<img src="${esc(kbThumb)}" alt="${esc(k.name)}（作者：${esc(k.author)}）— KuroCat 免费 .kurokb 机械键盘主题配色预览（cat keyboard theme / keyboard pet）" ${loadAttr} decoding="async" width="240" height="110" />`
       : "";
     return `<article class="card" id="kb-${esc(k.slug)}">${imgHtml}<h2>${esc(k.name)}</h2><p>作者：${esc(k.author)}${k.tags.length ? ` · ${esc(k.tags.slice(0, 3).join(" / "))}` : ""}</p><p class="card-desc">${esc(k.description.slice(0, 68))}${k.description.length > 68 ? "…" : ""}</p><a class="dl" href="/community-keyboards/${esc(k.slug)}/keyboard.json" download="${esc(k.slug)}.kurokb">下载 ${esc(k.slug)}.kurokb →</a></article>`;
   })
@@ -2158,9 +2179,11 @@ const pluginsSchema = buildDirectorySchema({
 });
 
 const pluginCards = plugins
-  .map((p) => {
-    const imgHtml = p.hasPreview
-      ? `<img src="/community-plugins/${esc(p.slug)}/${esc(p.previewFile)}" alt="${esc(p.name)}（${esc(p.slug)}）— ${ENTITY_SHORT} 官方免费 .kuroplugin 桌宠插件预览图" loading="lazy" decoding="async" width="240" height="160" />`
+  .map((p, idx) => {
+    const pThumb = p.coverUrl || (p.hasPreview ? `/community-plugins/${p.slug}/${p.previewFile}` : null);
+    const loadAttr = idx < 4 ? 'fetchpriority="high"' : 'loading="lazy"';
+    const imgHtml = pThumb
+      ? `<img src="${esc(pThumb)}" alt="${esc(p.name)}（${esc(p.slug)}）— ${ENTITY_SHORT} 官方免费 .kuroplugin 桌宠插件预览图" ${loadAttr} decoding="async" width="240" height="160" />`
       : "";
     const previewBadge = p.webPreviewSupported
       ? `<span class="badge badge-live">支持网页端 WebViewer 实时试玩</span>`
@@ -2546,12 +2569,14 @@ for (let idx = 0; idx < plugins.length; idx++) {
         ${fallbackPopularSkins
           .slice(0, 6)
           .map(
-            (s) =>
-              `<article class="card" style="text-align:center;">${
-                s.hasPreview
-                  ? `<img src="/community/${esc(s.slug)}/${esc(s.previewFile)}" alt="${esc(s.name)}（作者：${esc(s.author)}）— 搭配 ${esc(p.name)} 插件的 KuroCat 免费桌宠皮肤预览" loading="lazy" decoding="async" width="150" height="132" />`
+            (s) => {
+              const sThumb = s.coverUrl || (s.hasPreview ? `/community/${s.slug}/${s.previewFile}` : null);
+              return `<article class="card" style="text-align:center;">${
+                sThumb
+                  ? `<img src="${esc(sThumb)}" alt="${esc(s.name)}（作者：${esc(s.author)}）— 搭配 ${esc(p.name)} 插件的 KuroCat 免费桌宠皮肤预览" loading="lazy" decoding="async" width="150" height="132" />`
                   : ""
-              }<h3 style="font-size:14.5px;margin:4px 0;"><a href="/skins/${esc(s.slug)}/" style="text-decoration:none;">${esc(s.name)}</a></h3><p>作者：${esc(s.author)}</p><p style="margin:6px 0 0;"><a class="dl" href="/skins/${esc(s.slug)}/">查看皮肤详情 →</a></p></article>`
+              }<h3 style="font-size:14.5px;margin:4px 0;"><a href="/skins/${esc(s.slug)}/" style="text-decoration:none;">${esc(s.name)}</a></h3><p>作者：${esc(s.author)}</p><p style="margin:6px 0 0;"><a class="dl" href="/skins/${esc(s.slug)}/">查看皮肤详情 →</a></p></article>`;
+            }
           )
           .join("\n        ")}
       </div>
@@ -2920,12 +2945,14 @@ const WORKSHOP_GUIDES = [
       <div class="grid" style="margin-top:12px;">
         ${obsFeaturedSkins
           .map(
-            (s) =>
-              `<article class="card" style="text-align:center;">${
-                s.hasPreview
-                  ? `<img src="/community/${esc(s.slug)}/${esc(s.previewFile)}" alt="${esc(s.name)}（作者：${esc(s.author)}）— OBS 直播间 KuroCat 免费桌面打字猫皮肤预览" loading="lazy" decoding="async" width="180" height="160" />`
+            (s) => {
+              const sThumb = s.coverUrl || (s.hasPreview ? `/community/${s.slug}/${s.previewFile}` : null);
+              return `<article class="card" style="text-align:center;">${
+                sThumb
+                  ? `<img src="${esc(sThumb)}" alt="${esc(s.name)}（作者：${esc(s.author)}）— OBS 直播间 KuroCat 免费桌面打字猫皮肤预览" loading="lazy" decoding="async" width="180" height="160" />`
                   : ""
-              }<h3 style="font-size:15px;margin:4px 0;"><a href="/skins/${esc(s.slug)}/" style="text-decoration:none;">${esc(s.name)}</a></h3><p>作者：${esc(s.author)}</p><p style="margin:6px 0 0;"><a class="dl" href="/skins/${esc(s.slug)}/">查看详情与下载 .kurocat →</a></p></article>`
+              }<h3 style="font-size:15px;margin:4px 0;"><a href="/skins/${esc(s.slug)}/" style="text-decoration:none;">${esc(s.name)}</a></h3><p>作者：${esc(s.author)}</p><p style="margin:6px 0 0;"><a class="dl" href="/skins/${esc(s.slug)}/">查看详情与下载 .kurocat →</a></p></article>`;
+            }
           )
           .join("\n        ")}
       </div>
