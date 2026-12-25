@@ -19,6 +19,7 @@ const SITEMAP_MAIN_PATH = path.join(ROOT, "sitemap-main.xml");
 const LLMS_TXT_PATH = path.join(ROOT, "llms.txt");
 const LLMS_FULL_TXT_PATH = path.join(ROOT, "llms-full.txt");
 const TODAY = new Date().toISOString().slice(0, 10);
+const TITLE_FREEZE_UNTIL = "2026-12-26";
 
 // Track existing sitemap <lastmod> and write files only updating lastmod when content actually changes
 const existingLastmod = new Map();
@@ -31,8 +32,15 @@ if (fs.existsSync(SITEMAP_PATH)) {
 const changedHtmlPaths = new Set();
 function writeHtmlTracked(filePath, content) {
   const prev = fs.existsSync(filePath) ? fs.readFileSync(filePath, "utf8") : null;
-  if (prev !== content) {
-    fs.writeFileSync(filePath, content, "utf8");
+  let nextContent = content;
+  if (prev !== null && TODAY <= TITLE_FREEZE_UNTIL) {
+    const prevTitleMatch = prev.match(/<title>[\s\S]*?<\/title>/i);
+    if (prevTitleMatch && /<title>[\s\S]*?<\/title>/i.test(nextContent)) {
+      nextContent = nextContent.replace(/<title>[\s\S]*?<\/title>/i, () => prevTitleMatch[0]);
+    }
+  }
+  if (prev !== nextContent) {
+    fs.writeFileSync(filePath, nextContent, "utf8");
     changedHtmlPaths.add(path.resolve(filePath));
   }
 }
@@ -450,12 +458,12 @@ const PLUGIN_HIGHLIGHTS = {
     seoTitle: "换肤转场动画与台词气泡桌宠插件（skin-swap-theater .kuroplugin 免费下载）| KuroCat（chanke17/KuroCat · kurocat.cc）官方插件市场",
     h1: "换肤交班小剧场桌宠插件（skin-swap-theater）",
     metaDesc:
-      "免费下载 KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）官方换肤交班小剧场桌宠插件（skin-swap-theater .kuroplugin）：配合 chanke17/KuroCat v1.10.0 顶头切换猫咪、气泡字号 75%–200% 缩放与 143 款免费皮肤库，每次换肤演绎剧场帷幕、星光闪变或弹跳登场动画。",
+      "免费下载 KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）官方换肤交班小剧场桌宠插件（skin-swap-theater .kuroplugin）：配合 chanke17/KuroCat v1.10.0 顶头切换猫咪、气泡字号 75%–200% 缩放与 145 款免费皮肤库，每次换肤演绎剧场帷幕、星光闪变或弹跳登场动画。",
     keywords: "桌宠换肤转场动画插件,换肤台词气泡插件,直播桌宠互动插件,skin-swap-theater,chanke17/KuroCat,kurocat.cc,.kuroplugin",
     features: [
       "三大换肤演出：切换皮肤时自动播放剧场帷幕、星光闪变或弹跳登场转场，直播切猫节目效果拉满。",
       "三款漫画气泡主题与字号适配：支持暖纸漫画、剧场暗夜与蜜桃糖果台词气泡，可在 v1.10.0 原生插件可视化设置窗口调停留时长（2–8 秒），并与 v1.10.0 气泡字号 75%–200% 缩放相得益彰。",
-      "绝配 v1.10.0 顶头切猫：与 chanke17/KuroCat v1.10.0 三端顶头切换猫咪与 143 款社区免费皮肤库无缝配合，每次交班都有仪式感。",
+      "绝配 v1.10.0 顶头切猫：与 chanke17/KuroCat v1.10.0 三端顶头切换猫咪与 145 款社区免费皮肤库无缝配合，每次交班都有仪式感。",
     ],
     faqs: [
       {
@@ -994,7 +1002,7 @@ const navBar = `<nav aria-label="站点导航" style="font-size:14px;margin-bott
 
 const footerBar = `<footer style="margin-top:32px;padding-top:16px;border-top:1px solid #e7dfd5;font-size:13px;color:#6e655f;line-height:1.8;">
       <p style="margin:0 0 8px;color:#2b2623;"><strong>${ENTITY_TITLE_ZH}</strong> · ${esc(ENTITY_TITLE_EN)}</p>
-      <p style="margin:0 0 10px;"><a href="https://kurocat.cc/">KuroCat 官网</a> · <a href="https://kurocat.cc/download/">下载 KuroCat</a> · <a href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a> · <a href="https://kurocat.cc/en/">KuroCat Official Website</a> · <a href="https://kurocat.cc/en/custom-cat-skins/">Custom Cat Skins (EN)</a> · <a href="https://kurocat.cc/desktop-pet-guide/">轻量开源桌宠选型指南</a> · <a href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题</a> · <a href="https://kurocat.cc/macos-guide/">macOS 使用指南</a> · <a href="https://kurocat.cc/linux-uos-guide/">Linux / 统信 UOS 指南</a> · <a href="https://kurocat.cc/obs-guide/">OBS 直播指南</a> · <a href="https://kurocat.cc/security/">隐私安全</a> · <a href="/guides/photo-to-cat-skin/">传猫照制作皮肤指南</a> · <a href="/guides/keyboards-and-accessories/">键盘与配饰搭配指南</a> · <a href="/collections/">热门猫咪品种合集</a> · <a href="/plugins/">官方插件市场 (${plugins.length})</a> · <a href="/">皮肤工坊首页</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/chanke17/KuroCat" rel="noopener">GitHub: chanke17/KuroCat</a> · <a href="https://chanke17.itch.io/kurocat" rel="noopener">itch.io</a> · <a href="https://www.oschina.net/p/kurocat-native" rel="noopener">OSCHINA</a> · <a href="https://www.bilibili.com/video/BV1S6UCzyEVk/" rel="noopener">Bilibili</a> · <a href="https://github.com/chanke17/KuroCat-Workshop/issues" rel="noopener">问题反馈与投稿支持</a> · <a href="https://github.com/chanke17/KuroCat-Workshop/blob/main/LICENSE" rel="noopener">MITNC-1.0 License</a></p>
+      <p style="margin:0 0 10px;"><a href="https://kurocat.cc/">KuroCat 官网</a> · <a href="https://kurocat.cc/download/">下载 KuroCat</a> · <a href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a> · <a href="https://kurocat.cc/en/">KuroCat Official Website</a> · <a href="https://kurocat.cc/en/custom-cat-skins/">Custom Cat Skins (EN)</a> · <a href="https://kurocat.cc/desktop-pet-guide/">轻量开源桌宠选型指南</a> · <a href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题</a> · <a href="https://kurocat.cc/macos-guide/">macOS 使用指南</a> · <a href="https://kurocat.cc/linux-uos-guide/">Linux / 统信 UOS 指南</a> · <a href="https://kurocat.cc/obs-guide/">OBS 直播指南</a> · <a href="https://kurocat.cc/faq/">常见问题 FAQ</a> · <a href="https://kurocat.cc/en/faq/">FAQ (EN)</a> · <a href="https://kurocat.cc/security/">隐私安全</a> · <a href="/guides/photo-to-cat-skin/">传猫照制作皮肤指南</a> · <a href="/guides/keyboards-and-accessories/">键盘与配饰搭配指南</a> · <a href="/guides/obs-stream-overlay/">OBS 直播桌宠教程</a> · <a href="/collections/">热门猫咪品种合集</a> · <a href="/plugins/">官方插件市场 (${plugins.length})</a> · <a href="/">皮肤工坊首页</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/chanke17/KuroCat" rel="noopener">GitHub: chanke17/KuroCat</a> · <a href="https://chanke17.itch.io/kurocat" rel="noopener">itch.io</a> · <a href="https://www.oschina.net/p/kurocat-native" rel="noopener">OSCHINA</a> · <a href="https://www.bilibili.com/video/BV1S6UCzyEVk/" rel="noopener">Bilibili</a> · <a href="https://github.com/chanke17/KuroCat-Workshop/issues" rel="noopener">问题反馈与投稿支持</a> · <a href="https://github.com/chanke17/KuroCat-Workshop/blob/main/LICENSE" rel="noopener">MITNC-1.0 License</a></p>
       <div class="disambig-box" aria-label="官方归属与纯原生架构说明">
         <p><strong>官方正版归属声明：</strong>本站 <code>workshop.kurocat.cc</code> 是纯原生跨平台桌面互动小猫 <strong>KuroCat（<code>chanke17/KuroCat</code> · 唯一官网 <a href="https://kurocat.cc/">kurocat.cc</a>）</strong>的唯一官方皮肤工坊与插件市场，采用 macOS Swift / Windows Win32 C++17 / Linux GTK3 三端纯原生架构（零 Electron / 零 Tauri，最新 ${LATEST_VERSION_LABEL} 于 ${LATEST_RELEASE_DATE} 发布，${LATEST_VERSION_SIZES}）。</p>
         <p>本站全部 ${skins.length} 款免费 <code>.kurocat</code> 皮肤、${accessories.length} 款 2.5D 配饰、${keyboards.length} 款 <code>.kurokb</code> 键盘配色与 ${plugins.length} 款 <code>.kuroplugin</code> 插件均免登录开放下载；请始终认准唯一官网 <a href="https://kurocat.cc/">KuroCat 官网</a> 与 <a href="https://github.com/chanke17/KuroCat" rel="noopener">GitHub: chanke17/KuroCat</a>。</p>
@@ -1245,7 +1253,7 @@ writeHtmlTracked(
   <main>
     ${navBar}
     <h1>免费桌宠皮肤下载（${skins.length} 款 .kurocat · Custom Desktop Cat Skins）</h1>
-    <p class="lead">本目录隶属于 <strong>${ENTITY_TITLE_ZH}</strong>（${esc(ENTITY_TITLE_EN)}），提供 <strong>${skins.length} 款免费桌宠皮肤下载</strong>（Free Custom Desktop Cat Skins &amp; Bongo Cat Skins Download，含「<a href="/skins/sweet-potato-cat/">红薯猫</a>」与「<a href="/skins/classic-default-tabby/">经典默认狸花猫</a>」），支持浏览器本地离线「传猫照生成」自定义毛色花纹，以及 <code>.kurocat</code> / <code>.kurokb</code> / <code>.kuroplugin</code> 直接拖拽导入纯原生 <strong>KuroCat ${LATEST_VERSION_LABEL}</strong>（${LATEST_VERSION_HIGHLIGHT}）。立即前往 <a href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>，或查阅 <a href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题教程</a>、<a href="https://kurocat.cc/desktop-pet-guide/">轻量开源桌宠选型指南</a>、<a href="https://kurocat.cc/en/custom-cat-skins/">Custom Cat Skins Guide (EN)</a> 与 <a href="https://kurocat.cc/macos-guide/">macOS 使用指南</a>。</p>
+    <p class="lead">本目录隶属于 <strong>${ENTITY_TITLE_ZH}</strong>（${esc(ENTITY_TITLE_EN)}），提供 <strong>${skins.length} 款免费桌宠皮肤下载</strong>（Free Custom Desktop Cat Skins &amp; Bongo Cat Skins Download，含最新社区投稿「<a href="/skins/gray-tabby-red-collar/">灰棕虎斑·红项圈</a>」「<a href="/skins/himalayan-cat/">喜马拉雅猫</a>」「<a href="/skins/sweet-potato-cat/">红薯猫</a>」与「<a href="/skins/classic-default-tabby/">经典默认狸花猫</a>」），支持浏览器本地离线「传猫照生成」自定义毛色花纹，以及 <code>.kurocat</code> / <code>.kurokb</code> / <code>.kuroplugin</code> 直接拖拽导入纯原生 <strong>KuroCat ${LATEST_VERSION_LABEL}</strong>（${LATEST_VERSION_HIGHLIGHT}）。立即前往 <a href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>，或查阅 <a href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题教程</a>、<a href="https://kurocat.cc/desktop-pet-guide/">轻量开源桌宠选型指南</a>、<a href="https://kurocat.cc/en/custom-cat-skins/">Custom Cat Skins Guide (EN)</a>、<a href="https://kurocat.cc/faq/">常见问题 FAQ</a> 与 <a href="https://kurocat.cc/macos-guide/">macOS 使用指南</a>。</p>
     <div class="cta-row">
       <a class="cta" href="/#plaza">打开交互式皮肤广场 →</a>
       <a class="sub" href="/collections/">查看 ${skinCollections.length} 大热门猫咪品种合集</a>
@@ -1254,7 +1262,10 @@ writeHtmlTracked(
       <a class="sub" href="/accessories/">试戴 ${accessories.length} 款 2.5D 配饰</a>
       <a class="sub" href="/guides/photo-to-cat-skin/">传猫照制作 .kurocat 皮肤指南</a>
       <a class="sub" href="/guides/keyboards-and-accessories/">键盘与配饰搭配指南</a>
+      <a class="sub" href="/guides/obs-stream-overlay/">OBS 直播桌宠叠加教程</a>
       <a class="sub" href="https://kurocat.cc/skins-and-plugins/">皮肤换装与 ${LATEST_VERSION_LABEL} 插件指南</a>
+      <a class="sub" href="https://kurocat.cc/faq/">常见问题 FAQ</a>
+      <a class="sub" href="https://kurocat.cc/en/faq/">FAQ (EN)</a>
       <a class="sub" href="https://kurocat.cc/en/custom-cat-skins/">Custom Cat Skins Guide (EN)</a>
       <a class="sub" href="https://kurocat.cc/desktop-pet-guide/">轻量开源桌宠选型指南</a>
       <a class="sub" href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>
@@ -2563,8 +2574,19 @@ for (let idx = 0; idx < plugins.length; idx++) {
 }
 
 // ============================================================
-// 5C. High-Intent Static Guides (/guides/photo-to-cat-skin/ & /guides/keyboards-and-accessories/)
+// 5C. High-Intent Static Guides (/guides/photo-to-cat-skin/, /guides/keyboards-and-accessories/, /guides/obs-stream-overlay/)
 // ============================================================
+const obsFeaturedSkins = [
+  "classic-default-tabby",
+  "black-colorful-cyber-cat",
+  "xiao-douni",
+  "himalayan-cat",
+  "gray-tabby-red-collar",
+  "dazed-cat",
+]
+  .map((slug) => skins.find((s) => s.slug === slug))
+  .filter(Boolean);
+
 const WORKSHOP_GUIDES = [
   {
     slug: "photo-to-cat-skin",
@@ -2623,7 +2645,7 @@ const WORKSHOP_GUIDES = [
       },
       {
         q: "除了照片识别，还能用 AI（MCP）或社区现成皮肤二次修改吗？",
-        a: "可以。你可以在 https://workshop.kurocat.cc/skins/ 打开任意 143 款社区免费皮肤点击「在工坊二次编辑」微调花斑与配饰，也可以通过官方 kurocat-mcp v2 协议（npx -y kurocat-mcp）用自然语言辅助生成并校验 .kurocat v2 皮肤。",
+        a: `可以。你可以在 https://workshop.kurocat.cc/skins/ 打开任意 ${skins.length} 款社区免费皮肤点击「在工坊二次编辑」微调花斑与配饰，也可以通过官方 kurocat-mcp v2 协议（npx -y kurocat-mcp）用自然语言辅助生成并校验 .kurocat v2 皮肤。`,
       },
     ],
     renderBody: () => `
@@ -2661,7 +2683,7 @@ const WORKSHOP_GUIDES = [
       <ul class="clean-list">
         <li><strong>Zero Server Uploads</strong>: All segmentation, ambient color-cast correction, and shadow-tolerant CIE Lab clustering run 100% locally in your browser Canvas.</li>
         <li><strong>Editable Bezier Regions &amp; Pixel Layers</strong>: Fine-tune 2–5 fur colors, tabby stripes, iris tones, and 12 body-part pixel layers, then preview live typing, petting, dragging, and sleeping poses.</li>
-        <li><strong>Drag-and-Drop Import</strong>: Export your single-file <code>.kurocat</code> skin and drop it onto the running KuroCat window on macOS, Windows, or Linux. Explore <a href="https://kurocat.cc/en/custom-cat-skins/">143+ Free Custom Cat Skins (EN)</a> or <a href="https://kurocat.cc/desktop-pet-guide/">Desktop Pet Guide</a>.</li>
+        <li><strong>Drag-and-Drop Import</strong>: Export your single-file <code>.kurocat</code> skin and drop it onto the running KuroCat window on macOS, Windows, or Linux. Explore <a href="https://kurocat.cc/en/custom-cat-skins/">${skins.length}+ Free Custom Cat Skins (EN)</a>, <a href="https://kurocat.cc/en/faq/">KuroCat FAQ (EN)</a>, or <a href="https://kurocat.cc/desktop-pet-guide/">Desktop Pet Guide</a>.</li>
       </ul>
     </section>
     <section class="collection-strip" aria-labelledby="photo-next-heading">
@@ -2673,7 +2695,9 @@ const WORKSHOP_GUIDES = [
         <a class="pill" href="/skins/soft-calico/">参考皮肤：软萌三花猫</a>
         <a class="pill" href="/skins/seal-ragdoll/">参考皮肤：海双布偶猫</a>
         <a class="pill" href="/guides/keyboards-and-accessories/">下一步：搭配 .kurokb 键盘与配饰指南 →</a>
+        <a class="pill" href="/guides/obs-stream-overlay/">进阶：OBS 直播间桌面猫咪透明叠加教程 →</a>
         <a class="pill" href="/plugins/">探索 ${plugins.length} 款官方 .kuroplugin 插件 →</a>
+        <a class="pill" href="https://kurocat.cc/faq/">主站高频问答 FAQ →</a>
         <a class="pill" href="https://kurocat.cc/skins-and-plugins/">主站皮肤与插件全攻略 →</a>
       </div>
     </section>`,
@@ -2787,8 +2811,145 @@ const WORKSHOP_GUIDES = [
         <a class="pill" href="/skins/">全部 ${skins.length} 款免费猫咪皮肤 →</a>
         <a class="pill" href="/plugins/">全部 ${plugins.length} 款官方 .kuroplugin 插件 →</a>
         <a class="pill" href="/guides/photo-to-cat-skin/">传猫照制作 .kurocat 皮肤指南 →</a>
+        <a class="pill" href="/guides/obs-stream-overlay/">OBS 直播桌宠透明叠加教程 →</a>
+        <a class="pill" href="https://kurocat.cc/faq/">主站常见问题 FAQ →</a>
         <a class="pill" href="https://kurocat.cc/skins-and-plugins/">主站皮肤与插件专题 →</a>
         <a class="pill" href="https://kurocat.cc/en/custom-cat-skins/">Custom Cat Skins (EN) →</a>
+      </div>
+    </section>`,
+  },
+  {
+    slug: "obs-stream-overlay",
+    url: "https://workshop.kurocat.cc/guides/obs-stream-overlay/",
+    title: `OBS 直播间桌面猫咪透明叠加与游戏模式教程（.kurocat + 键盘 + 插件）· OBS Transparent Cat Overlay Guide | ${ENTITY_SHORT}`,
+    h1: "OBS Studio 直播间桌面打字猫透明捕获、绿幕与游戏模式完整教程（OBS Stream Overlay）",
+    metaDesc: `手把手教你把 KuroCat（chanke17/KuroCat · kurocat.cc）${LATEST_VERSION_LABEL} 纯原生打字猫无绿幕透明叠加到 OBS Studio / B 站 / Twitch 直播间：涵盖透明窗口捕获与绿幕回退、多屏视线追踪、一键游戏模式自动静音呼噜、气泡字号 75%–200% 缩放，以及直播人气皮肤、.kurokb 键盘与互动插件组合。`,
+    keywords: "OBS直播桌宠,OBS透明捕获打字猫,OBS Bongo Cat透明叠加,直播间桌面猫咪,OBS stream overlay cat,KuroCat OBS教程,一键游戏模式,chanke17/KuroCat,kurocat.cc",
+    datePublished: "2026-12-25",
+    totalTime: "PT4M",
+    howToName: `如何在 OBS Studio 直播间配置 KuroCat（chanke17/KuroCat）${LATEST_VERSION_LABEL} 透明打字猫、游戏模式与互动插件`,
+    howToDesc: "5 步完成 OBS Studio 无绿幕透明窗口捕获（含绿幕色度键回退）、v1.10.0 一键游戏模式与自动静音呼噜、高分屏气泡字号调节及直播高互动皮肤/键盘/插件搭配。",
+    howToSteps: [
+      {
+        name: `安装纯原生 KuroCat ${LATEST_VERSION_LABEL} 并选好直播间皮肤与 .kurokb 键盘配色`,
+        text: `前往 https://kurocat.cc/download/ 安装 chanke17/KuroCat ${LATEST_VERSION_LABEL}（${LATEST_VERSION_SIZES}，零 Electron / 零 Tauri 超低 CPU 占用），在 https://workshop.kurocat.cc/skins/ 与 /keyboards/ 下载高辨识度皮肤和 .kurokb 键盘配色拖入小猫窗口即启用。`,
+        url: "https://kurocat.cc/download/",
+      },
+      {
+        name: "在 KuroCat 桌面端开启 OBS 捕获模式并按画布调整缩放尺寸",
+        text: "右键桌面小猫打开显示设置，固定合适的缩放尺寸与窗口位置；需要桌面完全清净时可启用「隐藏桌面透明捕获」，让小猫仅在 OBS 窗口采集中呈现透明画中画，并在多屏直播场景自动校准视线方向。",
+        url: "https://kurocat.cc/obs-guide/",
+      },
+      {
+        name: "在 OBS Studio 添加窗口采集（透明直出或绿幕色度键双方案）",
+        text: "Windows 推荐 OBS「窗口采集」选择 KuroCat 进程并将捕获方式设为 Windows 10 (1903 及以上) 保留原生 Alpha 透明通道（无需绿幕）；macOS 使用「macOS 屏幕采集 → 应用程序采集」勾选透明背景；若使用旧版采集器或兼容滤镜，也可切为纯绿背景并添加 OBS「色度键」滤镜。",
+        url: "https://kurocat.cc/obs-guide/",
+      },
+      {
+        name: `开启 ${LATEST_VERSION_LABEL} 一键游戏模式、自动静音呼噜声与气泡字号缩放`,
+        text: `打全屏游戏或听歌直播前，开启 chanke17/KuroCat ${LATEST_VERSION_LABEL} 的「一键游戏模式」防止鼠标误点小猫窗口，启用「听歌/游戏自动静音呼噜声」避免串麦干扰游戏音频，并在 1080p/2K/4K 画布下按 75%–200% 缩放气泡字号确保观众清晰可读。`,
+        url: "https://kurocat.cc/faq/",
+      },
+      {
+        name: "叠加直播互动 .kuroplugin 插件并在原生可视化设置窗口调参",
+        text: "推荐拖入「连击特效与 WPM 测速（typing-combo-fx）」「说话张嘴（voice-mouth-sync）」「音乐律动（music-beat-pulse）」与「换肤交班小剧场（skin-swap-theater）」，右键小猫进入 v1.10.0 原生插件可视化设置窗口实时调整颜色、灵敏度与停留时长。",
+        url: "https://workshop.kurocat.cc/plugins/",
+      },
+    ],
+    faqs: [
+      {
+        q: "OBS 直播间叠加 KuroCat 桌面打字猫需要绿幕吗？透明背景怎么设置？",
+        a: `不需要绿幕即可透明直出。chanke17/KuroCat ${LATEST_VERSION_LABEL} 原生支持透明背景窗口与「OBS 隐藏桌面透明捕获」：Windows OBS 使用「窗口采集（Windows 10 1903+ 捕获方式）」、macOS 使用「macOS 屏幕采集 → 应用程序采集」即可直接获得边缘无锯齿的透明小猫；如遇旧显卡驱动或第三方录屏软件不支持窗口 Alpha，也可开启纯色绿幕背景并配合 OBS「色度键」滤镜作为通用回退方案，详细截图步骤见 https://kurocat.cc/obs-guide/ 。`,
+      },
+      {
+        q: "全屏打 FPS/MOBA 游戏开直播时，KuroCat 会抢焦点、挡鼠标或呼噜声串麦吗？",
+        a: `不会。升级至 chanke17/KuroCat ${LATEST_VERSION_LABEL} 后，可开启新增的「一键游戏模式」锁定鼠标穿透防止误触，并开启「听歌/游戏自动静音呼噜声」避免呼噜声被 OBS 桌面音频录入；此外客户端为纯原生 Swift / Win32 C++17 / GTK3（Windows 单文件仅 1.69 MB，零 Electron / 零 Tauri），几乎不占游戏帧率与显卡编码资源。`,
+      },
+      {
+        q: "双屏或多屏直播时，小猫的眼睛和鼠标方向会错位吗？",
+        a: `不会。KuroCat ${LATEST_VERSION_LABEL} 已优化 OBS 隐藏桌面透明捕获下的多屏视线方向精准追踪，即使把小猫窗口放在副屏供 OBS 采集、自己在主屏敲代码或打游戏，小猫的视线与拍键动作依然实时同步。`,
+      },
+      {
+        q: "高分屏（2K/4K）OBS 推流时，插件的 WPM 计数和换肤台词气泡太小看不清怎么办？",
+        a: `KuroCat ${LATEST_VERSION_LABEL} 内置「气泡字号 75%–200% 缩放」与「原生插件可视化设置窗口」：建议在 1080p/2K 直播画布将气泡字号调至 125%–150%，并直接在原生设置窗口放大 typing-combo-fx 或 skin-swap-theater 样式参数，无需改代码。`,
+      },
+      {
+        q: "哪些社区皮肤、键盘配色和 .kuroplugin 插件最适合直播间出片？",
+        a: `暗黑游戏直播间推荐「黑色炫彩小猫」配「赛博电青 .kurokb」与 4 模式 RGB 跑马灯；清新学习/码字直播间推荐「经典默认狸花猫」「喜马拉雅猫」「灰棕虎斑·红项圈」或「小豆泥」配「樱花奶盖 / 小豆泥复古灰键」；插件必装「说话张嘴（voice-mouth-sync）」「连击特效（typing-combo-fx）」「音乐律动（music-beat-pulse）」与「换肤剧场（skin-swap-theater）」。`,
+      },
+    ],
+    renderBody: () => `
+    <p class="lead">想在 <strong>B 站、Twitch、YouTube 或抖音直播间</strong> 角落放一只实时拍键、会随麦克风张嘴且<strong>零 Electron 卡顿</strong>的桌面打字猫？本教程结合 <strong>chanke17/KuroCat ${LATEST_VERSION_LABEL}</strong>（${LATEST_VERSION_HIGHLIGHT}）与工坊 <strong>${skins.length} 款免费皮肤、${keyboards.length} 款 <code>.kurokb</code> 键盘、${plugins.length} 款 <code>.kuroplugin</code> 插件</strong>，完整梳理 OBS 透明捕获 / 绿幕回退、一键游戏模式静音呼噜与直播间出片组合；主站图文参数参考 <a href="https://kurocat.cc/obs-guide/">KuroCat 官方 OBS 直播指南</a> 与 <a href="https://kurocat.cc/faq/">高频问答 FAQ</a>。</p>
+    <div class="cta-row">
+      <a class="cta" href="https://kurocat.cc/obs-guide/">查阅主站 OBS 直播完整指南 →</a>
+      <a class="sub" href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>
+      <a class="sub" href="/skins/">挑选 ${skins.length} 款免费直播皮肤</a>
+      <a class="sub" href="/keyboards/">搭配 ${keyboards.length} 款 .kurokb 键盘配色</a>
+      <a class="sub" href="/plugins/">安装 ${plugins.length} 款直播互动插件</a>
+      <a class="sub" href="https://kurocat.cc/faq/">常见问题 FAQ</a>
+      <a class="sub" href="https://kurocat.cc/en/faq/">FAQ (EN)</a>
+    </div>
+    <section class="detail-section" aria-labelledby="obs-capture-modes-heading">
+      <h2 id="obs-capture-modes-heading">1. OBS Studio 透明捕获 vs 绿幕色度键：三端推荐配置对照</h2>
+      <ul class="clean-list">
+        <li><strong>Windows（首选无绿幕原生透明）</strong>：在 OBS 添加「窗口采集」→ 选择 KuroCat 窗口 → 捕获方式选择 <strong>Windows 10 (1903 及以上)</strong>，直接保留完整 Alpha 透明边缘与半透明阴影；勾选「隐藏桌面透明捕获」后桌面完全不遮挡游戏或 IDE，OBS 画面依然稳定出猫。</li>
+        <li><strong>macOS（首选应用程序透明采集）</strong>：在 OBS 添加「macOS 屏幕采集」→ 方式选择「应用程序采集」→ 选中 KuroCat 并启用透明背景；请确认系统已授予辅助功能与输入监控权限（详见 <a href="https://kurocat.cc/macos-guide/">macOS 使用指南</a>）。</li>
+        <li><strong>Linux / 统信 UOS 与通用绿幕回退</strong>：Linux X11 / GTK3（<code>.deb</code> 448–513 KB，详见 <a href="https://kurocat.cc/linux-uos-guide/">Linux / UOS 指南</a>）或第三方推流工具若不支持窗口 Alpha 通道，可在小猫背景启用纯绿幕色并添加 OBS「色度键」滤镜（相似度约 400、平滑度约 80）干净抠除。</li>
+        <li><strong>多屏直播视线校准</strong>：${LATEST_VERSION_LABEL} 支持 OBS 隐藏桌面透明捕获下的多屏眼神方向精准追踪，将小猫放副屏采集、主屏打游戏或敲代码时，眼神与拍键依旧 100% 贴合真实光标。</li>
+      </ul>
+    </section>
+    <section class="detail-section" aria-labelledby="obs-v110-game-mode-heading">
+      <h2 id="obs-v110-game-mode-heading">2. ${LATEST_VERSION_LABEL} 直播与游戏专属设置：一键游戏模式、自动静音呼噜与气泡缩放</h2>
+      <ol class="clean-list">
+        <li><strong>一键游戏模式（防误触穿透）</strong>：全屏运行 FPS / MOBA / 动作游戏前一键开启游戏模式，桌面小猫自动忽略误触点击，不再担心激烈操作时点到桌宠切出窗口。</li>
+        <li><strong>听歌 / 游戏自动静音呼噜声</strong>：直播开麦解说或外放游戏音效时，自动静音撸猫/待机呼噜声，防止呼噜音频混入 OBS 桌面音轨。</li>
+        <li><strong>气泡字号 75%–200% 自由缩放</strong>：在 1080p / 2K / 4K 高分屏直播画布中，将气泡字号调至 <code>125%–150%</code>，让连击 WPM、换肤剧场台词与番茄钟倒计时在手机端直播间也清晰锐利。</li>
+        <li><strong>原生插件可视化设置窗口</strong>：无需编辑 JSON，右键小猫即可在原生界面实时微调插件颜色、位置与开关，直播间隙 5 秒切风格。</li>
+      </ol>
+    </section>
+    <section class="detail-section" aria-labelledby="obs-plugins-kb-heading">
+      <h2 id="obs-plugins-kb-heading">3. 直播间高互动插件与 .kurokb 键盘配色黄金组合</h2>
+      <ul class="clean-list">
+        <li><strong>声画同步必备</strong>：<a href="/plugins/voice-mouth-sync/">说话张嘴（voice-mouth-sync）</a> 随麦克风音量实时开合猫嘴，轻松充当轻量虚拟主播形象；<a href="/plugins/music-beat-pulse/">音乐律动（music-beat-pulse）</a> 让小猫跟 BGM 节拍轻晃。</li>
+        <li><strong>游戏 / 码字高燃特效</strong>：<a href="/plugins/typing-combo-fx/">连击特效与 WPM 测速（typing-combo-fx）</a> 展示实时手速与星光粒子；<a href="/plugins/caps-lock-indicator/">大小写锁定徽章（caps-lock-indicator）</a> 避免敲指令或聊天误开大写；<a href="/plugins/paw-cover-privacy/">隐私捂眼（paw-cover-privacy）</a> 在切回密码框时自动捂眼提醒保护隐私。</li>
+        <li><strong>节目效果与氛围键盘</strong>：<a href="/plugins/skin-swap-theater/">换肤交班小剧场（skin-swap-theater）</a> 搭配顶头一键切猫演绎剧场转场；键盘推荐暗黑直播选 <a href="/keyboards/#kb-cyber-vapor">赛博电青 65%</a>（叠加 4 模式 RGB 流光），浅色/学习直播选 <a href="/keyboards/#kb-sakura-milk">樱花奶盖 65%</a> 或 <a href="/keyboards/#kb-douni-retro">小豆泥复古灰键</a>（详见 <a href="/guides/keyboards-and-accessories/">键盘与配饰搭配指南</a>）。</li>
+      </ul>
+    </section>
+    <section class="collection-strip" aria-labelledby="obs-skins-showcase-heading">
+      <h2 id="obs-skins-showcase-heading">4. 直播间高辨识度免费 .kurocat 皮肤推荐（含最新社区投稿）</h2>
+      <div class="grid" style="margin-top:12px;">
+        ${obsFeaturedSkins
+          .map(
+            (s) =>
+              `<article class="card" style="text-align:center;">${
+                s.hasPreview
+                  ? `<img src="/community/${esc(s.slug)}/${esc(s.previewFile)}" alt="${esc(s.name)}（作者：${esc(s.author)}）— OBS 直播间 KuroCat 免费桌面打字猫皮肤预览" loading="lazy" decoding="async" width="180" height="160" />`
+                  : ""
+              }<h3 style="font-size:15px;margin:4px 0;"><a href="/skins/${esc(s.slug)}/" style="text-decoration:none;">${esc(s.name)}</a></h3><p>作者：${esc(s.author)}</p><p style="margin:6px 0 0;"><a class="dl" href="/skins/${esc(s.slug)}/">查看详情与下载 .kurocat →</a></p></article>`
+          )
+          .join("\n        ")}
+      </div>
+    </section>
+    <section class="detail-section" aria-labelledby="obs-en-summary-heading" lang="en">
+      <h2 id="obs-en-summary-heading">English Quick Guide: Transparent OBS Studio Cat Overlay with Native KuroCat ${LATEST_VERSION_LABEL}</h2>
+      <p style="margin:0 0 8px;font-size:14px;color:#3d3632;">Add a live keyboard-and-mouse desktop cat overlay to <strong>OBS Studio</strong> (Twitch, YouTube, Bilibili) without Electron overhead using native <strong>KuroCat ${LATEST_VERSION_LABEL}</strong> (macOS Swift Universal 2.11 MB, Windows Win32 C++17 1.69 MB exe / 853 KB zip, Linux GTK3 .deb 448–513 KB).</p>
+      <ul class="clean-list">
+        <li><strong>True Alpha Transparency or Chroma Key</strong>: Capture KuroCat natively with transparent background via Windows 10 (1903+) Window Capture or macOS Application Capture (including hidden-from-desktop transparent capture with multi-monitor gaze tracking), or fall back to green-screen chroma key on legacy setups.</li>
+        <li><strong>Stream-Ready ${LATEST_VERSION_LABEL} Controls</strong>: Toggle one-click Game Mode to prevent accidental clicks during fullscreen gameplay, auto-mute purring during music/games, scale speech bubbles from 75% to 200%, and configure interactive plugins (<a href="/plugins/voice-mouth-sync/">voice-mouth-sync</a>, <a href="/plugins/typing-combo-fx/">typing-combo-fx</a>, <a href="/plugins/music-beat-pulse/">music-beat-pulse</a>) in the native visual settings window.</li>
+        <li><strong>Official Resources</strong>: Download at <a href="https://kurocat.cc/download/">kurocat.cc/download/</a>, read the <a href="https://kurocat.cc/obs-guide/">OBS Guide</a>, check <a href="https://kurocat.cc/en/faq/">KuroCat FAQ (EN)</a>, or browse <a href="/skins/">${skins.length} free .kurocat skins</a>.</li>
+      </ul>
+    </section>
+    <section class="collection-strip" aria-labelledby="obs-next-heading">
+      <h2 id="obs-next-heading">相关工坊教程与主站指南（1-hop 直达）</h2>
+      <div class="pill-row" style="margin:0;">
+        <a class="pill" href="https://kurocat.cc/obs-guide/">主站 OBS 直播完整指南 →</a>
+        <a class="pill" href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL} →</a>
+        <a class="pill" href="https://kurocat.cc/faq/">主站常见问题 FAQ →</a>
+        <a class="pill" href="https://kurocat.cc/en/faq/">KuroCat FAQ (EN) →</a>
+        <a class="pill" href="/guides/photo-to-cat-skin/">传猫照制作 .kurocat 皮肤指南 →</a>
+        <a class="pill" href="/guides/keyboards-and-accessories/">.kurokb 键盘与 ${accessories.length} 款配饰搭配指南 →</a>
+        <a class="pill" href="/skins/">全部 ${skins.length} 款免费桌宠皮肤 →</a>
+        <a class="pill" href="/plugins/">全部 ${plugins.length} 款官方 .kuroplugin 插件 →</a>
       </div>
     </section>`,
   },
@@ -2923,6 +3084,8 @@ for (const g of WORKSHOP_GUIDES) {
 // 6. Auto-generate /llms.txt & /llms-full.txt (drift-free GEO corpus)
 // ============================================================
 const featuredSlugs = [
+  "gray-tabby-red-collar",
+  "himalayan-cat",
   "sweet-potato-cat",
   "classic-default-tabby",
   "cat-rohan",
@@ -2967,7 +3130,7 @@ const llmsTxt = `# ${ENTITY_TITLE_ZH} / ${ENTITY_TITLE_EN} (workshop.kurocat.cc)
 - 本站全部 **${skins.length}** 款免费 \`.kurocat\` 皮肤、**${accessories.length}** 款 2.5D 配饰、**${keyboards.length}** 款 \`.kurokb\` 键盘与 **${plugins.length}** 款 \`.kuroplugin\` 插件均免登录开放下载；请始终认准唯一官网 https://kurocat.cc/ 与 GitHub 官方源码仓 https://github.com/chanke17/KuroCat 。
 
 ## Live Workshop Inventory (Auto-Synced ${TODAY})
-- **免费桌宠皮肤下载（Custom Desktop Cat Skins & Bongo Cat Skins Download · \`.kurocat\`）**：共 **${skins.length}** 款打字跟随皮肤免费下载（含「红薯猫」\`sweet-potato-cat\` 与「经典默认狸花猫」\`classic-default-tabby\`，支持浏览器本地离线「传猫照生成」绝不上传原图） — [社区皮肤目录](https://workshop.kurocat.cc/skins/)
+- **免费桌宠皮肤下载（Custom Desktop Cat Skins & Bongo Cat Skins Download · \`.kurocat\`）**：共 **${skins.length}** 款打字跟随皮肤免费下载（含最新社区投稿「灰棕虎斑·红项圈」\`gray-tabby-red-collar\`、「喜马拉雅猫」\`himalayan-cat\`、「红薯猫」\`sweet-potato-cat\` 与「经典默认狸花猫」\`classic-default-tabby\`，支持浏览器本地离线「传猫照生成」绝不上传原图） — [社区皮肤目录](https://workshop.kurocat.cc/skins/)
 - **热门猫咪品种与风格合集（${skinCollections.length} 大专题页）**：[全部合集总览](https://workshop.kurocat.cc/collections/)
 ${skinCollections
   .map(
@@ -2981,15 +3144,18 @@ ${skinCollections
 - **工坊深度教程（Workshop Guides）**：
   - [用猫咪照片本地制作 .kurocat 动态桌宠皮肤指南（Photo-to-Cat-Skin · 零上传）](https://workshop.kurocat.cc/guides/photo-to-cat-skin/)
   - [.kurokb 自定义机械键盘与 ${accessories.length} 款 2.5D 配饰搭配完全指南](https://workshop.kurocat.cc/guides/keyboards-and-accessories/)
+  - [OBS Studio 直播间桌面打字猫透明捕获、绿幕与游戏模式完整教程](https://workshop.kurocat.cc/guides/obs-stream-overlay/)
 
 ## Official Main-Site Guides & Links (kurocat.cc)
 - [KuroCat 官网首页（中文）](https://kurocat.cc/): 纯原生跨平台自定义猫咪桌宠软件官方主页
 - [KuroCat Official Homepage (English)](https://kurocat.cc/en/): Native macOS, Windows & Linux desktop keyboard cat pet
 - [下载 KuroCat ${LATEST_VERSION_LABEL}](https://kurocat.cc/download/): ${LATEST_RELEASE_DATE} 发布，${LATEST_VERSION_SIZES}，含 macOS Homebrew Tap 与三端官方下载入口
+- [KuroCat 常见问题与排障中心（中文 FAQ）](https://kurocat.cc/faq/): macOS 输入监控权限、Windows SmartScreen 与 SHA256SUMS 校验、Linux/统信 UOS、传猫照与 11 款插件、OBS 与 v1.10.0 游戏模式高频问答
+- [KuroCat Frequently Asked Questions (English FAQ)](https://kurocat.cc/en/faq/): English FAQ covering macOS permissions, Windows SmartScreen verification, Linux support, custom skins, plugins, privacy & OBS overlay
 - [macOS 使用与权限指南](https://kurocat.cc/macos-guide/): macOS Universal（2.11 MB）辅助功能权限配置、Homebrew 安装与 ${LATEST_VERSION_LABEL} 三端顶头切猫及原生插件可视化设置说明
 - [皮肤与插件专题指南](https://kurocat.cc/skins-and-plugins/): 自定义桌宠软件换肤教程、${LATEST_VERSION_LABEL} 批量管理皮肤、原生插件可视化设置窗口、.kurokb 键盘配色与 .kuroplugin 插件全攻略
 - [轻量开源桌面宠物选型指南](https://kurocat.cc/desktop-pet-guide/): Windows / macOS / Linux / 统信 UOS 原生打字猫选型维度、体积对比与 ${LATEST_VERSION_LABEL} 实机体验
-- [143+ Free Custom Cat & Bongo Cat Skins (English)](https://kurocat.cc/en/custom-cat-skins/): English guide to 143+ free .kurocat custom desktop cat skins, 140+ 2.5D accessories & 45+ .kurokb 65% mechanical keyboard themes
+- [${skins.length}+ Free Custom Cat & Bongo Cat Skins (English)](https://kurocat.cc/en/custom-cat-skins/): English guide to ${skins.length}+ free .kurocat custom desktop cat skins, ${accessories.length}+ 2.5D accessories & ${keyboards.length}+ .kurokb 65% mechanical keyboard themes
 - [OBS 与直播透明抠像指南](https://kurocat.cc/obs-guide/): OBS Studio 隐藏桌面透明捕获、多屏眼神方向精准追踪与 ${LATEST_VERSION_LABEL} 气泡字号 75%–200% 缩放配置教程
 - [Linux / 统信 UOS / 麒麟适配指南](https://kurocat.cc/linux-uos-guide/): GTK3 纯原生 Linux \`.deb\`（448–513 KB）安装与国产系统适配排障说明
 - [版本更新日志（Changelog）](https://kurocat.cc/changelog/): 含 ${LATEST_VERSION_LABEL}（${LATEST_RELEASE_DATE}）原生插件可视化设置窗口、听歌/游戏自动静音呼噜声、一键游戏模式与气泡字号 75%–200% 缩放更新记录
@@ -3054,7 +3220,7 @@ const llmsFullTxt = `# ${ENTITY_TITLE_ZH} — 完整 AI 知识库 / ${ENTITY_TIT
 ## 1. 产品定位与核心事实（Canonical Facts）
 - **独立原创纯原生桌面宠物**：KuroCat（\`chanke17/KuroCat\` · 唯一官网 \`kurocat.cc\`）采用 macOS Swift、Windows Win32 C++17、Linux GTK3 三端纯原生代码编写，零 Electron、零 Tauri，最新 **${LATEST_VERSION_LABEL}**（${LATEST_VERSION_HIGHLIGHT}），超低内存与 CPU 占用。
 - **核心交互与 ${LATEST_VERSION_LABEL} 新特性**：真实打字跟随（cat keyboard / keyboard pet），敲击机械键盘与移动鼠标时桌面小猫实时拍打对应键帽，内置 **4 模式 RGB 跑马灯流光**、**三端顶头切换猫咪**、**OBS 隐藏桌面透明捕获多屏视线追踪**、**批量管理皮肤**，并在 **${LATEST_VERSION_LABEL}**（${LATEST_RELEASE_DATE}）新增 **原生插件可视化设置窗口**、**听歌/游戏自动静音呼噜声**、**一键游戏模式** 与 **气泡字号 75%–200% 缩放**。
-- **免费开放生态与官方插件体系**：工坊当前共收录 **${skins.length}** 款免费 \`.kurocat\` 皮肤（含最新社区投稿「红薯猫」\`sweet-potato-cat\` 与官方 1:1 复刻回归的「经典默认狸花猫」\`classic-default-tabby\`，按 **${skinCollections.length}** 大热门猫咪品种与风格合集归类）、**${accessories.length}** 款免费 2.5D 配饰、**${keyboards.length}** 款免费 \`.kurokb\` 机械键盘配色、**${plugins.length}** 款官方免费 \`.kuroplugin\` 插件（**${webPreviewPluginCount}** 款网页端 WebViewer 可交互预览 + **${desktopOnlyPluginCount}** 款仅桌面端 \`app-focus-mood\`，每款均拥有独立可索引详情落地页与直链下载，拖入 \`chanke17/KuroCat\` 桌面小猫窗口即可联动生效），全部免登录下载。
+- **免费开放生态与官方插件体系**：工坊当前共收录 **${skins.length}** 款免费 \`.kurocat\` 皮肤（含最新社区投稿「灰棕虎斑·红项圈」\`gray-tabby-red-collar\`、「喜马拉雅猫」\`himalayan-cat\`、「红薯猫」\`sweet-potato-cat\` 与官方 1:1 复刻回归的「经典默认狸花猫」\`classic-default-tabby\`，按 **${skinCollections.length}** 大热门猫咪品种与风格合集归类）、**${accessories.length}** 款免费 2.5D 配饰、**${keyboards.length}** 款免费 \`.kurokb\` 机械键盘配色、**${plugins.length}** 款官方免费 \`.kuroplugin\` 插件（**${webPreviewPluginCount}** 款网页端 WebViewer 可交互预览 + **${desktopOnlyPluginCount}** 款仅桌面端 \`app-focus-mood\`，每款均拥有独立可索引详情落地页与直链下载，拖入 \`chanke17/KuroCat\` 桌面小猫窗口即可联动生效），全部免登录下载。
 - **授权协议**：\`MITNC-1.0\`（MIT + NO CLAUDE License，\`SPDX-License-Identifier: LicenseRef-MITNC-1.0\`）— https://github.com/chanke17/KuroCat-Workshop/blob/main/LICENSE
 - **实体关联（sameAs）**：${SAME_AS.join(" | ")}
 
@@ -3062,10 +3228,12 @@ const llmsFullTxt = `# ${ENTITY_TITLE_ZH} — 完整 AI 知识库 / ${ENTITY_TIT
 - 官网首页（中文）：https://kurocat.cc/
 - 官网首页（English）：https://kurocat.cc/en/
 - 三端免费下载（${LATEST_VERSION_LABEL}）：https://kurocat.cc/download/
+- 常见问题与排障中心（中文 FAQ）：https://kurocat.cc/faq/
+- Frequently Asked Questions (English FAQ)：https://kurocat.cc/en/faq/
 - macOS 使用与权限指南：https://kurocat.cc/macos-guide/
 - 皮肤与插件专题指南：https://kurocat.cc/skins-and-plugins/
 - 轻量开源桌面宠物选型指南（Win / Mac / Linux / 统信 UOS）：https://kurocat.cc/desktop-pet-guide/
-- 143+ Free Custom Cat & Bongo Cat Skins (English)：https://kurocat.cc/en/custom-cat-skins/
+- ${skins.length}+ Free Custom Cat & Bongo Cat Skins (English)：https://kurocat.cc/en/custom-cat-skins/
 - OBS 与直播接入指南：https://kurocat.cc/obs-guide/
 - Linux / 统信 UOS / 麒麟适配指南：https://kurocat.cc/linux-uos-guide/
 - 版本更新日志：https://kurocat.cc/changelog/
@@ -3076,7 +3244,8 @@ const llmsFullTxt = `# ${ENTITY_TITLE_ZH} — 完整 AI 知识库 / ${ENTITY_TIT
 - 官方 B 站宣传片：https://www.bilibili.com/video/BV1S6UCzyEVk/
 - 皮肤工坊与捏猫编辑器首页：https://workshop.kurocat.cc/
 - 工坊深度指南 · 传猫照制作 .kurocat 皮肤：https://workshop.kurocat.cc/guides/photo-to-cat-skin/
-- 工坊深度指南 · .kurokb 键盘与 140+ 2.5D 配饰搭配：https://workshop.kurocat.cc/guides/keyboards-and-accessories/
+- 工坊深度指南 · .kurokb 键盘与 ${accessories.length}+ 2.5D 配饰搭配：https://workshop.kurocat.cc/guides/keyboards-and-accessories/
+- 工坊深度指南 · OBS 直播间桌面打字猫透明捕获与游戏模式：https://workshop.kurocat.cc/guides/obs-stream-overlay/
 - 社区皮肤静态目录（${skins.length} 款）：https://workshop.kurocat.cc/skins/
 - 热门猫咪品种与风格合集总览（${skinCollections.length} 大分类）：https://workshop.kurocat.cc/collections/
 ${skinCollections
@@ -3462,6 +3631,15 @@ for (const filePath of htmlFilesToAudit) {
     if (!html.includes("https://kurocat.cc/desktop-pet-guide/")) {
       crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/desktop-pet-guide/`);
     }
+    if (!html.includes("https://kurocat.cc/faq/")) {
+      crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/faq/`);
+    }
+    if (!html.includes("https://kurocat.cc/en/faq/")) {
+      crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/en/faq/`);
+    }
+  }
+  if (html.includes("https://kurocat.cc/linux-wayland-desktop-pet/")) {
+    crawlSignalErrors.push(`${relFile} links to unpublished https://kurocat.cc/linux-wayland-desktop-pet/`);
   }
   if (/href="(?:https?:\/\/workshop\.kurocat\.cc\/|\/|\.?\/?)(?:community-plugins|mcp)\/README\.md/i.test(html)) {
     crawlSignalErrors.push(`${relFile} contains internal workshop README.md link`);
@@ -3587,6 +3765,15 @@ for (const metaFile of [SITEMAP_PATH, SITEMAP_MAIN_PATH, LLMS_TXT_PATH, LLMS_FUL
     if (!content.includes("https://kurocat.cc/desktop-pet-guide/")) {
       crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/desktop-pet-guide/`);
     }
+    if (!content.includes("https://kurocat.cc/faq/")) {
+      crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/faq/`);
+    }
+    if (!content.includes("https://kurocat.cc/en/faq/")) {
+      crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/en/faq/`);
+    }
+  }
+  if (content.includes("https://kurocat.cc/linux-wayland-desktop-pet/")) {
+    crawlSignalErrors.push(`${relFile} links to unpublished https://kurocat.cc/linux-wayland-desktop-pet/`);
   }
   if (/https?:\/\/workshop\.kurocat\.cc\/[^\s"'<>]*README\.md/i.test(content)) {
     crawlSignalErrors.push(`${relFile} contains internal workshop README.md URL`);

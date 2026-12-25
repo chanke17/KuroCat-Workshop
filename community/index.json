@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-22T11:22:35.066Z",
-  "count": 143,
+  "generatedAt": "2026-12-25T02:04:27.876Z",
+  "count": 145,
   "skins": [
     {
       "slug": "loki-black-cat",
@@ -13,7 +13,7 @@
         "洛基",
         "黑猫"
       ],
-      "createdAt": "2026-12-22",
+      "createdAt": "2026-12-25",
       "skinPath": "./community/loki-black-cat/skin.kurocat",
       "previewPath": null,
       "previewType": null,
@@ -34,7 +34,7 @@
       "tags": [
         "皮卡丘"
       ],
-      "createdAt": "2026-12-22",
+      "createdAt": "2026-12-25",
       "skinPath": "./community/pikachu-tayce/skin.kurocat",
       "previewPath": null,
       "previewType": null,
@@ -56,7 +56,7 @@
         "奶牛猫",
         "可爱咪"
       ],
-      "createdAt": "2026-12-22",
+      "createdAt": "2026-12-25",
       "skinPath": "./community/tantan-cowcat/skin.kurocat",
       "previewPath": null,
       "previewType": null,
@@ -67,6 +67,54 @@
         "#040607",
         "#1B1D14",
         "#FAE61B"
+      ]
+    },
+    {
+      "slug": "gray-tabby-red-collar",
+      "title": "灰棕虎斑·红项圈",
+      "author": "waxeh0043",
+      "authorUrl": "https://github.com/waxeh0043",
+      "description": "按自家小猫的像素立绘配色还原：灰棕虎斑、白胸白爪、黄绿圆眼，配上红项圈与金吊牌。",
+      "tags": [
+        "虎斑猫",
+        "红项圈",
+        "白胸白爪",
+        "像素风"
+      ],
+      "createdAt": "2026-12-24",
+      "skinPath": "./community/gray-tabby-red-collar/skin.kurocat",
+      "previewPath": "./community/gray-tabby-red-collar/preview.png",
+      "previewType": "png",
+      "decorationCount": 1,
+      "regionCount": 2,
+      "sizeBytes": 17429,
+      "paletteSummary": [
+        "#9B896C",
+        "#E6E7DD",
+        "#B5BB5A"
+      ]
+    },
+    {
+      "slug": "himalayan-cat",
+      "title": "喜马拉雅猫",
+      "author": "jojo",
+      "authorUrl": "https://github.com/jojo",
+      "description": "喜马拉雅猫，龙马的猫猫。",
+      "tags": [
+        "喜马拉雅猫",
+        "重点色"
+      ],
+      "createdAt": "2026-12-24",
+      "skinPath": "./community/himalayan-cat/skin.kurocat",
+      "previewPath": "./community/himalayan-cat/preview.png",
+      "previewType": "png",
+      "decorationCount": 2,
+      "regionCount": 0,
+      "sizeBytes": 739462,
+      "paletteSummary": [
+        "#F6EFE4",
+        "#FFFDF9",
+        "#A6C7D4"
       ]
     },
     {
