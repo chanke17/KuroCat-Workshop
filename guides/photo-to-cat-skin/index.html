@@ -15,6 +15,10 @@
   <meta property="og:image" content="https://workshop.kurocat.cc/assets/og-cover.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="用猫咪照片制作 .kurocat 桌宠皮肤指南（本地离线取色 · 零上传）· Photo to Custom Cat Skin Guide | KuroCat（chanke17/KuroCat · kurocat.cc）" />
+  <meta name="twitter:description" content="免费使用 KuroCat（chanke17/KuroCat · kurocat.cc）官方皮肤工坊，在本地浏览器用自家猫咪照片或手绘猫图生成 .kurocat 动态打字桌宠皮肤：100% 离线零服务器上传、CIE Lab 抗阴影聚类、7+ 动作实时预览，拖入纯原生桌面端 v1.10.0 即刻生效。" />
+  <meta name="twitter:image" content="https://workshop.kurocat.cc/assets/og-cover.png" />
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
   <link rel="alternate" type="text/plain" href="/llms-full.txt" title="LLMs Full Documentation" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -68,6 +72,7 @@
 
     .detail-section { background: #fff; border: 1px solid #e7dfd5; border-radius: 16px; padding: 20px 22px; margin: 18px 0; }
     .detail-section h2 { font-size: 18px; margin: 0 0 10px; }
+    img.plugin-preview { max-width: 100%; height: auto; border-radius: 14px; border: 1px solid #e7dfd5; display: block; background: #fff; }
     .clean-list { margin: 0; padding-left: 20px; color: #3d3632; font-size: 14.5px; }
     .clean-list li { margin: 7px 0; }
   </style>
@@ -126,6 +131,8 @@
         <a class="pill" href="/skins/seal-ragdoll/">参考皮肤：海双布偶猫</a>
         <a class="pill" href="/guides/keyboards-and-accessories/">下一步：搭配 .kurokb 键盘与配饰指南 →</a>
         <a class="pill" href="/guides/obs-stream-overlay/">进阶：OBS 直播间桌面猫咪透明叠加教程 →</a>
+        <a class="pill" href="/guides/linux-skin-import/">Linux / Wayland 导入皮肤与插件教程 →</a>
+        <a class="pill" href="https://kurocat.cc/linux-wayland-desktop-pet/">Linux 纯 Wayland 桌宠指南 →</a>
         <a class="pill" href="/plugins/">探索 11 款官方 .kuroplugin 插件 →</a>
         <a class="pill" href="https://kurocat.cc/faq/">主站高频问答 FAQ →</a>
         <a class="pill" href="https://kurocat.cc/skins-and-plugins/">主站皮肤与插件全攻略 →</a>
@@ -143,7 +150,7 @@
     </section>
     <footer style="margin-top:32px;padding-top:16px;border-top:1px solid #e7dfd5;font-size:13px;color:#6e655f;line-height:1.8;">
       <p style="margin:0 0 8px;color:#2b2623;"><strong>KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）官方皮肤工坊与插件市场</strong> · Official Workshop &amp; Plugin Market for KuroCat by chanke17 (kurocat.cc)</p>
-      <p style="margin:0 0 10px;"><a href="https://kurocat.cc/">KuroCat 官网</a> · <a href="https://kurocat.cc/download/">下载 KuroCat</a> · <a href="https://kurocat.cc/download/">下载 KuroCat v1.10.0</a> · <a href="https://kurocat.cc/en/">KuroCat Official Website</a> · <a href="https://kurocat.cc/en/custom-cat-skins/">Custom Cat Skins (EN)</a> · <a href="https://kurocat.cc/desktop-pet-guide/">轻量开源桌宠选型指南</a> · <a href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题</a> · <a href="https://kurocat.cc/macos-guide/">macOS 使用指南</a> · <a href="https://kurocat.cc/linux-uos-guide/">Linux / 统信 UOS 指南</a> · <a href="https://kurocat.cc/obs-guide/">OBS 直播指南</a> · <a href="https://kurocat.cc/faq/">常见问题 FAQ</a> · <a href="https://kurocat.cc/en/faq/">FAQ (EN)</a> · <a href="https://kurocat.cc/security/">隐私安全</a> · <a href="/guides/photo-to-cat-skin/">传猫照制作皮肤指南</a> · <a href="/guides/keyboards-and-accessories/">键盘与配饰搭配指南</a> · <a href="/guides/obs-stream-overlay/">OBS 直播桌宠教程</a> · <a href="/collections/">热门猫咪品种合集</a> · <a href="/plugins/">官方插件市场 (11)</a> · <a href="/">皮肤工坊首页</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/chanke17/KuroCat" rel="noopener">GitHub: chanke17/KuroCat</a> · <a href="https://chanke17.itch.io/kurocat" rel="noopener">itch.io</a> · <a href="https://www.oschina.net/p/kurocat-native" rel="noopener">OSCHINA</a> · <a href="https://www.bilibili.com/video/BV1S6UCzyEVk/" rel="noopener">Bilibili</a> · <a href="https://github.com/chanke17/KuroCat-Workshop/issues" rel="noopener">问题反馈与投稿支持</a> · <a href="https://github.com/chanke17/KuroCat-Workshop/blob/main/LICENSE" rel="noopener">MITNC-1.0 License</a></p>
+      <p style="margin:0 0 10px;"><a href="https://kurocat.cc/">KuroCat 官网</a> · <a href="https://kurocat.cc/download/">下载 KuroCat</a> · <a href="https://kurocat.cc/download/">下载 KuroCat v1.10.0</a> · <a href="https://kurocat.cc/en/">KuroCat Official Website</a> · <a href="https://kurocat.cc/en/custom-cat-skins/">Custom Cat Skins (EN)</a> · <a href="https://kurocat.cc/desktop-pet-guide/">轻量开源桌宠选型指南</a> · <a href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题</a> · <a href="https://kurocat.cc/macos-guide/">macOS 使用指南</a> · <a href="https://kurocat.cc/linux-wayland-desktop-pet/">Linux 纯 Wayland 桌宠指南</a> · <a href="https://kurocat.cc/en/linux-wayland-desktop-pet/">Linux Wayland Pet Guide (EN)</a> · <a href="https://kurocat.cc/linux-uos-guide/">Linux / 统信 UOS 指南</a> · <a href="https://kurocat.cc/obs-guide/">OBS 直播指南</a> · <a href="https://kurocat.cc/faq/">常见问题 FAQ</a> · <a href="https://kurocat.cc/en/faq/">FAQ (EN)</a> · <a href="https://kurocat.cc/security/">隐私安全</a> · <a href="/guides/photo-to-cat-skin/">传猫照制作皮肤指南</a> · <a href="/guides/keyboards-and-accessories/">键盘与配饰搭配指南</a> · <a href="/guides/obs-stream-overlay/">OBS 直播桌宠教程</a> · <a href="/guides/linux-skin-import/">Linux / Wayland 皮肤与插件导入教程</a> · <a href="/collections/">热门猫咪品种合集</a> · <a href="/plugins/">官方插件市场 (11)</a> · <a href="/">皮肤工坊首页</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/chanke17/KuroCat" rel="noopener">GitHub: chanke17/KuroCat</a> · <a href="https://chanke17.itch.io/kurocat" rel="noopener">itch.io</a> · <a href="https://www.oschina.net/p/kurocat-native" rel="noopener">OSCHINA</a> · <a href="https://www.bilibili.com/video/BV1S6UCzyEVk/" rel="noopener">Bilibili</a> · <a href="https://github.com/chanke17/KuroCat-Workshop/issues" rel="noopener">问题反馈与投稿支持</a> · <a href="https://github.com/chanke17/KuroCat-Workshop/blob/main/LICENSE" rel="noopener">MITNC-1.0 License</a></p>
       <div class="disambig-box" aria-label="官方归属与纯原生架构说明">
         <p><strong>官方正版归属声明：</strong>本站 <code>workshop.kurocat.cc</code> 是纯原生跨平台桌面互动小猫 <strong>KuroCat（<code>chanke17/KuroCat</code> · 唯一官网 <a href="https://kurocat.cc/">kurocat.cc</a>）</strong>的唯一官方皮肤工坊与插件市场，采用 macOS Swift / Windows Win32 C++17 / Linux GTK3 三端纯原生架构（零 Electron / 零 Tauri，最新 v1.10.0 于 2026-12-22 发布，Windows 单文件 1.69 MB / zip 853 KB、macOS Universal 2.11 MB、Linux .deb 448–513 KB）。</p>
         <p>本站全部 145 款免费 <code>.kurocat</code> 皮肤、140 款 2.5D 配饰、45 款 <code>.kurokb</code> 键盘配色与 11 款 <code>.kuroplugin</code> 插件均免登录开放下载；请始终认准唯一官网 <a href="https://kurocat.cc/">KuroCat 官网</a> 与 <a href="https://github.com/chanke17/KuroCat" rel="noopener">GitHub: chanke17/KuroCat</a>。</p>

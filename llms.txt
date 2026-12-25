@@ -23,6 +23,7 @@
   - [用猫咪照片本地制作 .kurocat 动态桌宠皮肤指南（Photo-to-Cat-Skin · 零上传）](https://workshop.kurocat.cc/guides/photo-to-cat-skin/)
   - [.kurokb 自定义机械键盘与 140 款 2.5D 配饰搭配完全指南](https://workshop.kurocat.cc/guides/keyboards-and-accessories/)
   - [OBS Studio 直播间桌面打字猫透明捕获、绿幕与游戏模式完整教程](https://workshop.kurocat.cc/guides/obs-stream-overlay/)
+  - [Linux / 纯 Wayland / 统信 UOS / 银河麒麟导入 .kurocat 皮肤、.kurokb 键盘与 .kuroplugin 插件实操教程](https://workshop.kurocat.cc/guides/linux-skin-import/)
 
 ## Official Main-Site Guides & Links (kurocat.cc)
 - [KuroCat 官网首页（中文）](https://kurocat.cc/): 纯原生跨平台自定义猫咪桌宠软件官方主页
@@ -35,6 +36,8 @@
 - [轻量开源桌面宠物选型指南](https://kurocat.cc/desktop-pet-guide/): Windows / macOS / Linux / 统信 UOS 原生打字猫选型维度、体积对比与 v1.10.0 实机体验
 - [145+ Free Custom Cat & Bongo Cat Skins (English)](https://kurocat.cc/en/custom-cat-skins/): English guide to 145+ free .kurocat custom desktop cat skins, 140+ 2.5D accessories & 45+ .kurokb 65% mechanical keyboard themes
 - [OBS 与直播透明抠像指南](https://kurocat.cc/obs-guide/): OBS Studio 隐藏桌面透明捕获、多屏眼神方向精准追踪与 v1.10.0 气泡字号 75%–200% 缩放配置教程
+- [Linux 与纯 Wayland 原生桌面打字猫完整安装指南（中文）](https://kurocat.cc/linux-wayland-desktop-pet/): 448–513 KB GTK3/Cairo 纯原生包、X11 与纯 Wayland `evdev` / `udev uaccess` 免 root 全局按键授权、GNOME/KDE/Hyprland/Sway/统信 UOS/银河麒麟适配与 SHA-256 校验
+- [Linux & Pure Wayland Desktop Pet Setup Guide (English)](https://kurocat.cc/en/linux-wayland-desktop-pet/): Rootless `evdev` + `udev uaccess` setup for GNOME, KDE Plasma, Hyprland, Sway, UnionTech UOS & Kylin on native KuroCat v1.10.0
 - [Linux / 统信 UOS / 麒麟适配指南](https://kurocat.cc/linux-uos-guide/): GTK3 纯原生 Linux `.deb`（448–513 KB）安装与国产系统适配排障说明
 - [版本更新日志（Changelog）](https://kurocat.cc/changelog/): 含 v1.10.0（2026-12-22）原生插件可视化设置窗口、听歌/游戏自动静音呼噜声、一键游戏模式与气泡字号 75%–200% 缩放更新记录
 - [隐私安全与架构说明](https://kurocat.cc/security/): 零按键内容采集、离线本地运行与插件权限隔离说明
