@@ -30,6 +30,8 @@
 - 轻量开源桌面宠物选型指南（Win / Mac / Linux / 统信 UOS）：https://kurocat.cc/desktop-pet-guide/
 - 145+ Free Custom Cat & Bongo Cat Skins (English)：https://kurocat.cc/en/custom-cat-skins/
 - OBS 与直播接入指南：https://kurocat.cc/obs-guide/
+- Linux 与纯 Wayland 原生桌面打字猫安装指南（中文）：https://kurocat.cc/linux-wayland-desktop-pet/
+- Linux & Pure Wayland Desktop Pet Setup Guide (English)：https://kurocat.cc/en/linux-wayland-desktop-pet/
 - Linux / 统信 UOS / 麒麟适配指南：https://kurocat.cc/linux-uos-guide/
 - 版本更新日志：https://kurocat.cc/changelog/
 - 隐私安全与权限隔离说明：https://kurocat.cc/security/
@@ -41,6 +43,7 @@
 - 工坊深度指南 · 传猫照制作 .kurocat 皮肤：https://workshop.kurocat.cc/guides/photo-to-cat-skin/
 - 工坊深度指南 · .kurokb 键盘与 140+ 2.5D 配饰搭配：https://workshop.kurocat.cc/guides/keyboards-and-accessories/
 - 工坊深度指南 · OBS 直播间桌面打字猫透明捕获与游戏模式：https://workshop.kurocat.cc/guides/obs-stream-overlay/
+- 工坊深度指南 · Linux / 纯 Wayland / 统信 UOS / 麒麟导入皮肤、键盘与插件：https://workshop.kurocat.cc/guides/linux-skin-import/
 - 社区皮肤静态目录（145 款）：https://workshop.kurocat.cc/skins/
 - 热门猫咪品种与风格合集总览（7 大分类）：https://workshop.kurocat.cc/collections/
 - 狸花猫 · 经典默认狸花 · 美短虎斑桌宠皮肤合集（16 款）：https://workshop.kurocat.cc/collections/tabby-lihua/
