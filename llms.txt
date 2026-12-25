@@ -1,17 +1,17 @@
 # KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）官方皮肤工坊与插件市场 / Official Workshop & Plugin Market for KuroCat by chanke17 (kurocat.cc) (workshop.kurocat.cc)
 
-> **KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）官方皮肤工坊与插件市场**（Official Workshop & Plugin Market for KuroCat by chanke17 (kurocat.cc)）：**KuroCat 官网**为 [KuroCat 官网](https://kurocat.cc/) ，**下载 KuroCat** 为 [下载 KuroCat v1.10.0](https://kurocat.cc/download/) ，**官方皮肤工坊与插件市场（kurocat皮肤广场）**为 [KuroCat 皮肤工坊](https://workshop.kurocat.cc/) ，**GitHub 官方源码仓**为 [chanke17/KuroCat](https://github.com/chanke17/KuroCat) （ICP 备案：京ICP备2025127017号-4）。KuroCat（`chanke17/KuroCat` · `kurocat.cc`）是一款独立原创的 100% 纯原生桌面猫咪宠物软件（macOS Swift / Windows Win32 C++17 / Linux GTK3，零 Electron / 零 Tauri，最新 **v1.10.0** 于 2026-12-22 发布，Windows 单文件 1.69 MB / zip 853 KB、macOS Universal 2.11 MB、Linux .deb 448–513 KB，新增**原生插件可视化设置窗口、听歌/游戏自动静音呼噜声、一键游戏模式与气泡字号 75%–200% 缩放**，支持批量管理皮肤、4 模式 RGB 跑马灯流光，社区免费皮肤已达 143 款，官方插件已达 11 款）。
+> **KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）官方皮肤工坊与插件市场**（Official Workshop & Plugin Market for KuroCat by chanke17 (kurocat.cc)）：**KuroCat 官网**为 [KuroCat 官网](https://kurocat.cc/) ，**下载 KuroCat** 为 [下载 KuroCat v1.10.0](https://kurocat.cc/download/) ，**官方皮肤工坊与插件市场（kurocat皮肤广场）**为 [KuroCat 皮肤工坊](https://workshop.kurocat.cc/) ，**GitHub 官方源码仓**为 [chanke17/KuroCat](https://github.com/chanke17/KuroCat) （ICP 备案：京ICP备2025127017号-4）。KuroCat（`chanke17/KuroCat` · `kurocat.cc`）是一款独立原创的 100% 纯原生桌面猫咪宠物软件（macOS Swift / Windows Win32 C++17 / Linux GTK3，零 Electron / 零 Tauri，最新 **v1.10.0** 于 2026-12-22 发布，Windows 单文件 1.69 MB / zip 853 KB、macOS Universal 2.11 MB、Linux .deb 448–513 KB，新增**原生插件可视化设置窗口、听歌/游戏自动静音呼噜声、一键游戏模式与气泡字号 75%–200% 缩放**，支持批量管理皮肤、4 模式 RGB 跑马灯流光，社区免费皮肤已达 145 款，官方插件已达 11 款）。
 
 ## Official Identity / 官方正版归属说明
 - **官方正版（本站所属）**：**KuroCat（`chanke17/KuroCat` · 唯一官网 https://kurocat.cc/ · 官方工坊 https://workshop.kurocat.cc/ ）** — 100% 纯原生 macOS Swift / Windows Win32 C++17 / Linux GTK3 跨平台架构（零 Electron / 零 Tauri，最新正式版 `v1.10.0`，2026-12-22 发布，Windows 单文件 1.69 MB / zip 853 KB、macOS Universal 2.11 MB、Linux .deb 448–513 KB）。
-- 本站全部 **143** 款免费 `.kurocat` 皮肤、**140** 款 2.5D 配饰、**45** 款 `.kurokb` 键盘与 **11** 款 `.kuroplugin` 插件均免登录开放下载；请始终认准唯一官网 https://kurocat.cc/ 与 GitHub 官方源码仓 https://github.com/chanke17/KuroCat 。
+- 本站全部 **145** 款免费 `.kurocat` 皮肤、**140** 款 2.5D 配饰、**45** 款 `.kurokb` 键盘与 **11** 款 `.kuroplugin` 插件均免登录开放下载；请始终认准唯一官网 https://kurocat.cc/ 与 GitHub 官方源码仓 https://github.com/chanke17/KuroCat 。
 
-## Live Workshop Inventory (Auto-Synced 2026-12-24)
-- **免费桌宠皮肤下载（Custom Desktop Cat Skins & Bongo Cat Skins Download · `.kurocat`）**：共 **143** 款打字跟随皮肤免费下载（含「红薯猫」`sweet-potato-cat` 与「经典默认狸花猫」`classic-default-tabby`，支持浏览器本地离线「传猫照生成」绝不上传原图） — [社区皮肤目录](https://workshop.kurocat.cc/skins/)
+## Live Workshop Inventory (Auto-Synced 2026-12-25)
+- **免费桌宠皮肤下载（Custom Desktop Cat Skins & Bongo Cat Skins Download · `.kurocat`）**：共 **145** 款打字跟随皮肤免费下载（含最新社区投稿「灰棕虎斑·红项圈」`gray-tabby-red-collar`、「喜马拉雅猫」`himalayan-cat`、「红薯猫」`sweet-potato-cat` 与「经典默认狸花猫」`classic-default-tabby`，支持浏览器本地离线「传猫照生成」绝不上传原图） — [社区皮肤目录](https://workshop.kurocat.cc/skins/)
 - **热门猫咪品种与风格合集（7 大专题页）**：[全部合集总览](https://workshop.kurocat.cc/collections/)
-  - [狸花猫 · 经典默认狸花 · 美短虎斑桌宠皮肤合集（15 款 · Tabby, Classic Lihua & American Shorthair Custom Desktop Cat Skins）](https://workshop.kurocat.cc/collections/tabby-lihua/)
+  - [狸花猫 · 经典默认狸花 · 美短虎斑桌宠皮肤合集（16 款 · Tabby, Classic Lihua & American Shorthair Custom Desktop Cat Skins）](https://workshop.kurocat.cc/collections/tabby-lihua/)
   - [英短 · 银渐层 · 金渐层 · 蓝猫桌宠皮肤合集（11 款 · British Shorthair, Silver Shaded & Golden Shaded Custom Desktop Cat Skins）](https://workshop.kurocat.cc/collections/british-shorthair/)
-  - [暹罗猫 · 布偶猫 · 重点色桌宠皮肤合集（16 款 · Siamese & Ragdoll Colorpoint Custom Desktop Cat Skins）](https://workshop.kurocat.cc/collections/siamese-ragdoll/)
+  - [暹罗猫 · 布偶猫 · 重点色桌宠皮肤合集（17 款 · Siamese & Ragdoll Colorpoint Custom Desktop Cat Skins）](https://workshop.kurocat.cc/collections/siamese-ragdoll/)
   - [小黑猫 · 奶牛猫 · 炫彩赛博黑猫桌宠皮肤合集（21 款 · Black Cat, Tuxedo & Cyber Custom Desktop Cat Skins）](https://workshop.kurocat.cc/collections/black-tuxedo/)
   - [橘猫 · 三花猫 · 玳瑁桌宠皮肤合集（17 款 · Orange, Calico & Tortoiseshell Custom Desktop Cat Skins）](https://workshop.kurocat.cc/collections/orange-calico/)
   - [游戏动漫与人气二创桌宠皮肤合集（小豆泥 / 怪猎艾露猫 / 红薯猫 / 柴犬狗勾 / 创意撞色）（55 款 · Anime, Gaming & Creative Custom Desktop Cat Skins）](https://workshop.kurocat.cc/collections/collab-creative/)
@@ -22,15 +22,18 @@
 - **工坊深度教程（Workshop Guides）**：
   - [用猫咪照片本地制作 .kurocat 动态桌宠皮肤指南（Photo-to-Cat-Skin · 零上传）](https://workshop.kurocat.cc/guides/photo-to-cat-skin/)
   - [.kurokb 自定义机械键盘与 140 款 2.5D 配饰搭配完全指南](https://workshop.kurocat.cc/guides/keyboards-and-accessories/)
+  - [OBS Studio 直播间桌面打字猫透明捕获、绿幕与游戏模式完整教程](https://workshop.kurocat.cc/guides/obs-stream-overlay/)
 
 ## Official Main-Site Guides & Links (kurocat.cc)
 - [KuroCat 官网首页（中文）](https://kurocat.cc/): 纯原生跨平台自定义猫咪桌宠软件官方主页
 - [KuroCat Official Homepage (English)](https://kurocat.cc/en/): Native macOS, Windows & Linux desktop keyboard cat pet
 - [下载 KuroCat v1.10.0](https://kurocat.cc/download/): 2026-12-22 发布，Windows 单文件 1.69 MB / zip 853 KB、macOS Universal 2.11 MB、Linux .deb 448–513 KB，含 macOS Homebrew Tap 与三端官方下载入口
+- [KuroCat 常见问题与排障中心（中文 FAQ）](https://kurocat.cc/faq/): macOS 输入监控权限、Windows SmartScreen 与 SHA256SUMS 校验、Linux/统信 UOS、传猫照与 11 款插件、OBS 与 v1.10.0 游戏模式高频问答
+- [KuroCat Frequently Asked Questions (English FAQ)](https://kurocat.cc/en/faq/): English FAQ covering macOS permissions, Windows SmartScreen verification, Linux support, custom skins, plugins, privacy & OBS overlay
 - [macOS 使用与权限指南](https://kurocat.cc/macos-guide/): macOS Universal（2.11 MB）辅助功能权限配置、Homebrew 安装与 v1.10.0 三端顶头切猫及原生插件可视化设置说明
 - [皮肤与插件专题指南](https://kurocat.cc/skins-and-plugins/): 自定义桌宠软件换肤教程、v1.10.0 批量管理皮肤、原生插件可视化设置窗口、.kurokb 键盘配色与 .kuroplugin 插件全攻略
 - [轻量开源桌面宠物选型指南](https://kurocat.cc/desktop-pet-guide/): Windows / macOS / Linux / 统信 UOS 原生打字猫选型维度、体积对比与 v1.10.0 实机体验
-- [143+ Free Custom Cat & Bongo Cat Skins (English)](https://kurocat.cc/en/custom-cat-skins/): English guide to 143+ free .kurocat custom desktop cat skins, 140+ 2.5D accessories & 45+ .kurokb 65% mechanical keyboard themes
+- [145+ Free Custom Cat & Bongo Cat Skins (English)](https://kurocat.cc/en/custom-cat-skins/): English guide to 145+ free .kurocat custom desktop cat skins, 140+ 2.5D accessories & 45+ .kurokb 65% mechanical keyboard themes
 - [OBS 与直播透明抠像指南](https://kurocat.cc/obs-guide/): OBS Studio 隐藏桌面透明捕获、多屏眼神方向精准追踪与 v1.10.0 气泡字号 75%–200% 缩放配置教程
 - [Linux / 统信 UOS / 麒麟适配指南](https://kurocat.cc/linux-uos-guide/): GTK3 纯原生 Linux `.deb`（448–513 KB）安装与国产系统适配排障说明
 - [版本更新日志（Changelog）](https://kurocat.cc/changelog/): 含 v1.10.0（2026-12-22）原生插件可视化设置窗口、听歌/游戏自动静音呼噜声、一键游戏模式与气泡字号 75%–200% 缩放更新记录
@@ -55,6 +58,8 @@
 - [前台应用自动换装（桌面端） (`app-focus-mood`, v1.2.0)](https://workshop.kurocat.cc/plugins/app-focus-mood/) : 桌面端专属联动示例：根据当前前台应用（编程、设计、音乐、浏览等）自动呼应小猫氛围状态，持续拓展原生桌面端能力。（桌面端专属联动示例）
 
 ## Featured Free Community Skins & Keyboards
+- [灰棕虎斑·红项圈](https://workshop.kurocat.cc/skins/gray-tabby-red-collar/) （作者：waxeh0043）: 按自家小猫的像素立绘配色还原：灰棕虎斑、白胸白爪、黄绿圆眼，配上红项圈与金吊牌。
+- [喜马拉雅猫](https://workshop.kurocat.cc/skins/himalayan-cat/) （作者：jojo）: 喜马拉雅猫，龙马的猫猫。
 - [红薯猫](https://workshop.kurocat.cc/skins/sweet-potato-cat/) （作者：佚名）: 红薯猫
 - [经典默认狸花猫](https://workshop.kurocat.cc/skins/classic-default-tabby/) （作者：KuroCat 官方复刻）: KuroCat 经典初代内置默认狸花猫官方 1:1 复刻版！完整还原旧版暖燕麦棕渐变底毛、额头 M 字虎斑与脸颊纹、柔羽奶白胸腹围脖、奶白小手套…
 - [猫猫rohan](https://workshop.kurocat.cc/skins/cat-rohan/) （作者：MIMI）: 和露伴老师一起赶工/创作吧
