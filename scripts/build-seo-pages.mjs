@@ -1014,7 +1014,7 @@ const navBar = `<nav aria-label="站点导航" style="font-size:14px;margin-bott
 
 const footerBar = `<footer style="margin-top:32px;padding-top:16px;border-top:1px solid #e7dfd5;font-size:13px;color:#6e655f;line-height:1.8;">
       <p style="margin:0 0 8px;color:#2b2623;"><strong>${ENTITY_TITLE_ZH}</strong> · ${esc(ENTITY_TITLE_EN)}</p>
-      <p style="margin:0 0 10px;"><a href="https://kurocat.cc/">KuroCat 官网</a> · <a href="https://kurocat.cc/download/">下载 KuroCat</a> · <a href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a> · <a href="https://kurocat.cc/en/">KuroCat Official Website</a> · <a href="https://kurocat.cc/en/custom-cat-skins/">Custom Cat Skins (EN)</a> · <a href="https://kurocat.cc/desktop-pet-guide/">轻量开源桌宠选型指南</a> · <a href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题</a> · <a href="https://kurocat.cc/macos-guide/">macOS 使用指南</a> · <a href="https://kurocat.cc/linux-wayland-desktop-pet/">Linux 纯 Wayland 桌宠指南</a> · <a href="https://kurocat.cc/en/linux-wayland-desktop-pet/">Linux Wayland Pet Guide (EN)</a> · <a href="https://kurocat.cc/linux-uos-guide/">Linux / 统信 UOS 指南</a> · <a href="https://kurocat.cc/obs-guide/">OBS 直播指南</a> · <a href="https://kurocat.cc/faq/">常见问题 FAQ</a> · <a href="https://kurocat.cc/en/faq/">FAQ (EN)</a> · <a href="https://kurocat.cc/security/">隐私安全</a> · <a href="/guides/photo-to-cat-skin/">传猫照制作皮肤指南</a> · <a href="/guides/keyboards-and-accessories/">键盘与配饰搭配指南</a> · <a href="/guides/obs-stream-overlay/">OBS 直播桌宠教程</a> · <a href="/guides/linux-skin-import/">Linux / Wayland 皮肤与插件导入教程</a> · <a href="/collections/">热门猫咪品种合集</a> · <a href="/plugins/">官方插件市场 (${plugins.length})</a> · <a href="/">皮肤工坊首页</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/chanke17/KuroCat" rel="noopener">GitHub: chanke17/KuroCat</a> · <a href="https://chanke17.itch.io/kurocat" rel="noopener">itch.io</a> · <a href="https://www.oschina.net/p/kurocat-native" rel="noopener">OSCHINA</a> · <a href="https://www.bilibili.com/video/BV1S6UCzyEVk/" rel="noopener">Bilibili</a> · <a href="https://github.com/chanke17/KuroCat-Workshop/issues" rel="noopener">问题反馈与投稿支持</a> · <a href="https://github.com/chanke17/KuroCat-Workshop/blob/main/LICENSE" rel="noopener">MITNC-1.0 License</a></p>
+      <p style="margin:0 0 10px;"><a href="https://kurocat.cc/">KuroCat 官网</a> · <a href="https://kurocat.cc/download/">下载 KuroCat</a> · <a href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a> · <a href="https://kurocat.cc/en/">KuroCat Official Website</a> · <a href="https://kurocat.cc/en/custom-cat-skins/">Custom Cat Skins (EN)</a> · <a href="https://kurocat.cc/desktop-pet-guide/">轻量开源桌宠选型指南</a> · <a href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题</a> · <a href="https://kurocat.cc/windows-desktop-pet/">Windows 10/11 桌宠指南</a> · <a href="https://kurocat.cc/en/windows-desktop-pet/">Windows Pet Guide (EN)</a> · <a href="https://kurocat.cc/macos-guide/">macOS 使用指南</a> · <a href="https://kurocat.cc/linux-wayland-desktop-pet/">Linux 纯 Wayland 桌宠指南</a> · <a href="https://kurocat.cc/en/linux-wayland-desktop-pet/">Linux Wayland Pet Guide (EN)</a> · <a href="https://kurocat.cc/linux-uos-guide/">Linux / 统信 UOS 指南</a> · <a href="https://kurocat.cc/obs-guide/">OBS 直播指南</a> · <a href="https://kurocat.cc/faq/">常见问题 FAQ</a> · <a href="https://kurocat.cc/en/faq/">FAQ (EN)</a> · <a href="https://kurocat.cc/security/">隐私安全</a> · <a href="/guides/photo-to-cat-skin/">传猫照制作皮肤指南</a> · <a href="/guides/keyboards-and-accessories/">键盘与配饰搭配指南</a> · <a href="/guides/obs-stream-overlay/">OBS 直播桌宠教程</a> · <a href="/guides/windows-skin-import/">Windows 皮肤与插件导入教程</a> · <a href="/guides/linux-skin-import/">Linux / Wayland 皮肤与插件导入教程</a> · <a href="/collections/">热门猫咪品种合集</a> · <a href="/plugins/">官方插件市场 (${plugins.length})</a> · <a href="/">皮肤工坊首页</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/chanke17/KuroCat" rel="noopener">GitHub: chanke17/KuroCat</a> · <a href="https://chanke17.itch.io/kurocat" rel="noopener">itch.io</a> · <a href="https://www.oschina.net/p/kurocat-native" rel="noopener">OSCHINA</a> · <a href="https://www.bilibili.com/video/BV1S6UCzyEVk/" rel="noopener">Bilibili</a> · <a href="https://github.com/chanke17/KuroCat-Workshop/issues" rel="noopener">问题反馈与投稿支持</a> · <a href="https://github.com/chanke17/KuroCat-Workshop/blob/main/LICENSE" rel="noopener">MITNC-1.0 License</a></p>
       <div class="disambig-box" aria-label="官方归属与纯原生架构说明">
         <p><strong>官方正版归属声明：</strong>本站 <code>workshop.kurocat.cc</code> 是纯原生跨平台桌面互动小猫 <strong>KuroCat（<code>chanke17/KuroCat</code> · 唯一官网 <a href="https://kurocat.cc/">kurocat.cc</a>）</strong>的唯一官方皮肤工坊与插件市场，采用 macOS Swift / Windows Win32 C++17 / Linux GTK3 三端纯原生架构（零 Electron / 零 Tauri，最新 ${LATEST_VERSION_LABEL} 于 ${LATEST_RELEASE_DATE} 发布，${LATEST_VERSION_SIZES}）。</p>
         <p>本站全部 ${skins.length} 款免费 <code>.kurocat</code> 皮肤、${accessories.length} 款 2.5D 配饰、${keyboards.length} 款 <code>.kurokb</code> 键盘配色与 ${plugins.length} 款 <code>.kuroplugin</code> 插件均免登录开放下载；请始终认准唯一官网 <a href="https://kurocat.cc/">KuroCat 官网</a> 与 <a href="https://github.com/chanke17/KuroCat" rel="noopener">GitHub: chanke17/KuroCat</a>。</p>
@@ -1283,6 +1283,9 @@ writeHtmlTracked(
       <a class="sub" href="/guides/photo-to-cat-skin/">传猫照制作 .kurocat 皮肤指南</a>
       <a class="sub" href="/guides/keyboards-and-accessories/">键盘与配饰搭配指南</a>
       <a class="sub" href="/guides/obs-stream-overlay/">OBS 直播桌宠叠加教程</a>
+      <a class="sub" href="/guides/windows-skin-import/">Windows 皮肤与插件导入教程</a>
+      <a class="sub" href="https://kurocat.cc/windows-desktop-pet/">Windows 10/11 桌宠指南</a>
+      <a class="sub" href="https://kurocat.cc/en/windows-desktop-pet/">Windows Pet Guide (EN)</a>
       <a class="sub" href="/guides/linux-skin-import/">Linux / Wayland 皮肤与插件导入教程</a>
       <a class="sub" href="https://kurocat.cc/linux-wayland-desktop-pet/">Linux 纯 Wayland 桌宠指南</a>
       <a class="sub" href="https://kurocat.cc/en/linux-wayland-desktop-pet/">Linux Wayland Guide (EN)</a>
@@ -1420,6 +1423,8 @@ writeHtmlTracked(
       <a class="sub" href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题指南</a>
       <a class="sub" href="https://kurocat.cc/en/custom-cat-skins/">Custom Cat Skins Guide (EN)</a>
       <a class="sub" href="https://kurocat.cc/desktop-pet-guide/">轻量开源桌宠选型指南</a>
+      <a class="sub" href="https://kurocat.cc/windows-desktop-pet/">Windows 10/11 桌宠指南</a>
+      <a class="sub" href="/guides/windows-skin-import/">Windows 皮肤与插件导入教程</a>
       <a class="sub" href="https://kurocat.cc/linux-wayland-desktop-pet/">Linux 纯 Wayland 桌宠指南</a>
       <a class="sub" href="/guides/linux-skin-import/">Linux 皮肤与插件导入教程</a>
       <a class="sub" href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>
@@ -1534,6 +1539,8 @@ for (const c of skinCollections) {
       <a class="sub" href="https://kurocat.cc/en/custom-cat-skins/">Custom Cat Skins (EN)</a>
       <a class="sub" href="https://kurocat.cc/desktop-pet-guide/">轻量桌宠选型指南</a>
       <a class="sub" href="/plugins/">搭配 ${plugins.length} 款官方 .kuroplugin 插件</a>
+      <a class="sub" href="https://kurocat.cc/windows-desktop-pet/">Windows 10/11 指南</a>
+      <a class="sub" href="/guides/windows-skin-import/">Windows 导入皮肤教程</a>
       <a class="sub" href="https://kurocat.cc/macos-guide/">macOS 使用指南</a>
       <a class="sub" href="https://kurocat.cc/linux-wayland-desktop-pet/">Linux 纯 Wayland 指南</a>
       <a class="sub" href="https://kurocat.cc/linux-uos-guide/">Linux / 统信 UOS 指南</a>
@@ -1851,6 +1858,8 @@ for (let sIdx = 0; sIdx < skins.length; sIdx++) {
       <a class="sub" href="/#plaza/${esc(s.slug)}">在工坊广场实时预览</a>
       <a class="sub" href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>
       <a class="sub" href="https://kurocat.cc/skins-and-plugins/">换肤与插件设置教程</a>
+      <a class="sub" href="https://kurocat.cc/windows-desktop-pet/">Windows 10/11 指南</a>
+      <a class="sub" href="/guides/windows-skin-import/">Windows 导入皮肤教程</a>
       <a class="sub" href="https://kurocat.cc/macos-guide/">macOS 使用指南</a>
       <a class="sub" href="https://kurocat.cc/linux-wayland-desktop-pet/">Linux 纯 Wayland 指南</a>
       <a class="sub" href="https://kurocat.cc/linux-uos-guide/">Linux / 统信 UOS 指南</a>
@@ -1860,7 +1869,7 @@ for (let sIdx = 0; sIdx < skins.length; sIdx++) {
       <h2 id="install-troubleshoot-heading" style="font-size:15px;margin:0 0 6px;color:#2b2623;">三端拖拽导入与 ${LATEST_VERSION_LABEL} 常见问题排查（${ENTITY_SHORT}）</h2>
       <p style="margin:0;">下载 <code>${esc(s.slug)}.kurocat</code> 后，直接拖放到正在运行的 <strong>KuroCat（<code>chanke17/KuroCat</code> · 唯一官网 kurocat.cc）纯原生桌面端</strong>（前往 <a href="https://kurocat.cc/">KuroCat 官网</a> 或 <a href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>，${LATEST_VERSION_HIGHLIGHT}，支持 macOS / Windows / Linux / 统信 UOS 与批量管理皮肤）小猫窗口松手即可立即生效。</p>
       <ul>
-        <li>若拖放未触发换装，可在桌面右键小猫 →「猫咪皮肤 → 导入皮肤…」手动选择 <code>.kurocat</code> 文件；macOS 请确认已开启辅助功能权限（见 <a href="https://kurocat.cc/macos-guide/">macOS 指南</a>），Linux / 纯 Wayland / 统信 UOS / 麒麟用户可参考 <a href="/guides/linux-skin-import/">Linux 皮肤与插件导入实操教程</a>、<a href="https://kurocat.cc/linux-wayland-desktop-pet/">Linux 纯 Wayland 指南</a> 或 <a href="https://kurocat.cc/linux-uos-guide/">Linux / UOS 适配指南</a>。</li>
+        <li>若拖放未触发换装，可在桌面右键小猫 →「猫咪皮肤 → 导入皮肤…」手动选择 <code>.kurocat</code> 文件；Windows 10/11 目录（<code>%APPDATA%\\KuroCat\\skins\\</code>）与管理员窗口 UIPI 拖放说明见 <a href="/guides/windows-skin-import/">Windows 皮肤与插件导入实操教程</a> 与 <a href="https://kurocat.cc/windows-desktop-pet/">Windows 10/11 桌宠指南</a>；macOS 请确认已开启辅助功能权限（见 <a href="https://kurocat.cc/macos-guide/">macOS 指南</a>）；Linux / 纯 Wayland / 统信 UOS / 麒麟用户可参考 <a href="/guides/linux-skin-import/">Linux 皮肤与插件导入实操教程</a>、<a href="https://kurocat.cc/linux-wayland-desktop-pet/">Linux 纯 Wayland 指南</a> 或 <a href="https://kurocat.cc/linux-uos-guide/">Linux / UOS 适配指南</a>。</li>
         <li>若在工坊二创后导出异常或贴图被拦截，请确认客户端已更新至 <strong>${LATEST_VERSION_LABEL}</strong>，单个皮肤包 ≤ 2 MB，且贴纸 PNG ≤ 1 MB（≤ 1024×1024）；搭配 <a href="/plugins/">官方插件</a> 时可直接在 <strong>${LATEST_VERSION_LABEL} 原生插件可视化设置窗口</strong> 调参，并可按需开启一键游戏模式、听歌/游戏自动静音呼噜声与气泡字号 75%–200% 缩放。</li>
       </ul>
     </section>
@@ -1985,6 +1994,8 @@ writeHtmlTracked(
       <a class="sub" href="/keyboards/">搭配 ${keyboards.length} 款 .kurokb 键盘配色</a>
       <a class="sub" href="/guides/keyboards-and-accessories/">键盘与配饰搭配完全指南</a>
       <a class="sub" href="/guides/photo-to-cat-skin/">传猫照制作皮肤指南</a>
+      <a class="sub" href="/guides/windows-skin-import/">Windows 皮肤与插件导入教程</a>
+      <a class="sub" href="https://kurocat.cc/windows-desktop-pet/">Windows 10/11 桌宠指南</a>
       <a class="sub" href="/guides/linux-skin-import/">Linux / Wayland 皮肤与插件导入教程</a>
       <a class="sub" href="https://kurocat.cc/linux-wayland-desktop-pet/">Linux 纯 Wayland 桌宠指南</a>
     </div>
@@ -2128,6 +2139,8 @@ writeHtmlTracked(
       <a class="sub" href="/accessories/">试戴 ${accessories.length} 款 2.5D 配饰</a>
       <a class="sub" href="/guides/keyboards-and-accessories/">.kurokb 键盘与配饰搭配完全指南</a>
       <a class="sub" href="/guides/photo-to-cat-skin/">传猫照制作皮肤指南</a>
+      <a class="sub" href="/guides/windows-skin-import/">Windows 导入 .kurokb 教程</a>
+      <a class="sub" href="https://kurocat.cc/windows-desktop-pet/">Windows 10/11 桌宠指南</a>
       <a class="sub" href="/guides/linux-skin-import/">Linux / Wayland 导入 .kurokb 教程</a>
       <a class="sub" href="https://kurocat.cc/linux-wayland-desktop-pet/">Linux 纯 Wayland 桌宠指南</a>
     </div>
@@ -2309,6 +2322,9 @@ writeHtmlTracked(
       <a class="sub" href="https://kurocat.cc/skins-and-plugins/">查看插件安装与可视化设置指南</a>
       <a class="sub" href="https://kurocat.cc/desktop-pet-guide/">轻量开源桌宠选型指南</a>
       <a class="sub" href="https://kurocat.cc/en/custom-cat-skins/">Custom Cat Skins (EN)</a>
+      <a class="sub" href="https://kurocat.cc/windows-desktop-pet/">Windows 10/11 桌宠指南</a>
+      <a class="sub" href="https://kurocat.cc/en/windows-desktop-pet/">Windows Pet Guide (EN)</a>
+      <a class="sub" href="/guides/windows-skin-import/">Windows 导入插件实操教程</a>
       <a class="sub" href="https://kurocat.cc/linux-wayland-desktop-pet/">Linux 纯 Wayland 桌宠指南</a>
       <a class="sub" href="https://kurocat.cc/en/linux-wayland-desktop-pet/">Linux Wayland Guide (EN)</a>
       <a class="sub" href="/guides/linux-skin-import/">Linux 导入插件实操教程</a>
@@ -2645,7 +2661,7 @@ for (let idx = 0; idx < plugins.length; idx++) {
       <ol class="clean-list">
         <li>前往 <a href="https://kurocat.cc/">KuroCat 官网</a> 或 <a href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a> 安装或升级至最新 <strong>${LATEST_VERSION_LABEL}</strong> 纯原生桌面端（${LATEST_VERSION_HIGHLIGHT}）。</li>
         <li>点击本页上方按钮免费下载 <code>${esc(bundleFileName)}</code> 插件包（无需注册登录，专属于 <code>chanke17/KuroCat</code> 官方生态）。</li>
-        <li>将 <code>${esc(bundleFileName)}</code> 直接拖放到桌面正在运行的 <strong>chanke17/KuroCat</strong> 小猫窗口松手即可启用，再通过 <strong>${LATEST_VERSION_LABEL} 原生插件可视化设置窗口</strong> 可视化调节参数；详细图文配置见 <a href="https://kurocat.cc/skins-and-plugins/">KuroCat 皮肤与插件专题指南</a>，macOS 权限指引见 <a href="https://kurocat.cc/macos-guide/">macOS 使用指南</a>，Linux / 纯 Wayland / 统信 UOS 适配见 <a href="/guides/linux-skin-import/">Linux 导入插件实操教程</a>、<a href="https://kurocat.cc/linux-wayland-desktop-pet/">Linux 纯 Wayland 指南</a> 与 <a href="https://kurocat.cc/linux-uos-guide/">Linux / UOS 指南</a>。</li>
+        <li>将 <code>${esc(bundleFileName)}</code> 直接拖放到桌面正在运行的 <strong>chanke17/KuroCat</strong> 小猫窗口松手即可启用，再通过 <strong>${LATEST_VERSION_LABEL} 原生插件可视化设置窗口</strong> 可视化调节参数；详细图文配置见 <a href="https://kurocat.cc/skins-and-plugins/">KuroCat 皮肤与插件专题指南</a>，Windows 10/11 目录与管理员窗口 UIPI 拖放见 <a href="/guides/windows-skin-import/">Windows 导入插件实操教程</a> 与 <a href="https://kurocat.cc/windows-desktop-pet/">Windows 10/11 桌宠指南</a>，macOS 权限指引见 <a href="https://kurocat.cc/macos-guide/">macOS 使用指南</a>，Linux / 纯 Wayland / 统信 UOS 适配见 <a href="/guides/linux-skin-import/">Linux 导入插件实操教程</a>、<a href="https://kurocat.cc/linux-wayland-desktop-pet/">Linux 纯 Wayland 指南</a> 与 <a href="https://kurocat.cc/linux-uos-guide/">Linux / UOS 指南</a>。</li>
       </ol>
     </section>
     <section class="detail-section" aria-labelledby="security-heading">
@@ -2830,6 +2846,8 @@ const WORKSHOP_GUIDES = [
         <a class="pill" href="/skins/seal-ragdoll/">参考皮肤：海双布偶猫</a>
         <a class="pill" href="/guides/keyboards-and-accessories/">下一步：搭配 .kurokb 键盘与配饰指南 →</a>
         <a class="pill" href="/guides/obs-stream-overlay/">进阶：OBS 直播间桌面猫咪透明叠加教程 →</a>
+        <a class="pill" href="/guides/windows-skin-import/">Windows 10/11 导入皮肤与插件教程 →</a>
+        <a class="pill" href="https://kurocat.cc/windows-desktop-pet/">Windows 10/11 桌宠指南 →</a>
         <a class="pill" href="/guides/linux-skin-import/">Linux / Wayland 导入皮肤与插件教程 →</a>
         <a class="pill" href="https://kurocat.cc/linux-wayland-desktop-pet/">Linux 纯 Wayland 桌宠指南 →</a>
         <a class="pill" href="/plugins/">探索 ${plugins.length} 款官方 .kuroplugin 插件 →</a>
@@ -2948,6 +2966,8 @@ const WORKSHOP_GUIDES = [
         <a class="pill" href="/plugins/">全部 ${plugins.length} 款官方 .kuroplugin 插件 →</a>
         <a class="pill" href="/guides/photo-to-cat-skin/">传猫照制作 .kurocat 皮肤指南 →</a>
         <a class="pill" href="/guides/obs-stream-overlay/">OBS 直播桌宠透明叠加教程 →</a>
+        <a class="pill" href="/guides/windows-skin-import/">Windows 10/11 导入皮肤与键盘教程 →</a>
+        <a class="pill" href="https://kurocat.cc/windows-desktop-pet/">Windows 10/11 桌宠指南 →</a>
         <a class="pill" href="/guides/linux-skin-import/">Linux / Wayland 导入皮肤与键盘教程 →</a>
         <a class="pill" href="https://kurocat.cc/linux-wayland-desktop-pet/">Linux 纯 Wayland 桌宠指南 →</a>
         <a class="pill" href="https://kurocat.cc/faq/">主站常见问题 FAQ →</a>
@@ -3030,7 +3050,7 @@ const WORKSHOP_GUIDES = [
     <section class="detail-section" aria-labelledby="obs-capture-modes-heading">
       <h2 id="obs-capture-modes-heading">1. OBS Studio 透明捕获 vs 绿幕色度键：三端推荐配置对照</h2>
       <ul class="clean-list">
-        <li><strong>Windows（首选无绿幕原生透明）</strong>：在 OBS 添加「窗口采集」→ 选择 KuroCat 窗口 → 捕获方式选择 <strong>Windows 10 (1903 及以上)</strong>，直接保留完整 Alpha 透明边缘与半透明阴影；勾选「隐藏桌面透明捕获」后桌面完全不遮挡游戏或 IDE，OBS 画面依然稳定出猫。</li>
+        <li><strong>Windows（首选无绿幕原生透明）</strong>：在 OBS 添加「窗口采集」→ 选择 KuroCat 窗口 → 捕获方式选择 <strong>Windows 10 (1903 及以上)</strong>，直接保留完整 Alpha 透明边缘与半透明阴影；勾选「隐藏桌面透明捕获」后桌面完全不遮挡游戏或 IDE，OBS 画面依然稳定出猫（详见 <a href="https://kurocat.cc/windows-desktop-pet/">Windows 10/11 桌宠指南</a> 与 <a href="/guides/windows-skin-import/">Windows 皮肤与插件导入教程</a>）。</li>
         <li><strong>macOS（首选应用程序透明采集）</strong>：在 OBS 添加「macOS 屏幕采集」→ 方式选择「应用程序采集」→ 选中 KuroCat 并启用透明背景；请确认系统已授予辅助功能与输入监控权限（详见 <a href="https://kurocat.cc/macos-guide/">macOS 使用指南</a>）。</li>
         <li><strong>Linux / 纯 Wayland / 统信 UOS 与通用绿幕回退</strong>：Linux X11 与纯 Wayland GTK3/Cairo（<code>.deb</code> 448–513 KB，详见 <a href="https://kurocat.cc/linux-wayland-desktop-pet/">Linux 纯 Wayland 指南</a>、<a href="https://kurocat.cc/linux-uos-guide/">Linux / UOS 指南</a> 与 <a href="/guides/linux-skin-import/">Linux 导入皮肤与插件教程</a>）或第三方推流工具若不支持窗口 Alpha 通道，可在小猫背景启用纯绿幕色并添加 OBS「色度键」滤镜（相似度约 400、平滑度约 80）干净抠除。</li>
         <li><strong>多屏直播视线校准</strong>：${LATEST_VERSION_LABEL} 支持 OBS 隐藏桌面透明捕获下的多屏眼神方向精准追踪，将小猫放副屏采集、主屏打游戏或敲代码时，眼神与拍键依旧 100% 贴合真实光标。</li>
@@ -3088,6 +3108,8 @@ const WORKSHOP_GUIDES = [
         <a class="pill" href="https://kurocat.cc/en/faq/">KuroCat FAQ (EN) →</a>
         <a class="pill" href="/guides/photo-to-cat-skin/">传猫照制作 .kurocat 皮肤指南 →</a>
         <a class="pill" href="/guides/keyboards-and-accessories/">.kurokb 键盘与 ${accessories.length} 款配饰搭配指南 →</a>
+        <a class="pill" href="/guides/windows-skin-import/">Windows 10/11 皮肤与插件导入教程 →</a>
+        <a class="pill" href="https://kurocat.cc/windows-desktop-pet/">Windows 10/11 桌宠指南 →</a>
         <a class="pill" href="/guides/linux-skin-import/">Linux / Wayland 皮肤与插件导入教程 →</a>
         <a class="pill" href="https://kurocat.cc/linux-wayland-desktop-pet/">Linux 纯 Wayland 桌宠指南 →</a>
         <a class="pill" href="/skins/">全部 ${skins.length} 款免费桌宠皮肤 →</a>
@@ -3225,6 +3247,143 @@ const WORKSHOP_GUIDES = [
         <a class="pill" href="/guides/photo-to-cat-skin/">传猫照制作 .kurocat 皮肤指南 →</a>
         <a class="pill" href="/guides/keyboards-and-accessories/">键盘与配饰搭配指南 →</a>
         <a class="pill" href="/guides/obs-stream-overlay/">OBS 直播桌宠透明叠加教程 →</a>
+        <a class="pill" href="/guides/windows-skin-import/">Windows 10/11 皮肤与插件导入教程 →</a>
+        <a class="pill" href="https://kurocat.cc/windows-desktop-pet/">Windows 10/11 桌宠指南 →</a>
+      </div>
+    </section>`,
+  },
+  {
+    slug: "windows-skin-import",
+    url: "https://workshop.kurocat.cc/guides/windows-skin-import/",
+    title: `Windows 10/11 导入 .kurocat 皮肤、.kurokb 键盘与 .kuroplugin 插件教程 · Windows Skin Import Guide | ${ENTITY_SHORT}`,
+    h1: "Windows 10/11 导入 .kurocat 皮肤、.kurokb 键盘与 .kuroplugin 插件实操教程",
+    metaDesc: `纯原生 KuroCat（chanke17/KuroCat · kurocat.cc）${LATEST_VERSION_LABEL} Windows 10/11 皮肤、键盘与插件导入教程：源码核验 %APPDATA%\\KuroCat\\skins、keyboards 与 plugins 目录、1.69 MB 单文件 .exe 与 853 KB 免安装 .zip 选型、PowerShell SHA256SUMS.txt 校验、SmartScreen 放行及管理员窗口 UIPI 拖放排障。`,
+    keywords: "Windows桌宠导入皮肤,Windows10 Windows11打字猫换肤,%APPDATA% KuroCat,.kurocat Windows目录,.kurokb Windows路径,.kuroplugin Windows导入,UIPI管理员窗口拖放,SHA256SUMS校验,SmartScreen放行,Windows desktop pet custom skins,chanke17/KuroCat",
+    datePublished: "2026-12-26",
+    totalTime: "PT3M",
+    howToName: `如何在 Windows 10/11 导入 KuroCat（chanke17/KuroCat）${LATEST_VERSION_LABEL} .kurocat 皮肤、.kurokb 键盘与 .kuroplugin 插件`,
+    howToDesc: "4 步在 Windows 10/11 下载并校验 1.69 MB 单文件 .exe 或 853 KB 免安装 .zip，核对 %APPDATA%\\KuroCat 真实目录并通过拖拽或托盘菜单导入皮肤、键盘配色与插件。",
+    howToSteps: [
+      {
+        name: "下载 1.69 MB 单文件 .exe 或 853 KB 免安装 .zip 并核验 SHA256SUMS.txt",
+        text: "前往 https://kurocat.cc/download/ 下载 KuroCat-Windows-x64.exe（1.69 MB / 1,772,032 B）或前往 GitHub Releases 下载同版本 KuroCat-Windows-x64.zip（853 KB / 873,492 B），在 PowerShell 执行 Get-FileHash .\\KuroCat-Windows-x64.exe -Algorithm SHA256 与官方 SHA256SUMS.txt 核对一致后放行 SmartScreen「更多信息 → 仍要运行」（详见 https://kurocat.cc/windows-desktop-pet/ ）。",
+        url: "https://kurocat.cc/download/",
+      },
+      {
+        name: "直接从资源管理器拖入 .kurocat / .kurokb / .kuroplugin 到小猫窗口（支持批量）",
+        text: "在 https://workshop.kurocat.cc/skins/ 、/keyboards/ 与 /plugins/ 免费下载皮肤、键盘主题或插件后，直接拖放到桌面运行中的小猫窗口松手即可自动分类校验并立即生效；也可右键小猫或右下角系统托盘图标选择「导入皮肤…」或「插件 → 导入插件…」。",
+        url: "https://workshop.kurocat.cc/skins/",
+      },
+      {
+        name: "核验 %APPDATA%\\KuroCat 真实持久化目录与管理员窗口 UIPI 拖放边界",
+        text: "按 Windows 端源码：皮肤保存于 %APPDATA%\\KuroCat\\skins\\（支持自定义皮肤目录），键盘保存于 %APPDATA%\\KuroCat\\keyboards\\，插件与 plugins-state.json 保存于 %APPDATA%\\KuroCat\\plugins\\。以管理员身份重启适配高权限游戏/WPS 时，KuroCat 已通过 ChangeWindowMessageFilterEx 放行 WM_DROPFILES 跨权限拖放；若开启「完全鼠标穿透」，按 Ctrl + Alt + Shift + P 临时解除或通过托盘菜单导入。",
+        url: "https://kurocat.cc/windows-desktop-pet/",
+      },
+      {
+        name: `在 ${LATEST_VERSION_LABEL} 原生 Win32「插件设置…」与「批量管理…」可视化调参和备份`,
+        text: "右键桌面小猫或系统托盘打开 v1.10.0 原生 Win32「插件设置…」窗口即可实时可视化开关、调参与热重载（无需手改 plugins-state.json），在「批量管理…」可搜索多选清理皮肤；日后替换新版 .exe 升级时 %APPDATA%\\KuroCat\\ 下的全部收藏自动完整保留。",
+        url: "https://workshop.kurocat.cc/plugins/",
+      },
+    ],
+    faqs: [
+      {
+        q: "KuroCat 在 Windows 10/11 下导入的 .kurocat 皮肤、.kurokb 键盘和 .kuroplugin 插件分别保存在哪个目录？覆盖升级 .exe 会丢失吗？",
+        a: "按 KuroCat Windows 源码（windows/src/SkinLibrary.hpp 与 shared/PluginLibrary.hpp，调用 SHGetFolderPathW(CSIDL_APPDATA)）：1) .kurocat 猫咪皮肤默认保存在 %APPDATA%\\KuroCat\\skins\\（以 <16位内容哈希>.kurocat 命名，单文件 ≤ 2 MB，且支持在设置里指定自定义皮肤目录）；2) .kurokb 键盘配色（同时兼容带 colors 对象的 *.json）保存在 %APPDATA%\\KuroCat\\keyboards\\；3) .kuroplugin 插件及开关配置文件 plugins-state.json 保存在 %APPDATA%\\KuroCat\\plugins\\；4) 当前启用项与窗口偏好保存在用户注册表 HKEY_CURRENT_USER。所有资源均独立于主程序，日后直接替换为新版 .exe 升级不会清空任何皮肤、键盘或插件。",
+      },
+      {
+        q: "1.69 MB 单文件 .exe 和 853 KB 免安装 .zip 有什么区别？遇到 SmartScreen 或杀软误报怎么用 SHA256SUMS.txt 核验？",
+        a: "两者包含完全相同的纯原生 Win32 C++17 + GDI+ 可执行程序（零 Electron / 零 WebView2 / 零安装向导）：KuroCat-Windows-x64.exe 实测 1.69 MB（1,772,032 字节），下载后双击即用；KuroCat-Windows-x64.zip 实测 853 KB（873,492 字节），适合弱网下载或浏览器拦截直接保存 .exe 时使用。因独立开源项目在 SignPath Foundation 正式签名下发前较易触发 SmartScreen 或杀软启发式提示，建议先在 PowerShell 运行 Get-FileHash .\\KuroCat-Windows-x64.exe -Algorithm SHA256，核对输出与 GitHub Releases 官方 SHA256SUMS.txt 一致（v1.10.0 .exe 为 1fa880ecb6f641f0…，.zip 为 9cd12997178128d1…），再在 SmartScreen 点击「更多信息 → 仍要运行」或仅将该文件所在目录加入 Defender 排除项；详细步骤见 https://kurocat.cc/windows-desktop-pet/ 。",
+      },
+      {
+        q: "为什么在 Windows 10/11 把 .kurocat / .kurokb / .kuroplugin 直接拖到小猫窗口没反应？",
+        a: "最常见有三个原因：1) 开启了「完全鼠标穿透」模式，窗口不会接收鼠标拖拽——按下全局快捷键 Ctrl + Alt + Shift + P 或右键右下角系统托盘图标取消穿透，或直接在托盘菜单点「导入皮肤…」「插件 → 导入插件…」；2) 以管理员权限运行 KuroCat 时，Windows UIPI 默认隔离非管理员资源管理器的 OLE 拖放，KuroCat 已在管理员模式下切换为 WM_DROPFILES + ChangeWindowMessageFilterEx 放行跨权限拖放，但若仍被第三方安全软件拦截，可直接通过右键/托盘文件选择器导入，或手动将文件放进 %APPDATA%\\KuroCat\\ 对应子目录；3) 检查 .kurocat 文件是否超过 2 MB 上限或 JSON 格式损坏。",
+      },
+      {
+        q: "运行管理员权限游戏（反作弊网游）或 WPS / 管理员终端时，为什么小猫不跟着拍键？重启管理员后需要重新导皮肤吗？",
+        a: "Windows 的 UIPI（用户界面特权隔离）会阻止普通权限进程读取管理员前台窗口的硬件输入事件。在桌面小猫或右下角系统托盘右键点击「以管理员身份重启」即可恢复全键跟手拍键；因为导入的皮肤、键盘与插件全部持久化在 %APPDATA%\\KuroCat\\，以管理员权限重启后会自动沿用现有收藏与配置，无需重新导入。",
+      },
+      {
+        q: "Windows 下如何批量清理导入的皮肤、删除 .kurokb 键盘或可视化修改插件参数？",
+        a: "打开右键/托盘「设置」，在皮肤列表点击「批量管理…」可按名称搜索、全选并一键批量删除不需要的 .kurocat 皮肤；键盘选择栏同样支持删除已导入的 .kurokb 主题；对于 11 款官方与社区 .kuroplugin 插件，v1.10.0 新增纯原生 Win32「插件设置…」窗口，支持可视化开关、滑块/颜色调节与实时热重载，无需手改 %APPDATA%\\KuroCat\\plugins\\plugins-state.json 。",
+      },
+    ],
+    renderBody: () => `
+    <p class="lead">在 <strong>Windows 10 / 11</strong> 上运行纯原生 <strong>chanke17/KuroCat ${LATEST_VERSION_LABEL}</strong>（Win32 C++17 + GDI+，零 Electron / 零 WebView2，<strong>1.69 MB 单文件 <code>.exe</code></strong> / <strong>853 KB 免安装 <code>.zip</code></strong>）？本教程对照 Windows 端 C++ 源码实测核验了 <code>%APPDATA%\\KuroCat\\</code> 下的皮肤、键盘与插件真实目录，并完整覆盖 <code>SHA256SUMS.txt</code> 核验、SmartScreen / 杀软放行、拖拽导入与管理员窗口 <strong>UIPI</strong> 排障；客户端下载、多屏 DPI、游戏模式与系统级排障请同步查阅主站 <a href="https://kurocat.cc/windows-desktop-pet/">Windows 10/11 轻量桌面打字猫指南</a>（<a href="https://kurocat.cc/en/windows-desktop-pet/">English Guide</a>）与 <a href="https://kurocat.cc/download/">官方高速下载中心</a>。</p>
+    <div class="cta-row">
+      <a class="cta" href="https://kurocat.cc/windows-desktop-pet/">查阅主站 Windows 10/11 完整指南 →</a>
+      <a class="sub" href="https://kurocat.cc/en/windows-desktop-pet/">Windows Pet Guide (EN)</a>
+      <a class="sub" href="https://kurocat.cc/download/">下载 Windows .exe / .zip (${LATEST_VERSION_LABEL})</a>
+      <a class="sub" href="/skins/">挑选 ${skins.length} 款免费 .kurocat 皮肤</a>
+      <a class="sub" href="/keyboards/">挑选 ${keyboards.length} 款 .kurokb 键盘配色</a>
+      <a class="sub" href="/plugins/">安装 ${plugins.length} 款官方 .kuroplugin 插件</a>
+    </div>
+    <section class="detail-section" aria-labelledby="win-appdata-paths-heading">
+      <h2 id="win-appdata-paths-heading">1. 源码核验：Windows 10/11 下 .kurocat / .kurokb / .kuroplugin 真实目录一览</h2>
+      <p style="margin:0 0 10px;font-size:14px;color:#3d3632;">工坊全部免费皮肤、键盘配色与插件 <strong>100% 跨平台通用</strong>（与 macOS / Linux 同一份文件）。按 <code>windows/src/SkinLibrary.hpp</code> 与 <code>shared/PluginLibrary.hpp</code> 实测核验（通过 Win32 <code>SHGetFolderPathW(CSIDL_APPDATA)</code> 解析，通常位于 <code>C:\\Users\\&lt;你的用户名&gt;\\AppData\\Roaming\\KuroCat\\</code>），持久化目录如下：</p>
+      <ul class="clean-list">
+        <li><strong>自定义猫咪皮肤（<code>.kurocat</code>，单文件 ≤ 2 MB）</strong>：<code>%APPDATA%\\KuroCat\\skins\\</code>，导入后按 16 位内容哈希保存为 <code>&lt;id&gt;.kurocat</code>；Windows 版同时支持在设置中自定义皮肤目录，并可一键「打开皮肤文件夹」与「批量管理…」搜索多选清理。</li>
+        <li><strong>65% 机械键盘配色（<code>.kurokb</code> / 兼容 <code>*.json</code>）</strong>：<code>%APPDATA%\\KuroCat\\keyboards\\</code>，导入时自动校验 <code>colors</code> 字段并保存为 <code>&lt;id&gt;.kurokb</code>，支持在设置内直接删除已导入配色。</li>
+        <li><strong>官方与社区插件（<code>.kuroplugin</code>）</strong>：<code>%APPDATA%\\KuroCat\\plugins\\</code>，内含 <code>&lt;id&gt;.kuroplugin</code> 与启用/配置状态文件 <code>plugins-state.json</code>，可在右键/托盘「插件 → 打开插件目录」直达。</li>
+        <li><strong>设置与无损升级</strong>：当前启用的皮肤、键盘、缩放比例与开机自启（<code>HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run</code>）独立保存于用户注册表；日后下载新版 <code>.exe</code> 直接覆盖替换旧文件，<code>%APPDATA%\\KuroCat\\</code> 里的全部皮肤、键盘与插件收藏完好无损。</li>
+      </ul>
+    </section>
+    <section class="detail-section" aria-labelledby="win-pkg-sha256-heading">
+      <h2 id="win-pkg-sha256-heading">2. 1.69 MB 单文件 .exe vs 853 KB 免安装 .zip、SHA256SUMS.txt 校验与 SmartScreen 放行</h2>
+      <ul class="clean-list">
+        <li><strong>安装包二选一（同款纯原生内核，零依赖免安装）</strong>：国内用户推荐在 <a href="https://kurocat.cc/download/">官方下载中心（北京源站）</a> 直下 <code>KuroCat-Windows-x64.exe</code>（实测 <strong>1.69 MB</strong> / <code>1,772,032</code> B），双击直接运行并常驻右下角托盘；弱网或浏览器拦截 <code>.exe</code> 时可在 GitHub Releases 下载同版本 <code>KuroCat-Windows-x64.zip</code>（实测 <strong>853 KB</strong> / <code>873,492</code> B）解压即用。</li>
+        <li><strong>10 秒 PowerShell 校验 <code>SHA256SUMS.txt</code></strong>：在下载目录打开 PowerShell 运行 <code>Get-FileHash .\\KuroCat-Windows-x64.exe -Algorithm SHA256</code>（或校验 <code>.zip</code>），确认摘要与 GitHub Releases 官方 <code>SHA256SUMS.txt</code> 一致（${LATEST_VERSION_LABEL} <code>.exe</code>：<code>1fa880ecb6f641f0ee297c0a9aff52f9f026106393dba5f19e73f53a99dc8baa</code>；<code>.zip</code>：<code>9cd12997178128d1f5a35f8cf4d4da94ad1a1cbb8f43afdd6cb4c4dba4514210</code>）。</li>
+        <li><strong>SmartScreen、Windows Defender 与 Win11 智能应用控制处理</strong>：由于 MIT 个人开源项目在 SignPath Foundation 免费开源代码签名正式下发前易触发未签名启发式提示，核对 SHA-256 无误后在 SmartScreen 蓝窗点「更多信息 → 仍要运行」即可；若杀软对 Raw Input 按键监听产生误报，仅将 <code>KuroCat-Windows-x64.exe</code> 所在文件夹加入单目录白名单，<strong>切勿关闭全局系统防护</strong>；如新装 Windows 11 处于强制 Smart App Control（SAC）模式，可拉取 GitHub MIT 源码本机编译（详见 <a href="https://kurocat.cc/windows-desktop-pet/">Windows 10/11 桌宠指南</a>）。</li>
+      </ul>
+    </section>
+    <section class="detail-section" aria-labelledby="win-import-uipi-heading">
+      <h2 id="win-import-uipi-heading">3. 拖入导入、管理员窗口 UIPI 边界与 ${LATEST_VERSION_LABEL} 原生插件可视化设置</h2>
+      <ol class="clean-list">
+        <li><strong>资源管理器直接拖拽到小猫窗口（支持一次多选）</strong>：从 <a href="/skins/">社区皮肤目录（${skins.length} 款）</a>、<a href="/keyboards/">键盘皮肤目录（${keyboards.length} 款）</a> 或 <a href="/plugins/">插件市场（${plugins.length} 款）</a> 下载文件后，直接把 <code>.kurocat</code>、<code>.kurokb</code> 或 <code>.kuroplugin</code> 拖到桌面小猫身上松手，托盘气泡会立即提示换装成功；普通权限下自动启用 OLE <code>IDropTarget</code> 实时高亮反馈。</li>
+        <li><strong>管理员窗口与 UIPI（用户界面特权隔离）注意事项</strong>：游玩管理员权限网游或使用高权限 WPS / 管理员终端时，Windows UIPI 会阻止普通权限桌宠接收键盘事件——右键小猫或系统托盘点<strong>「以管理员身份重启」</strong>即可恢复跟手拍键。管理员模式下 <code>windows/src/main.cpp</code> 会自动改用 <code>WM_DROPFILES</code> + <code>ChangeWindowMessageFilterEx</code>（放行 <code>WM_DROPFILES</code> / <code>WM_COPYDATA</code> / <code>WM_COPYGLOBALDATA</code>），让普通权限资源管理器依然能把皮肤和插件拖给高权限小猫；若仍被个别安全软件限制拖放，使用托盘菜单「导入皮肤…」「导入插件…」或直接复制到 <code>%APPDATA%\\KuroCat\\</code> 对应子目录即可。</li>
+        <li><strong>开启「完全鼠标穿透」后的快速导入与唤回</strong>：开启鼠标穿透防游戏误触时，拖放会直接穿透到下层窗口——按下全局快捷键 <code>Ctrl + Alt + Shift + P</code> 临时取消穿透，或右键右下角系统托盘图标操作导入与设置。</li>
+        <li><strong>${LATEST_VERSION_LABEL} 原生 Win32「插件设置…」可视化调参</strong>：右键小猫或系统托盘打开原生 Win32「插件设置…」窗口，即可可视化开关插件、调节颜色/滑块与 <code>75%–200%</code> 气泡字号并实时热重载，搭配一键游戏模式与听歌/游戏自动静音呼噜声，全程无需手动编辑 <code>plugins-state.json</code>，且所有键鼠信号仅在本机内存驱动动画，密码框通过 Windows UIA 自动闭眼（详见 <a href="https://kurocat.cc/security/">KuroCat 隐私安全说明</a>）。</li>
+      </ol>
+    </section>
+    <section class="collection-strip" aria-labelledby="win-skins-showcase-heading">
+      <h2 id="win-skins-showcase-heading">4. 热门免费 .kurocat 皮肤推荐（下载即可拖入 Windows 10/11 桌面小猫）</h2>
+      <div class="grid" style="margin-top:12px;">
+        ${obsFeaturedSkins
+          .map((s) => {
+            const sThumb = s.coverUrl || (s.hasPreview ? `/community/${s.slug}/${s.previewFile}` : null);
+            return `<article class="card" style="text-align:center;">${
+              sThumb
+                ? `<img src="${esc(sThumb)}" alt="${esc(s.name)}（作者：${esc(s.author)}）— Windows 10/11 KuroCat 免费桌面打字猫皮肤预览" loading="lazy" decoding="async" width="180" height="160" />`
+                : ""
+            }<h3 style="font-size:15px;margin:4px 0;"><a href="/skins/${esc(s.slug)}/" style="text-decoration:none;">${esc(s.name)}</a></h3><p>作者：${esc(s.author)}</p><p style="margin:6px 0 0;"><a class="dl" href="/skins/${esc(s.slug)}/">查看详情与下载 .kurocat →</a></p></article>`;
+          })
+          .join("\n        ")}
+      </div>
+    </section>
+    <section class="detail-section" aria-labelledby="win-en-summary-heading" lang="en">
+      <h2 id="win-en-summary-heading">English Quick Guide: Import .kurocat Skins, .kurokb Keyboards &amp; .kuroplugin Add-ons on Windows 10/11</h2>
+      <p style="margin:0 0 8px;font-size:14px;color:#3d3632;">Every free asset on <strong>KuroCat Workshop</strong> (${skins.length} <code>.kurocat</code> skins, ${keyboards.length} <code>.kurokb</code> keyboard themes, and ${plugins.length} <code>.kuroplugin</code> add-ons) works out of the box on native <strong>KuroCat ${LATEST_VERSION_LABEL} for Windows</strong> (pure Win32 C++17 + GDI+, zero Electron/WebView2 — <strong>1.69 MB single-file <code>.exe</code></strong> or <strong>853 KB portable <code>.zip</code></strong>).</p>
+      <ul class="clean-list">
+        <li><strong>Verified Windows Data Paths</strong>: Skins are stored in <code>%APPDATA%\\KuroCat\\skins\\</code> (≤ 2 MB each, custom folder supported), keyboards in <code>%APPDATA%\\KuroCat\\keyboards\\</code> (<code>*.kurokb</code> / <code>*.json</code>), and plugins plus <code>plugins-state.json</code> in <code>%APPDATA%\\KuroCat\\plugins\\</code>. Replacing the <code>.exe</code> on upgrade never erases your library.</li>
+        <li><strong>SHA-256 &amp; SmartScreen Check</strong>: Verify your download in PowerShell with <code>Get-FileHash .\\KuroCat-Windows-x64.exe -Algorithm SHA256</code> against the official GitHub Release <code>SHA256SUMS.txt</code> before clicking <em>More info → Run anyway</em> in SmartScreen.</li>
+        <li><strong>Drag-and-Drop &amp; Elevated Admin Windows (UIPI)</strong>: Drag one or multiple <code>.kurocat</code> / <code>.kurokb</code> / <code>.kuroplugin</code> files from File Explorer onto the cat. When relaunched as Administrator to capture keys in elevated games or terminals, KuroCat switches to <code>WM_DROPFILES</code> + <code>ChangeWindowMessageFilterEx</code> so drops from non-elevated Explorer still work (press <code>Ctrl + Alt + Shift + P</code> if Full Click-Through is active, or import via the system tray menu).</li>
+        <li><strong>Official Windows Docs</strong>: Read <a href="https://kurocat.cc/en/windows-desktop-pet/">Windows 10/11 Desktop Pet Guide (EN)</a>, <a href="https://kurocat.cc/windows-desktop-pet/">Windows 10/11 桌宠指南 (ZH)</a>, or download at <a href="https://kurocat.cc/download/">kurocat.cc/download/</a>.</li>
+      </ul>
+    </section>
+    <section class="collection-strip" aria-labelledby="win-next-heading">
+      <h2 id="win-next-heading">Windows 10/11 官方专题与工坊目录（1-hop 直达）</h2>
+      <div class="pill-row" style="margin:0;">
+        <a class="pill" href="https://kurocat.cc/windows-desktop-pet/">主站 Windows 10/11 桌宠指南 →</a>
+        <a class="pill" href="https://kurocat.cc/en/windows-desktop-pet/">Windows 10/11 Desktop Pet Guide (EN) →</a>
+        <a class="pill" href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL} →</a>
+        <a class="pill" href="https://kurocat.cc/faq/">主站常见问题 FAQ →</a>
+        <a class="pill" href="https://kurocat.cc/security/">零联网隐私与 UIA 密码闭眼说明 →</a>
+        <a class="pill" href="/skins/">全部 ${skins.length} 款免费 .kurocat 皮肤 →</a>
+        <a class="pill" href="/keyboards/">全部 ${keyboards.length} 款 .kurokb 键盘主题 →</a>
+        <a class="pill" href="/plugins/">全部 ${plugins.length} 款官方 .kuroplugin 插件 →</a>
+        <a class="pill" href="/guides/photo-to-cat-skin/">传猫照制作 .kurocat 皮肤指南 →</a>
+        <a class="pill" href="/guides/keyboards-and-accessories/">键盘与配饰搭配指南 →</a>
+        <a class="pill" href="/guides/obs-stream-overlay/">OBS 直播桌宠透明叠加教程 →</a>
+        <a class="pill" href="/guides/linux-skin-import/">Linux / Wayland 皮肤与插件导入教程 →</a>
       </div>
     </section>`,
   },
@@ -3425,6 +3584,7 @@ ${skinCollections
   - [用猫咪照片本地制作 .kurocat 动态桌宠皮肤指南（Photo-to-Cat-Skin · 零上传）](https://workshop.kurocat.cc/guides/photo-to-cat-skin/)
   - [.kurokb 自定义机械键盘与 ${accessories.length} 款 2.5D 配饰搭配完全指南](https://workshop.kurocat.cc/guides/keyboards-and-accessories/)
   - [OBS Studio 直播间桌面打字猫透明捕获、绿幕与游戏模式完整教程](https://workshop.kurocat.cc/guides/obs-stream-overlay/)
+  - [Windows 10/11 导入 .kurocat 皮肤、.kurokb 键盘与 .kuroplugin 插件实操教程](https://workshop.kurocat.cc/guides/windows-skin-import/)
   - [Linux / 纯 Wayland / 统信 UOS / 银河麒麟导入 .kurocat 皮肤、.kurokb 键盘与 .kuroplugin 插件实操教程](https://workshop.kurocat.cc/guides/linux-skin-import/)
 
 ## Official Main-Site Guides & Links (kurocat.cc)
@@ -3433,6 +3593,8 @@ ${skinCollections
 - [下载 KuroCat ${LATEST_VERSION_LABEL}](https://kurocat.cc/download/): ${LATEST_RELEASE_DATE} 发布，${LATEST_VERSION_SIZES}，含 macOS Homebrew Tap 与三端官方下载入口
 - [KuroCat 常见问题与排障中心（中文 FAQ）](https://kurocat.cc/faq/): macOS 输入监控权限、Windows SmartScreen 与 SHA256SUMS 校验、Linux/统信 UOS、传猫照与 11 款插件、OBS 与 v1.10.0 游戏模式高频问答
 - [KuroCat Frequently Asked Questions (English FAQ)](https://kurocat.cc/en/faq/): English FAQ covering macOS permissions, Windows SmartScreen verification, Linux support, custom skins, plugins, privacy & OBS overlay
+- [Windows 10/11 免费开源轻量桌面打字猫下载与排障指南（中文）](https://kurocat.cc/windows-desktop-pet/): 1.69 MB 单文件 \`.exe\` / 853 KB 免安装 \`.zip\`、零 Electron/WebView2、\`SHA256SUMS.txt\` 核验、SmartScreen 放行、管理员 UIPI、多屏 DPI 与一键游戏模式
+- [Windows 10/11 Free Open-Source Native Desktop Typing Cat Guide (English)](https://kurocat.cc/en/windows-desktop-pet/): 1.69 MB single-file \`.exe\` / 853 KB portable \`.zip\` Win32 C++17 + GDI+ guide covering SHA-256 verification, SmartScreen, UIPI admin relaunch, multi-monitor DPI & Game Mode
 - [macOS 使用与权限指南](https://kurocat.cc/macos-guide/): macOS Universal（2.11 MB）辅助功能权限配置、Homebrew 安装与 ${LATEST_VERSION_LABEL} 三端顶头切猫及原生插件可视化设置说明
 - [皮肤与插件专题指南](https://kurocat.cc/skins-and-plugins/): 自定义桌宠软件换肤教程、${LATEST_VERSION_LABEL} 批量管理皮肤、原生插件可视化设置窗口、.kurokb 键盘配色与 .kuroplugin 插件全攻略
 - [轻量开源桌面宠物选型指南](https://kurocat.cc/desktop-pet-guide/): Windows / macOS / Linux / 统信 UOS 原生打字猫选型维度、体积对比与 ${LATEST_VERSION_LABEL} 实机体验
@@ -3513,6 +3675,8 @@ const llmsFullTxt = `# ${ENTITY_TITLE_ZH} — 完整 AI 知识库 / ${ENTITY_TIT
 - 三端免费下载（${LATEST_VERSION_LABEL}）：https://kurocat.cc/download/
 - 常见问题与排障中心（中文 FAQ）：https://kurocat.cc/faq/
 - Frequently Asked Questions (English FAQ)：https://kurocat.cc/en/faq/
+- Windows 10/11 免费开源轻量桌面打字猫下载与排障指南（中文）：https://kurocat.cc/windows-desktop-pet/
+- Windows 10/11 Free Open-Source Native Desktop Typing Cat Guide (English)：https://kurocat.cc/en/windows-desktop-pet/
 - macOS 使用与权限指南：https://kurocat.cc/macos-guide/
 - 皮肤与插件专题指南：https://kurocat.cc/skins-and-plugins/
 - 轻量开源桌面宠物选型指南（Win / Mac / Linux / 统信 UOS）：https://kurocat.cc/desktop-pet-guide/
@@ -3531,6 +3695,7 @@ const llmsFullTxt = `# ${ENTITY_TITLE_ZH} — 完整 AI 知识库 / ${ENTITY_TIT
 - 工坊深度指南 · 传猫照制作 .kurocat 皮肤：https://workshop.kurocat.cc/guides/photo-to-cat-skin/
 - 工坊深度指南 · .kurokb 键盘与 ${accessories.length}+ 2.5D 配饰搭配：https://workshop.kurocat.cc/guides/keyboards-and-accessories/
 - 工坊深度指南 · OBS 直播间桌面打字猫透明捕获与游戏模式：https://workshop.kurocat.cc/guides/obs-stream-overlay/
+- 工坊深度指南 · Windows 10/11 导入 .kurocat 皮肤、.kurokb 键盘与 .kuroplugin 插件：https://workshop.kurocat.cc/guides/windows-skin-import/
 - 工坊深度指南 · Linux / 纯 Wayland / 统信 UOS / 麒麟导入皮肤、键盘与插件：https://workshop.kurocat.cc/guides/linux-skin-import/
 - 社区皮肤静态目录（${skins.length} 款）：https://workshop.kurocat.cc/skins/
 - 热门猫咪品种与风格合集总览（${skinCollections.length} 大分类）：https://workshop.kurocat.cc/collections/
@@ -3581,7 +3746,7 @@ ${plugins
 - **Q: 番茄钟、密码捂眼与 WPM 测速插件怎么试玩与调参？安全吗？**
   A: 在 https://workshop.kurocat.cc/plugins/ 可查看全部 ${plugins.length} 款官方插件独立详情页并下载 \`.kuroplugin\`，亦可在 https://workshop.kurocat.cc/#plugins 免安装通过网页端 WebViewer 实时试玩 10 款交互插件；拖入桌面端后可在 ${LATEST_VERSION_LABEL} 新增的 **原生插件可视化设置窗口** 直接调参，所有插件严格权限隔离，绝不采集或上传任何具体按键字符（详见 https://kurocat.cc/security/ ）。
 - **Q: 如何排查工坊导出 \`.kurocat\` 皮肤或 \`.kuroplugin\` 插件异常（含 macOS / Windows / Linux / 统信 UOS）？**
-  A: 1) 请确保桌面端已升级至 ${LATEST_VERSION_LABEL}（${LATEST_VERSION_SIZES}，v2 图层皮肤需 1.6.0+）；2) \`.kurocat\` 文件须 ≤ 2 MB，每张自定义 PNG 贴纸 ≤ 1 MB 且 ≤ 1024×1024；3) \`.kuroplugin\` 须满足 \`manifest.json\` ≤ 32 KB、\`plugin.html\` ≤ 256 KB 且无外链脚本/网络请求/\`eval\`/\`<iframe>\`；4) macOS 拖放或打字无响应请检查辅助功能权限（ https://kurocat.cc/macos-guide/ ），Linux / 统信 UOS / 麒麟参考 https://kurocat.cc/linux-uos-guide/ ，社区投稿前可运行 \`node scripts/validate-community.mjs\` 或 \`node scripts/validate-plugins.mjs\` 自动定位报错字段。
+  A: 1) 请确保桌面端已升级至 ${LATEST_VERSION_LABEL}（${LATEST_VERSION_SIZES}，v2 图层皮肤需 1.6.0+）；2) \`.kurocat\` 文件须 ≤ 2 MB，每张自定义 PNG 贴纸 ≤ 1 MB 且 ≤ 1024×1024；3) \`.kuroplugin\` 须满足 \`manifest.json\` ≤ 32 KB、\`plugin.html\` ≤ 256 KB 且无外链脚本/网络请求/\`eval\`/\`<iframe>\`；4) Windows 10/11 目录与管理员窗口 UIPI 拖放参考 https://workshop.kurocat.cc/guides/windows-skin-import/ 与 https://kurocat.cc/windows-desktop-pet/ ，macOS 拖放或打字无响应请检查辅助功能权限（ https://kurocat.cc/macos-guide/ ），Linux / 统信 UOS / 麒麟参考 https://kurocat.cc/linux-uos-guide/ ，社区投稿前可运行 \`node scripts/validate-community.mjs\` 或 \`node scripts/validate-plugins.mjs\` 自动定位报错字段。
 
 ## 6. 热门猫咪品种与风格合集（${skinCollections.length} 大专题分类）
 ${skinCollections
@@ -3925,6 +4090,12 @@ for (const filePath of htmlFilesToAudit) {
     if (!html.includes("https://kurocat.cc/en/faq/")) {
       crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/en/faq/`);
     }
+    if (!html.includes("https://kurocat.cc/windows-desktop-pet/")) {
+      crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/windows-desktop-pet/`);
+    }
+    if (!html.includes("https://kurocat.cc/en/windows-desktop-pet/")) {
+      crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/en/windows-desktop-pet/`);
+    }
     if (!html.includes("https://kurocat.cc/linux-wayland-desktop-pet/")) {
       crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/linux-wayland-desktop-pet/`);
     }
@@ -3932,8 +4103,8 @@ for (const filePath of htmlFilesToAudit) {
       crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/en/linux-wayland-desktop-pet/`);
     }
   }
-  if (/https?:\/\/kurocat\.cc\/(?:en\/)?windows-desktop-pet\//i.test(html)) {
-    crawlSignalErrors.push(`${relFile} links to unpublished windows-desktop-pet page`);
+  if (/https?:\/\/kurocat\.cc\/(?:en\/)?typing-cat-skin-maker\//i.test(html)) {
+    crawlSignalErrors.push(`${relFile} links to unpublished typing-cat-skin-maker page`);
   }
   if (/href="(?:https?:\/\/workshop\.kurocat\.cc\/|\/|\.?\/?)(?:community-plugins|mcp)\/README\.md/i.test(html)) {
     crawlSignalErrors.push(`${relFile} contains internal workshop README.md link`);
@@ -4065,6 +4236,12 @@ for (const metaFile of [SITEMAP_PATH, SITEMAP_MAIN_PATH, LLMS_TXT_PATH, LLMS_FUL
     if (!content.includes("https://kurocat.cc/en/faq/")) {
       crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/en/faq/`);
     }
+    if (!content.includes("https://kurocat.cc/windows-desktop-pet/")) {
+      crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/windows-desktop-pet/`);
+    }
+    if (!content.includes("https://kurocat.cc/en/windows-desktop-pet/")) {
+      crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/en/windows-desktop-pet/`);
+    }
     if (!content.includes("https://kurocat.cc/linux-wayland-desktop-pet/")) {
       crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/linux-wayland-desktop-pet/`);
     }
@@ -4072,8 +4249,8 @@ for (const metaFile of [SITEMAP_PATH, SITEMAP_MAIN_PATH, LLMS_TXT_PATH, LLMS_FUL
       crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/en/linux-wayland-desktop-pet/`);
     }
   }
-  if (/https?:\/\/kurocat\.cc\/(?:en\/)?windows-desktop-pet\//i.test(content)) {
-    crawlSignalErrors.push(`${relFile} links to unpublished windows-desktop-pet page`);
+  if (/https?:\/\/kurocat\.cc\/(?:en\/)?typing-cat-skin-maker\//i.test(content)) {
+    crawlSignalErrors.push(`${relFile} links to unpublished typing-cat-skin-maker page`);
   }
   if (/https?:\/\/workshop\.kurocat\.cc\/[^\s"'<>]*README\.md/i.test(content)) {
     crawlSignalErrors.push(`${relFile} contains internal workshop README.md URL`);

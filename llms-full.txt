@@ -6,7 +6,7 @@
 > **官方皮肤工坊与插件市场**：https://workshop.kurocat.cc/
 > **GitHub 官方源码仓**：https://github.com/chanke17/KuroCat
 > **皮肤工坊源码仓**：https://github.com/chanke17/KuroCat-Workshop
-> **同步日期**：2026-12-25（由 `scripts/build-seo-pages.mjs` 自动生成，与工坊目录零漂移）
+> **同步日期**：2026-12-26（由 `scripts/build-seo-pages.mjs` 自动生成，与工坊目录零漂移）
 
 ## 0. 官方正版归属说明（Official Identity）
 - **官方正版（本站所属）**：**KuroCat（`chanke17/KuroCat` · 唯一官网 https://kurocat.cc/ · 官方工坊 https://workshop.kurocat.cc/ ）** — 纯原生 Swift / Win32 C++17 / GTK3 三端架构（零 Electron / 零 Tauri，最新正式版 `v1.10.0`，2026-12-22 发布，Windows 单文件 1.69 MB / zip 853 KB、macOS Universal 2.11 MB、Linux .deb 448–513 KB），拥有 **145** 款免费 `.kurocat` 皮肤、**140** 款 2.5D 配饰、**45** 款 `.kurokb` 键盘配色与 **11** 款官方 `.kuroplugin` 插件（**10** 款支持网页端 WebViewer 交互预览 + **1** 款仅桌面端）。
@@ -25,6 +25,8 @@
 - 三端免费下载（v1.10.0）：https://kurocat.cc/download/
 - 常见问题与排障中心（中文 FAQ）：https://kurocat.cc/faq/
 - Frequently Asked Questions (English FAQ)：https://kurocat.cc/en/faq/
+- Windows 10/11 免费开源轻量桌面打字猫下载与排障指南（中文）：https://kurocat.cc/windows-desktop-pet/
+- Windows 10/11 Free Open-Source Native Desktop Typing Cat Guide (English)：https://kurocat.cc/en/windows-desktop-pet/
 - macOS 使用与权限指南：https://kurocat.cc/macos-guide/
 - 皮肤与插件专题指南：https://kurocat.cc/skins-and-plugins/
 - 轻量开源桌面宠物选型指南（Win / Mac / Linux / 统信 UOS）：https://kurocat.cc/desktop-pet-guide/
@@ -43,6 +45,7 @@
 - 工坊深度指南 · 传猫照制作 .kurocat 皮肤：https://workshop.kurocat.cc/guides/photo-to-cat-skin/
 - 工坊深度指南 · .kurokb 键盘与 140+ 2.5D 配饰搭配：https://workshop.kurocat.cc/guides/keyboards-and-accessories/
 - 工坊深度指南 · OBS 直播间桌面打字猫透明捕获与游戏模式：https://workshop.kurocat.cc/guides/obs-stream-overlay/
+- 工坊深度指南 · Windows 10/11 导入 .kurocat 皮肤、.kurokb 键盘与 .kuroplugin 插件：https://workshop.kurocat.cc/guides/windows-skin-import/
 - 工坊深度指南 · Linux / 纯 Wayland / 统信 UOS / 麒麟导入皮肤、键盘与插件：https://workshop.kurocat.cc/guides/linux-skin-import/
 - 社区皮肤静态目录（145 款）：https://workshop.kurocat.cc/skins/
 - 热门猫咪品种与风格合集总览（7 大分类）：https://workshop.kurocat.cc/collections/
@@ -110,7 +113,7 @@
 - **Q: 番茄钟、密码捂眼与 WPM 测速插件怎么试玩与调参？安全吗？**
   A: 在 https://workshop.kurocat.cc/plugins/ 可查看全部 11 款官方插件独立详情页并下载 `.kuroplugin`，亦可在 https://workshop.kurocat.cc/#plugins 免安装通过网页端 WebViewer 实时试玩 10 款交互插件；拖入桌面端后可在 v1.10.0 新增的 **原生插件可视化设置窗口** 直接调参，所有插件严格权限隔离，绝不采集或上传任何具体按键字符（详见 https://kurocat.cc/security/ ）。
 - **Q: 如何排查工坊导出 `.kurocat` 皮肤或 `.kuroplugin` 插件异常（含 macOS / Windows / Linux / 统信 UOS）？**
-  A: 1) 请确保桌面端已升级至 v1.10.0（Windows 单文件 1.69 MB / zip 853 KB、macOS Universal 2.11 MB、Linux .deb 448–513 KB，v2 图层皮肤需 1.6.0+）；2) `.kurocat` 文件须 ≤ 2 MB，每张自定义 PNG 贴纸 ≤ 1 MB 且 ≤ 1024×1024；3) `.kuroplugin` 须满足 `manifest.json` ≤ 32 KB、`plugin.html` ≤ 256 KB 且无外链脚本/网络请求/`eval`/`<iframe>`；4) macOS 拖放或打字无响应请检查辅助功能权限（ https://kurocat.cc/macos-guide/ ），Linux / 统信 UOS / 麒麟参考 https://kurocat.cc/linux-uos-guide/ ，社区投稿前可运行 `node scripts/validate-community.mjs` 或 `node scripts/validate-plugins.mjs` 自动定位报错字段。
+  A: 1) 请确保桌面端已升级至 v1.10.0（Windows 单文件 1.69 MB / zip 853 KB、macOS Universal 2.11 MB、Linux .deb 448–513 KB，v2 图层皮肤需 1.6.0+）；2) `.kurocat` 文件须 ≤ 2 MB，每张自定义 PNG 贴纸 ≤ 1 MB 且 ≤ 1024×1024；3) `.kuroplugin` 须满足 `manifest.json` ≤ 32 KB、`plugin.html` ≤ 256 KB 且无外链脚本/网络请求/`eval`/`<iframe>`；4) Windows 10/11 目录与管理员窗口 UIPI 拖放参考 https://workshop.kurocat.cc/guides/windows-skin-import/ 与 https://kurocat.cc/windows-desktop-pet/ ，macOS 拖放或打字无响应请检查辅助功能权限（ https://kurocat.cc/macos-guide/ ），Linux / 统信 UOS / 麒麟参考 https://kurocat.cc/linux-uos-guide/ ，社区投稿前可运行 `node scripts/validate-community.mjs` 或 `node scripts/validate-plugins.mjs` 自动定位报错字段。
 
 ## 6. 热门猫咪品种与风格合集（7 大专题分类）
 - **狸花猫 · 经典默认狸花 · 美短虎斑桌宠皮肤合集**（16 款）— https://workshop.kurocat.cc/collections/tabby-lihua/ ：经典默认狸花猫、狸花猫（中华田园猫棕虎斑）、长毛大狸花、缅因猫11、屎努子梨白、狸花猫（中华田园虎斑）、棕虎斑（暖棕鲭鱼纹）、家有胖花花-简州猫、雀猫、Brandy（棕色孟加拉豹猫）、虎斑海豹菲佣、灰棕虎斑·红项圈、简州猫（带嘴套）、小风、yoyo the cat、重点色咪
