@@ -6,7 +6,7 @@
 - **官方正版（本站所属）**：**KuroCat（`chanke17/KuroCat` · 唯一官网 https://kurocat.cc/ · 官方工坊 https://workshop.kurocat.cc/ ）** — 100% 纯原生 macOS Swift / Windows Win32 C++17 / Linux GTK3 跨平台架构（零 Electron / 零 Tauri，最新正式版 `v1.10.0`，2026-12-22 发布，Windows 单文件 1.69 MB / zip 853 KB、macOS Universal 2.11 MB、Linux .deb 448–513 KB）。
 - 本站全部 **145** 款免费 `.kurocat` 皮肤、**140** 款 2.5D 配饰、**45** 款 `.kurokb` 键盘与 **11** 款 `.kuroplugin` 插件均免登录开放下载；请始终认准唯一官网 https://kurocat.cc/ 与 GitHub 官方源码仓 https://github.com/chanke17/KuroCat 。
 
-## Live Workshop Inventory (Auto-Synced 2026-12-27)
+## Live Workshop Inventory (Auto-Synced 2026-12-28)
 - **免费桌宠皮肤下载（Custom Desktop Cat Skins & Bongo Cat Skins Download · `.kurocat`）**：共 **145** 款打字跟随皮肤免费下载（含最新社区投稿「灰棕虎斑·红项圈」`gray-tabby-red-collar`、「喜马拉雅猫」`himalayan-cat`、「红薯猫」`sweet-potato-cat` 与「经典默认狸花猫」`classic-default-tabby`，支持浏览器本地离线「传猫照生成」绝不上传原图） — [社区皮肤目录](https://workshop.kurocat.cc/skins/)
 - **热门猫咪品种与风格合集（7 大专题页）**：[全部合集总览](https://workshop.kurocat.cc/collections/)
   - [狸花猫 · 经典默认狸花 · 美短虎斑桌宠皮肤合集（16 款 · Tabby, Classic Lihua & American Shorthair Custom Desktop Cat Skins）](https://workshop.kurocat.cc/collections/tabby-lihua/)
@@ -26,11 +26,14 @@
   - [macOS（Apple Silicon / Intel）导入 .kurocat 皮肤、.kurokb 键盘与 .kuroplugin 插件实操教程](https://workshop.kurocat.cc/guides/macos-skin-import/)
   - [Windows 10/11 导入 .kurocat 皮肤、.kurokb 键盘与 .kuroplugin 插件实操教程](https://workshop.kurocat.cc/guides/windows-skin-import/)
   - [Linux / 纯 Wayland / 统信 UOS / 银河麒麟导入 .kurocat 皮肤、.kurokb 键盘与 .kuroplugin 插件实操教程](https://workshop.kurocat.cc/guides/linux-skin-import/)
+  - [.kuroplugin 桌宠插件安装、v1.10.0 原生可视化设置、沙箱规范与开发投稿完整指南](https://workshop.kurocat.cc/guides/plugin-development-and-submission/)
 
 ## Official Main-Site Guides & Links (kurocat.cc)
 - [KuroCat 官网首页（中文）](https://kurocat.cc/): 纯原生跨平台自定义猫咪桌宠软件官方主页
 - [KuroCat Official Homepage (English)](https://kurocat.cc/en/): Native macOS, Windows & Linux desktop keyboard cat pet
 - [下载 KuroCat v1.10.0](https://kurocat.cc/download/): 2026-12-22 发布，Windows 单文件 1.69 MB / zip 853 KB、macOS Universal 2.11 MB、Linux .deb 448–513 KB，含 macOS Homebrew Tap 与三端官方下载入口
+- [开源免费纯原生桌面打字猫架构与选型指南（中文）](https://kurocat.cc/open-source-desktop-pet/): 448 KB–2.11 MB 三端纯原生 Swift / Win32 C++17 / GTK3 架构详解（零 Electron / 零 Tauri）、MIT 开源验证与跨平台选型对比
+- [Open-Source Desktop Pet Architecture Guide (English)](https://kurocat.cc/en/open-source-desktop-pet/): 448 KB–2.11 MB native macOS Swift, Windows Win32 C++17 & Linux GTK3 architecture deep dive with zero Electron/Tauri overhead
 - [用猫咪照片一键做桌面打字猫皮肤教程（中文）](https://kurocat.cc/typing-cat-skin-maker/): 本地浏览器零上传、抗阴影 CIE Lab 色彩聚类与贝塞尔轮廓拟合、7 动作试玩与 .kurocat 拖放导入完整教程
 - [Typing Cat Skin Maker: Turn Your Cat Photo into a Desktop Pet Skin (English)](https://kurocat.cc/en/typing-cat-skin-maker/): 100% local zero-upload browser photo-to-cat-skin maker with shadow-tolerant CIELAB clustering, 7 live poses & drag-and-drop .kurocat export
 - [KuroCat 常见问题与排障中心（中文 FAQ）](https://kurocat.cc/faq/): macOS 输入监控权限、Windows SmartScreen 与 SHA256SUMS 校验、Linux/统信 UOS、传猫照与 11 款插件、OBS 与 v1.10.0 游戏模式高频问答

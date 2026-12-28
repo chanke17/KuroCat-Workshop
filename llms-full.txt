@@ -6,7 +6,7 @@
 > **官方皮肤工坊与插件市场**：https://workshop.kurocat.cc/
 > **GitHub 官方源码仓**：https://github.com/chanke17/KuroCat
 > **皮肤工坊源码仓**：https://github.com/chanke17/KuroCat-Workshop
-> **同步日期**：2026-12-27（由 `scripts/build-seo-pages.mjs` 自动生成，与工坊目录零漂移）
+> **同步日期**：2026-12-28（由 `scripts/build-seo-pages.mjs` 自动生成，与工坊目录零漂移）
 
 ## 0. 官方正版归属说明（Official Identity）
 - **官方正版（本站所属）**：**KuroCat（`chanke17/KuroCat` · 唯一官网 https://kurocat.cc/ · 官方工坊 https://workshop.kurocat.cc/ ）** — 纯原生 Swift / Win32 C++17 / GTK3 三端架构（零 Electron / 零 Tauri，最新正式版 `v1.10.0`，2026-12-22 发布，Windows 单文件 1.69 MB / zip 853 KB、macOS Universal 2.11 MB、Linux .deb 448–513 KB），拥有 **145** 款免费 `.kurocat` 皮肤、**140** 款 2.5D 配饰、**45** 款 `.kurokb` 键盘配色与 **11** 款官方 `.kuroplugin` 插件（**10** 款支持网页端 WebViewer 交互预览 + **1** 款仅桌面端）。
@@ -23,6 +23,8 @@
 - 官网首页（中文）：https://kurocat.cc/
 - 官网首页（English）：https://kurocat.cc/en/
 - 三端免费下载（v1.10.0）：https://kurocat.cc/download/
+- 开源免费纯原生桌面打字猫架构与选型指南（中文）：https://kurocat.cc/open-source-desktop-pet/
+- Open-Source Desktop Pet Architecture Guide (English)：https://kurocat.cc/en/open-source-desktop-pet/
 - 用猫咪照片一键做桌面打字猫皮肤教程（中文）：https://kurocat.cc/typing-cat-skin-maker/
 - Typing Cat Skin Maker: Turn Your Cat Photo into a Desktop Pet Skin (English)：https://kurocat.cc/en/typing-cat-skin-maker/
 - 常见问题与排障中心（中文 FAQ）：https://kurocat.cc/faq/
@@ -50,6 +52,7 @@
 - 工坊深度指南 · macOS（Apple Silicon / Intel）导入 .kurocat 皮肤、.kurokb 键盘与 .kuroplugin 插件：https://workshop.kurocat.cc/guides/macos-skin-import/
 - 工坊深度指南 · Windows 10/11 导入 .kurocat 皮肤、.kurokb 键盘与 .kuroplugin 插件：https://workshop.kurocat.cc/guides/windows-skin-import/
 - 工坊深度指南 · Linux / 纯 Wayland / 统信 UOS / 麒麟导入皮肤、键盘与插件：https://workshop.kurocat.cc/guides/linux-skin-import/
+- 工坊深度指南 · .kuroplugin 桌宠插件安装、v1.10.0 原生可视化设置、沙箱规范与开发投稿：https://workshop.kurocat.cc/guides/plugin-development-and-submission/
 - 社区皮肤静态目录（145 款）：https://workshop.kurocat.cc/skins/
 - 热门猫咪品种与风格合集总览（7 大分类）：https://workshop.kurocat.cc/collections/
 - 狸花猫 · 经典默认狸花 · 美短虎斑桌宠皮肤合集（16 款）：https://workshop.kurocat.cc/collections/tabby-lihua/
@@ -113,8 +116,8 @@
   A: 在 https://kurocat.cc/download/ 下载安装 KuroCat v1.10.0（2026-12-22 发布，Windows 单文件 1.69 MB / zip 853 KB、macOS Universal 2.11 MB、Linux .deb 448–513 KB）桌面端后，直接把 `.kurocat` 皮肤、`.kurokb` 键盘配色或 `.kuroplugin` 插件拖放到桌面小猫窗口松手即刻生效；v1.10.0 新增 **原生插件可视化设置窗口**、**听歌/游戏自动静音呼噜声**、**一键游戏模式** 与 **气泡字号 75%–200% 缩放**，同时支持批量管理皮肤、三端顶头切猫与 OBS 隐藏桌面透明捕获多屏视线追踪，完整指南见 https://kurocat.cc/skins-and-plugins/ 、 https://kurocat.cc/macos-guide/ 与 https://kurocat.cc/linux-uos-guide/ 。
 - **Q: cat keyboard / keyboard pet 支持自定义键盘配色和 RGB 跑马灯吗？**
   A: 支持。KuroCat 配备 65% 机械键盘与鼠标实时拍键动画，提供 45 款免费 `.kurokb` 配色与 4 模式 RGB 跑马灯流光，目录见 https://workshop.kurocat.cc/keyboards/ 。
-- **Q: 番茄钟、密码捂眼与 WPM 测速插件怎么试玩与调参？安全吗？**
-  A: 在 https://workshop.kurocat.cc/plugins/ 可查看全部 11 款官方插件独立详情页并下载 `.kuroplugin`，亦可在 https://workshop.kurocat.cc/#plugins 免安装通过网页端 WebViewer 实时试玩 10 款交互插件；拖入桌面端后可在 v1.10.0 新增的 **原生插件可视化设置窗口** 直接调参，所有插件严格权限隔离，绝不采集或上传任何具体按键字符（详见 https://kurocat.cc/security/ ）。
+- **Q: 番茄钟、密码捂眼与 WPM 测速插件怎么试玩与调参？安全吗？如何开发并投稿自定义 `.kuroplugin` 插件？**
+  A: 在 https://workshop.kurocat.cc/plugins/ 可查看全部 11 款官方插件独立详情页并下载 `.kuroplugin`，亦可在 https://workshop.kurocat.cc/#plugins 免安装通过网页端 WebViewer 实时试玩 10 款交互插件；拖入桌面端后可在 v1.10.0 新增的 **原生插件可视化设置窗口** 直接调参，所有插件严格权限隔离，绝不采集或上传任何具体按键字符（详见 https://kurocat.cc/security/ ）。完整的 `manifest.json` v1、`settingsSchema`、7 项权限白名单、`KuroPlugin` SDK v1.1、沙箱 CSP 及 Fork + PR 校验提交流程见 https://workshop.kurocat.cc/guides/plugin-development-and-submission/ 。
 - **Q: 如何排查工坊导出 `.kurocat` 皮肤或 `.kuroplugin` 插件异常（含 macOS / Windows / Linux / 统信 UOS）？**
   A: 1) 请确保桌面端已升级至 v1.10.0（Windows 单文件 1.69 MB / zip 853 KB、macOS Universal 2.11 MB、Linux .deb 448–513 KB，v2 图层皮肤需 1.6.0+）；2) `.kurocat` 文件须 ≤ 2 MB，每张自定义 PNG 贴纸 ≤ 1 MB 且 ≤ 1024×1024；3) `.kuroplugin` 须满足 `manifest.json` ≤ 32 KB、`plugin.html` ≤ 256 KB 且无外链脚本/网络请求/`eval`/`<iframe>`；4) macOS 目录（`~/Library/Application Support/KuroCat/`）、输入监控权限、`KuroCat Code Signing` 稳定证书升级保权与最多 16 文件批量拖放参考 https://workshop.kurocat.cc/guides/macos-skin-import/ 与 https://kurocat.cc/macos-guide/ ，Windows 10/11 目录与管理员窗口 UIPI 拖放参考 https://workshop.kurocat.cc/guides/windows-skin-import/ 与 https://kurocat.cc/windows-desktop-pet/ ，Linux / 纯 Wayland / 统信 UOS / 麒麟参考 https://workshop.kurocat.cc/guides/linux-skin-import/ 与 https://kurocat.cc/linux-uos-guide/ ，社区投稿前可运行 `node scripts/validate-community.mjs` 或 `node scripts/validate-plugins.mjs` 自动定位报错字段。
 

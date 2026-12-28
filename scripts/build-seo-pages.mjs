@@ -19,7 +19,7 @@ const SITEMAP_MAIN_PATH = path.join(ROOT, "sitemap-main.xml");
 const LLMS_TXT_PATH = path.join(ROOT, "llms.txt");
 const LLMS_FULL_TXT_PATH = path.join(ROOT, "llms-full.txt");
 const TODAY = new Date().toISOString().slice(0, 10);
-const TITLE_FREEZE_UNTIL = "2026-12-28";
+const TITLE_FREEZE_UNTIL = "2026-12-29";
 
 // Track existing sitemap <lastmod> and write files only updating lastmod when content actually changes
 const existingLastmod = new Map();
@@ -1014,7 +1014,7 @@ const navBar = `<nav aria-label="站点导航" style="font-size:14px;margin-bott
 
 const footerBar = `<footer style="margin-top:32px;padding-top:16px;border-top:1px solid #e7dfd5;font-size:13px;color:#6e655f;line-height:1.8;">
       <p style="margin:0 0 8px;color:#2b2623;"><strong>${ENTITY_TITLE_ZH}</strong> · ${esc(ENTITY_TITLE_EN)}</p>
-      <p style="margin:0 0 10px;"><a href="https://kurocat.cc/">KuroCat 官网</a> · <a href="https://kurocat.cc/download/">下载 KuroCat</a> · <a href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a> · <a href="https://kurocat.cc/en/">KuroCat Official Website</a> · <a href="https://kurocat.cc/en/custom-cat-skins/">Custom Cat Skins (EN)</a> · <a href="https://kurocat.cc/typing-cat-skin-maker/">传猫照做打字猫皮肤教程</a> · <a href="https://kurocat.cc/en/typing-cat-skin-maker/">Typing Cat Skin Maker (EN)</a> · <a href="https://kurocat.cc/desktop-pet-guide/">轻量开源桌宠选型指南</a> · <a href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题</a> · <a href="https://kurocat.cc/windows-desktop-pet/">Windows 10/11 桌宠指南</a> · <a href="https://kurocat.cc/en/windows-desktop-pet/">Windows Pet Guide (EN)</a> · <a href="https://kurocat.cc/macos-guide/">macOS 使用指南</a> · <a href="https://kurocat.cc/linux-wayland-desktop-pet/">Linux 纯 Wayland 桌宠指南</a> · <a href="https://kurocat.cc/en/linux-wayland-desktop-pet/">Linux Wayland Pet Guide (EN)</a> · <a href="https://kurocat.cc/linux-uos-guide/">Linux / 统信 UOS 指南</a> · <a href="https://kurocat.cc/obs-guide/">OBS 直播指南</a> · <a href="https://kurocat.cc/faq/">常见问题 FAQ</a> · <a href="https://kurocat.cc/en/faq/">FAQ (EN)</a> · <a href="https://kurocat.cc/security/">隐私安全</a> · <a href="/guides/photo-to-cat-skin/">传猫照制作皮肤指南</a> · <a href="/guides/keyboards-and-accessories/">键盘与配饰搭配指南</a> · <a href="/guides/obs-stream-overlay/">OBS 直播桌宠教程</a> · <a href="/guides/macos-skin-import/">macOS 皮肤与插件导入教程</a> · <a href="/guides/windows-skin-import/">Windows 皮肤与插件导入教程</a> · <a href="/guides/linux-skin-import/">Linux / Wayland 皮肤与插件导入教程</a> · <a href="/collections/">热门猫咪品种合集</a> · <a href="/plugins/">官方插件市场 (${plugins.length})</a> · <a href="/">皮肤工坊首页</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/chanke17/KuroCat" rel="noopener">GitHub: chanke17/KuroCat</a> · <a href="https://chanke17.itch.io/kurocat" rel="noopener">itch.io</a> · <a href="https://www.oschina.net/p/kurocat-native" rel="noopener">OSCHINA</a> · <a href="https://www.bilibili.com/video/BV1S6UCzyEVk/" rel="noopener">Bilibili</a> · <a href="https://github.com/chanke17/KuroCat-Workshop/issues" rel="noopener">问题反馈与投稿支持</a> · <a href="https://github.com/chanke17/KuroCat-Workshop/blob/main/LICENSE" rel="noopener">MITNC-1.0 License</a></p>
+      <p style="margin:0 0 10px;"><a href="https://kurocat.cc/">KuroCat 官网</a> · <a href="https://kurocat.cc/download/">下载 KuroCat</a> · <a href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a> · <a href="https://kurocat.cc/en/">KuroCat Official Website</a> · <a href="https://kurocat.cc/en/custom-cat-skins/">Custom Cat Skins (EN)</a> · <a href="https://kurocat.cc/open-source-desktop-pet/">开源纯原生桌宠架构指南</a> · <a href="https://kurocat.cc/en/open-source-desktop-pet/">Open-Source Desktop Pet (EN)</a> · <a href="https://kurocat.cc/typing-cat-skin-maker/">传猫照做打字猫皮肤教程</a> · <a href="https://kurocat.cc/en/typing-cat-skin-maker/">Typing Cat Skin Maker (EN)</a> · <a href="https://kurocat.cc/desktop-pet-guide/">轻量开源桌宠选型指南</a> · <a href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题</a> · <a href="https://kurocat.cc/windows-desktop-pet/">Windows 10/11 桌宠指南</a> · <a href="https://kurocat.cc/en/windows-desktop-pet/">Windows Pet Guide (EN)</a> · <a href="https://kurocat.cc/macos-guide/">macOS 使用指南</a> · <a href="https://kurocat.cc/linux-wayland-desktop-pet/">Linux 纯 Wayland 桌宠指南</a> · <a href="https://kurocat.cc/en/linux-wayland-desktop-pet/">Linux Wayland Pet Guide (EN)</a> · <a href="https://kurocat.cc/linux-uos-guide/">Linux / 统信 UOS 指南</a> · <a href="https://kurocat.cc/obs-guide/">OBS 直播指南</a> · <a href="https://kurocat.cc/faq/">常见问题 FAQ</a> · <a href="https://kurocat.cc/en/faq/">FAQ (EN)</a> · <a href="https://kurocat.cc/security/">隐私安全</a> · <a href="/guides/photo-to-cat-skin/">传猫照制作皮肤指南</a> · <a href="/guides/keyboards-and-accessories/">键盘与配饰搭配指南</a> · <a href="/guides/obs-stream-overlay/">OBS 直播桌宠教程</a> · <a href="/guides/macos-skin-import/">macOS 皮肤与插件导入教程</a> · <a href="/guides/windows-skin-import/">Windows 皮肤与插件导入教程</a> · <a href="/guides/linux-skin-import/">Linux / Wayland 皮肤与插件导入教程</a> · <a href="/guides/plugin-development-and-submission/">.kuroplugin 插件开发与投稿指南</a> · <a href="/collections/">热门猫咪品种合集</a> · <a href="/plugins/">官方插件市场 (${plugins.length})</a> · <a href="/">皮肤工坊首页</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/chanke17/KuroCat" rel="noopener">GitHub: chanke17/KuroCat</a> · <a href="https://chanke17.itch.io/kurocat" rel="noopener">itch.io</a> · <a href="https://www.oschina.net/p/kurocat-native" rel="noopener">OSCHINA</a> · <a href="https://www.bilibili.com/video/BV1S6UCzyEVk/" rel="noopener">Bilibili</a> · <a href="https://github.com/chanke17/KuroCat-Workshop/issues" rel="noopener">问题反馈与投稿支持</a> · <a href="https://github.com/chanke17/KuroCat-Workshop/blob/main/LICENSE" rel="noopener">MITNC-1.0 License</a></p>
       <div class="disambig-box" aria-label="官方归属与纯原生架构说明">
         <p><strong>官方正版归属声明：</strong>本站 <code>workshop.kurocat.cc</code> 是纯原生跨平台桌面互动小猫 <strong>KuroCat（<code>chanke17/KuroCat</code> · 唯一官网 <a href="https://kurocat.cc/">kurocat.cc</a>）</strong>的唯一官方皮肤工坊与插件市场，采用 macOS Swift / Windows Win32 C++17 / Linux GTK3 三端纯原生架构（零 Electron / 零 Tauri，最新 ${LATEST_VERSION_LABEL} 于 ${LATEST_RELEASE_DATE} 发布，${LATEST_VERSION_SIZES}）。</p>
         <p>本站全部 ${skins.length} 款免费 <code>.kurocat</code> 皮肤、${accessories.length} 款 2.5D 配饰、${keyboards.length} 款 <code>.kurokb</code> 键盘配色与 ${plugins.length} 款 <code>.kuroplugin</code> 插件均免登录开放下载；请始终认准唯一官网 <a href="https://kurocat.cc/">KuroCat 官网</a> 与 <a href="https://github.com/chanke17/KuroCat" rel="noopener">GitHub: chanke17/KuroCat</a>。</p>
@@ -1290,6 +1290,9 @@ writeHtmlTracked(
       <a class="sub" href="https://kurocat.cc/windows-desktop-pet/">Windows 10/11 桌宠指南</a>
       <a class="sub" href="https://kurocat.cc/en/windows-desktop-pet/">Windows Pet Guide (EN)</a>
       <a class="sub" href="/guides/linux-skin-import/">Linux / Wayland 皮肤与插件导入教程</a>
+      <a class="sub" href="/guides/plugin-development-and-submission/">.kuroplugin 插件开发与投稿指南</a>
+      <a class="sub" href="https://kurocat.cc/open-source-desktop-pet/">开源纯原生桌宠架构指南</a>
+      <a class="sub" href="https://kurocat.cc/en/open-source-desktop-pet/">Open-Source Desktop Pet (EN)</a>
       <a class="sub" href="https://kurocat.cc/linux-wayland-desktop-pet/">Linux 纯 Wayland 桌宠指南</a>
       <a class="sub" href="https://kurocat.cc/en/linux-wayland-desktop-pet/">Linux Wayland Guide (EN)</a>
       <a class="sub" href="https://kurocat.cc/skins-and-plugins/">皮肤换装与 ${LATEST_VERSION_LABEL} 插件指南</a>
@@ -1428,6 +1431,9 @@ writeHtmlTracked(
       <a class="sub" href="https://kurocat.cc/typing-cat-skin-maker/">传猫照做打字猫皮肤教程</a>
       <a class="sub" href="https://kurocat.cc/en/typing-cat-skin-maker/">Typing Cat Skin Maker (EN)</a>
       <a class="sub" href="https://kurocat.cc/desktop-pet-guide/">轻量开源桌宠选型指南</a>
+      <a class="sub" href="https://kurocat.cc/open-source-desktop-pet/">开源纯原生桌宠架构指南</a>
+      <a class="sub" href="https://kurocat.cc/en/open-source-desktop-pet/">Open-Source Desktop Pet (EN)</a>
+      <a class="sub" href="/guides/plugin-development-and-submission/">.kuroplugin 插件开发与投稿指南</a>
       <a class="sub" href="/guides/macos-skin-import/">macOS 皮肤与插件导入教程</a>
       <a class="sub" href="https://kurocat.cc/windows-desktop-pet/">Windows 10/11 桌宠指南</a>
       <a class="sub" href="/guides/windows-skin-import/">Windows 皮肤与插件导入教程</a>
@@ -1545,7 +1551,9 @@ for (const c of skinCollections) {
       <a class="sub" href="https://kurocat.cc/en/custom-cat-skins/">Custom Cat Skins (EN)</a>
       <a class="sub" href="https://kurocat.cc/typing-cat-skin-maker/">传猫照做打字猫皮肤教程</a>
       <a class="sub" href="https://kurocat.cc/desktop-pet-guide/">轻量桌宠选型指南</a>
+      <a class="sub" href="https://kurocat.cc/open-source-desktop-pet/">开源纯原生桌宠架构指南</a>
       <a class="sub" href="/plugins/">搭配 ${plugins.length} 款官方 .kuroplugin 插件</a>
+      <a class="sub" href="/guides/plugin-development-and-submission/">.kuroplugin 插件开发与投稿指南</a>
       <a class="sub" href="https://kurocat.cc/windows-desktop-pet/">Windows 10/11 指南</a>
       <a class="sub" href="/guides/windows-skin-import/">Windows 导入皮肤教程</a>
       <a class="sub" href="https://kurocat.cc/macos-guide/">macOS 使用指南</a>
@@ -2011,6 +2019,9 @@ writeHtmlTracked(
       <a class="sub" href="https://kurocat.cc/windows-desktop-pet/">Windows 10/11 桌宠指南</a>
       <a class="sub" href="/guides/linux-skin-import/">Linux / Wayland 皮肤与插件导入教程</a>
       <a class="sub" href="https://kurocat.cc/linux-wayland-desktop-pet/">Linux 纯 Wayland 桌宠指南</a>
+      <a class="sub" href="https://kurocat.cc/open-source-desktop-pet/">开源纯原生桌宠架构指南</a>
+      <a class="sub" href="https://kurocat.cc/en/open-source-desktop-pet/">Open-Source Desktop Pet (EN)</a>
+      <a class="sub" href="/guides/plugin-development-and-submission/">.kuroplugin 插件开发与投稿指南</a>
     </div>
     <section class="collection-strip" aria-labelledby="acc-guide-heading">
       <h2 id="acc-guide-heading">4 大随动锚点分布与 ${LATEST_VERSION_LABEL} 三端拖拽导入指引</h2>
@@ -2159,6 +2170,9 @@ writeHtmlTracked(
       <a class="sub" href="https://kurocat.cc/windows-desktop-pet/">Windows 10/11 桌宠指南</a>
       <a class="sub" href="/guides/linux-skin-import/">Linux / Wayland 导入 .kurokb 教程</a>
       <a class="sub" href="https://kurocat.cc/linux-wayland-desktop-pet/">Linux 纯 Wayland 桌宠指南</a>
+      <a class="sub" href="https://kurocat.cc/open-source-desktop-pet/">开源纯原生桌宠架构指南</a>
+      <a class="sub" href="https://kurocat.cc/en/open-source-desktop-pet/">Open-Source Desktop Pet (EN)</a>
+      <a class="sub" href="/guides/plugin-development-and-submission/">.kuroplugin 插件开发与投稿指南</a>
     </div>
     <section class="collection-strip" aria-labelledby="kb-guide-heading">
       <h2 id="kb-guide-heading">.kurokb 拖拽换肤、4 模式 RGB 流光与 ${LATEST_VERSION_LABEL} 黄金插件搭配</h2>
@@ -2334,8 +2348,11 @@ writeHtmlTracked(
     <p class="lead">本插件市场隶属于 <strong>${ENTITY_TITLE_ZH}</strong>（${esc(ENTITY_TITLE_EN)}），为 <a href="https://kurocat.cc/">KuroCat 官网</a> 纯原生桌面端 <code>chanke17/KuroCat</code>（最新 <strong>${LATEST_VERSION_LABEL}</strong>：${LATEST_VERSION_HIGHLIGHT}）提供完整的 <code>.kuroplugin</code> 扩展插件生态。当前共收录 <strong>${plugins.length} 款官方免费插件</strong>（<strong>${webPreviewPluginCount} 款支持网页端 WebViewer 实时真猫交互预览 + ${desktopOnlyPluginCount} 款仅桌面端原生联动示例</strong>），涵盖 <strong>贴边探头、摸耳弹跳、音乐律动、说话张嘴、番茄钟、密码捂眼、连击特效与 WPM 测速、大小写提示、悬停半透、换肤剧场与应用换装</strong>，下载后直接拖放到桌面小猫窗口即可联动生效；使用与选型指南见 <a href="https://kurocat.cc/skins-and-plugins/">KuroCat 皮肤与插件指南</a>、<a href="https://kurocat.cc/desktop-pet-guide/">轻量开源桌宠选型指南</a> 与 <a href="https://kurocat.cc/en/custom-cat-skins/">Custom Cat Skins Guide (EN)</a>。</p>
     <div class="cta-row">
       <a class="cta" href="/#plugins">进入网页端 WebViewer 实时试玩（${webPreviewPluginCount} 款）→</a>
+      <a class="sub" href="/guides/plugin-development-and-submission/">.kuroplugin 安装、可视化设置与开发投稿指南</a>
       <a class="sub" href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>
       <a class="sub" href="https://kurocat.cc/skins-and-plugins/">查看插件安装与可视化设置指南</a>
+      <a class="sub" href="https://kurocat.cc/open-source-desktop-pet/">开源纯原生桌宠架构指南</a>
+      <a class="sub" href="https://kurocat.cc/en/open-source-desktop-pet/">Open-Source Desktop Pet (EN)</a>
       <a class="sub" href="https://kurocat.cc/desktop-pet-guide/">轻量开源桌宠选型指南</a>
       <a class="sub" href="https://kurocat.cc/en/custom-cat-skins/">Custom Cat Skins (EN)</a>
       <a class="sub" href="https://kurocat.cc/typing-cat-skin-maker/">传猫照做打字猫皮肤教程</a>
@@ -2668,7 +2685,9 @@ for (let idx = 0; idx < plugins.length; idx++) {
           : `<a class="sub" href="/#plugins">浏览 ${webPreviewPluginCount} 款可网页试玩的官方插件 →</a>`
       }
       <a class="sub" href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>
+      <a class="sub" href="/guides/plugin-development-and-submission/">.kuroplugin 插件开发与投稿指南</a>
       <a class="sub" href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题指南</a>
+      <a class="sub" href="https://kurocat.cc/open-source-desktop-pet/">开源纯原生桌宠架构指南</a>
       <a class="sub" href="/plugins/">返回全部 ${plugins.length} 款插件市场</a>
     </div>
     ${p.coverUrl ? `<figure style="margin:14px 0 18px;"><img class="plugin-preview" src="${esc(p.coverUrl)}" alt="${esc(pluginCoverAlt)}" width="540" height="360" decoding="async" fetchpriority="high" /><figcaption style="font-size:12.5px;color:#6e655f;margin-top:6px;">${esc(p.name)}（<code>${esc(p.slug)}.kuroplugin</code>）实机效果预览 · 拖入 KuroCat ${LATEST_VERSION_LABEL} 桌面端即刻启用。</figcaption></figure>` : ""}
@@ -2876,6 +2895,9 @@ const WORKSHOP_GUIDES = [
         <a class="pill" href="/guides/linux-skin-import/">Linux / Wayland 导入皮肤与插件教程 →</a>
         <a class="pill" href="https://kurocat.cc/linux-wayland-desktop-pet/">Linux 纯 Wayland 桌宠指南 →</a>
         <a class="pill" href="/plugins/">探索 ${plugins.length} 款官方 .kuroplugin 插件 →</a>
+        <a class="pill" href="/guides/plugin-development-and-submission/">.kuroplugin 插件开发与投稿指南 →</a>
+        <a class="pill" href="https://kurocat.cc/open-source-desktop-pet/">主站开源纯原生桌宠架构指南 →</a>
+        <a class="pill" href="https://kurocat.cc/en/open-source-desktop-pet/">Open-Source Desktop Pet (EN) →</a>
         <a class="pill" href="https://kurocat.cc/faq/">主站高频问答 FAQ →</a>
         <a class="pill" href="https://kurocat.cc/skins-and-plugins/">主站皮肤与插件全攻略 →</a>
       </div>
@@ -2989,6 +3011,9 @@ const WORKSHOP_GUIDES = [
         <a class="pill" href="/accessories/">全部 ${accessories.length} 款 2.5D 配饰 →</a>
         <a class="pill" href="/skins/">全部 ${skins.length} 款免费猫咪皮肤 →</a>
         <a class="pill" href="/plugins/">全部 ${plugins.length} 款官方 .kuroplugin 插件 →</a>
+        <a class="pill" href="/guides/plugin-development-and-submission/">.kuroplugin 插件开发与投稿指南 →</a>
+        <a class="pill" href="https://kurocat.cc/open-source-desktop-pet/">主站开源纯原生桌宠架构指南 →</a>
+        <a class="pill" href="https://kurocat.cc/en/open-source-desktop-pet/">Open-Source Desktop Pet (EN) →</a>
         <a class="pill" href="/guides/photo-to-cat-skin/">传猫照制作 .kurocat 皮肤指南 →</a>
         <a class="pill" href="https://kurocat.cc/typing-cat-skin-maker/">主站传猫照做打字猫教程 →</a>
         <a class="pill" href="/guides/obs-stream-overlay/">OBS 直播桌宠透明叠加教程 →</a>
@@ -3145,6 +3170,9 @@ const WORKSHOP_GUIDES = [
         <a class="pill" href="https://kurocat.cc/linux-wayland-desktop-pet/">Linux 纯 Wayland 桌宠指南 →</a>
         <a class="pill" href="/skins/">全部 ${skins.length} 款免费桌宠皮肤 →</a>
         <a class="pill" href="/plugins/">全部 ${plugins.length} 款官方 .kuroplugin 插件 →</a>
+        <a class="pill" href="/guides/plugin-development-and-submission/">.kuroplugin 插件开发与投稿指南 →</a>
+        <a class="pill" href="https://kurocat.cc/open-source-desktop-pet/">主站开源纯原生桌宠架构指南 →</a>
+        <a class="pill" href="https://kurocat.cc/en/open-source-desktop-pet/">Open-Source Desktop Pet (EN) →</a>
       </div>
     </section>`,
   },
@@ -3275,6 +3303,9 @@ const WORKSHOP_GUIDES = [
         <a class="pill" href="/skins/">全部 ${skins.length} 款免费 .kurocat 皮肤 →</a>
         <a class="pill" href="/keyboards/">全部 ${keyboards.length} 款 .kurokb 键盘主题 →</a>
         <a class="pill" href="/plugins/">全部 ${plugins.length} 款官方 .kuroplugin 插件 →</a>
+        <a class="pill" href="/guides/plugin-development-and-submission/">.kuroplugin 插件开发与投稿指南 →</a>
+        <a class="pill" href="https://kurocat.cc/open-source-desktop-pet/">主站开源纯原生桌宠架构指南 →</a>
+        <a class="pill" href="https://kurocat.cc/en/open-source-desktop-pet/">Open-Source Desktop Pet (EN) →</a>
         <a class="pill" href="/guides/photo-to-cat-skin/">传猫照制作 .kurocat 皮肤指南 →</a>
         <a class="pill" href="https://kurocat.cc/typing-cat-skin-maker/">主站传猫照做打字猫教程 →</a>
         <a class="pill" href="/guides/keyboards-and-accessories/">键盘与配饰搭配指南 →</a>
@@ -3414,6 +3445,9 @@ const WORKSHOP_GUIDES = [
         <a class="pill" href="/skins/">全部 ${skins.length} 款免费 .kurocat 皮肤 →</a>
         <a class="pill" href="/keyboards/">全部 ${keyboards.length} 款 .kurokb 键盘主题 →</a>
         <a class="pill" href="/plugins/">全部 ${plugins.length} 款官方 .kuroplugin 插件 →</a>
+        <a class="pill" href="/guides/plugin-development-and-submission/">.kuroplugin 插件开发与投稿指南 →</a>
+        <a class="pill" href="https://kurocat.cc/open-source-desktop-pet/">主站开源纯原生桌宠架构指南 →</a>
+        <a class="pill" href="https://kurocat.cc/en/open-source-desktop-pet/">Open-Source Desktop Pet (EN) →</a>
         <a class="pill" href="/guides/photo-to-cat-skin/">传猫照制作 .kurocat 皮肤指南 →</a>
         <a class="pill" href="https://kurocat.cc/typing-cat-skin-maker/">主站传猫照做打字猫教程 →</a>
         <a class="pill" href="/guides/keyboards-and-accessories/">键盘与配饰搭配指南 →</a>
@@ -3555,11 +3589,192 @@ const WORKSHOP_GUIDES = [
         <a class="pill" href="/skins/">全部 ${skins.length} 款免费 .kurocat 皮肤 →</a>
         <a class="pill" href="/keyboards/">全部 ${keyboards.length} 款 .kurokb 键盘主题 →</a>
         <a class="pill" href="/plugins/">全部 ${plugins.length} 款官方 .kuroplugin 插件 →</a>
+        <a class="pill" href="/guides/plugin-development-and-submission/">.kuroplugin 插件开发与投稿指南 →</a>
+        <a class="pill" href="https://kurocat.cc/open-source-desktop-pet/">主站开源纯原生桌宠架构指南 →</a>
+        <a class="pill" href="https://kurocat.cc/en/open-source-desktop-pet/">Open-Source Desktop Pet (EN) →</a>
         <a class="pill" href="/guides/photo-to-cat-skin/">传猫照制作 .kurocat 皮肤指南 →</a>
         <a class="pill" href="/guides/keyboards-and-accessories/">键盘与配饰搭配指南 →</a>
         <a class="pill" href="/guides/obs-stream-overlay/">OBS 直播桌宠透明叠加教程 →</a>
         <a class="pill" href="/guides/windows-skin-import/">Windows 10/11 皮肤与插件导入教程 →</a>
         <a class="pill" href="/guides/linux-skin-import/">Linux / Wayland 皮肤与插件导入教程 →</a>
+      </div>
+    </section>`,
+  },
+  {
+    slug: "plugin-development-and-submission",
+    url: "https://workshop.kurocat.cc/guides/plugin-development-and-submission/",
+    title: `.kuroplugin 插件安装、${LATEST_VERSION_LABEL} 原生可视化设置与开发投稿指南 · Plugin Development & Submission Guide | ${ENTITY_SHORT}`,
+    h1: `.kuroplugin 桌宠插件安装、${LATEST_VERSION_LABEL} 原生可视化设置、沙箱规范与开发投稿完整指南`,
+    metaDesc: `面向玩家与开发者的 KuroCat（chanke17/KuroCat · kurocat.cc）${LATEST_VERSION_LABEL} .kuroplugin 插件完全手册：涵盖全部 ${plugins.length} 款官方免费插件（${webPreviewPluginCount} 款网页端 WebViewer 试玩 + ${desktopOnlyPluginCount} 款桌面端）、${LATEST_VERSION_LABEL} 三端原生插件可视化设置窗口调参、manifest.json v1 与 settingsSchema 字段规范、7 项最小权限白名单、KuroPlugin SDK v1.1 接口及 Fork + PR 校验提交流程。`,
+    keywords: ".kuroplugin插件开发,KuroCat插件安装,KuroCat插件设置窗口,桌宠插件开发教程,KuroPlugin SDK,manifest.json settingsSchema,iframe sandbox CSP,KuroCat plugin development guide,desktop pet plugins,chanke17/KuroCat",
+    datePublished: "2026-12-28",
+    totalTime: "PT8M",
+    howToName: `如何安装、可视化配置、开发并向 KuroCat（chanke17/KuroCat）官方插件市场投稿 .kuroplugin 插件`,
+    howToDesc: `5 步掌握 .kuroplugin 插件下载与拖放安装、${LATEST_VERSION_LABEL} 原生可视化设置窗口调参、WebViewer 沙箱实时试玩、manifest.json + plugin.html 规范开发及本地 CLI 校验与 GitHub PR 投稿。`,
+    howToSteps: [
+      {
+        name: `下载 KuroCat ${LATEST_VERSION_LABEL} 并将官方 .kuroplugin 插件拖放到桌面小猫窗口`,
+        text: `前往 https://kurocat.cc/download/ 安装纯原生 chanke17/KuroCat ${LATEST_VERSION_LABEL}（${LATEST_VERSION_SIZES}），在 https://workshop.kurocat.cc/plugins/ 免费下载任意 .kuroplugin 插件包（${plugins.length} 款官方插件免登录直下），直接拖放到桌面运行中的小猫窗口松手即启用。`,
+        url: "https://kurocat.cc/download/",
+      },
+      {
+        name: `在 ${LATEST_VERSION_LABEL} 原生「插件设置…」可视化窗口启停与热重载调参`,
+        text: `在桌面端「设置 → 互动与系统」或右键/托盘「插件 🧩」菜单顶部点击「插件设置…」，通过 macOS AppKit / Windows Win32 / Linux GTK3 三端原生主从分栏界面启停插件、恢复默认、二次确认删除，并按 settingsSchema 动态生成的开关/滑块/下拉/颜色控件实时保存热重载（无需手改 plugins-state.json）。`,
+        url: "https://kurocat.cc/skins-and-plugins/",
+      },
+      {
+        name: "在插件市场 WebViewer 4 层预览舞台零安装试玩或核查权限清单",
+        text: `访问 https://workshop.kurocat.cc/#plugins 点击「展开全部插件」多选插件并拖拽到小猫身上实时叠加体验（${webPreviewPluginCount} 款支持网页端沙箱试玩，${desktopOnlyPluginCount} 款桌面端专属示例清晰标明 requiredNativeCapabilities），也可进入各插件独立详情页核查权限白名单与参数清单。`,
+        url: "https://workshop.kurocat.cc/plugins/",
+      },
+      {
+        name: "按 .kuroplugin v1 规范编写 manifest.json 与 plugin.html（或使用内置「制作插件包」）",
+        text: "在 community-plugins/<slug>/ 下创建 manifest.json（≤ 32 KB，formatVersion: 1，id 与目录名一致，声明 7 项白名单内的最小权限与 settingsSchema）和 plugin.html（≤ 256 KB，零外链与网络请求，接入 KuroPlugin SDK v1.1 生命周期与事件回调），或直接在插件市场「制作插件包」工具可视化生成并即时校验。",
+        url: "https://workshop.kurocat.cc/#plugins",
+      },
+      {
+        name: "运行本地校验脚本同步索引并提交 Fork + Pull Request",
+        text: "请勿手动编辑 community-plugins/index.json：先运行 node scripts/build-plugin-index.mjs 同步索引，再执行 node scripts/validate-plugins.mjs && node scripts/build-plugin-index.mjs --check 确认零报错、零差异后提交 PR 至 chanke17/KuroCat-Workshop，CI 自动复检并通过人工代码审查后即可上架。",
+        url: "https://github.com/chanke17/KuroCat-Workshop/tree/main/community-plugins",
+      },
+    ],
+    faqs: [
+      {
+        q: `如何在 KuroCat ${LATEST_VERSION_LABEL} 安装并配置 .kuroplugin 插件？还需要手动修改 JSON 文件吗？`,
+        a: `不需要手改 JSON。在 https://kurocat.cc/download/ 升级至纯原生 KuroCat ${LATEST_VERSION_LABEL} 后，从 https://workshop.kurocat.cc/plugins/ 免费下载任意 .kuroplugin 文件并直接拖放到桌面小猫窗口松手即启用；随后在「设置 → 互动与系统」或右键/托盘「插件 🧩」菜单顶部点击「插件设置…」，即可在三端原生主从分栏可视化窗口中一键开关、恢复默认、删除插件并依据 settingsSchema 动态控件实时调参热重载（无 schema 的插件也提供安全原始键回退编辑），详细图文见 https://kurocat.cc/skins-and-plugins/ 。`,
+      },
+      {
+        q: "KuroCat 网页端 WebViewer 与桌面端如何保障 .kuroplugin 插件隐私安全？插件能读取我打的密码吗？",
+        a: "不能。宿主严格按 7 项最小权限白名单分发脱敏信号（events:typing-rhythm、events:hover、events:password-state、events:capslock、events:skin-swap、overlay:render、cat:visual-state），绝不向插件暴露明文按键字符或原始键码；网页端预览运行在 <iframe sandbox=\"allow-scripts\">（不授予 allow-same-origin）中，并在可信壳最先注入严格 CSP（default-src 'none'，禁止外链与网络请求），密码体验框始终由可信宿主 DOM 原生渲染且绝不放入插件 iframe，详见 https://kurocat.cc/security/ 。",
+      },
+      {
+        q: "开发一个 .kuroplugin v1 插件需要哪些文件和大小限制？",
+        a: "按 plugin-schema.js 与 scripts/validate-plugins.mjs 实测规范：每款插件独立放在 community-plugins/<slug>/ 目录（slug 为 2–49 位小写字母/数字/连字符且必须与 manifest.id 一致），包含必填 manifest.json（≤ 32 KB，formatVersion 严格等于 1）、支持网页预览时必填 plugin.html（≤ 256 KB，须声明 overlay:render 权限且通过静态安全检查），以及可选的单个预览图 preview.{png,gif,webp,jpg,jpeg}（≤ 5 MB）和说明文档 README.md（≤ 64 KB）；目录内不可放入未允许的额外文件。",
+      },
+      {
+        q: "为什么 app-focus-mood 插件标为「仅桌面端」？如何声明仅桌面端插件？",
+        a: "因为浏览器沙箱无法读取操作系统当前前台应用进程名或 Bundle ID。按 plugin-schema.js 规范，依赖系统原生能力的插件可在 manifest.json 中设置 webPreview.supported = false，同时提供非空中文 reason（≤ 260 字）、英文 reasonEn（≤ 320 字符）以及 1–10 项已知能力 requiredNativeCapabilities（例如 os:active-window-process、os:frontmost-app-bundle-id、desktop:auto-skin-switcher、desktop:always-on-top、desktop:global-shortcut、desktop:system-tray、os:media-session），参考 https://workshop.kurocat.cc/plugins/app-focus-mood/ 。",
+      },
+      {
+        q: "settingsSchema 支持哪些可视化控件类型？如何让某些参数只在特定模式下显示？",
+        a: "settingsSchema 最多支持 24 个配置项，且每个 key 必须与 defaultConfig 一一对应：type 支持 boolean、number（须提供 min < max，可选 step、unit、widget: \"duration\" 时长预设与 1–10 项 presets）、select（2–12 项含 value/label/labelEn 的 options）与 color（#RGB 自动归一化为 6 位 #RRGGBB）；group 支持 \"main\" 或 \"appearance\"（外观组默认折叠）；visibleWhen 支持 { key, equals } 或 { key, in: [...] } 实现按模式动态显隐参数（例如番茄钟插件 https://workshop.kurocat.cc/plugins/pomodoro-timer/ ）。",
+      },
+      {
+        q: "投稿社区插件 PR 前必须运行哪些本地校验命令？可以手动改 community-plugins/index.json 吗？",
+        a: "请勿手动编辑 community-plugins/index.json。新增或修改 community-plugins/<slug>/ 后，先运行 node scripts/build-plugin-index.mjs 自动同步生成索引，再运行 node scripts/validate-plugins.mjs && node scripts/build-plugin-index.mjs --check 确认所有清单字段、静态 HTML 安全规则与索引零差异，然后提交 Fork + Pull Request 至 chanke17/KuroCat-Workshop；GitHub Actions（Validate Community Plaza PR）会自动复检并经人工代码审查后合入上架。",
+      },
+    ],
+    renderBody: () => `
+    <p class="lead">想给纯原生 <strong>chanke17/KuroCat ${LATEST_VERSION_LABEL}</strong> 桌面打字猫装上番茄钟、隐私捂眼、WPM 测速、摸耳弹跳或自己写一款 <code>.kuroplugin</code> 社区扩展？本指南严格对照工坊真实源码（<code>plugin-schema.js</code>、<code>plugin-sdk.js</code>、<code>plugin-viewer.js</code>、<code>scripts/validate-plugins.mjs</code> 与 <code>community-plugins/</code> 清单）编写，零猜测完整覆盖 <strong>下载拖放安装 → ${LATEST_VERSION_LABEL} 三端原生插件可视化设置窗口调参 → WebViewer 沙箱检视 → <code>.kuroplugin</code> v1 开发规范与 CLI 校验 PR 投稿</strong>。系统架构与下载请同步查阅 <a href="https://kurocat.cc/skins-and-plugins/">主站皮肤与插件专题</a>、<a href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a> 与 <a href="https://kurocat.cc/open-source-desktop-pet/">开源纯原生桌宠架构指南</a>（<a href="https://kurocat.cc/en/open-source-desktop-pet/">English</a>）。</p>
+    <div class="cta-row">
+      <a class="cta" href="/plugins/">浏览全部 ${plugins.length} 款官方 .kuroplugin 插件 →</a>
+      <a class="sub" href="/#plugins">进入 WebViewer 4 层舞台实时试玩（${webPreviewPluginCount} 款）</a>
+      <a class="sub" href="https://kurocat.cc/skins-and-plugins/">主站皮肤与插件专题指南</a>
+      <a class="sub" href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>
+      <a class="sub" href="https://kurocat.cc/open-source-desktop-pet/">开源纯原生桌宠架构指南</a>
+      <a class="sub" href="https://kurocat.cc/en/open-source-desktop-pet/">Open-Source Desktop Pet (EN)</a>
+      <a class="sub" href="https://kurocat.cc/security/">权限隔离与隐私安全架构</a>
+    </div>
+    <section class="detail-section" aria-labelledby="plugin-install-ui-heading">
+      <h2 id="plugin-install-ui-heading">1. 玩家速查：安装、启用与 ${LATEST_VERSION_LABEL} 原生「插件设置…」可视化调参</h2>
+      <ol class="clean-list">
+        <li><strong>安装或升级纯原生桌面端</strong>：前往 <a href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>（${LATEST_RELEASE_DATE} 发布，${LATEST_VERSION_SIZES}，零 Electron / 零 Tauri）。</li>
+        <li><strong>下载并拖放 <code>.kuroplugin</code> 即刻生效</strong>：在 <a href="/plugins/">官方插件市场</a> 或下方任意一款插件详情页免费下载 <code>&lt;slug&gt;.kuroplugin</code>（免登录，全跨平台通用），直接拖放到桌面运行中的小猫窗口松手即安装启用。三端本地存储目录核验如下：
+          <ul>
+            <li><strong>macOS</strong>：<code>~/Library/Application Support/KuroCat/plugins/</code>（含 <code>.kuroplugin</code> 与 <code>plugins-state.json</code>，单包 ≤ 512 KB，详见 <a href="/guides/macos-skin-import/">macOS 导入教程</a>）</li>
+            <li><strong>Windows 10/11</strong>：<code>%APPDATA%\\KuroCat\\plugins\\</code>（右键/托盘「插件 → 打开插件目录」直达，详见 <a href="/guides/windows-skin-import/">Windows 导入教程</a>）</li>
+            <li><strong>Linux / 纯 Wayland / 统信 UOS</strong>：<code>~/.local/share/kurocat/plugins/</code>（<code>$XDG_DATA_HOME/kurocat/plugins</code>，详见 <a href="/guides/linux-skin-import/">Linux 导入教程</a>）</li>
+          </ul>
+        </li>
+        <li><strong>在 ${LATEST_VERSION_LABEL} 原生可视化设置窗口实时调参</strong>：在「设置 → 互动与系统」或右键/托盘 <strong>「插件 🧩」</strong> 菜单顶部点击 <strong>「插件设置…」</strong>，打开三端原生主从分栏界面（macOS AppKit / Windows DPI 适配可滚动 Win32 / Linux GTK3）：支持一键启停、恢复默认、带二次确认的删除插件，并依据 <code>settingsSchema</code> 自动生成开关、数值滑块、下拉选择、颜色选择器与分组控件实时保存热重载（无 schema 的插件自动回退原始配置键安全编辑），彻底告别手改 <code>plugins-state.json</code>。</li>
+        <li><strong>装前免下载在线检视与试玩</strong>：进入 <a href="/#plugins">WebViewer 4 层拖拽舞台</a>，点击右上角「展开全部插件」可同时叠装 <strong>${webPreviewPluginCount} 款支持网页预览的插件</strong>并实时调试参数；每款独立详情页也完整公开了该插件声明的最小权限列表、参数项范围与 GitHub 源码直链。</li>
+      </ol>
+    </section>
+    <section class="collection-strip" aria-labelledby="all-11-plugins-heading">
+      <h2 id="all-11-plugins-heading">2. 全部 ${plugins.length} 款官方免费 .kuroplugin 插件一览（1-hop 直达详情与下载）</h2>
+      <p class="lead" style="margin:0 0 12px;font-size:14px;">当前官方插件市场共收录 <strong>${plugins.length} 款免费开源 <code>.kuroplugin</code> 扩展</strong>（<strong>${webPreviewPluginCount} 款支持网页端 WebViewer 实时交互预览 + ${desktopOnlyPluginCount} 款桌面端专属原生示例</strong>），每款均可在源码目录直接审计 <code>manifest.json</code> 与 <code>plugin.html</code>：</p>
+      <div class="grid" style="margin-top:12px;">
+        ${plugins
+          .map((p) => {
+            const pThumb = p.coverUrl || "/assets/og-cover.png";
+            return `<article class="card"><img src="${esc(pThumb)}" alt="${esc(p.name)}（${esc(p.slug)}）— KuroCat 官方免费 .kuroplugin 插件预览" loading="lazy" decoding="async" width="240" height="160" /><span class="badge ${p.webPreviewSupported ? "badge-live" : ""}">${p.webPreviewSupported ? "WebViewer 实时试玩" : "仅桌面端示例"}</span><h3 style="font-size:15px;margin:4px 0 6px;"><a href="/plugins/${esc(p.slug)}/" style="text-decoration:none;">${esc(p.name)}（${esc(p.nameEn)}）</a></h3><p>v${esc(p.version)} · ${p.permissions.length} 项权限 · ${p.settingsSchema.length} 项可调参数</p><p class="card-desc">${esc(p.description.slice(0, 62))}${p.description.length > 62 ? "…" : ""}</p><a class="dl" href="/plugins/${esc(p.slug)}/">查看详情与下载 .kuroplugin →</a></article>`;
+          })
+          .join("\n        ")}
+      </div>
+    </section>
+    <section class="detail-section" aria-labelledby="plugin-spec-heading">
+      <h2 id="plugin-spec-heading">3. 开发者规范：.kuroplugin v1 目录结构、manifest.json、权限白名单与 settingsSchema</h2>
+      <p style="margin:0 0 10px;font-size:14px;color:#3d3632;">工坊插件市场采用与皮肤广场一致的独立子目录架构（<code>community-plugins/&lt;slug&gt;/</code>，<code>slug</code> 须匹配 <code>/^[a-z0-9][a-z0-9-]{1,48}$/</code> 并与 <code>manifest.id</code> 严格一致），并在网页端与 Node CLI 间共用同一份零依赖校验器 <code>plugin-schema.js</code>：</p>
+      <ul class="clean-list">
+        <li><strong>目录允许的文件与体积上限</strong>：
+          <ul>
+            <li><code>manifest.json</code>（<strong>必填</strong>，≤ <code>32 KB</code>）：须含 <code>formatVersion: 1</code>、<code>id</code>、<code>name</code>（≤ 40 字）、<code>nameEn</code>（≤ 60 字符）、语义化 <code>version</code>、<code>author</code>（≤ 40 字）、<code>authorUrl</code>（<code>http(s)://</code> 或空串 <code>""</code>）、<code>category</code>（<code>productivity</code> / <code>fx</code> / <code>visual</code> / <code>privacy</code> / <code>stream</code> 之一）、<code>description</code>（≤ 180 字）、<code>descriptionEn</code>（≤ 220 字符）、<code>tags</code> / <code>tagsEn</code>（1–6 项）、<code>permissions</code>、<code>defaultConfig</code>、<code>settingsSchema</code>、<code>webPreview</code>、<code>entry</code> 与真实日期 <code>createdAt</code>（<code>YYYY-MM-DD</code>）。</li>
+            <li><code>plugin.html</code>（支持网页预览时<strong>必填</strong>，≤ <code>256 KB</code>，且 <code>entry</code> 必须为 <code>"plugin.html"</code>）：单文件自包含内联 CSS/JS 浮层入口。</li>
+            <li><code>preview.{png,gif,webp,jpg,jpeg}</code>（可选，最多 1 个，≤ <code>5 MB</code>）与 <code>README.md</code>（可选，≤ <code>64 KB</code>）；禁止放入未允许的额外文件。</li>
+          </ul>
+        </li>
+        <li><strong>导出的单文件 <code>.kuroplugin</code> 封装格式</strong>：点击插件详情页下载或使用工坊 <a href="/#plugins">「展开全部插件 → 制作插件包」</a> 工具时，由 <code>packageKuroplugin()</code> 生成标准 UTF-8 JSON 包（包含 <code>format: "kuroplugin"</code>、<code>formatVersion: 1</code>、<code>packageType</code>、规范化 <code>manifest</code>、<code>pluginHtml</code>、<code>files</code> 与 <code>exportedAt</code>），可直接拖入桌面端或提交源码。</li>
+        <li><strong>7 项最小权限白名单（宿主绝不分发明文按键或原始键码）</strong>：
+          <ul>
+            <li><code>events:typing-rhythm</code>（脱敏打字节奏与速度）、<code>events:hover</code>（指针命中部位 <code>head</code> / <code>body</code> / <code>keyboard</code> / <code>mouse</code>）、<code>events:password-state</code>（宿主密码框活跃布尔态）、<code>events:capslock</code>（<code>unknown</code> / <code>on</code> / <code>off</code>）、<code>events:skin-swap</code>（猫咪换肤切换事件）、<code>overlay:render</code>（渲染沙箱浮层；网页预览与 <code>interactiveOverlay: true</code> 必填）、<code>cat:visual-state</code>（请求受控的透明度、隐私姿态、情绪与换肤转场）。</li>
+          </ul>
+        </li>
+        <li><strong>7 项桌面原生能力声明（仅桌面端插件）</strong>：若设置 <code>webPreview.supported: false</code>，须填写中英文原因（<code>reason</code> / <code>reasonEn</code>）并从已知白名单声明 1–10 项 <code>requiredNativeCapabilities</code>：<code>os:active-window-process</code>、<code>os:frontmost-app-bundle-id</code>、<code>desktop:auto-skin-switcher</code>、<code>desktop:always-on-top</code>、<code>desktop:global-shortcut</code>、<code>desktop:system-tray</code>、<code>os:media-session</code>（示例见 <a href="/plugins/app-focus-mood/">app-focus-mood</a>）。</li>
+        <li><strong><code>settingsSchema</code> 动态配置规范（最多 24 项，与 <code>defaultConfig</code> 严格一一对应）</strong>：支持 <code>boolean</code>、<code>number</code>（<code>min &lt; max</code>、可选 <code>step</code>、<code>unit</code>、<code>widget: "duration"</code> 及 1–10 项 <code>presets</code>）、<code>select</code>（2–12 项双语 <code>options</code>）与 <code>color</code>（<code>#RGB</code> 自动归一化为 <code>#RRGGBB</code>）；支持 <code>group</code>（<code>"main"</code> / <code>"appearance"</code>）分组与 <code>visibleWhen</code>（<code>equals</code> / <code>in</code>）条件显隐（完整示例见 <a href="/plugins/pomodoro-timer/">pomodoro-timer</a>）。</li>
+      </ul>
+    </section>
+    <section class="detail-section" aria-labelledby="plugin-sdk-security-heading">
+      <h2 id="plugin-sdk-security-heading">4. KuroPlugin SDK v1.1、网页沙箱 CSP 边界与 Fork + PR 本地校验提交</h2>
+      <ul class="clean-list">
+        <li><strong><code>KuroPlugin</code> SDK v1.1.0 核心接口（<code>plugin-sdk.js</code>，<code>protocolVersion: 1</code>）</strong>：
+          <ul>
+            <li>生命周期与同步：<code>KuroPlugin.onInit(cb)</code>（单会话严格仅触发一次，切换中英文不重跑）、<code>onConfigChange(cb)</code>、<code>onStateSync(cb)</code>（接收规范 <code>{ config, runtime, revision, source }</code> 快照）、<code>onLocaleChange(cb)</code>、<code>onResizeAck(cb)</code>。</li>
+            <li>事件订阅与交互控制：<code>KuroPlugin.onEvent(name, cb)</code>（支持 <code>typingBeat</code> / <code>mouseHover</code> / <code>passwordFocus</code> / <code>capsLock</code> / <code>skinSwap</code> 或 <code>*</code>）、<code>patchConfig(patch)</code>、<code>sendCommand(cmd, payload)</code>、<code>setCatState(patch)</code>、<code>requestResize({ width, height })</code>、<code>toast(msg)</code> 及只读查询 <code>getConfig()</code> / <code>getRuntime()</code> / <code>getRevision()</code> / <code>getManifest()</code> / <code>getLocale()</code> / <code>hasPermission(perm)</code>。</li>
+          </ul>
+        </li>
+        <li><strong>网页端沙箱隔离与静态安全拦截规则</strong>：
+          <ul>
+            <li>WebViewer 使用 <code>&lt;iframe sandbox="allow-scripts"&gt;</code>（<strong>严格不授予 <code>allow-same-origin</code></strong>），并在可信壳最先注入严格 CSP（<code>default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline';</code>），自动剥离 <code>&lt;meta http-equiv="refresh"&gt;</code> 与 <code>&lt;base&gt;</code>；密码体验框始终由宿主原生 DOM 渲染，绝不放入插件 iframe。</li>
+            <li><code>validatePluginHtmlContent()</code> 静态检查拦截：任意 <code>&lt;script src=...&gt;</code>、外部 <code>&lt;link href&gt;</code> / CSS <code>@import</code> / 远程 ES Module <code>import</code>、<code>fetch</code> / <code>XMLHttpRequest</code> / <code>WebSocket</code> / <code>EventSource</code> / <code>navigator.sendBeacon</code>、<code>eval</code> / <code>new Function</code>、<code>window.top</code> / <code>parent.document</code> / <code>document.cookie</code> / <code>document.domain</code>、<code>&lt;iframe&gt;</code> / <code>&lt;object&gt;</code> / <code>&lt;embed&gt;</code> 与 <code>location.href</code> / <code>window.open</code> 导航弹窗。静态检查为辅助屏障，社区 PR 均须经过人工代码审查。</li>
+          </ul>
+        </li>
+        <li><strong>Fork + Pull Request 投稿与必跑 CLI 校验（零手工修改 <code>index.json</code>）</strong>：
+          <ol class="clean-list">
+            <li>Fork <a href="https://github.com/chanke17/KuroCat-Workshop" rel="noopener">chanke17/KuroCat-Workshop</a> 并新增独立目录 <code>community-plugins/&lt;你的slug&gt;/</code>（放入 <code>manifest.json</code>、<code>plugin.html</code> 及可选预览图/说明）。</li>
+            <li>在仓库根目录运行 <code>node scripts/build-plugin-index.mjs</code> 自动重建 <code>community-plugins/index.json</code>（切勿手改）。</li>
+            <li>运行 <code>node scripts/validate-plugins.mjs &amp;&amp; node scripts/build-plugin-index.mjs --check</code> 确认全部校验通过且索引零差异。</li>
+            <li>提交 Pull Request，等待 GitHub Actions（<code>Validate Community Plaza PR</code>）自动复检与维护者代码审查，合入 <code>main</code> 后自动发布至官方插件市场与独立详情页（规范原文见 <a href="https://github.com/chanke17/KuroCat-Workshop/tree/main/community-plugins" rel="noopener">GitHub community-plugins 目录</a>）。</li>
+          </ol>
+        </li>
+      </ul>
+    </section>
+    <section class="detail-section" aria-labelledby="plugin-guide-en-heading" lang="en">
+      <h2 id="plugin-guide-en-heading">English Quick Guide: Install, Configure in v1.10.0, Build &amp; Submit <code>.kuroplugin</code> Add-ons</h2>
+      <p style="margin:0 0 8px;font-size:14px;color:#3d3632;">Extend native <strong>KuroCat ${LATEST_VERSION_LABEL}</strong> (macOS Swift Universal 2.11 MB, Windows Win32 C++17 1.69 MB exe / 853 KB zip, Linux GTK3 .deb 448–513 KB — see <a href="https://kurocat.cc/en/open-source-desktop-pet/">Open-Source Desktop Pet Architecture Guide (EN)</a>) with <strong>${plugins.length} free official <code>.kuroplugin</code> add-ons</strong> (${webPreviewPluginCount} live web-tryable in our sandboxed WebViewer + ${desktopOnlyPluginCount} desktop-only example) or publish your own via Pull Request.</p>
+      <ul class="clean-list">
+        <li><strong>Install &amp; Native Visual Settings (${LATEST_VERSION_LABEL})</strong>: Download any <code>.kuroplugin</code> from <a href="/plugins/">KuroCat Plugin Market</a> and drop it onto the running desktop cat window (saved under <code>~/Library/Application Support/KuroCat/plugins/</code> on macOS, <code>%APPDATA%\\KuroCat\\plugins\\</code> on Windows, or <code>~/.local/share/kurocat/plugins/</code> on Linux). Open <em>Plugin Settings…</em> from Settings or the tray <code>Plugins 🧩</code> menu to toggle, reset, delete, and hot-reload <code>settingsSchema</code> controls visually without hand-editing <code>plugins-state.json</code>.</li>
+        <li><strong>Privacy &amp; Sandbox Contract</strong>: The host never sends plaintext keystrokes or raw keycodes — only sanitized signals gated by 7 whitelisted permissions (<code>events:typing-rhythm</code>, <code>events:hover</code>, <code>events:password-state</code>, <code>events:capslock</code>, <code>events:skin-swap</code>, <code>overlay:render</code>, <code>cat:visual-state</code>). Web previews run inside <code>&lt;iframe sandbox="allow-scripts"&gt;</code> (no <code>allow-same-origin</code>) with a host-injected strict CSP (<code>default-src 'none'</code>).</li>
+        <li><strong>Build &amp; Submit via Fork + PR</strong>: Create <code>community-plugins/&lt;slug&gt;/manifest.json</code> (≤ 32 KB, <code>formatVersion: 1</code>) and <code>plugin.html</code> (≤ 256 KB, using <code>KuroPlugin</code> SDK v1.1.0), or package in-browser via <a href="/#plugins">Workshop Plugin Packager</a>. Before opening a PR, run <code>node scripts/build-plugin-index.mjs</code> followed by <code>node scripts/validate-plugins.mjs &amp;&amp; node scripts/build-plugin-index.mjs --check</code>. Download KuroCat at <a href="https://kurocat.cc/download/">kurocat.cc/download/</a> or explore <a href="https://kurocat.cc/en/custom-cat-skins/">${skins.length}+ Free Custom Cat Skins (EN)</a>.</li>
+      </ul>
+    </section>
+    <section class="collection-strip" aria-labelledby="plugin-guide-next-heading">
+      <h2 id="plugin-guide-next-heading">插件市场、三端导入教程与官方架构文档（1-hop 直达）</h2>
+      <div class="pill-row" style="margin:0;">
+        <a class="pill" href="/plugins/">全部 ${plugins.length} 款官方 .kuroplugin 插件 →</a>
+        <a class="pill" href="/#plugins">WebViewer 交互式插件试玩舞台 →</a>
+        <a class="pill" href="https://kurocat.cc/skins-and-plugins/">主站皮肤与插件专题指南 →</a>
+        <a class="pill" href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL} →</a>
+        <a class="pill" href="https://kurocat.cc/open-source-desktop-pet/">主站开源纯原生桌宠架构指南 →</a>
+        <a class="pill" href="https://kurocat.cc/en/open-source-desktop-pet/">Open-Source Desktop Pet Guide (EN) →</a>
+        <a class="pill" href="https://kurocat.cc/security/">零按键采集与沙箱隐私安全 →</a>
+        <a class="pill" href="https://kurocat.cc/faq/">主站常见问题 FAQ →</a>
+        <a class="pill" href="/guides/macos-skin-import/">macOS 皮肤与插件导入教程 →</a>
+        <a class="pill" href="/guides/windows-skin-import/">Windows 10/11 皮肤与插件导入教程 →</a>
+        <a class="pill" href="/guides/linux-skin-import/">Linux / Wayland 皮肤与插件导入教程 →</a>
+        <a class="pill" href="/guides/photo-to-cat-skin/">传猫照制作 .kurocat 皮肤指南 →</a>
+        <a class="pill" href="/guides/keyboards-and-accessories/">.kurokb 键盘与 ${accessories.length} 款配饰搭配指南 →</a>
+        <a class="pill" href="/guides/obs-stream-overlay/">OBS 直播桌宠透明叠加教程 →</a>
+        <a class="pill" href="/skins/">全部 ${skins.length} 款免费 .kurocat 皮肤 →</a>
       </div>
     </section>`,
   },
@@ -3763,11 +3978,14 @@ ${skinCollections
   - [macOS（Apple Silicon / Intel）导入 .kurocat 皮肤、.kurokb 键盘与 .kuroplugin 插件实操教程](https://workshop.kurocat.cc/guides/macos-skin-import/)
   - [Windows 10/11 导入 .kurocat 皮肤、.kurokb 键盘与 .kuroplugin 插件实操教程](https://workshop.kurocat.cc/guides/windows-skin-import/)
   - [Linux / 纯 Wayland / 统信 UOS / 银河麒麟导入 .kurocat 皮肤、.kurokb 键盘与 .kuroplugin 插件实操教程](https://workshop.kurocat.cc/guides/linux-skin-import/)
+  - [.kuroplugin 桌宠插件安装、${LATEST_VERSION_LABEL} 原生可视化设置、沙箱规范与开发投稿完整指南](https://workshop.kurocat.cc/guides/plugin-development-and-submission/)
 
 ## Official Main-Site Guides & Links (kurocat.cc)
 - [KuroCat 官网首页（中文）](https://kurocat.cc/): 纯原生跨平台自定义猫咪桌宠软件官方主页
 - [KuroCat Official Homepage (English)](https://kurocat.cc/en/): Native macOS, Windows & Linux desktop keyboard cat pet
 - [下载 KuroCat ${LATEST_VERSION_LABEL}](https://kurocat.cc/download/): ${LATEST_RELEASE_DATE} 发布，${LATEST_VERSION_SIZES}，含 macOS Homebrew Tap 与三端官方下载入口
+- [开源免费纯原生桌面打字猫架构与选型指南（中文）](https://kurocat.cc/open-source-desktop-pet/): 448 KB–2.11 MB 三端纯原生 Swift / Win32 C++17 / GTK3 架构详解（零 Electron / 零 Tauri）、MIT 开源验证与跨平台选型对比
+- [Open-Source Desktop Pet Architecture Guide (English)](https://kurocat.cc/en/open-source-desktop-pet/): 448 KB–2.11 MB native macOS Swift, Windows Win32 C++17 & Linux GTK3 architecture deep dive with zero Electron/Tauri overhead
 - [用猫咪照片一键做桌面打字猫皮肤教程（中文）](https://kurocat.cc/typing-cat-skin-maker/): 本地浏览器零上传、抗阴影 CIE Lab 色彩聚类与贝塞尔轮廓拟合、7 动作试玩与 .kurocat 拖放导入完整教程
 - [Typing Cat Skin Maker: Turn Your Cat Photo into a Desktop Pet Skin (English)](https://kurocat.cc/en/typing-cat-skin-maker/): 100% local zero-upload browser photo-to-cat-skin maker with shadow-tolerant CIELAB clustering, 7 live poses & drag-and-drop .kurocat export
 - [KuroCat 常见问题与排障中心（中文 FAQ）](https://kurocat.cc/faq/): macOS 输入监控权限、Windows SmartScreen 与 SHA256SUMS 校验、Linux/统信 UOS、传猫照与 11 款插件、OBS 与 v1.10.0 游戏模式高频问答
@@ -3852,6 +4070,8 @@ const llmsFullTxt = `# ${ENTITY_TITLE_ZH} — 完整 AI 知识库 / ${ENTITY_TIT
 - 官网首页（中文）：https://kurocat.cc/
 - 官网首页（English）：https://kurocat.cc/en/
 - 三端免费下载（${LATEST_VERSION_LABEL}）：https://kurocat.cc/download/
+- 开源免费纯原生桌面打字猫架构与选型指南（中文）：https://kurocat.cc/open-source-desktop-pet/
+- Open-Source Desktop Pet Architecture Guide (English)：https://kurocat.cc/en/open-source-desktop-pet/
 - 用猫咪照片一键做桌面打字猫皮肤教程（中文）：https://kurocat.cc/typing-cat-skin-maker/
 - Typing Cat Skin Maker: Turn Your Cat Photo into a Desktop Pet Skin (English)：https://kurocat.cc/en/typing-cat-skin-maker/
 - 常见问题与排障中心（中文 FAQ）：https://kurocat.cc/faq/
@@ -3879,6 +4099,7 @@ const llmsFullTxt = `# ${ENTITY_TITLE_ZH} — 完整 AI 知识库 / ${ENTITY_TIT
 - 工坊深度指南 · macOS（Apple Silicon / Intel）导入 .kurocat 皮肤、.kurokb 键盘与 .kuroplugin 插件：https://workshop.kurocat.cc/guides/macos-skin-import/
 - 工坊深度指南 · Windows 10/11 导入 .kurocat 皮肤、.kurokb 键盘与 .kuroplugin 插件：https://workshop.kurocat.cc/guides/windows-skin-import/
 - 工坊深度指南 · Linux / 纯 Wayland / 统信 UOS / 麒麟导入皮肤、键盘与插件：https://workshop.kurocat.cc/guides/linux-skin-import/
+- 工坊深度指南 · .kuroplugin 桌宠插件安装、${LATEST_VERSION_LABEL} 原生可视化设置、沙箱规范与开发投稿：https://workshop.kurocat.cc/guides/plugin-development-and-submission/
 - 社区皮肤静态目录（${skins.length} 款）：https://workshop.kurocat.cc/skins/
 - 热门猫咪品种与风格合集总览（${skinCollections.length} 大分类）：https://workshop.kurocat.cc/collections/
 ${skinCollections
@@ -3925,8 +4146,8 @@ ${plugins
   A: 在 https://kurocat.cc/download/ 下载安装 KuroCat ${LATEST_VERSION_LABEL}（${LATEST_RELEASE_DATE} 发布，${LATEST_VERSION_SIZES}）桌面端后，直接把 \`.kurocat\` 皮肤、\`.kurokb\` 键盘配色或 \`.kuroplugin\` 插件拖放到桌面小猫窗口松手即刻生效；${LATEST_VERSION_LABEL} 新增 **原生插件可视化设置窗口**、**听歌/游戏自动静音呼噜声**、**一键游戏模式** 与 **气泡字号 75%–200% 缩放**，同时支持批量管理皮肤、三端顶头切猫与 OBS 隐藏桌面透明捕获多屏视线追踪，完整指南见 https://kurocat.cc/skins-and-plugins/ 、 https://kurocat.cc/macos-guide/ 与 https://kurocat.cc/linux-uos-guide/ 。
 - **Q: cat keyboard / keyboard pet 支持自定义键盘配色和 RGB 跑马灯吗？**
   A: 支持。KuroCat 配备 65% 机械键盘与鼠标实时拍键动画，提供 ${keyboards.length} 款免费 \`.kurokb\` 配色与 4 模式 RGB 跑马灯流光，目录见 https://workshop.kurocat.cc/keyboards/ 。
-- **Q: 番茄钟、密码捂眼与 WPM 测速插件怎么试玩与调参？安全吗？**
-  A: 在 https://workshop.kurocat.cc/plugins/ 可查看全部 ${plugins.length} 款官方插件独立详情页并下载 \`.kuroplugin\`，亦可在 https://workshop.kurocat.cc/#plugins 免安装通过网页端 WebViewer 实时试玩 10 款交互插件；拖入桌面端后可在 ${LATEST_VERSION_LABEL} 新增的 **原生插件可视化设置窗口** 直接调参，所有插件严格权限隔离，绝不采集或上传任何具体按键字符（详见 https://kurocat.cc/security/ ）。
+- **Q: 番茄钟、密码捂眼与 WPM 测速插件怎么试玩与调参？安全吗？如何开发并投稿自定义 \`.kuroplugin\` 插件？**
+  A: 在 https://workshop.kurocat.cc/plugins/ 可查看全部 ${plugins.length} 款官方插件独立详情页并下载 \`.kuroplugin\`，亦可在 https://workshop.kurocat.cc/#plugins 免安装通过网页端 WebViewer 实时试玩 10 款交互插件；拖入桌面端后可在 ${LATEST_VERSION_LABEL} 新增的 **原生插件可视化设置窗口** 直接调参，所有插件严格权限隔离，绝不采集或上传任何具体按键字符（详见 https://kurocat.cc/security/ ）。完整的 \`manifest.json\` v1、\`settingsSchema\`、7 项权限白名单、\`KuroPlugin\` SDK v1.1、沙箱 CSP 及 Fork + PR 校验提交流程见 https://workshop.kurocat.cc/guides/plugin-development-and-submission/ 。
 - **Q: 如何排查工坊导出 \`.kurocat\` 皮肤或 \`.kuroplugin\` 插件异常（含 macOS / Windows / Linux / 统信 UOS）？**
   A: 1) 请确保桌面端已升级至 ${LATEST_VERSION_LABEL}（${LATEST_VERSION_SIZES}，v2 图层皮肤需 1.6.0+）；2) \`.kurocat\` 文件须 ≤ 2 MB，每张自定义 PNG 贴纸 ≤ 1 MB 且 ≤ 1024×1024；3) \`.kuroplugin\` 须满足 \`manifest.json\` ≤ 32 KB、\`plugin.html\` ≤ 256 KB 且无外链脚本/网络请求/\`eval\`/\`<iframe>\`；4) macOS 目录（\`~/Library/Application Support/KuroCat/\`）、输入监控权限、\`KuroCat Code Signing\` 稳定证书升级保权与最多 16 文件批量拖放参考 https://workshop.kurocat.cc/guides/macos-skin-import/ 与 https://kurocat.cc/macos-guide/ ，Windows 10/11 目录与管理员窗口 UIPI 拖放参考 https://workshop.kurocat.cc/guides/windows-skin-import/ 与 https://kurocat.cc/windows-desktop-pet/ ，Linux / 纯 Wayland / 统信 UOS / 麒麟参考 https://workshop.kurocat.cc/guides/linux-skin-import/ 与 https://kurocat.cc/linux-uos-guide/ ，社区投稿前可运行 \`node scripts/validate-community.mjs\` 或 \`node scripts/validate-plugins.mjs\` 自动定位报错字段。
 
@@ -4290,9 +4511,15 @@ for (const filePath of htmlFilesToAudit) {
     if (!html.includes("https://kurocat.cc/en/linux-wayland-desktop-pet/")) {
       crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/en/linux-wayland-desktop-pet/`);
     }
+    if (!html.includes("https://kurocat.cc/open-source-desktop-pet/")) {
+      crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/open-source-desktop-pet/`);
+    }
+    if (!html.includes("https://kurocat.cc/en/open-source-desktop-pet/")) {
+      crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/en/open-source-desktop-pet/`);
+    }
   }
-  if (/https?:\/\/kurocat\.cc\/(?:en\/)?open-source-desktop-pet\//i.test(html)) {
-    crawlSignalErrors.push(`${relFile} links to unpublished open-source-desktop-pet page`);
+  if (/https?:\/\/kurocat\.cc\/(?:en\/)?kurocat-plugin-guide\//i.test(html)) {
+    crawlSignalErrors.push(`${relFile} links to unpublished kurocat-plugin-guide page`);
   }
   if (/href="(?:https?:\/\/workshop\.kurocat\.cc\/|\/|\.?\/?)(?:community-plugins|mcp)\/README\.md/i.test(html)) {
     crawlSignalErrors.push(`${relFile} contains internal workshop README.md link`);
@@ -4442,9 +4669,15 @@ for (const metaFile of [SITEMAP_PATH, SITEMAP_MAIN_PATH, LLMS_TXT_PATH, LLMS_FUL
     if (!content.includes("https://kurocat.cc/en/linux-wayland-desktop-pet/")) {
       crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/en/linux-wayland-desktop-pet/`);
     }
+    if (!content.includes("https://kurocat.cc/open-source-desktop-pet/")) {
+      crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/open-source-desktop-pet/`);
+    }
+    if (!content.includes("https://kurocat.cc/en/open-source-desktop-pet/")) {
+      crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/en/open-source-desktop-pet/`);
+    }
   }
-  if (/https?:\/\/kurocat\.cc\/(?:en\/)?open-source-desktop-pet\//i.test(content)) {
-    crawlSignalErrors.push(`${relFile} links to unpublished open-source-desktop-pet page`);
+  if (/https?:\/\/kurocat\.cc\/(?:en\/)?kurocat-plugin-guide\//i.test(content)) {
+    crawlSignalErrors.push(`${relFile} links to unpublished kurocat-plugin-guide page`);
   }
   if (/https?:\/\/workshop\.kurocat\.cc\/[^\s"'<>]*README\.md/i.test(content)) {
     crawlSignalErrors.push(`${relFile} contains internal workshop README.md URL`);
