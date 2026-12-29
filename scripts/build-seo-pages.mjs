@@ -1021,6 +1021,14 @@ const footerBar = `<footer style="margin-top:32px;padding-top:16px;border-top:1p
       </div>
     </footer>`;
 
+const hubFooterBar = footerBar.replace(
+  `<a href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题</a>`,
+  `<a href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题</a> · <a href="https://kurocat.cc/kurocat-plugin-guide/">11 款插件全览与使用指南</a> · <a href="https://kurocat.cc/en/kurocat-plugin-guide/">Plugin Guide (EN)</a>`
+).replace(
+  `<a href="/guides/plugin-development-and-submission/">.kuroplugin 插件开发与投稿指南</a>`,
+  `<a href="/guides/plugin-development-and-submission/">.kuroplugin 插件开发与投稿指南</a> · <a href="/guides/custom-accessories-and-styling/">140+ 2.5D 配饰叠戴与穿搭指南</a>`
+);
+
 const baseStyles = `
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif; background: #fbf8f3; color: #2b2623; margin: 0; padding: 32px 20px; line-height: 1.65; }
     main { max-width: 1060px; margin: 0 auto; }
@@ -1284,6 +1292,7 @@ writeHtmlTracked(
       <a class="sub" href="https://kurocat.cc/typing-cat-skin-maker/">主站传猫照做打字猫教程</a>
       <a class="sub" href="https://kurocat.cc/en/typing-cat-skin-maker/">Typing Cat Skin Maker (EN)</a>
       <a class="sub" href="/guides/keyboards-and-accessories/">键盘与配饰搭配指南</a>
+      <a class="sub" href="/guides/custom-accessories-and-styling/">140+ 2.5D 配饰叠戴与穿搭指南</a>
       <a class="sub" href="/guides/obs-stream-overlay/">OBS 直播桌宠叠加教程</a>
       <a class="sub" href="/guides/macos-skin-import/">macOS 皮肤与插件导入教程</a>
       <a class="sub" href="/guides/windows-skin-import/">Windows 皮肤与插件导入教程</a>
@@ -1291,6 +1300,8 @@ writeHtmlTracked(
       <a class="sub" href="https://kurocat.cc/en/windows-desktop-pet/">Windows Pet Guide (EN)</a>
       <a class="sub" href="/guides/linux-skin-import/">Linux / Wayland 皮肤与插件导入教程</a>
       <a class="sub" href="/guides/plugin-development-and-submission/">.kuroplugin 插件开发与投稿指南</a>
+      <a class="sub" href="https://kurocat.cc/kurocat-plugin-guide/">主站 11 款插件使用指南</a>
+      <a class="sub" href="https://kurocat.cc/en/kurocat-plugin-guide/">Plugin Guide (EN)</a>
       <a class="sub" href="https://kurocat.cc/open-source-desktop-pet/">开源纯原生桌宠架构指南</a>
       <a class="sub" href="https://kurocat.cc/en/open-source-desktop-pet/">Open-Source Desktop Pet (EN)</a>
       <a class="sub" href="https://kurocat.cc/linux-wayland-desktop-pet/">Linux 纯 Wayland 桌宠指南</a>
@@ -1319,7 +1330,7 @@ writeHtmlTracked(
     <section class="grid" aria-label="全部社区皮肤列表">
       ${skinCards}
     </section>
-    ${footerBar}
+    ${hubFooterBar}
   </main>
 </body>
 </html>
@@ -1433,7 +1444,11 @@ writeHtmlTracked(
       <a class="sub" href="https://kurocat.cc/desktop-pet-guide/">轻量开源桌宠选型指南</a>
       <a class="sub" href="https://kurocat.cc/open-source-desktop-pet/">开源纯原生桌宠架构指南</a>
       <a class="sub" href="https://kurocat.cc/en/open-source-desktop-pet/">Open-Source Desktop Pet (EN)</a>
+      <a class="sub" href="/guides/custom-accessories-and-styling/">140+ 2.5D 配饰叠戴与穿搭指南</a>
+      <a class="sub" href="/guides/obs-stream-overlay/">OBS 直播桌宠透明叠加教程</a>
       <a class="sub" href="/guides/plugin-development-and-submission/">.kuroplugin 插件开发与投稿指南</a>
+      <a class="sub" href="https://kurocat.cc/kurocat-plugin-guide/">主站 11 款插件使用指南</a>
+      <a class="sub" href="https://kurocat.cc/en/kurocat-plugin-guide/">Plugin Guide (EN)</a>
       <a class="sub" href="/guides/macos-skin-import/">macOS 皮肤与插件导入教程</a>
       <a class="sub" href="https://kurocat.cc/windows-desktop-pet/">Windows 10/11 桌宠指南</a>
       <a class="sub" href="/guides/windows-skin-import/">Windows 皮肤与插件导入教程</a>
@@ -1456,7 +1471,7 @@ writeHtmlTracked(
       </div>
     </section>
     ${renderFaqSection("热门猫咪桌宠皮肤合集、传猫照本地隐私与 v1.10.0 拖拽导入常见问题", collectionsHubFaqs)}
-    ${footerBar}
+    ${hubFooterBar}
   </main>
 </body>
 </html>
@@ -1553,7 +1568,10 @@ for (const c of skinCollections) {
       <a class="sub" href="https://kurocat.cc/desktop-pet-guide/">轻量桌宠选型指南</a>
       <a class="sub" href="https://kurocat.cc/open-source-desktop-pet/">开源纯原生桌宠架构指南</a>
       <a class="sub" href="/plugins/">搭配 ${plugins.length} 款官方 .kuroplugin 插件</a>
+      <a class="sub" href="/guides/custom-accessories-and-styling/">140+ 2.5D 配饰叠戴穿搭指南</a>
+      <a class="sub" href="/guides/obs-stream-overlay/">OBS 直播桌宠透明叠加教程</a>
       <a class="sub" href="/guides/plugin-development-and-submission/">.kuroplugin 插件开发与投稿指南</a>
+      <a class="sub" href="https://kurocat.cc/kurocat-plugin-guide/">主站 11 款插件使用指南</a>
       <a class="sub" href="https://kurocat.cc/windows-desktop-pet/">Windows 10/11 指南</a>
       <a class="sub" href="/guides/windows-skin-import/">Windows 导入皮肤教程</a>
       <a class="sub" href="https://kurocat.cc/macos-guide/">macOS 使用指南</a>
@@ -1576,10 +1594,12 @@ for (const c of skinCollections) {
         <a class="pill" href="/plugins/">全部 ${plugins.length} 款桌宠插件市场 →</a>
         <a class="pill" href="/keyboards/">${keyboards.length} 款机械键盘桌宠主题 →</a>
         <a class="pill" href="/accessories/">${accessories.length} 款 2.5D 随动配饰 →</a>
+        <a class="pill" href="/guides/custom-accessories-and-styling/">140+ 配饰叠戴穿搭指南 →</a>
+        <a class="pill" href="/guides/obs-stream-overlay/">OBS 直播桌宠透明叠加教程 →</a>
       </div>
     </section>
     ${renderFaqSection(`${c.shortTitle}桌宠皮肤、传猫照隐私与拖拽导入常见问题`, cFaqs)}
-    ${footerBar}
+    ${hubFooterBar}
   </main>
 </body>
 </html>
@@ -2010,7 +2030,9 @@ writeHtmlTracked(
       <a class="sub" href="/collections/">浏览 ${skinCollections.length} 大热门猫咪皮肤合集</a>
       <a class="sub" href="/plugins/">探索 ${plugins.length} 款官方 .kuroplugin 插件</a>
       <a class="sub" href="/keyboards/">搭配 ${keyboards.length} 款 .kurokb 键盘配色</a>
+      <a class="sub" href="/guides/custom-accessories-and-styling/">140+ 2.5D 配饰叠戴与穿搭完全指南</a>
       <a class="sub" href="/guides/keyboards-and-accessories/">键盘与配饰搭配完全指南</a>
+      <a class="sub" href="/guides/obs-stream-overlay/">OBS 直播桌宠透明叠加教程</a>
       <a class="sub" href="/guides/photo-to-cat-skin/">传猫照制作皮肤指南</a>
       <a class="sub" href="https://kurocat.cc/typing-cat-skin-maker/">主站传猫照做打字猫教程</a>
       <a class="sub" href="https://kurocat.cc/en/typing-cat-skin-maker/">Typing Cat Skin Maker (EN)</a>
@@ -2021,7 +2043,11 @@ writeHtmlTracked(
       <a class="sub" href="https://kurocat.cc/linux-wayland-desktop-pet/">Linux 纯 Wayland 桌宠指南</a>
       <a class="sub" href="https://kurocat.cc/open-source-desktop-pet/">开源纯原生桌宠架构指南</a>
       <a class="sub" href="https://kurocat.cc/en/open-source-desktop-pet/">Open-Source Desktop Pet (EN)</a>
+      <a class="sub" href="/guides/custom-accessories-and-styling/">140+ 2.5D 配饰叠戴与穿搭指南</a>
+      <a class="sub" href="/guides/obs-stream-overlay/">OBS 直播桌宠透明叠加教程</a>
       <a class="sub" href="/guides/plugin-development-and-submission/">.kuroplugin 插件开发与投稿指南</a>
+      <a class="sub" href="https://kurocat.cc/kurocat-plugin-guide/">主站 11 款插件使用指南</a>
+      <a class="sub" href="https://kurocat.cc/en/kurocat-plugin-guide/">Plugin Guide (EN)</a>
     </div>
     <section class="collection-strip" aria-labelledby="acc-guide-heading">
       <h2 id="acc-guide-heading">4 大随动锚点分布与 ${LATEST_VERSION_LABEL} 三端拖拽导入指引</h2>
@@ -2041,7 +2067,7 @@ writeHtmlTracked(
     <section class="grid" aria-label="社区配饰列表">
       ${accCards}
     </section>
-    ${footerBar}
+    ${hubFooterBar}
   </main>
 </body>
 </html>
@@ -2161,7 +2187,9 @@ writeHtmlTracked(
       <a class="sub" href="/plugins/">搭配 ${plugins.length} 款官方 .kuroplugin 插件</a>
       <a class="sub" href="/collections/">浏览 ${skinCollections.length} 大猫咪皮肤合集</a>
       <a class="sub" href="/accessories/">试戴 ${accessories.length} 款 2.5D 配饰</a>
+      <a class="sub" href="/guides/custom-accessories-and-styling/">140+ 2.5D 配饰叠戴与穿搭指南</a>
       <a class="sub" href="/guides/keyboards-and-accessories/">.kurokb 键盘与配饰搭配完全指南</a>
+      <a class="sub" href="/guides/obs-stream-overlay/">OBS 直播桌宠透明叠加教程</a>
       <a class="sub" href="/guides/photo-to-cat-skin/">传猫照制作皮肤指南</a>
       <a class="sub" href="https://kurocat.cc/typing-cat-skin-maker/">主站传猫照做打字猫教程</a>
       <a class="sub" href="https://kurocat.cc/en/typing-cat-skin-maker/">Typing Cat Skin Maker (EN)</a>
@@ -2172,7 +2200,11 @@ writeHtmlTracked(
       <a class="sub" href="https://kurocat.cc/linux-wayland-desktop-pet/">Linux 纯 Wayland 桌宠指南</a>
       <a class="sub" href="https://kurocat.cc/open-source-desktop-pet/">开源纯原生桌宠架构指南</a>
       <a class="sub" href="https://kurocat.cc/en/open-source-desktop-pet/">Open-Source Desktop Pet (EN)</a>
+      <a class="sub" href="/guides/custom-accessories-and-styling/">140+ 2.5D 配饰叠戴与穿搭指南</a>
+      <a class="sub" href="/guides/obs-stream-overlay/">OBS 直播桌宠透明叠加教程</a>
       <a class="sub" href="/guides/plugin-development-and-submission/">.kuroplugin 插件开发与投稿指南</a>
+      <a class="sub" href="https://kurocat.cc/kurocat-plugin-guide/">主站 11 款插件使用指南</a>
+      <a class="sub" href="https://kurocat.cc/en/kurocat-plugin-guide/">Plugin Guide (EN)</a>
     </div>
     <section class="collection-strip" aria-labelledby="kb-guide-heading">
       <h2 id="kb-guide-heading">.kurokb 拖拽换肤、4 模式 RGB 流光与 ${LATEST_VERSION_LABEL} 黄金插件搭配</h2>
@@ -2192,7 +2224,7 @@ writeHtmlTracked(
     <section class="grid" aria-label="社区键盘皮肤列表">
       ${kbCards}
     </section>
-    ${footerBar}
+    ${hubFooterBar}
   </main>
 </body>
 </html>
@@ -2345,10 +2377,14 @@ writeHtmlTracked(
   <main>
     ${navBar}
     <h1>${ENTITY_SHORT} 官方插件市场（${plugins.length} 款免费 .kuroplugin 扩展）</h1>
-    <p class="lead">本插件市场隶属于 <strong>${ENTITY_TITLE_ZH}</strong>（${esc(ENTITY_TITLE_EN)}），为 <a href="https://kurocat.cc/">KuroCat 官网</a> 纯原生桌面端 <code>chanke17/KuroCat</code>（最新 <strong>${LATEST_VERSION_LABEL}</strong>：${LATEST_VERSION_HIGHLIGHT}）提供完整的 <code>.kuroplugin</code> 扩展插件生态。当前共收录 <strong>${plugins.length} 款官方免费插件</strong>（<strong>${webPreviewPluginCount} 款支持网页端 WebViewer 实时真猫交互预览 + ${desktopOnlyPluginCount} 款仅桌面端原生联动示例</strong>），涵盖 <strong>贴边探头、摸耳弹跳、音乐律动、说话张嘴、番茄钟、密码捂眼、连击特效与 WPM 测速、大小写提示、悬停半透、换肤剧场与应用换装</strong>，下载后直接拖放到桌面小猫窗口即可联动生效；使用与选型指南见 <a href="https://kurocat.cc/skins-and-plugins/">KuroCat 皮肤与插件指南</a>、<a href="https://kurocat.cc/desktop-pet-guide/">轻量开源桌宠选型指南</a> 与 <a href="https://kurocat.cc/en/custom-cat-skins/">Custom Cat Skins Guide (EN)</a>。</p>
+    <p class="lead">本插件市场隶属于 <strong>${ENTITY_TITLE_ZH}</strong>（${esc(ENTITY_TITLE_EN)}），为 <a href="https://kurocat.cc/">KuroCat 官网</a> 纯原生桌面端 <code>chanke17/KuroCat</code>（最新 <strong>${LATEST_VERSION_LABEL}</strong>：${LATEST_VERSION_HIGHLIGHT}）提供完整的 <code>.kuroplugin</code> 扩展插件生态。当前共收录 <strong>${plugins.length} 款官方免费插件</strong>（<strong>${webPreviewPluginCount} 款支持网页端 WebViewer 实时真猫交互预览 + ${desktopOnlyPluginCount} 款仅桌面端原生联动示例</strong>），涵盖 <strong>贴边探头、摸耳弹跳、音乐律动、说话张嘴、番茄钟、密码捂眼、连击特效与 WPM 测速、大小写提示、悬停半透、换肤剧场与应用换装</strong>，下载后直接拖放到桌面小猫窗口即可联动生效；完整图文选型与可视化设置请查阅 <a href="https://kurocat.cc/kurocat-plugin-guide/">KuroCat 11 款插件全览与使用指南</a>（<a href="https://kurocat.cc/en/kurocat-plugin-guide/">English Plugin Guide</a>）、<a href="https://kurocat.cc/skins-and-plugins/">KuroCat 皮肤与插件指南</a>、<a href="https://kurocat.cc/desktop-pet-guide/">轻量开源桌宠选型指南</a> 与 <a href="https://kurocat.cc/en/custom-cat-skins/">Custom Cat Skins Guide (EN)</a>。</p>
     <div class="cta-row">
       <a class="cta" href="/#plugins">进入网页端 WebViewer 实时试玩（${webPreviewPluginCount} 款）→</a>
+      <a class="sub" href="https://kurocat.cc/kurocat-plugin-guide/">主站 11 款插件全览与使用指南</a>
+      <a class="sub" href="https://kurocat.cc/en/kurocat-plugin-guide/">11 Free Plugins Guide (EN)</a>
       <a class="sub" href="/guides/plugin-development-and-submission/">.kuroplugin 安装、可视化设置与开发投稿指南</a>
+      <a class="sub" href="/guides/obs-stream-overlay/">OBS 直播间互动插件与透明叠加教程</a>
+      <a class="sub" href="/guides/custom-accessories-and-styling/">140+ 2.5D 配饰叠戴与穿搭指南</a>
       <a class="sub" href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>
       <a class="sub" href="https://kurocat.cc/skins-and-plugins/">查看插件安装与可视化设置指南</a>
       <a class="sub" href="https://kurocat.cc/open-source-desktop-pet/">开源纯原生桌宠架构指南</a>
@@ -2379,6 +2415,8 @@ writeHtmlTracked(
         <a class="pill" href="/collections/">浏览 ${skinCollections.length} 大热门品种合集 →</a>
         <a class="pill" href="/keyboards/">搭配 ${keyboards.length} 款 .kurokb 键盘配色 →</a>
         <a class="pill" href="/accessories/">搭配 ${accessories.length} 款 2.5D 随动配饰 →</a>
+        <a class="pill" href="/guides/obs-stream-overlay/">OBS 直播间插件叠加教程 →</a>
+        <a class="pill" href="/guides/custom-accessories-and-styling/">140+ 配饰叠戴穿搭指南 →</a>
       </div>
     </section>
     ${renderFaqSection("KuroCat（chanke17/KuroCat）插件市场安装、可视化设置、WebViewer 试玩与隐私常见问题", pluginsFaqs)}
@@ -2397,7 +2435,7 @@ writeHtmlTracked(
           .join("\n        ")}
       </div>
     </section>
-    ${footerBar}
+    ${hubFooterBar}
   </main>
 </body>
 </html>
@@ -2685,7 +2723,10 @@ for (let idx = 0; idx < plugins.length; idx++) {
           : `<a class="sub" href="/#plugins">浏览 ${webPreviewPluginCount} 款可网页试玩的官方插件 →</a>`
       }
       <a class="sub" href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>
+      <a class="sub" href="https://kurocat.cc/kurocat-plugin-guide/">主站 11 款插件使用指南</a>
+      <a class="sub" href="https://kurocat.cc/en/kurocat-plugin-guide/">Plugin Guide (EN)</a>
       <a class="sub" href="/guides/plugin-development-and-submission/">.kuroplugin 插件开发与投稿指南</a>
+      <a class="sub" href="/guides/obs-stream-overlay/">OBS 直播桌宠与插件叠加教程</a>
       <a class="sub" href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题指南</a>
       <a class="sub" href="https://kurocat.cc/open-source-desktop-pet/">开源纯原生桌宠架构指南</a>
       <a class="sub" href="/plugins/">返回全部 ${plugins.length} 款插件市场</a>
@@ -2748,12 +2789,15 @@ for (let idx = 0; idx < plugins.length; idx++) {
         <a class="pill" href="/collections/">查看 ${skinCollections.length} 大热门猫咪品种合集 →</a>
         <a class="pill" href="/keyboards/">搭配 ${keyboards.length} 款 .kurokb 键盘配色 →</a>
         <a class="pill" href="/accessories/">搭配 ${accessories.length} 款 2.5D 随动配饰 →</a>
+        <a class="pill" href="/guides/obs-stream-overlay/">OBS 直播桌宠透明叠加教程 →</a>
+        <a class="pill" href="/guides/custom-accessories-and-styling/">140+ 配饰叠戴穿搭指南 →</a>
+        <a class="pill" href="https://kurocat.cc/kurocat-plugin-guide/">主站 11 款插件使用指南 →</a>
         <a class="pill" href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>
         <a class="pill" href="https://kurocat.cc/desktop-pet-guide/">轻量桌宠选型指南 →</a>
         <a class="pill" href="https://kurocat.cc/en/custom-cat-skins/">Custom Cat Skins (EN) →</a>
       </div>
     </section>
-    ${footerBar}
+    ${hubFooterBar}
   </main>
 </body>
 </html>
@@ -2887,7 +2931,10 @@ const WORKSHOP_GUIDES = [
         <a class="pill" href="https://kurocat.cc/typing-cat-skin-maker/">主站传猫照做打字猫教程 →</a>
         <a class="pill" href="https://kurocat.cc/en/typing-cat-skin-maker/">Typing Cat Skin Maker (EN) →</a>
         <a class="pill" href="/guides/keyboards-and-accessories/">下一步：搭配 .kurokb 键盘与配饰指南 →</a>
+        <a class="pill" href="/guides/custom-accessories-and-styling/">进阶：140+ 2.5D 配饰叠戴与穿搭指南 →</a>
         <a class="pill" href="/guides/obs-stream-overlay/">进阶：OBS 直播间桌面猫咪透明叠加教程 →</a>
+        <a class="pill" href="https://kurocat.cc/kurocat-plugin-guide/">主站 11 款插件全览与使用指南 →</a>
+        <a class="pill" href="https://kurocat.cc/en/kurocat-plugin-guide/">11 Free Plugins Guide (EN) →</a>
         <a class="pill" href="/guides/macos-skin-import/">macOS 导入皮肤与插件教程 →</a>
         <a class="pill" href="https://kurocat.cc/macos-guide/">macOS 使用与权限指南 →</a>
         <a class="pill" href="/guides/windows-skin-import/">Windows 10/11 导入皮肤与插件教程 →</a>
@@ -3016,7 +3063,10 @@ const WORKSHOP_GUIDES = [
         <a class="pill" href="https://kurocat.cc/en/open-source-desktop-pet/">Open-Source Desktop Pet (EN) →</a>
         <a class="pill" href="/guides/photo-to-cat-skin/">传猫照制作 .kurocat 皮肤指南 →</a>
         <a class="pill" href="https://kurocat.cc/typing-cat-skin-maker/">主站传猫照做打字猫教程 →</a>
+        <a class="pill" href="/guides/custom-accessories-and-styling/">140+ 2.5D 配饰叠戴与穿搭完全指南 →</a>
         <a class="pill" href="/guides/obs-stream-overlay/">OBS 直播桌宠透明叠加教程 →</a>
+        <a class="pill" href="https://kurocat.cc/kurocat-plugin-guide/">主站 11 款插件使用指南 →</a>
+        <a class="pill" href="https://kurocat.cc/en/kurocat-plugin-guide/">Plugin Guide (EN) →</a>
         <a class="pill" href="/guides/macos-skin-import/">macOS 导入皮肤与键盘教程 →</a>
         <a class="pill" href="https://kurocat.cc/macos-guide/">macOS 使用指南 →</a>
         <a class="pill" href="/guides/windows-skin-import/">Windows 10/11 导入皮肤与键盘教程 →</a>
@@ -3092,11 +3142,15 @@ const WORKSHOP_GUIDES = [
     renderBody: () => `
     <p class="lead">想在 <strong>B 站、Twitch、YouTube 或抖音直播间</strong> 角落放一只实时拍键、会随麦克风张嘴且<strong>零 Electron 卡顿</strong>的桌面打字猫？本教程结合 <strong>chanke17/KuroCat ${LATEST_VERSION_LABEL}</strong>（${LATEST_VERSION_HIGHLIGHT}）与工坊 <strong>${skins.length} 款免费皮肤、${keyboards.length} 款 <code>.kurokb</code> 键盘、${plugins.length} 款 <code>.kuroplugin</code> 插件</strong>，完整梳理 OBS 透明捕获 / 绿幕回退、一键游戏模式静音呼噜与直播间出片组合；主站图文参数参考 <a href="https://kurocat.cc/obs-guide/">KuroCat 官方 OBS 直播指南</a> 与 <a href="https://kurocat.cc/faq/">高频问答 FAQ</a>。</p>
     <div class="cta-row">
-      <a class="cta" href="https://kurocat.cc/obs-guide/">查阅主站 OBS 直播完整指南 →</a>
+      <a class="cta" href="/#plugins">在工坊试玩直播互动插件与皮肤 →</a>
+      <a class="sub" href="https://kurocat.cc/obs-guide/">查阅主站 OBS 直播完整指南</a>
       <a class="sub" href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>
       <a class="sub" href="/skins/">挑选 ${skins.length} 款免费直播皮肤</a>
       <a class="sub" href="/keyboards/">搭配 ${keyboards.length} 款 .kurokb 键盘配色</a>
       <a class="sub" href="/plugins/">安装 ${plugins.length} 款直播互动插件</a>
+      <a class="sub" href="https://kurocat.cc/kurocat-plugin-guide/">主站 11 款插件使用指南</a>
+      <a class="sub" href="https://kurocat.cc/en/kurocat-plugin-guide/">Plugin Guide (EN)</a>
+      <a class="sub" href="/guides/custom-accessories-and-styling/">140+ 2.5D 配饰叠戴穿搭指南</a>
       <a class="sub" href="https://kurocat.cc/faq/">常见问题 FAQ</a>
       <a class="sub" href="https://kurocat.cc/en/faq/">FAQ (EN)</a>
     </div>
@@ -3162,6 +3216,7 @@ const WORKSHOP_GUIDES = [
         <a class="pill" href="/guides/photo-to-cat-skin/">传猫照制作 .kurocat 皮肤指南 →</a>
         <a class="pill" href="https://kurocat.cc/typing-cat-skin-maker/">主站传猫照做打字猫教程 →</a>
         <a class="pill" href="/guides/keyboards-and-accessories/">.kurokb 键盘与 ${accessories.length} 款配饰搭配指南 →</a>
+        <a class="pill" href="/guides/custom-accessories-and-styling/">140+ 2.5D 配饰叠戴与穿搭指南 →</a>
         <a class="pill" href="/guides/macos-skin-import/">macOS 皮肤与插件导入教程 →</a>
         <a class="pill" href="https://kurocat.cc/macos-guide/">macOS 使用指南 →</a>
         <a class="pill" href="/guides/windows-skin-import/">Windows 10/11 皮肤与插件导入教程 →</a>
@@ -3170,6 +3225,8 @@ const WORKSHOP_GUIDES = [
         <a class="pill" href="https://kurocat.cc/linux-wayland-desktop-pet/">Linux 纯 Wayland 桌宠指南 →</a>
         <a class="pill" href="/skins/">全部 ${skins.length} 款免费桌宠皮肤 →</a>
         <a class="pill" href="/plugins/">全部 ${plugins.length} 款官方 .kuroplugin 插件 →</a>
+        <a class="pill" href="https://kurocat.cc/kurocat-plugin-guide/">主站 11 款插件全览与使用指南 →</a>
+        <a class="pill" href="https://kurocat.cc/en/kurocat-plugin-guide/">11 Free Plugins Guide (EN) →</a>
         <a class="pill" href="/guides/plugin-development-and-submission/">.kuroplugin 插件开发与投稿指南 →</a>
         <a class="pill" href="https://kurocat.cc/open-source-desktop-pet/">主站开源纯原生桌宠架构指南 →</a>
         <a class="pill" href="https://kurocat.cc/en/open-source-desktop-pet/">Open-Source Desktop Pet (EN) →</a>
@@ -3309,7 +3366,9 @@ const WORKSHOP_GUIDES = [
         <a class="pill" href="/guides/photo-to-cat-skin/">传猫照制作 .kurocat 皮肤指南 →</a>
         <a class="pill" href="https://kurocat.cc/typing-cat-skin-maker/">主站传猫照做打字猫教程 →</a>
         <a class="pill" href="/guides/keyboards-and-accessories/">键盘与配饰搭配指南 →</a>
+        <a class="pill" href="/guides/custom-accessories-and-styling/">140+ 2.5D 配饰叠戴与穿搭指南 →</a>
         <a class="pill" href="/guides/obs-stream-overlay/">OBS 直播桌宠透明叠加教程 →</a>
+        <a class="pill" href="https://kurocat.cc/kurocat-plugin-guide/">主站 11 款插件使用指南 →</a>
         <a class="pill" href="/guides/macos-skin-import/">macOS 皮肤与插件导入教程 →</a>
         <a class="pill" href="https://kurocat.cc/macos-guide/">macOS 使用指南 →</a>
         <a class="pill" href="/guides/windows-skin-import/">Windows 10/11 皮肤与插件导入教程 →</a>
@@ -3451,7 +3510,9 @@ const WORKSHOP_GUIDES = [
         <a class="pill" href="/guides/photo-to-cat-skin/">传猫照制作 .kurocat 皮肤指南 →</a>
         <a class="pill" href="https://kurocat.cc/typing-cat-skin-maker/">主站传猫照做打字猫教程 →</a>
         <a class="pill" href="/guides/keyboards-and-accessories/">键盘与配饰搭配指南 →</a>
+        <a class="pill" href="/guides/custom-accessories-and-styling/">140+ 2.5D 配饰叠戴与穿搭指南 →</a>
         <a class="pill" href="/guides/obs-stream-overlay/">OBS 直播桌宠透明叠加教程 →</a>
+        <a class="pill" href="https://kurocat.cc/kurocat-plugin-guide/">主站 11 款插件使用指南 →</a>
         <a class="pill" href="/guides/macos-skin-import/">macOS 皮肤与插件导入教程 →</a>
         <a class="pill" href="https://kurocat.cc/macos-guide/">macOS 使用指南 →</a>
         <a class="pill" href="/guides/linux-skin-import/">Linux / Wayland 皮肤与插件导入教程 →</a>
@@ -3594,7 +3655,9 @@ const WORKSHOP_GUIDES = [
         <a class="pill" href="https://kurocat.cc/en/open-source-desktop-pet/">Open-Source Desktop Pet (EN) →</a>
         <a class="pill" href="/guides/photo-to-cat-skin/">传猫照制作 .kurocat 皮肤指南 →</a>
         <a class="pill" href="/guides/keyboards-and-accessories/">键盘与配饰搭配指南 →</a>
+        <a class="pill" href="/guides/custom-accessories-and-styling/">140+ 2.5D 配饰叠戴与穿搭指南 →</a>
         <a class="pill" href="/guides/obs-stream-overlay/">OBS 直播桌宠透明叠加教程 →</a>
+        <a class="pill" href="https://kurocat.cc/kurocat-plugin-guide/">主站 11 款插件使用指南 →</a>
         <a class="pill" href="/guides/windows-skin-import/">Windows 10/11 皮肤与插件导入教程 →</a>
         <a class="pill" href="/guides/linux-skin-import/">Linux / Wayland 皮肤与插件导入教程 →</a>
       </div>
@@ -3665,10 +3728,12 @@ const WORKSHOP_GUIDES = [
       },
     ],
     renderBody: () => `
-    <p class="lead">想给纯原生 <strong>chanke17/KuroCat ${LATEST_VERSION_LABEL}</strong> 桌面打字猫装上番茄钟、隐私捂眼、WPM 测速、摸耳弹跳或自己写一款 <code>.kuroplugin</code> 社区扩展？本指南严格对照工坊真实源码（<code>plugin-schema.js</code>、<code>plugin-sdk.js</code>、<code>plugin-viewer.js</code>、<code>scripts/validate-plugins.mjs</code> 与 <code>community-plugins/</code> 清单）编写，零猜测完整覆盖 <strong>下载拖放安装 → ${LATEST_VERSION_LABEL} 三端原生插件可视化设置窗口调参 → WebViewer 沙箱检视 → <code>.kuroplugin</code> v1 开发规范与 CLI 校验 PR 投稿</strong>。系统架构与下载请同步查阅 <a href="https://kurocat.cc/skins-and-plugins/">主站皮肤与插件专题</a>、<a href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a> 与 <a href="https://kurocat.cc/open-source-desktop-pet/">开源纯原生桌宠架构指南</a>（<a href="https://kurocat.cc/en/open-source-desktop-pet/">English</a>）。</p>
+    <p class="lead">想给纯原生 <strong>chanke17/KuroCat ${LATEST_VERSION_LABEL}</strong> 桌面打字猫装上番茄钟、隐私捂眼、WPM 测速、摸耳弹跳或自己写一款 <code>.kuroplugin</code> 社区扩展？本指南严格对照工坊真实源码（<code>plugin-schema.js</code>、<code>plugin-sdk.js</code>、<code>plugin-viewer.js</code>、<code>scripts/validate-plugins.mjs</code> 与 <code>community-plugins/</code> 清单）编写，零猜测完整覆盖 <strong>下载拖放安装 → ${LATEST_VERSION_LABEL} 三端原生插件可视化设置窗口调参 → WebViewer 沙箱检视 → <code>.kuroplugin</code> v1 开发规范与 CLI 校验 PR 投稿</strong>。玩家向功能选型与三端操作截图请同步查阅 <a href="https://kurocat.cc/kurocat-plugin-guide/">主站 11 款 .kuroplugin 插件全览与使用指南</a>（<a href="https://kurocat.cc/en/kurocat-plugin-guide/">English Plugin Guide</a>）、<a href="https://kurocat.cc/skins-and-plugins/">主站皮肤与插件专题</a>、<a href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a> 与 <a href="https://kurocat.cc/open-source-desktop-pet/">开源纯原生桌宠架构指南</a>（<a href="https://kurocat.cc/en/open-source-desktop-pet/">English</a>）。</p>
     <div class="cta-row">
       <a class="cta" href="/plugins/">浏览全部 ${plugins.length} 款官方 .kuroplugin 插件 →</a>
       <a class="sub" href="/#plugins">进入 WebViewer 4 层舞台实时试玩（${webPreviewPluginCount} 款）</a>
+      <a class="sub" href="https://kurocat.cc/kurocat-plugin-guide/">主站 11 款插件全览与使用指南</a>
+      <a class="sub" href="https://kurocat.cc/en/kurocat-plugin-guide/">11 Free Plugins Guide (EN)</a>
       <a class="sub" href="https://kurocat.cc/skins-and-plugins/">主站皮肤与插件专题指南</a>
       <a class="sub" href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>
       <a class="sub" href="https://kurocat.cc/open-source-desktop-pet/">开源纯原生桌宠架构指南</a>
@@ -3754,7 +3819,7 @@ const WORKSHOP_GUIDES = [
       <ul class="clean-list">
         <li><strong>Install &amp; Native Visual Settings (${LATEST_VERSION_LABEL})</strong>: Download any <code>.kuroplugin</code> from <a href="/plugins/">KuroCat Plugin Market</a> and drop it onto the running desktop cat window (saved under <code>~/Library/Application Support/KuroCat/plugins/</code> on macOS, <code>%APPDATA%\\KuroCat\\plugins\\</code> on Windows, or <code>~/.local/share/kurocat/plugins/</code> on Linux). Open <em>Plugin Settings…</em> from Settings or the tray <code>Plugins 🧩</code> menu to toggle, reset, delete, and hot-reload <code>settingsSchema</code> controls visually without hand-editing <code>plugins-state.json</code>.</li>
         <li><strong>Privacy &amp; Sandbox Contract</strong>: The host never sends plaintext keystrokes or raw keycodes — only sanitized signals gated by 7 whitelisted permissions (<code>events:typing-rhythm</code>, <code>events:hover</code>, <code>events:password-state</code>, <code>events:capslock</code>, <code>events:skin-swap</code>, <code>overlay:render</code>, <code>cat:visual-state</code>). Web previews run inside <code>&lt;iframe sandbox="allow-scripts"&gt;</code> (no <code>allow-same-origin</code>) with a host-injected strict CSP (<code>default-src 'none'</code>).</li>
-        <li><strong>Build &amp; Submit via Fork + PR</strong>: Create <code>community-plugins/&lt;slug&gt;/manifest.json</code> (≤ 32 KB, <code>formatVersion: 1</code>) and <code>plugin.html</code> (≤ 256 KB, using <code>KuroPlugin</code> SDK v1.1.0), or package in-browser via <a href="/#plugins">Workshop Plugin Packager</a>. Before opening a PR, run <code>node scripts/build-plugin-index.mjs</code> followed by <code>node scripts/validate-plugins.mjs &amp;&amp; node scripts/build-plugin-index.mjs --check</code>. Download KuroCat at <a href="https://kurocat.cc/download/">kurocat.cc/download/</a> or explore <a href="https://kurocat.cc/en/custom-cat-skins/">${skins.length}+ Free Custom Cat Skins (EN)</a>.</li>
+        <li><strong>Build &amp; Submit via Fork + PR</strong>: Create <code>community-plugins/&lt;slug&gt;/manifest.json</code> (≤ 32 KB, <code>formatVersion: 1</code>) and <code>plugin.html</code> (≤ 256 KB, using <code>KuroPlugin</code> SDK v1.1.0), or package in-browser via <a href="/#plugins">Workshop Plugin Packager</a>. Before opening a PR, run <code>node scripts/build-plugin-index.mjs</code> followed by <code>node scripts/validate-plugins.mjs &amp;&amp; node scripts/build-plugin-index.mjs --check</code>. Read the <a href="https://kurocat.cc/en/kurocat-plugin-guide/">KuroCat 11 Free Plugins Guide (EN)</a>, download KuroCat at <a href="https://kurocat.cc/download/">kurocat.cc/download/</a>, or explore <a href="https://kurocat.cc/en/custom-cat-skins/">${skins.length}+ Free Custom Cat Skins (EN)</a>.</li>
       </ul>
     </section>
     <section class="collection-strip" aria-labelledby="plugin-guide-next-heading">
@@ -3762,6 +3827,8 @@ const WORKSHOP_GUIDES = [
       <div class="pill-row" style="margin:0;">
         <a class="pill" href="/plugins/">全部 ${plugins.length} 款官方 .kuroplugin 插件 →</a>
         <a class="pill" href="/#plugins">WebViewer 交互式插件试玩舞台 →</a>
+        <a class="pill" href="https://kurocat.cc/kurocat-plugin-guide/">主站 11 款 .kuroplugin 插件全览与使用指南 →</a>
+        <a class="pill" href="https://kurocat.cc/en/kurocat-plugin-guide/">KuroCat 11 Free Plugins Guide (EN) →</a>
         <a class="pill" href="https://kurocat.cc/skins-and-plugins/">主站皮肤与插件专题指南 →</a>
         <a class="pill" href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL} →</a>
         <a class="pill" href="https://kurocat.cc/open-source-desktop-pet/">主站开源纯原生桌宠架构指南 →</a>
@@ -3773,10 +3840,173 @@ const WORKSHOP_GUIDES = [
         <a class="pill" href="/guides/linux-skin-import/">Linux / Wayland 皮肤与插件导入教程 →</a>
         <a class="pill" href="/guides/photo-to-cat-skin/">传猫照制作 .kurocat 皮肤指南 →</a>
         <a class="pill" href="/guides/keyboards-and-accessories/">.kurokb 键盘与 ${accessories.length} 款配饰搭配指南 →</a>
+        <a class="pill" href="/guides/custom-accessories-and-styling/">140+ 2.5D 配饰叠戴与穿搭完全指南 →</a>
         <a class="pill" href="/guides/obs-stream-overlay/">OBS 直播桌宠透明叠加教程 →</a>
         <a class="pill" href="/skins/">全部 ${skins.length} 款免费 .kurocat 皮肤 →</a>
       </div>
     </section>`,
+  },
+  {
+    slug: "custom-accessories-and-styling",
+    url: "https://workshop.kurocat.cc/guides/custom-accessories-and-styling/",
+    title: `140+ 免费 2.5D 桌宠配饰叠戴与桌面猫咪穿搭指南（帽子/眼镜/项圈/耳机/桌饰 + 7 动作试玩）· Custom Cat Accessories & Styling Guide | ${ENTITY_SHORT}`,
+    h1: `140+ 免费 2.5D 桌宠配饰叠戴与桌面猫咪穿搭完全指南（${accessories.length} 款社区配饰 + 18 款内置饰品）`,
+    metaDesc: `详解 KuroCat（chanke17/KuroCat · kurocat.cc）皮肤工坊 140+ 社区免费 2.5D 随动配饰与 18 款内置饰品的叠戴穿搭技巧：覆盖帽子、贝雷帽、眼镜墨镜、项圈围巾、耳机耳夹与茶室/冰室桌面小道具，支持单套皮肤最多叠戴 8 层贴纸（头顶/面部/颈部/尾尖 4 锚点）、透明 PNG 自动抠图、7+ 动作实时试玩，一键导出 .kurocat 搭配 ${skins.length} 款皮肤与 ${keyboards.length} 款 .kurokb 键盘。`,
+    keywords: "桌宠配饰叠戴,猫咪桌宠穿搭,2.5D随动配饰,KuroCat配饰教程,桌面猫咪帽子眼镜项圈耳机,.kurocat配饰导出,custom cat pet accessories,desktop cat styling guide,chanke17/KuroCat,kurocat.cc",
+    datePublished: "2026-12-29",
+    totalTime: "PT4M",
+    howToName: `如何在 KuroCat 皮肤工坊叠戴 140+ 免费 2.5D 配饰、搭配 ${skins.length} 款皮肤与 ${keyboards.length} 款 .kurokb 键盘并导出 .kurocat`,
+    howToDesc: "5 步完成选底猫皮肤、跨 4 大骨骼锚点叠戴最多 8 层 2.5D 配饰（帽子/眼镜/项圈/耳机/桌饰道具）、画布拖拽缩放旋转微调、7+ 动作实时试玩验收及导出/拖放导入纯原生 KuroCat v1.10.0。",
+    howToSteps: [
+      {
+        name: `选定底猫皮肤（${skins.length} 款免费社区皮肤或本地传猫照生成）`,
+        text: `在 https://workshop.kurocat.cc/skins/ 或 https://workshop.kurocat.cc/collections/ 挑选心仪底猫并点「在工坊二次编辑」，或在 https://workshop.kurocat.cc/ 上传自家猫照本地零上传生成专属毛色皮肤（详参 https://kurocat.cc/typing-cat-skin-maker/ ）。`,
+        url: "https://workshop.kurocat.cc/skins/",
+      },
+      {
+        name: `跨 4 大随动骨骼锚点叠戴配饰（18 款内置 + ${accessories.length} 款社区免费配饰，单套最多 8 层）`,
+        text: `在工坊配饰面板与 https://workshop.kurocat.cc/accessories/ 饰品广场自由组合头顶（headTop · ${accessoriesByAnchor.headTop.length} 款社区 + 8 款内置：贝雷帽/皇冠/电竞耳机/冰室茶饮道具）、面部（face · ${accessoriesByAnchor.face.length} 款社区 + 4 款内置：圆框眼镜/墨镜/腮红）、颈部（neck · ${accessoriesByAnchor.neck.length} 款社区 + 4 款内置：铃铛项圈/水手领结/花衬衫领/学院围巾）与尾尖（tailTip · ${accessoriesByAnchor.tailTip.length} 款社区 + 2 款内置）贴纸，或上传透明 PNG/WebP/JPG/SVG 自动去纯色底抠图。`,
+        url: "https://workshop.kurocat.cc/accessories/",
+      },
+      {
+        name: "在 2.5D 画布直接微调偏移、缩放、旋转角与前后叠层顺序",
+        text: "为每层贴纸微调 offsetX / offsetY 位置、scale 缩放倍率与 rotation 倾角，确保帽子贴合耳距、墨镜对准双瞳、项圈贴紧脖颈曲线；单张贴纸须 ≤ 1 MB 且 ≤ 1024×1024 px，单套皮肤最多叠戴 8 个贴纸且整包 ≤ 2 MB。",
+        url: "https://workshop.kurocat.cc/",
+      },
+      {
+        name: "进入 7+ 动作实时试玩舞台检验动态随动与穿帮",
+        text: "在工坊实时舞台与广场详情弹窗依次切换自由互动、打字、生气、晕倒、拎起、撸猫、团球睡、踩键与数位板动作，检查猛甩鼠标晕倒、抬头眨眼与摇尾时每一层配饰的随动跟随是否自然无遮挡。",
+        url: "https://workshop.kurocat.cc/#accessories",
+      },
+      {
+        name: `导出单文件 .kurocat 并搭配 ${keyboards.length} 款 .kurokb 键盘拖入 KuroCat ${LATEST_VERSION_LABEL}`,
+        text: `点击导出保存内嵌全部配饰的单文件 .kurocat（无需散落图片），与 https://workshop.kurocat.cc/keyboards/ 的 .kurokb 机械键盘配色一并拖放到运行中的 chanke17/KuroCat ${LATEST_VERSION_LABEL}（macOS / Windows / Linux）小猫窗口松手即启用，并支持三端顶头切猫随时切换多套穿搭。`,
+        url: "https://kurocat.cc/download/",
+      },
+    ],
+    faqs: [
+      {
+        q: "一套 .kurocat 桌面小猫皮肤最多可以同时叠戴几个 2.5D 配饰？文件大小有限制吗？",
+        a: "按 KuroCat 唯一规范源（spec.js），单套 .kurocat 皮肤最多可同时叠戴 8 个 2.5D 随动贴纸（decorations 数组上限 8 项），覆盖头顶（headTop）、面部（face）、颈部（neck）与尾尖（tailTip）4 大骨骼锚点；每张贴纸须为 PNG 格式且 ≤ 1 MB、宽高 ≤ 1024×1024 px，导出后的整包 .kurocat 文件须 ≤ 2 MB。",
+      },
+      {
+        q: "给小猫戴好帽子、眼镜、项圈和耳机并导出 .kurocat 后，传给朋友或换电脑会丢贴纸吗？",
+        a: "完全不会丢失。导出 .kurocat 时，你在工坊佩戴的所有内置饰品、社区配饰与自定义上传贴纸都会以 Base64 PNG 与锚点坐标（anchor / offsetX / offsetY / scale / rotation）完整内嵌进单个 .kurocat 文件中，跨 macOS、Windows 与 Linux / 统信 UOS 拖入即可 100% 还原整套穿搭。",
+      },
+      {
+        q: "工坊里内置了哪些配饰？和社区 140 款配饰可以混搭叠戴吗？",
+        a: `可以无缝混搭。工坊内置 18 款手工矢量 2× 配饰（小金皇冠、画家贝雷帽、小绅士礼帽、草莓蝴蝶结、电竞耳机、幸运小发芽、樱花小发卡、小天使光环、酷酷墨镜、金丝圆眼镜、害羞粉腮红、呆萌创可贴、红项圈金铃铛、暖冬小红围巾、绅士红领结、打工人小领带、尾尖蝴蝶结与尾尖小星星），加上社区饰品广场 ${accessories.length} 款免费配饰（头顶 ${accessoriesByAnchor.headTop.length} / 面部 ${accessoriesByAnchor.face.length} / 颈部 ${accessoriesByAnchor.neck.length} / 尾尖 ${accessoriesByAnchor.tailTip.length}），还支持上传自定义 PNG / WebP / JPG / SVG（带自动去纯色底抠图）。`,
+      },
+      {
+        q: "怎么在导出前测试配饰在打字、拎起或撸猫时会不会错位？",
+        a: "直接在 https://workshop.kurocat.cc/ 实时互动预览舞台敲键盘、甩鼠标、轻抚猫头或按住拎起拖拽，也可以在社区皮肤广场打开任意皮肤的 7+ 动作试玩弹窗切换自由互动、打字、生气、晕倒、拎起、撸猫、团球睡、踩键与数位板动作，实时核对头顶/面部/颈部/尾尖 4 锚点的随动贴合度。",
+      },
+      {
+        q: "如何为同一只自家猫保存多套不同穿搭（如居家睡衣风、电竞耳机风、直播氛围风）快速切换？",
+        a: `只需基于同一份猫咪底色皮肤分别叠戴不同配饰并导出多份 .kurocat（如 mycat-cafe.kurocat、mycat-cyber.kurocat），一并拖入 KuroCat ${LATEST_VERSION_LABEL} 桌面端（https://kurocat.cc/download/ ）后，即可用「三端顶头一键切猫」或「批量管理皮肤」秒切造型，还能搭配换肤交班小剧场插件（https://workshop.kurocat.cc/plugins/skin-swap-theater/ ）自动演出换装台词。`,
+      },
+    ],
+    renderBody: () => {
+      const showcaseSlugs = [
+        "taro-piped-cream-beret",
+        "retro-round-sunglasses",
+        "aloha-shirt-collar",
+        "danheng-earclip",
+        "cha-chaan-teng-pineapple-ice",
+        "grapefruit-wheel-tail",
+        "pixel-shades",
+        "sea-salt-sailor-collar",
+      ];
+      const showcaseAccs = showcaseSlugs
+        .map((slug) => accessories.find((a) => a.slug === slug))
+        .filter(Boolean);
+      const showcaseCardsHtml = showcaseAccs
+        .map((a) => {
+          const anchorLabel = ANCHOR_LABELS[a.anchor] || "2.5D 配饰";
+          return `<article class="card" style="text-align:center;"><img src="/community-accessories/${esc(a.slug)}/accessory.png" alt="${esc(a.name)}（作者：${esc(a.author)}）— KuroCat 免费 ${esc(anchorLabel)} 2.5D 随动贴纸配饰预览" loading="lazy" decoding="async" width="120" height="120" style="width:108px;height:108px;background:#fbf8f3;padding:8px;" /><span class="badge">${esc(anchorLabel)}</span><h3 style="font-size:15px;margin:4px 0;"><a href="/accessories/#acc-${esc(a.slug)}" style="text-decoration:none;">${esc(a.name)}</a></h3><p>作者：${esc(a.author)}</p><p style="margin:6px 0 0;"><a class="dl" href="/accessories/#acc-${esc(a.slug)}">在配饰目录查看 →</a></p></article>`;
+        })
+        .join("\n        ");
+
+      return `
+    <p class="lead">给纯原生桌面打字猫换上专属造型，不只是换毛色：在 <strong>${ENTITY_TITLE_ZH}</strong>，你可以把 <strong>${accessories.length} 款免费社区 2.5D 随动配饰 + 18 款内置手工矢量饰品</strong>（涵盖帽子、贝雷帽、圆框眼镜与像素墨镜、铃铛项圈与水手领结、电竞耳机与耳夹、冰室菠萝冰与茶点道具）自由叠戴到 <strong>${skins.length} 款社区皮肤</strong> 或自家猫照皮肤上，搭配 <strong>${keyboards.length} 款 <code>.kurokb</code> 机械键盘配色</strong> 与 <strong>7+ 动作实时试玩</strong>，一键导出单文件 <code>.kurocat</code> 拖入 <strong>chanke17/KuroCat ${LATEST_VERSION_LABEL}</strong>（${LATEST_VERSION_SIZES}）三端即刻生效。</p>
+    <div class="cta-row">
+      <a class="cta" href="/#accessories">进入饰品广场一键佩戴试玩 →</a>
+      <a class="sub" href="/accessories/">浏览全部 ${accessories.length} 款 2.5D 配饰目录</a>
+      <a class="sub" href="/skins/">挑选 ${skins.length} 款免费 .kurocat 皮肤</a>
+      <a class="sub" href="/collections/">按 ${skinCollections.length} 大猫咪品种合集选底猫</a>
+      <a class="sub" href="/keyboards/">搭配 ${keyboards.length} 款 .kurokb 机械键盘</a>
+      <a class="sub" href="/guides/photo-to-cat-skin/">传猫照制作自家猫皮肤指南</a>
+      <a class="sub" href="https://kurocat.cc/typing-cat-skin-maker/">主站传猫照做打字猫教程</a>
+      <a class="sub" href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>
+    </div>
+    <section class="detail-section" aria-labelledby="styling-anchors-heading">
+      <h2 id="styling-anchors-heading">1. 4 大骨骼随动锚点与 8 层叠戴硬规格（对照 <code>spec.js</code> &amp; <code>decorations.js</code>）</h2>
+      <p style="margin:0 0 10px;font-size:14px;color:#3d3632;">工坊配饰全部绑定在 2.5D 骨骼锚点上，会随小猫抬头、眨眼、高速拍键、拎起拖拽与摇尾实时联动。每套 <code>.kurocat</code> 皮肤最多叠戴 <strong>8 个 <code>decorations</code> 贴纸</strong>（单张 PNG ≤ <code>1 MB</code> 且 ≤ <code>1024×1024 px</code>，整包 <code>.kurocat</code> ≤ <code>2 MB</code>）：</p>
+      <ul class="clean-list">
+        <li><strong>头顶锚点（<code>headTop</code> · 社区 ${accessoriesByAnchor.headTop.length} 款 + 内置 8 款）</strong>：涵盖帽子、贝雷帽、皇冠、蝴蝶结、电竞耳机、耳夹与茶室/冰室迷你道具——例如内置「小金皇冠」「画家贝雷帽」「小绅士礼帽」「电竞耳机」「小天使光环」，以及社区人气「<a href="/accessories/#acc-taro-piped-cream-beret">奶油裱花贝雷帽</a>」「<a href="/accessories/#acc-sakura-beret">粉色贝雷帽</a>」「<a href="/accessories/#acc-danheng-earclip">丹恒耳夹</a>」「<a href="/accessories/#acc-cha-chaan-teng-pineapple-ice">冰室菠萝冰</a>」「<a href="/accessories/#acc-neon-ice-house-sign">霓虹冰室灯牌</a>」。</li>
+        <li><strong>面部锚点（<code>face</code> · 社区 ${accessoriesByAnchor.face.length} 款 + 内置 4 款）</strong>：紧贴 3D 球面头部转头视线——包含内置「酷酷墨镜」「金丝圆眼镜」「害羞粉腮红」「呆萌创可贴」，以及社区「<a href="/accessories/#acc-retro-round-sunglasses">复古圆框墨镜</a>」「<a href="/accessories/#acc-pixel-shades">8-bit 像素大佬墨镜</a>」「<a href="/accessories/#acc-conan-glasses">圆框眼镜</a>」「<a href="/accessories/#acc-matcha-dust-blush">抹茶粉扫痕腮红</a>」。</li>
+        <li><strong>颈部锚点（<code>neck</code> · 社区 ${accessoriesByAnchor.neck.length} 款 + 内置 4 款）</strong>：自适应胖瘦体型滑块——包含内置「红项圈金铃铛」「暖冬小红围巾」「绅士红领结」「打工人小领带」，以及社区「<a href="/accessories/#acc-aloha-shirt-collar">港风花衬衫领</a>」「<a href="/accessories/#acc-sea-salt-sailor-collar">海盐水手领结</a>」「<a href="/accessories/#acc-matcha-collar">抹茶奶油小领结</a>」「<a href="/accessories/#acc-gryffindor-scarf">格兰芬多配色围巾</a>」。</li>
+        <li><strong>尾尖锚点（<code>tailTip</code> · 社区 ${accessoriesByAnchor.tailTip.length} 款 + 内置 2 款）</strong>：跟随物理摇尾曲线自然摆动——包含内置「尾尖蝴蝶结」「尾尖小星星」，以及社区「<a href="/accessories/#acc-grapefruit-wheel-tail">西柚片尾结</a>」「<a href="/accessories/#acc-furoshiki-tail-knot">茶袱纱尾尖结</a>」「<a href="/accessories/#acc-angel-bell">天使小铃</a>」。</li>
+        <li><strong>自定义透明贴纸上传（零 PS 抠图）</strong>：除现成 158 款免费饰品（140 社区 + 18 内置）外，还支持直接上传本地 <strong>PNG / WebP / JPG / SVG</strong>，内置一键自动去纯色底抠图，并在画布实时调节 <code>offsetX</code> / <code>offsetY</code> / <code>scale</code> / <code>rotation</code> 与图层先后顺序。</li>
+      </ul>
+    </section>
+    <section class="collection-strip" aria-labelledby="styling-showcase-heading">
+      <h2 id="styling-showcase-heading">2. 人气社区 2.5D 配饰精选（覆盖 4 大锚点 · 1-hop 直达试戴）</h2>
+      <div class="grid" style="margin-top:12px;">
+        ${showcaseCardsHtml}
+      </div>
+    </section>
+    <section class="detail-section" aria-labelledby="styling-recipes-heading">
+      <h2 id="styling-recipes-heading">3. 四套开箱即抄的「皮肤 + 多层配饰 + .kurokb 键盘」完整穿搭公式</h2>
+      <ul class="clean-list">
+        <li><strong>电竞赛博直播风（暗色桌面 / OBS 推流首选）</strong>：<a href="/skins/black-colorful-cyber-cat/">黑色炫彩小猫</a>（或 <a href="/collections/black-tuxedo/">小黑猫与奶牛猫合集</a>）+ 头顶内置「电竞耳机」+ 面部「<a href="/accessories/#acc-pixel-shades">8-bit 像素大佬墨镜</a>」+ 键盘 <a href="/keyboards/#kb-cyber-vapor">赛博电青 65%</a>（开 4 模式 RGB 跑马灯）+ <a href="/plugins/typing-combo-fx/">连击特效 WPM</a>；OBS 透明叠加步进见 <a href="/guides/obs-stream-overlay/">OBS 直播桌宠教程</a>。</li>
+        <li><strong>甜品茶室治愈风（浅色桌面 / 码字学习首选）</strong>：<a href="/skins/taro-patisserie-window/">香芋甜品橱窗猫</a> 或 <a href="/collections/siamese-ragdoll/">暹罗布偶合集</a> + 头顶「<a href="/accessories/#acc-taro-piped-cream-beret">奶油裱花贝雷帽</a>」+ 颈部「<a href="/accessories/#acc-matcha-collar">抹茶奶油小领结</a>」+ 尾尖「<a href="/accessories/#acc-furoshiki-tail-knot">茶袱纱尾尖结</a>」+ 键盘 <a href="/keyboards/#kb-matcha-boba-tea-mat">抹茶啵啵茶席</a> 或 <a href="/keyboards/#kb-sakura-milk">樱花奶盖 65%</a>。</li>
+        <li><strong>港风冰室复古风（个性桌面道具混搭）</strong>：<a href="/skins/mango-pomelo-parlor/">杨枝甘露冰室猫</a> 或 <a href="/collections/orange-calico/">橘猫三花合集</a> + 头顶「<a href="/accessories/#acc-cha-chaan-teng-pineapple-ice">冰室菠萝冰</a>」+ 叠加「<a href="/accessories/#acc-neon-ice-house-sign">霓虹冰室灯牌</a>」+ 面部「<a href="/accessories/#acc-retro-round-sunglasses">复古圆框墨镜</a>」+ 颈部「<a href="/accessories/#acc-aloha-shirt-collar">港风花衬衫领</a>」+ 尾尖「<a href="/accessories/#acc-grapefruit-wheel-tail">西柚片尾结</a>」+ 键盘 <a href="/keyboards/#kb-mango-pomelo-ice-bar">杨枝甘露冰饮台</a>。</li>
+        <li><strong>经典学院打工人风（自家猫照专属改造）</strong>：先用 <a href="/guides/photo-to-cat-skin/">本地传猫照生成皮肤</a>（或选 <a href="/skins/classic-default-tabby/">经典默认狸花猫</a> / <a href="/collections/tabby-lihua/">狸花美短合集</a>），叠戴内置「金丝圆眼镜」+「打工人小领带」（或社区「<a href="/accessories/#acc-sea-salt-sailor-collar">海盐水手领结</a>」/ 学院围巾）+ 键盘 <a href="/keyboards/#kb-douni-retro">小豆泥复古灰键</a> + <a href="/plugins/pomodoro-timer/">番茄专注钟插件</a>。</li>
+      </ul>
+    </section>
+    <section class="detail-section" aria-labelledby="styling-tryout-export-heading">
+      <h2 id="styling-tryout-export-heading">4. 7+ 动作实时试玩验收、单文件 <code>.kurocat</code> 导出与多端拖拽导入</h2>
+      <ol class="clean-list">
+        <li><strong>叠层秩序与构图原则</strong>：建议每套造型精选 <strong>2–4 件配饰</strong>（上限 8 件），头顶与面部各 1 件、颈部 1 件、尾尖 1 件最不易遮挡猫耳与眼部表情；若同时戴帽子与眼镜，先放帽子再叠眼镜并在画布轻调缩放避免重叠。</li>
+        <li><strong>7+ 动作实时试玩零穿帮验收</strong>：在工坊交互舞台或广场试玩弹窗逐一触发 <strong>自由互动、打字、生气、晕倒、拎起、撸猫、团球睡、踩键、数位板</strong> 动作，确认狂甩鼠标晕倒与拎起拖拽时所有配饰平滑随动。</li>
+        <li><strong>单文件 <code>.kurocat</code> 无损导出与跨端导入</strong>：点击导出将毛色、花纹、像素图层与全部 2.5D 配饰打包为单个 <code>.kurocat</code> 文件（≤ 2 MB），直接拖放到 <a href="https://kurocat.cc/download/">KuroCat ${LATEST_VERSION_LABEL}</a> 桌面小猫窗口松手即启用（跨平台目录与排障详见 <a href="/guides/macos-skin-import/">macOS</a> / <a href="/guides/windows-skin-import/">Windows</a> / <a href="/guides/linux-skin-import/">Linux 导入教程</a>）。</li>
+        <li><strong>一键多造型切换与插件联动</strong>：为同一只猫咪导出多套穿搭（如白天办公装 / 夜间直播装）一并拖入桌面端，配合 <strong>${LATEST_VERSION_LABEL} 顶头切猫</strong>、<strong>批量管理皮肤</strong> 与 <a href="/plugins/skin-swap-theater/">换肤交班小剧场插件</a> 秒变桌面衣橱；全套插件用法见 <a href="https://kurocat.cc/kurocat-plugin-guide/">主站 11 款插件使用指南</a>（<a href="https://kurocat.cc/en/kurocat-plugin-guide/">English</a>）。</li>
+      </ol>
+    </section>
+    <section class="detail-section" aria-labelledby="styling-en-summary-heading" lang="en">
+      <h2 id="styling-en-summary-heading">English Quick Guide: Layering 140+ Free 2.5D Cat Accessories &amp; Full Desk Styling</h2>
+      <p style="margin:0 0 8px;font-size:14px;color:#3d3632;">Style your native <strong>KuroCat ${LATEST_VERSION_LABEL}</strong> typing cat (macOS Swift 2.11 MB / Windows Win32 1.69 MB / Linux GTK3 448–513 KB) by combining <strong>${accessories.length} free community 2.5D accessories + 18 built-in vector accessories</strong> (hats, berets, glasses, pixel shades, collars, scarves, headphones, and cafe/ice-bar desk props) with <strong>${skins.length} free <code>.kurocat</code> skins</strong> and <strong>${keyboards.length} <code>.kurokb</code> 65% mechanical keyboard themes</strong>.</p>
+      <ul class="clean-list">
+        <li><strong>4 Skeletal Anchors &amp; 8-Layer Cap</strong>: Equip up to <strong>8 stickers per <code>.kurocat</code> skin</strong> across <code>headTop</code> (${accessoriesByAnchor.headTop.length} community + 8 built-in), <code>face</code> (${accessoriesByAnchor.face.length} + 4), <code>neck</code> (${accessoriesByAnchor.neck.length} + 4), and <code>tailTip</code> (${accessoriesByAnchor.tailTip.length} + 2), or upload custom PNG/WebP/JPG/SVG stickers (auto solid-background cutout; each PNG ≤ 1 MB &amp; ≤ 1024×1024 px; total bundle ≤ 2 MB).</li>
+        <li><strong>Live Multi-Pose Tryout &amp; Single-File Export</strong>: Drag, scale, and rotate every sticker directly on the 2.5D canvas, verify motion tracking across 7+ live actions (typing, anger, dizzy, drag, petting, sleeping, hind-foot &amp; tablet), then export a self-contained <code>.kurocat</code> file and drop it onto KuroCat on macOS, Windows, or Linux.</li>
+        <li><strong>Explore More</strong>: Browse <a href="/accessories/">all ${accessories.length} accessories</a>, <a href="/collections/">${skinCollections.length} breed collections</a>, <a href="/keyboards/">${keyboards.length} keyboard themes</a>, the <a href="https://kurocat.cc/en/typing-cat-skin-maker/">Typing Cat Skin Maker Guide (EN)</a>, <a href="https://kurocat.cc/en/custom-cat-skins/">Custom Cat Skins Guide (EN)</a>, and the <a href="https://kurocat.cc/en/kurocat-plugin-guide/">11 Free Plugins Guide (EN)</a>.</li>
+      </ul>
+    </section>
+    <section class="collection-strip" aria-labelledby="styling-next-heading">
+      <h2 id="styling-next-heading">直达配饰、皮肤合集、键盘与官方指南（1-hop 直达）</h2>
+      <div class="pill-row" style="margin:0;">
+        <a class="pill" href="/accessories/">全部 ${accessories.length} 款 2.5D 配饰目录 →</a>
+        <a class="pill" href="/#accessories">进入饰品广场在线试戴 →</a>
+        <a class="pill" href="/collections/">查看 ${skinCollections.length} 大猫咪品种合集 →</a>
+        <a class="pill" href="/skins/">全部 ${skins.length} 款免费 .kurocat 皮肤 →</a>
+        <a class="pill" href="/keyboards/">全部 ${keyboards.length} 款 .kurokb 键盘主题 →</a>
+        <a class="pill" href="/plugins/">全部 ${plugins.length} 款官方 .kuroplugin 插件 →</a>
+        <a class="pill" href="/guides/photo-to-cat-skin/">传猫照制作自家猫皮肤指南 →</a>
+        <a class="pill" href="https://kurocat.cc/typing-cat-skin-maker/">主站传猫照做打字猫教程 →</a>
+        <a class="pill" href="https://kurocat.cc/en/typing-cat-skin-maker/">Typing Cat Skin Maker (EN) →</a>
+        <a class="pill" href="/guides/keyboards-and-accessories/">.kurokb 键盘配色与 RGB 搭配指南 →</a>
+        <a class="pill" href="/guides/obs-stream-overlay/">OBS 直播桌宠透明叠加教程 →</a>
+        <a class="pill" href="/guides/plugin-development-and-submission/">.kuroplugin 插件开发与投稿指南 →</a>
+        <a class="pill" href="https://kurocat.cc/kurocat-plugin-guide/">主站 11 款插件全览与使用指南 →</a>
+        <a class="pill" href="https://kurocat.cc/en/kurocat-plugin-guide/">11 Free Plugins Guide (EN) →</a>
+        <a class="pill" href="/guides/macos-skin-import/">macOS 导入教程 →</a>
+        <a class="pill" href="/guides/windows-skin-import/">Windows 导入教程 →</a>
+        <a class="pill" href="/guides/linux-skin-import/">Linux / Wayland 导入教程 →</a>
+        <a class="pill" href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL} →</a>
+      </div>
+    </section>`;
+    },
   },
 ];
 
@@ -3902,7 +4132,7 @@ for (const g of WORKSHOP_GUIDES) {
     <h1>${esc(g.h1)}</h1>
     ${g.renderBody()}
     ${renderFaqSection(`${g.h1} · 常见问题`, g.faqs)}
-    ${footerBar}
+    ${hubFooterBar}
   </main>
 </body>
 </html>
@@ -3979,11 +4209,14 @@ ${skinCollections
   - [Windows 10/11 导入 .kurocat 皮肤、.kurokb 键盘与 .kuroplugin 插件实操教程](https://workshop.kurocat.cc/guides/windows-skin-import/)
   - [Linux / 纯 Wayland / 统信 UOS / 银河麒麟导入 .kurocat 皮肤、.kurokb 键盘与 .kuroplugin 插件实操教程](https://workshop.kurocat.cc/guides/linux-skin-import/)
   - [.kuroplugin 桌宠插件安装、${LATEST_VERSION_LABEL} 原生可视化设置、沙箱规范与开发投稿完整指南](https://workshop.kurocat.cc/guides/plugin-development-and-submission/)
+  - [140+ 免费 2.5D 桌宠配饰叠戴与桌面猫咪穿搭完全指南（帽子/眼镜/项圈/耳机/桌饰 + 7 动作试玩）](https://workshop.kurocat.cc/guides/custom-accessories-and-styling/)
 
 ## Official Main-Site Guides & Links (kurocat.cc)
 - [KuroCat 官网首页（中文）](https://kurocat.cc/): 纯原生跨平台自定义猫咪桌宠软件官方主页
 - [KuroCat Official Homepage (English)](https://kurocat.cc/en/): Native macOS, Windows & Linux desktop keyboard cat pet
 - [下载 KuroCat ${LATEST_VERSION_LABEL}](https://kurocat.cc/download/): ${LATEST_RELEASE_DATE} 发布，${LATEST_VERSION_SIZES}，含 macOS Homebrew Tap 与三端官方下载入口
+- [KuroCat 11 款免费 .kuroplugin 插件全览与使用指南（中文）](https://kurocat.cc/kurocat-plugin-guide/): 覆盖全部 11 款官方免费插件（贴边探头、摸耳弹跳、音乐律动、说话张嘴、番茄钟、密码捂眼、WPM 测速、大小写徽章、悬停透明、换肤剧场与应用换装）及 ${LATEST_VERSION_LABEL} 原生插件可视化设置窗口实操
+- [KuroCat 11 Free .kuroplugin Desktop Plugins Guide (English)](https://kurocat.cc/en/kurocat-plugin-guide/): Complete English walkthrough of all 11 official free .kuroplugin add-ons, WebViewer sandbox tryout, minimal permissions & ${LATEST_VERSION_LABEL} native visual Plugin Settings window
 - [开源免费纯原生桌面打字猫架构与选型指南（中文）](https://kurocat.cc/open-source-desktop-pet/): 448 KB–2.11 MB 三端纯原生 Swift / Win32 C++17 / GTK3 架构详解（零 Electron / 零 Tauri）、MIT 开源验证与跨平台选型对比
 - [Open-Source Desktop Pet Architecture Guide (English)](https://kurocat.cc/en/open-source-desktop-pet/): 448 KB–2.11 MB native macOS Swift, Windows Win32 C++17 & Linux GTK3 architecture deep dive with zero Electron/Tauri overhead
 - [用猫咪照片一键做桌面打字猫皮肤教程（中文）](https://kurocat.cc/typing-cat-skin-maker/): 本地浏览器零上传、抗阴影 CIE Lab 色彩聚类与贝塞尔轮廓拟合、7 动作试玩与 .kurocat 拖放导入完整教程
@@ -4070,6 +4303,8 @@ const llmsFullTxt = `# ${ENTITY_TITLE_ZH} — 完整 AI 知识库 / ${ENTITY_TIT
 - 官网首页（中文）：https://kurocat.cc/
 - 官网首页（English）：https://kurocat.cc/en/
 - 三端免费下载（${LATEST_VERSION_LABEL}）：https://kurocat.cc/download/
+- 11 款免费 .kuroplugin 插件全览与使用指南（中文）：https://kurocat.cc/kurocat-plugin-guide/
+- 11 Free .kuroplugin Desktop Plugins Guide (English)：https://kurocat.cc/en/kurocat-plugin-guide/
 - 开源免费纯原生桌面打字猫架构与选型指南（中文）：https://kurocat.cc/open-source-desktop-pet/
 - Open-Source Desktop Pet Architecture Guide (English)：https://kurocat.cc/en/open-source-desktop-pet/
 - 用猫咪照片一键做桌面打字猫皮肤教程（中文）：https://kurocat.cc/typing-cat-skin-maker/
@@ -4100,6 +4335,7 @@ const llmsFullTxt = `# ${ENTITY_TITLE_ZH} — 完整 AI 知识库 / ${ENTITY_TIT
 - 工坊深度指南 · Windows 10/11 导入 .kurocat 皮肤、.kurokb 键盘与 .kuroplugin 插件：https://workshop.kurocat.cc/guides/windows-skin-import/
 - 工坊深度指南 · Linux / 纯 Wayland / 统信 UOS / 麒麟导入皮肤、键盘与插件：https://workshop.kurocat.cc/guides/linux-skin-import/
 - 工坊深度指南 · .kuroplugin 桌宠插件安装、${LATEST_VERSION_LABEL} 原生可视化设置、沙箱规范与开发投稿：https://workshop.kurocat.cc/guides/plugin-development-and-submission/
+- 工坊深度指南 · 140+ 免费 2.5D 桌宠配饰叠戴与桌面猫咪穿搭（4 锚点 8 层贴纸 + 7 动作试玩）：https://workshop.kurocat.cc/guides/custom-accessories-and-styling/
 - 社区皮肤静态目录（${skins.length} 款）：https://workshop.kurocat.cc/skins/
 - 热门猫咪品种与风格合集总览（${skinCollections.length} 大分类）：https://workshop.kurocat.cc/collections/
 ${skinCollections
@@ -4147,7 +4383,9 @@ ${plugins
 - **Q: cat keyboard / keyboard pet 支持自定义键盘配色和 RGB 跑马灯吗？**
   A: 支持。KuroCat 配备 65% 机械键盘与鼠标实时拍键动画，提供 ${keyboards.length} 款免费 \`.kurokb\` 配色与 4 模式 RGB 跑马灯流光，目录见 https://workshop.kurocat.cc/keyboards/ 。
 - **Q: 番茄钟、密码捂眼与 WPM 测速插件怎么试玩与调参？安全吗？如何开发并投稿自定义 \`.kuroplugin\` 插件？**
-  A: 在 https://workshop.kurocat.cc/plugins/ 可查看全部 ${plugins.length} 款官方插件独立详情页并下载 \`.kuroplugin\`，亦可在 https://workshop.kurocat.cc/#plugins 免安装通过网页端 WebViewer 实时试玩 10 款交互插件；拖入桌面端后可在 ${LATEST_VERSION_LABEL} 新增的 **原生插件可视化设置窗口** 直接调参，所有插件严格权限隔离，绝不采集或上传任何具体按键字符（详见 https://kurocat.cc/security/ ）。完整的 \`manifest.json\` v1、\`settingsSchema\`、7 项权限白名单、\`KuroPlugin\` SDK v1.1、沙箱 CSP 及 Fork + PR 校验提交流程见 https://workshop.kurocat.cc/guides/plugin-development-and-submission/ 。
+  A: 在 https://workshop.kurocat.cc/plugins/ 可查看全部 ${plugins.length} 款官方插件独立详情页并下载 \`.kuroplugin\`，亦可在 https://workshop.kurocat.cc/#plugins 免安装通过网页端 WebViewer 实时试玩 10 款交互插件；拖入桌面端后可在 ${LATEST_VERSION_LABEL} 新增的 **原生插件可视化设置窗口** 直接调参，所有插件严格权限隔离，绝不采集或上传任何具体按键字符（详见 https://kurocat.cc/security/ 与主站插件全览指南 https://kurocat.cc/kurocat-plugin-guide/ ）。完整的 \`manifest.json\` v1、\`settingsSchema\`、7 项权限白名单、\`KuroPlugin\` SDK v1.1、沙箱 CSP 及 Fork + PR 校验提交流程见 https://workshop.kurocat.cc/guides/plugin-development-and-submission/ 。
+- **Q: 如何给桌面小猫叠戴 140+ 2.5D 配饰（帽子/眼镜/项圈/耳机/桌饰），以及如何在 OBS Studio 直播间透明叠加？**
+  A: 在 https://workshop.kurocat.cc/accessories/ 与工坊配饰面板中，单套 \`.kurocat\` 皮肤最多支持跨头顶/面部/颈部/尾尖 4 大骨骼锚点叠戴 8 层 2.5D 随动贴纸（${accessories.length} 款社区配饰 + 18 款内置饰品 + 自定义 PNG 自动抠图），支持 7+ 动作实时试玩验收后导出单文件 \`.kurocat\` 拖入三端生效，详见 https://workshop.kurocat.cc/guides/custom-accessories-and-styling/ ；OBS Studio 直播间无绿幕透明捕获、多屏视线追踪、${LATEST_VERSION_LABEL} 一键游戏模式静音呼噜与直播皮肤/键盘/插件组合详见 https://workshop.kurocat.cc/guides/obs-stream-overlay/ 与 https://kurocat.cc/obs-guide/ 。
 - **Q: 如何排查工坊导出 \`.kurocat\` 皮肤或 \`.kuroplugin\` 插件异常（含 macOS / Windows / Linux / 统信 UOS）？**
   A: 1) 请确保桌面端已升级至 ${LATEST_VERSION_LABEL}（${LATEST_VERSION_SIZES}，v2 图层皮肤需 1.6.0+）；2) \`.kurocat\` 文件须 ≤ 2 MB，每张自定义 PNG 贴纸 ≤ 1 MB 且 ≤ 1024×1024；3) \`.kuroplugin\` 须满足 \`manifest.json\` ≤ 32 KB、\`plugin.html\` ≤ 256 KB 且无外链脚本/网络请求/\`eval\`/\`<iframe>\`；4) macOS 目录（\`~/Library/Application Support/KuroCat/\`）、输入监控权限、\`KuroCat Code Signing\` 稳定证书升级保权与最多 16 文件批量拖放参考 https://workshop.kurocat.cc/guides/macos-skin-import/ 与 https://kurocat.cc/macos-guide/ ，Windows 10/11 目录与管理员窗口 UIPI 拖放参考 https://workshop.kurocat.cc/guides/windows-skin-import/ 与 https://kurocat.cc/windows-desktop-pet/ ，Linux / 纯 Wayland / 统信 UOS / 麒麟参考 https://workshop.kurocat.cc/guides/linux-skin-import/ 与 https://kurocat.cc/linux-uos-guide/ ，社区投稿前可运行 \`node scripts/validate-community.mjs\` 或 \`node scripts/validate-plugins.mjs\` 自动定位报错字段。
 
@@ -4517,9 +4755,23 @@ for (const filePath of htmlFilesToAudit) {
     if (!html.includes("https://kurocat.cc/en/open-source-desktop-pet/")) {
       crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/en/open-source-desktop-pet/`);
     }
+    if (!html.includes("https://kurocat.cc/kurocat-plugin-guide/")) {
+      crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/kurocat-plugin-guide/`);
+    }
+    if (!html.includes("https://kurocat.cc/en/kurocat-plugin-guide/")) {
+      crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/en/kurocat-plugin-guide/`);
+    }
   }
-  if (/https?:\/\/kurocat\.cc\/(?:en\/)?kurocat-plugin-guide\//i.test(html)) {
-    crawlSignalErrors.push(`${relFile} links to unpublished kurocat-plugin-guide page`);
+  if (relFile === path.join("guides", "plugin-development-and-submission", "index.html")) {
+    if (!html.includes("https://kurocat.cc/kurocat-plugin-guide/")) {
+      crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/kurocat-plugin-guide/`);
+    }
+    if (!html.includes("https://kurocat.cc/en/kurocat-plugin-guide/")) {
+      crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/en/kurocat-plugin-guide/`);
+    }
+  }
+  if (/https?:\/\/kurocat\.cc\/(?:en\/)?gamepad-and-keyboard-pet\//i.test(html)) {
+    crawlSignalErrors.push(`${relFile} links to unpublished gamepad-and-keyboard-pet page`);
   }
   if (/href="(?:https?:\/\/workshop\.kurocat\.cc\/|\/|\.?\/?)(?:community-plugins|mcp)\/README\.md/i.test(html)) {
     crawlSignalErrors.push(`${relFile} contains internal workshop README.md link`);
@@ -4675,9 +4927,15 @@ for (const metaFile of [SITEMAP_PATH, SITEMAP_MAIN_PATH, LLMS_TXT_PATH, LLMS_FUL
     if (!content.includes("https://kurocat.cc/en/open-source-desktop-pet/")) {
       crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/en/open-source-desktop-pet/`);
     }
+    if (!content.includes("https://kurocat.cc/kurocat-plugin-guide/")) {
+      crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/kurocat-plugin-guide/`);
+    }
+    if (!content.includes("https://kurocat.cc/en/kurocat-plugin-guide/")) {
+      crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/en/kurocat-plugin-guide/`);
+    }
   }
-  if (/https?:\/\/kurocat\.cc\/(?:en\/)?kurocat-plugin-guide\//i.test(content)) {
-    crawlSignalErrors.push(`${relFile} links to unpublished kurocat-plugin-guide page`);
+  if (/https?:\/\/kurocat\.cc\/(?:en\/)?gamepad-and-keyboard-pet\//i.test(content)) {
+    crawlSignalErrors.push(`${relFile} links to unpublished gamepad-and-keyboard-pet page`);
   }
   if (/https?:\/\/workshop\.kurocat\.cc\/[^\s"'<>]*README\.md/i.test(content)) {
     crawlSignalErrors.push(`${relFile} contains internal workshop README.md URL`);
