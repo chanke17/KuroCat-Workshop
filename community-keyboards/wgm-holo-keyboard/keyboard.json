@@ -1,0 +1,16 @@
+{
+  "formatVersion": 1,
+  "name": "WGM",
+  "author": "WGM",
+  "colors": {
+    "base": "#062A52",
+    "deck": "#124C82",
+    "key": "#1E9BFF",
+    "keyBorder": "#D6FAFF",
+    "accent": "#7FE8FF",
+    "mouseBody": "#D02018",
+    "mouseBorder": "#4A0706",
+    "wheel": "#EDBD52",
+    "darkText": false
+  }
+}
