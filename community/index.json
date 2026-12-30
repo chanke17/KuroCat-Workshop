@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-25T05:05:57.664Z",
-  "count": 145,
+  "generatedAt": "2026-12-30T02:05:12.145Z",
+  "count": 146,
   "skins": [
     {
       "slug": "loki-black-cat",
@@ -13,7 +13,7 @@
         "洛基",
         "黑猫"
       ],
-      "createdAt": "2026-12-25",
+      "createdAt": "2026-12-30",
       "skinPath": "./community/loki-black-cat/skin.kurocat",
       "coverPath": "./assets/covers/skins/loki-black-cat.webp",
       "previewPath": null,
@@ -35,7 +35,7 @@
       "tags": [
         "皮卡丘"
       ],
-      "createdAt": "2026-12-25",
+      "createdAt": "2026-12-30",
       "skinPath": "./community/pikachu-tayce/skin.kurocat",
       "coverPath": "./assets/covers/skins/pikachu-tayce.webp",
       "previewPath": null,
@@ -58,7 +58,7 @@
         "奶牛猫",
         "可爱咪"
       ],
-      "createdAt": "2026-12-25",
+      "createdAt": "2026-12-30",
       "skinPath": "./community/tantan-cowcat/skin.kurocat",
       "coverPath": "./assets/covers/skins/tantan-cowcat.webp",
       "previewPath": null,
@@ -70,6 +70,33 @@
         "#040607",
         "#1B1D14",
         "#FAE61B"
+      ]
+    },
+    {
+      "slug": "wgm",
+      "title": "钢铁侠·贾维斯",
+      "author": "WGM",
+      "authorUrl": "",
+      "description": "钢铁侠托尼的 AI 管家贾维斯主题黑猫：红金战甲、倒三角方舟反应堆、金色面甲与眉线发光眼，深红车漆和磨砂金属质感，尾巴带抛光金色尾尖。",
+      "tags": [
+        "钢铁侠",
+        "贾维斯",
+        "复仇者联盟",
+        "托尼",
+        "红金战甲",
+        "黑猫"
+      ],
+      "createdAt": "2026-12-29",
+      "skinPath": "./community/wgm/skin.kurocat",
+      "coverPath": "./assets/covers/skins/wgm.webp",
+      "previewPath": "./community/wgm/preview.png",
+      "previewType": "png",
+      "decorationCount": 1,
+      "regionCount": 6,
+      "sizeBytes": 90567,
+      "paletteSummary": [
+        "#A91B15",
+        "#7FE9FF"
       ]
     },
     {
