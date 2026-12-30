@@ -1,7 +1,37 @@
 {
-  "generatedAt": "2026-12-25T05:05:57.664Z",
-  "count": 45,
+  "generatedAt": "2026-12-30T02:05:12.145Z",
+  "count": 46,
   "keyboards": [
+    {
+      "slug": "wgm-holo-keyboard",
+      "title": "WGM",
+      "author": "WGM",
+      "authorUrl": "",
+      "description": "钢铁侠红金鼠标搭配全息蓝光键盘：亮蓝发光键帽、偏白键缝、深蓝外框，鼠标为钢铁侠红配金色滚轮，与 WGM 猫咪皮肤同系列。",
+      "tags": [
+        "全息键盘",
+        "钢铁侠",
+        "蓝色",
+        "红金",
+        "原创"
+      ],
+      "createdAt": "2026-12-29",
+      "keyboardPath": "./community-keyboards/wgm-holo-keyboard/keyboard.json",
+      "coverPath": "./assets/covers/keyboards/wgm-holo-keyboard.webp",
+      "previewPath": null,
+      "colors": {
+        "mouseBody": "#D02018",
+        "mouseBorder": "#4A0706",
+        "wheel": "#EDBD52",
+        "base": "#062A52",
+        "deck": "#124C82",
+        "key": "#1E9BFF",
+        "keyBorder": "#D6FAFF",
+        "accent": "#7FE8FF",
+        "darkText": false
+      },
+      "sizeBytes": 304
+    },
     {
       "slug": "mint-nama-chocolate",
       "title": "薄荷生巧",

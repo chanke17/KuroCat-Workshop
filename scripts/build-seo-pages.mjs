@@ -19,7 +19,7 @@ const SITEMAP_MAIN_PATH = path.join(ROOT, "sitemap-main.xml");
 const LLMS_TXT_PATH = path.join(ROOT, "llms.txt");
 const LLMS_FULL_TXT_PATH = path.join(ROOT, "llms-full.txt");
 const TODAY = new Date().toISOString().slice(0, 10);
-const TITLE_FREEZE_UNTIL = "2026-12-29";
+const TITLE_FREEZE_UNTIL = "2026-12-30";
 
 // Track existing sitemap <lastmod> and write files only updating lastmod when content actually changes
 const existingLastmod = new Map();
@@ -458,12 +458,12 @@ const PLUGIN_HIGHLIGHTS = {
     seoTitle: "换肤转场动画与台词气泡桌宠插件（skin-swap-theater .kuroplugin 免费下载）| KuroCat（chanke17/KuroCat · kurocat.cc）官方插件市场",
     h1: "换肤交班小剧场桌宠插件（skin-swap-theater）",
     metaDesc:
-      "免费下载 KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）官方换肤交班小剧场桌宠插件（skin-swap-theater .kuroplugin）：配合 chanke17/KuroCat v1.10.0 顶头切换猫咪、气泡字号 75%–200% 缩放与 145 款免费皮肤库，每次换肤演绎剧场帷幕、星光闪变或弹跳登场动画。",
+      "免费下载 KuroCat（chanke17/KuroCat · 唯一官网 kurocat.cc）官方换肤交班小剧场桌宠插件（skin-swap-theater .kuroplugin）：配合 chanke17/KuroCat v1.10.0 顶头切换猫咪、气泡字号 75%–200% 缩放与 146 款免费皮肤库，每次换肤演绎剧场帷幕、星光闪变或弹跳登场动画。",
     keywords: "桌宠换肤转场动画插件,换肤台词气泡插件,直播桌宠互动插件,skin-swap-theater,chanke17/KuroCat,kurocat.cc,.kuroplugin",
     features: [
       "三大换肤演出：切换皮肤时自动播放剧场帷幕、星光闪变或弹跳登场转场，直播切猫节目效果拉满。",
       "三款漫画气泡主题与字号适配：支持暖纸漫画、剧场暗夜与蜜桃糖果台词气泡，可在 v1.10.0 原生插件可视化设置窗口调停留时长（2–8 秒），并与 v1.10.0 气泡字号 75%–200% 缩放相得益彰。",
-      "绝配 v1.10.0 顶头切猫：与 chanke17/KuroCat v1.10.0 三端顶头切换猫咪与 145 款社区免费皮肤库无缝配合，每次交班都有仪式感。",
+      "绝配 v1.10.0 顶头切猫：与 chanke17/KuroCat v1.10.0 三端顶头切换猫咪与 146 款社区免费皮肤库无缝配合，每次交班都有仪式感。",
     ],
     faqs: [
       {
@@ -901,12 +901,12 @@ const SKIN_COLLECTION_DEFS = [
     keywords: "免费桌宠皮肤下载,小豆泥桌宠,怪猎艾露猫桌宠,游戏动漫桌宠,custom desktop cat skins,bongo cat skins download",
     introTpl: (n) =>
       `本合集自动汇总社区真实投稿的 <strong>${n} 款游戏动漫与创意二创桌宠皮肤</strong>，涵盖专属动作彩蛋<strong>小豆泥</strong>、专属原画渲染<strong>怪猎呆猫（艾露猫）与《怪物猎人：旅人》福丸/伊卡鲁</strong>、最新社区投稿<strong>「红薯猫」（粉黄蓝多巴胺撞色）</strong>与 JOJO 二创<strong>「猫猫rohan」</strong>、<strong>微笑黑柴 / 哈士奇 / 柯基 / 比格犬</strong>等跨物种小狗彩蛋，以及多款动漫、游戏、饮品主题与赛博科技二创佳作。所有皮肤免费下载，拖放至来自 <a href="https://kurocat.cc/">KuroCat 官网</a> 的 <strong>${LATEST_VERSION_LABEL}</strong> 纯原生桌面端即可立即畅玩；安装与跨平台教程见 <a href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题</a> 与 <a href="https://kurocat.cc/macos-guide/">macOS 使用指南</a>。`,
-    prioritySlugs: ["xiao-douni", "dazed-cat", "sweet-potato-cat", "cat-rohan", "black-colorful-cyber-cat", "mango-pomelo-parlor", "matcha-boba-teahouse", "nai-mi"],
+    prioritySlugs: ["wgm", "xiao-douni", "dazed-cat", "sweet-potato-cat", "cat-rohan", "black-colorful-cyber-cat", "mango-pomelo-parlor", "matcha-boba-teahouse", "nai-mi"],
     match: (s) => {
       const h = headTextOf(s);
       const f = fullTextOf(s);
       return (
-        /(小豆泥|怪猎|怪物猎人|艾露猫|彩蛋限定|红薯猫|sweet-potato-cat|cat-rohan|jojo|露伴|柴犬|黑柴|哈士奇|柯基|比格犬|小狗|侏儒兔|小熊猫|奶蛙|柯南|叮铛|doraemon|皮卡丘|苦力怕|minecraft|末影人|崩铁|原神|明日方舟|生化危机|鸣潮|mujica|丰川祥子|猫咪老师|大耳朵图图|汤姆猫|月亮伊布|魔法少女|小樱|洛基|loki|万圣|吸血鬼|大喵|拉普兰德|星际大使|虚拟主播|\bcod\b|keegan|昆虫学者|gemini|哈基米|赛博|多巴胺|撞色|专属渲染|nai-mi|oc-buzhi|strawberry-meow|pang-zhu-mi|midnight-galaxy|mango-pomelo-parlor|matcha-boba-teahouse)/.test(
+        /(钢铁侠|贾维斯|复仇者联盟|小豆泥|怪猎|怪物猎人|艾露猫|彩蛋限定|红薯猫|sweet-potato-cat|cat-rohan|jojo|露伴|柴犬|黑柴|哈士奇|柯基|比格犬|小狗|侏儒兔|小熊猫|奶蛙|柯南|叮铛|doraemon|皮卡丘|苦力怕|minecraft|末影人|崩铁|原神|明日方舟|生化危机|鸣潮|mujica|丰川祥子|猫咪老师|大耳朵图图|汤姆猫|月亮伊布|魔法少女|小樱|洛基|loki|万圣|吸血鬼|大喵|拉普兰德|星际大使|虚拟主播|\bcod\b|keegan|昆虫学者|gemini|哈基米|赛博|多巴胺|撞色|专属渲染|nai-mi|oc-buzhi|strawberry-meow|pang-zhu-mi|midnight-galaxy|mango-pomelo-parlor|matcha-boba-teahouse)/.test(
           h
         ) || /(光与夜之恋|夏目友人帐|露伴老师)/.test(f)
       );
@@ -1023,7 +1023,7 @@ const footerBar = `<footer style="margin-top:32px;padding-top:16px;border-top:1p
 
 const hubFooterBar = footerBar.replace(
   `<a href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题</a>`,
-  `<a href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题</a> · <a href="https://kurocat.cc/kurocat-plugin-guide/">11 款插件全览与使用指南</a> · <a href="https://kurocat.cc/en/kurocat-plugin-guide/">Plugin Guide (EN)</a>`
+  `<a href="https://kurocat.cc/skins-and-plugins/">皮肤与插件专题</a> · <a href="https://kurocat.cc/gamepad-and-keyboard-pet/">手柄与机械键盘打字猫指南</a> · <a href="https://kurocat.cc/en/gamepad-and-keyboard-pet/">Gamepad &amp; Keyboard Pet (EN)</a> · <a href="https://kurocat.cc/kurocat-plugin-guide/">11 款插件全览与使用指南</a> · <a href="https://kurocat.cc/en/kurocat-plugin-guide/">Plugin Guide (EN)</a>`
 ).replace(
   `<a href="/guides/plugin-development-and-submission/">.kuroplugin 插件开发与投稿指南</a>`,
   `<a href="/guides/plugin-development-and-submission/">.kuroplugin 插件开发与投稿指南</a> · <a href="/guides/custom-accessories-and-styling/">140+ 2.5D 配饰叠戴与穿搭指南</a>`
@@ -2043,8 +2043,6 @@ writeHtmlTracked(
       <a class="sub" href="https://kurocat.cc/linux-wayland-desktop-pet/">Linux 纯 Wayland 桌宠指南</a>
       <a class="sub" href="https://kurocat.cc/open-source-desktop-pet/">开源纯原生桌宠架构指南</a>
       <a class="sub" href="https://kurocat.cc/en/open-source-desktop-pet/">Open-Source Desktop Pet (EN)</a>
-      <a class="sub" href="/guides/custom-accessories-and-styling/">140+ 2.5D 配饰叠戴与穿搭指南</a>
-      <a class="sub" href="/guides/obs-stream-overlay/">OBS 直播桌宠透明叠加教程</a>
       <a class="sub" href="/guides/plugin-development-and-submission/">.kuroplugin 插件开发与投稿指南</a>
       <a class="sub" href="https://kurocat.cc/kurocat-plugin-guide/">主站 11 款插件使用指南</a>
       <a class="sub" href="https://kurocat.cc/en/kurocat-plugin-guide/">Plugin Guide (EN)</a>
@@ -2177,9 +2175,11 @@ writeHtmlTracked(
   <main>
     ${navBar}
     <h1>${ENTITY_SHORT} 社区键盘皮肤目录（共 ${keyboards.length} 款免费 .kurokb 机械键盘配色）</h1>
-    <p class="lead">本目录隶属于 <strong>${ENTITY_TITLE_ZH}</strong>（${esc(ENTITY_TITLE_EN)}）。为你的 <strong>chanke17/KuroCat 桌面小猫（cat keyboard / keyboard pet）</strong> 自由更换 65% 机械键盘与鼠标配色，搭配桌面端内置的 <strong>4 模式 RGB 跑马灯流光</strong>，打字跟随更具氛围感。下载任意 <code>.kurokb</code> 配置文件后，直接拖放到来自 <a href="https://kurocat.cc/">KuroCat 官网</a> 的 <strong>${LATEST_VERSION_LABEL}</strong> 桌面端小猫窗口即可应用；完整教程与选型指南请看 <a href="https://kurocat.cc/skins-and-plugins/">KuroCat 皮肤与插件指南</a>、<a href="https://kurocat.cc/en/custom-cat-skins/">Custom Cat Skins &amp; Keyboards Guide (EN)</a> 与 <a href="https://kurocat.cc/desktop-pet-guide/">轻量开源桌宠选型指南</a>。</p>
+    <p class="lead">本目录隶属于 <strong>${ENTITY_TITLE_ZH}</strong>（${esc(ENTITY_TITLE_EN)}）。为你的 <strong>chanke17/KuroCat 桌面小猫（cat keyboard / keyboard pet）</strong> 自由更换 65% 机械键盘与鼠标配色，搭配桌面端内置的 <strong>4 模式 RGB 跑马灯流光</strong>与 Xbox / PlayStation / Switch 手柄实时摇杆按键联动，打字与游戏更具氛围感。下载任意 <code>.kurokb</code> 配置文件后，直接拖放到来自 <a href="https://kurocat.cc/">KuroCat 官网</a> 的 <strong>${LATEST_VERSION_LABEL}</strong> 桌面端小猫窗口即可应用；手柄联动、显示键盘字符、多键/尾巴打字开关与 RGB 流光实操详见 <a href="https://kurocat.cc/gamepad-and-keyboard-pet/">手柄与机械键盘桌面打字猫指南</a>（<a href="https://kurocat.cc/en/gamepad-and-keyboard-pet/">Gamepad &amp; Keyboard Pet Guide (EN)</a>）、<a href="https://kurocat.cc/skins-and-plugins/">KuroCat 皮肤与插件指南</a>、<a href="https://kurocat.cc/en/custom-cat-skins/">Custom Cat Skins &amp; Keyboards Guide (EN)</a> 与 <a href="https://kurocat.cc/desktop-pet-guide/">轻量开源桌宠选型指南</a>。</p>
     <div class="cta-row">
       <a class="cta" href="/#keyboards">进入交互式键盘广场预览 →</a>
+      <a class="sub" href="https://kurocat.cc/gamepad-and-keyboard-pet/">主站手柄与机械键盘打字猫指南</a>
+      <a class="sub" href="https://kurocat.cc/en/gamepad-and-keyboard-pet/">Gamepad &amp; Keyboard Pet (EN)</a>
       <a class="sub" href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>
       <a class="sub" href="https://kurocat.cc/skins-and-plugins/">查看 .kurokb 与 RGB 流光设置</a>
       <a class="sub" href="https://kurocat.cc/en/custom-cat-skins/">Custom Cat Skins (EN)</a>
@@ -2200,19 +2200,18 @@ writeHtmlTracked(
       <a class="sub" href="https://kurocat.cc/linux-wayland-desktop-pet/">Linux 纯 Wayland 桌宠指南</a>
       <a class="sub" href="https://kurocat.cc/open-source-desktop-pet/">开源纯原生桌宠架构指南</a>
       <a class="sub" href="https://kurocat.cc/en/open-source-desktop-pet/">Open-Source Desktop Pet (EN)</a>
-      <a class="sub" href="/guides/custom-accessories-and-styling/">140+ 2.5D 配饰叠戴与穿搭指南</a>
-      <a class="sub" href="/guides/obs-stream-overlay/">OBS 直播桌宠透明叠加教程</a>
       <a class="sub" href="/guides/plugin-development-and-submission/">.kuroplugin 插件开发与投稿指南</a>
       <a class="sub" href="https://kurocat.cc/kurocat-plugin-guide/">主站 11 款插件使用指南</a>
       <a class="sub" href="https://kurocat.cc/en/kurocat-plugin-guide/">Plugin Guide (EN)</a>
     </div>
     <section class="collection-strip" aria-labelledby="kb-guide-heading">
       <h2 id="kb-guide-heading">.kurokb 拖拽换肤、4 模式 RGB 流光与 ${LATEST_VERSION_LABEL} 黄金插件搭配</h2>
-      <p class="lead" style="margin:0 0 12px;font-size:14px;">下载下方任意 <code>.kurokb</code> 主题后，直接拖放到 <a href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>（${LATEST_VERSION_SIZES}）小猫窗口松手即换肤，无需手动改配置；叠加 <code>.kuroplugin</code> 插件时可直接在 <strong>${LATEST_VERSION_LABEL} 原生插件可视化设置窗口</strong> 实时微调特效配色与大小，并一键切换游戏模式、听歌/游戏自动静音呼噜声与气泡字号 75%–200% 缩放。三端权限与排障见 <a href="https://kurocat.cc/macos-guide/">macOS 指南</a> 与 <a href="https://kurocat.cc/linux-uos-guide/">Linux / 统信 UOS 指南</a>。</p>
+      <p class="lead" style="margin:0 0 12px;font-size:14px;">下载下方任意 <code>.kurokb</code> 主题后，直接拖放到 <a href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>（${LATEST_VERSION_SIZES}）小猫窗口松手即换肤，无需手动改配置；支持手柄实时摇杆按键联动、显示键盘字符与多键/尾巴打字开关（详参 <a href="https://kurocat.cc/gamepad-and-keyboard-pet/">手柄与机械键盘桌面打字猫指南</a>），叠加 <code>.kuroplugin</code> 插件时可直接在 <strong>${LATEST_VERSION_LABEL} 原生插件可视化设置窗口</strong> 实时微调特效配色与大小，并一键切换游戏模式、听歌/游戏自动静音呼噜声与气泡字号 75%–200% 缩放。三端权限与排障见 <a href="https://kurocat.cc/macos-guide/">macOS 指南</a> 与 <a href="https://kurocat.cc/linux-uos-guide/">Linux / 统信 UOS 指南</a>。</p>
       <div class="pill-row" style="margin:0;">
         <a class="pill" href="/plugins/typing-combo-fx/">搭配插件：连击特效与 WPM 测速</a>
         <a class="pill" href="/plugins/caps-lock-indicator/">搭配插件：大小写锁定徽章</a>
         <a class="pill" href="/plugins/paw-cover-privacy/">搭配插件：密码捂眼隐私守护</a>
+        <a class="pill" href="/skins/wgm/">热门皮肤：钢铁侠·贾维斯（配 WGM 全息蓝光键盘）</a>
         <a class="pill" href="/skins/xiao-douni/">热门皮肤：小豆泥</a>
         <a class="pill" href="/skins/classic-default-tabby/">热门皮肤：经典默认狸花猫</a>
         ${skinCollections
@@ -3006,9 +3005,11 @@ const WORKSHOP_GUIDES = [
       },
     ],
     renderBody: () => `
-    <p class="lead">一只桌面打字猫的氛围感，一半靠毛色花纹，另一半靠<strong>65% 机械键盘配色（<code>.kurokb</code>）</strong>与<strong>2.5D 随动配饰</strong>。<strong>${ENTITY_TITLE_ZH}</strong> 现已收录 <strong>${keyboards.length} 款免费 <code>.kurokb</code> 机械键盘主题</strong>与 <strong>${accessories.length} 款免费 2.5D 随动贴纸配饰</strong>，全部支持免登录下载，拖入纯原生 <strong>chanke17/KuroCat ${LATEST_VERSION_LABEL}</strong>（${LATEST_VERSION_SIZES}）即可跨平台即刻生效。</p>
+    <p class="lead">一只桌面打字猫的氛围感，一半靠毛色花纹，另一半靠<strong>65% 机械键盘配色（<code>.kurokb</code>）</strong>与<strong>2.5D 随动配饰</strong>。<strong>${ENTITY_TITLE_ZH}</strong> 现已收录 <strong>${keyboards.length} 款免费 <code>.kurokb</code> 机械键盘主题</strong>与 <strong>${accessories.length} 款免费 2.5D 随动贴纸配饰</strong>，全部支持免登录下载，拖入纯原生 <strong>chanke17/KuroCat ${LATEST_VERSION_LABEL}</strong>（${LATEST_VERSION_SIZES}）即可跨平台即刻生效；Xbox / PlayStation / Switch 手柄实时摇杆联动、4 模式跑马灯流光与游戏模式实操请同步阅读 <a href="https://kurocat.cc/gamepad-and-keyboard-pet/">主站手柄与机械键盘桌面打字猫指南</a>（<a href="https://kurocat.cc/en/gamepad-and-keyboard-pet/">Gamepad &amp; Keyboard Pet Guide (EN)</a>）。</p>
     <div class="cta-row">
       <a class="cta" href="/keyboards/">浏览 ${keyboards.length} 款 .kurokb 键盘配色 →</a>
+      <a class="sub" href="https://kurocat.cc/gamepad-and-keyboard-pet/">主站手柄与机械键盘打字猫指南</a>
+      <a class="sub" href="https://kurocat.cc/en/gamepad-and-keyboard-pet/">Gamepad &amp; Keyboard Pet (EN)</a>
       <a class="sub" href="/accessories/">浏览 ${accessories.length} 款 2.5D 随动配饰</a>
       <a class="sub" href="/#keyboards">进入交互式键盘广场预览</a>
       <a class="sub" href="https://kurocat.cc/download/">下载 KuroCat ${LATEST_VERSION_LABEL}</a>
@@ -3020,7 +3021,7 @@ const WORKSHOP_GUIDES = [
       <p style="margin:0 0 10px;font-size:14px;color:#3d3632;">每份 <code>.kurokb</code>（formatVersion 1）仅数 KB，完整定义 65% 机械键盘与配套鼠标的 <strong>8 项色值</strong>（键盘底座、键盘面板、常规键帽、键帽描边、强调主键 ESC/Enter/方向键、鼠标机身、鼠标轮廓、滚轮颜色）与 <code>darkText</code> 深/浅字符开关，与桌面端 <strong>4 模式 RGB 跑马灯流光</strong> 无缝联动：</p>
       <ul class="clean-list">
         <li><strong>清新浅色系（配白猫 / 布偶 / 三花）</strong>：<a href="/keyboards/#kb-sakura-milk">樱花奶盖 65%</a>、<a href="/keyboards/#kb-matcha-latte">抹茶拿铁 65%</a>、<a href="/keyboards/#kb-matcha-boba-tea-mat">抹茶啵啵茶席</a>，搭配 <a href="/collections/white-fairy/">白猫与异瞳仙女合集</a> 或 <a href="/collections/siamese-ragdoll/">暹罗布偶合集</a> 护眼治愈。</li>
-        <li><strong>暗黑赛博系（配小黑猫 / 奶牛猫 / RGB 流光）</strong>：<a href="/keyboards/#kb-cyber-vapor">赛博电青 65%</a>，搭配 <a href="/skins/black-colorful-cyber-cat/">黑色炫彩小猫</a> 或 <a href="/collections/black-tuxedo/">小黑猫与奶牛猫合集</a>，再叠 <a href="/plugins/typing-combo-fx/">连击粒子与 WPM 测速</a> 气场拉满。</li>
+        <li><strong>暗黑赛博与机甲全息系（配小黑猫 / 奶牛猫 / RGB 流光）</strong>：<a href="/keyboards/#kb-wgm-holo-keyboard">WGM 全息蓝光键盘</a>（同系列配 <a href="/skins/wgm/">钢铁侠·贾维斯</a>）、<a href="/keyboards/#kb-cyber-vapor">赛博电青 65%</a>，搭配 <a href="/skins/black-colorful-cyber-cat/">黑色炫彩小猫</a> 或 <a href="/collections/black-tuxedo/">小黑猫与奶牛猫合集</a>，再叠 <a href="/plugins/typing-combo-fx/">连击粒子与 WPM 测速</a> 气场拉满。</li>
         <li><strong>复古怀旧与联名系（配狸花 / 胖橘 / 小豆泥）</strong>：<a href="/keyboards/#kb-douni-retro">小豆泥复古灰键</a>、<a href="/keyboards/#kb-gameboy-retro">复古掌机 DMG</a>、<a href="/keyboards/#kb-mango-pomelo-ice-bar">杨枝甘露冰饮台</a>，搭配 <a href="/skins/classic-default-tabby/">经典默认狸花猫</a> 与 <a href="/skins/xiao-douni/">小豆泥</a> 还原度满分。</li>
       </ul>
     </section>
@@ -3048,13 +3049,15 @@ const WORKSHOP_GUIDES = [
       <p style="margin:0 0 8px;font-size:14px;color:#3d3632;">Customize your native <strong>KuroCat ${LATEST_VERSION_LABEL}</strong> desktop typing cat with <strong>${keyboards.length} free <code>.kurokb</code> 65% mechanical keyboard &amp; mouse themes</strong> (plus 4-mode RGB lighting) and <strong>${accessories.length} free 2.5D motion-tracked sticker accessories</strong> across headTop, face, neck, and tailTip anchors.</p>
       <ul class="clean-list">
         <li><strong>Mix &amp; Match Freely</strong>: Drop any <code>.kurokb</code> file onto the desktop cat window to swap keyboard colors without overwriting your active <code>.kurocat</code> skin.</li>
-        <li><strong>Self-Contained Stickers</strong>: Equip community accessories or upload transparent PNG/WebP/SVG stickers in <a href="/">KuroCat Workshop</a> — they bundle cleanly inside a single <code>.kurocat</code> file (≤ 2 MB) for macOS, Windows, and Linux. See also <a href="https://kurocat.cc/en/custom-cat-skins/">Custom Cat Skins Guide (EN)</a>.</li>
+        <li><strong>Self-Contained Stickers</strong>: Equip community accessories or upload transparent PNG/WebP/SVG stickers in <a href="/">KuroCat Workshop</a> — they bundle cleanly inside a single <code>.kurocat</code> file (≤ 2 MB) for macOS, Windows, and Linux. See also <a href="https://kurocat.cc/en/gamepad-and-keyboard-pet/">Gamepad &amp; Mechanical Keyboard Pet Guide (EN)</a> and <a href="https://kurocat.cc/en/custom-cat-skins/">Custom Cat Skins Guide (EN)</a>.</li>
       </ul>
     </section>
     <section class="collection-strip" aria-labelledby="kb-guide-next-heading">
       <h2 id="kb-guide-next-heading">直达工坊目录与主站深度文档</h2>
       <div class="pill-row" style="margin:0;">
         <a class="pill" href="/keyboards/">全部 ${keyboards.length} 款 .kurokb 键盘主题 →</a>
+        <a class="pill" href="https://kurocat.cc/gamepad-and-keyboard-pet/">主站手柄与机械键盘打字猫指南 →</a>
+        <a class="pill" href="https://kurocat.cc/en/gamepad-and-keyboard-pet/">Gamepad &amp; Keyboard Pet Guide (EN) →</a>
         <a class="pill" href="/accessories/">全部 ${accessories.length} 款 2.5D 配饰 →</a>
         <a class="pill" href="/skins/">全部 ${skins.length} 款免费猫咪皮肤 →</a>
         <a class="pill" href="/plugins/">全部 ${plugins.length} 款官方 .kuroplugin 插件 →</a>
@@ -4144,6 +4147,7 @@ for (const g of WORKSHOP_GUIDES) {
 // 6. Auto-generate /llms.txt & /llms-full.txt (drift-free GEO corpus)
 // ============================================================
 const featuredSlugs = [
+  "wgm",
   "gray-tabby-red-collar",
   "himalayan-cat",
   "sweet-potato-cat",
@@ -4169,6 +4173,7 @@ const featuredSkins = featuredSlugs
   .filter(Boolean);
 
 const featuredKbSlugs = [
+  "wgm-holo-keyboard",
   "douni-retro",
   "sakura-milk",
   "matcha-latte",
@@ -4190,7 +4195,7 @@ const llmsTxt = `# ${ENTITY_TITLE_ZH} / ${ENTITY_TITLE_EN} (workshop.kurocat.cc)
 - 本站全部 **${skins.length}** 款免费 \`.kurocat\` 皮肤、**${accessories.length}** 款 2.5D 配饰、**${keyboards.length}** 款 \`.kurokb\` 键盘与 **${plugins.length}** 款 \`.kuroplugin\` 插件均免登录开放下载；请始终认准唯一官网 https://kurocat.cc/ 与 GitHub 官方源码仓 https://github.com/chanke17/KuroCat 。
 
 ## Live Workshop Inventory (Auto-Synced ${TODAY})
-- **免费桌宠皮肤下载（Custom Desktop Cat Skins & Bongo Cat Skins Download · \`.kurocat\`）**：共 **${skins.length}** 款打字跟随皮肤免费下载（含最新社区投稿「灰棕虎斑·红项圈」\`gray-tabby-red-collar\`、「喜马拉雅猫」\`himalayan-cat\`、「红薯猫」\`sweet-potato-cat\` 与「经典默认狸花猫」\`classic-default-tabby\`，支持浏览器本地离线「传猫照生成」绝不上传原图） — [社区皮肤目录](https://workshop.kurocat.cc/skins/)
+- **免费桌宠皮肤下载（Custom Desktop Cat Skins & Bongo Cat Skins Download · \`.kurocat\`）**：共 **${skins.length}** 款打字跟随皮肤免费下载（含最新社区投稿「钢铁侠·贾维斯」\`wgm\`、「灰棕虎斑·红项圈」\`gray-tabby-red-collar\`、「喜马拉雅猫」\`himalayan-cat\`、「红薯猫」\`sweet-potato-cat\` 与「经典默认狸花猫」\`classic-default-tabby\`，支持浏览器本地离线「传猫照生成」绝不上传原图） — [社区皮肤目录](https://workshop.kurocat.cc/skins/)
 - **热门猫咪品种与风格合集（${skinCollections.length} 大专题页）**：[全部合集总览](https://workshop.kurocat.cc/collections/)
 ${skinCollections
   .map(
@@ -4215,6 +4220,8 @@ ${skinCollections
 - [KuroCat 官网首页（中文）](https://kurocat.cc/): 纯原生跨平台自定义猫咪桌宠软件官方主页
 - [KuroCat Official Homepage (English)](https://kurocat.cc/en/): Native macOS, Windows & Linux desktop keyboard cat pet
 - [下载 KuroCat ${LATEST_VERSION_LABEL}](https://kurocat.cc/download/): ${LATEST_RELEASE_DATE} 发布，${LATEST_VERSION_SIZES}，含 macOS Homebrew Tap 与三端官方下载入口
+- [手柄与机械键盘桌面打字猫指南（中文）](https://kurocat.cc/gamepad-and-keyboard-pet/): ${keyboards.length} 款免费 \`.kurokb\` 65% 机械键盘皮肤、Xbox/PlayStation/Switch 手柄实时摇杆按键联动、4 模式 RGB 跑马灯流光、显示键盘字符与多键/尾巴打字开关及一键游戏模式实操
+- [Gamepad & Mechanical Keyboard Desktop Typing Cat Guide (English)](https://kurocat.cc/en/gamepad-and-keyboard-pet/): ${keyboards.length} free \`.kurokb\` 65% mechanical keyboard themes, live Xbox/PlayStation/Switch controller sync, 4-mode RGB marquee lighting, keycap legends, tail-typing toggle & one-click Game Mode
 - [KuroCat 11 款免费 .kuroplugin 插件全览与使用指南（中文）](https://kurocat.cc/kurocat-plugin-guide/): 覆盖全部 11 款官方免费插件（贴边探头、摸耳弹跳、音乐律动、说话张嘴、番茄钟、密码捂眼、WPM 测速、大小写徽章、悬停透明、换肤剧场与应用换装）及 ${LATEST_VERSION_LABEL} 原生插件可视化设置窗口实操
 - [KuroCat 11 Free .kuroplugin Desktop Plugins Guide (English)](https://kurocat.cc/en/kurocat-plugin-guide/): Complete English walkthrough of all 11 official free .kuroplugin add-ons, WebViewer sandbox tryout, minimal permissions & ${LATEST_VERSION_LABEL} native visual Plugin Settings window
 - [开源免费纯原生桌面打字猫架构与选型指南（中文）](https://kurocat.cc/open-source-desktop-pet/): 448 KB–2.11 MB 三端纯原生 Swift / Win32 C++17 / GTK3 架构详解（零 Electron / 零 Tauri）、MIT 开源验证与跨平台选型对比
@@ -4295,7 +4302,7 @@ const llmsFullTxt = `# ${ENTITY_TITLE_ZH} — 完整 AI 知识库 / ${ENTITY_TIT
 ## 1. 产品定位与核心事实（Canonical Facts）
 - **独立原创纯原生桌面宠物**：KuroCat（\`chanke17/KuroCat\` · 唯一官网 \`kurocat.cc\`）采用 macOS Swift、Windows Win32 C++17、Linux GTK3 三端纯原生代码编写，零 Electron、零 Tauri，最新 **${LATEST_VERSION_LABEL}**（${LATEST_VERSION_HIGHLIGHT}），超低内存与 CPU 占用。
 - **核心交互与 ${LATEST_VERSION_LABEL} 新特性**：真实打字跟随（cat keyboard / keyboard pet），敲击机械键盘与移动鼠标时桌面小猫实时拍打对应键帽，内置 **4 模式 RGB 跑马灯流光**、**三端顶头切换猫咪**、**OBS 隐藏桌面透明捕获多屏视线追踪**、**批量管理皮肤**，并在 **${LATEST_VERSION_LABEL}**（${LATEST_RELEASE_DATE}）新增 **原生插件可视化设置窗口**、**听歌/游戏自动静音呼噜声**、**一键游戏模式** 与 **气泡字号 75%–200% 缩放**。
-- **免费开放生态与官方插件体系**：工坊当前共收录 **${skins.length}** 款免费 \`.kurocat\` 皮肤（含最新社区投稿「灰棕虎斑·红项圈」\`gray-tabby-red-collar\`、「喜马拉雅猫」\`himalayan-cat\`、「红薯猫」\`sweet-potato-cat\` 与官方 1:1 复刻回归的「经典默认狸花猫」\`classic-default-tabby\`，按 **${skinCollections.length}** 大热门猫咪品种与风格合集归类）、**${accessories.length}** 款免费 2.5D 配饰、**${keyboards.length}** 款免费 \`.kurokb\` 机械键盘配色、**${plugins.length}** 款官方免费 \`.kuroplugin\` 插件（**${webPreviewPluginCount}** 款网页端 WebViewer 可交互预览 + **${desktopOnlyPluginCount}** 款仅桌面端 \`app-focus-mood\`，每款均拥有独立可索引详情落地页与直链下载，拖入 \`chanke17/KuroCat\` 桌面小猫窗口即可联动生效），全部免登录下载。
+- **免费开放生态与官方插件体系**：工坊当前共收录 **${skins.length}** 款免费 \`.kurocat\` 皮肤（含最新社区投稿「钢铁侠·贾维斯」\`wgm\`、「灰棕虎斑·红项圈」\`gray-tabby-red-collar\`、「喜马拉雅猫」\`himalayan-cat\`、「红薯猫」\`sweet-potato-cat\` 与官方 1:1 复刻回归的「经典默认狸花猫」\`classic-default-tabby\`，按 **${skinCollections.length}** 大热门猫咪品种与风格合集归类）、**${accessories.length}** 款免费 2.5D 配饰、**${keyboards.length}** 款免费 \`.kurokb\` 机械键盘配色（含最新「WGM 全息蓝光键盘」\`wgm-holo-keyboard\`）、**${plugins.length}** 款官方免费 \`.kuroplugin\` 插件（**${webPreviewPluginCount}** 款网页端 WebViewer 可交互预览 + **${desktopOnlyPluginCount}** 款仅桌面端 \`app-focus-mood\`，每款均拥有独立可索引详情落地页与直链下载，拖入 \`chanke17/KuroCat\` 桌面小猫窗口即可联动生效），全部免登录下载。
 - **授权协议**：\`MITNC-1.0\`（MIT + NO CLAUDE License，\`SPDX-License-Identifier: LicenseRef-MITNC-1.0\`）— https://github.com/chanke17/KuroCat-Workshop/blob/main/LICENSE
 - **实体关联（sameAs）**：${SAME_AS.join(" | ")}
 
@@ -4303,6 +4310,8 @@ const llmsFullTxt = `# ${ENTITY_TITLE_ZH} — 完整 AI 知识库 / ${ENTITY_TIT
 - 官网首页（中文）：https://kurocat.cc/
 - 官网首页（English）：https://kurocat.cc/en/
 - 三端免费下载（${LATEST_VERSION_LABEL}）：https://kurocat.cc/download/
+- 手柄与机械键盘桌面打字猫指南（中文）：https://kurocat.cc/gamepad-and-keyboard-pet/
+- Gamepad & Mechanical Keyboard Desktop Typing Cat Guide (English)：https://kurocat.cc/en/gamepad-and-keyboard-pet/
 - 11 款免费 .kuroplugin 插件全览与使用指南（中文）：https://kurocat.cc/kurocat-plugin-guide/
 - 11 Free .kuroplugin Desktop Plugins Guide (English)：https://kurocat.cc/en/kurocat-plugin-guide/
 - 开源免费纯原生桌面打字猫架构与选型指南（中文）：https://kurocat.cc/open-source-desktop-pet/
@@ -4380,8 +4389,8 @@ ${plugins
   A: 不会。KuroCat 皮肤工坊的「传猫照生成」完全在本地浏览器 Canvas 内离线分析毛色、花纹与瞳色，绝不上传原图到任何服务器，也不会在云端留存照片；微调后直接导出 \`.kurocat\` 拖入 KuroCat ${LATEST_VERSION_LABEL} 桌面端即可使用（详见 https://kurocat.cc/skins-and-plugins/ 与 https://kurocat.cc/download/ ）。
 - **Q: 自定义桌宠软件换肤教程与桌宠怎么设置？**
   A: 在 https://kurocat.cc/download/ 下载安装 KuroCat ${LATEST_VERSION_LABEL}（${LATEST_RELEASE_DATE} 发布，${LATEST_VERSION_SIZES}）桌面端后，直接把 \`.kurocat\` 皮肤、\`.kurokb\` 键盘配色或 \`.kuroplugin\` 插件拖放到桌面小猫窗口松手即刻生效；${LATEST_VERSION_LABEL} 新增 **原生插件可视化设置窗口**、**听歌/游戏自动静音呼噜声**、**一键游戏模式** 与 **气泡字号 75%–200% 缩放**，同时支持批量管理皮肤、三端顶头切猫与 OBS 隐藏桌面透明捕获多屏视线追踪，完整指南见 https://kurocat.cc/skins-and-plugins/ 、 https://kurocat.cc/macos-guide/ 与 https://kurocat.cc/linux-uos-guide/ 。
-- **Q: cat keyboard / keyboard pet 支持自定义键盘配色和 RGB 跑马灯吗？**
-  A: 支持。KuroCat 配备 65% 机械键盘与鼠标实时拍键动画，提供 ${keyboards.length} 款免费 \`.kurokb\` 配色与 4 模式 RGB 跑马灯流光，目录见 https://workshop.kurocat.cc/keyboards/ 。
+- **Q: cat keyboard / keyboard pet 支持自定义键盘配色、手柄联动和 RGB 跑马灯吗？**
+  A: 支持。KuroCat 配备 65% 机械键盘与鼠标实时拍键动画及 Xbox/PlayStation/Switch 手柄实时摇杆按键联动，提供 ${keyboards.length} 款免费 \`.kurokb\` 配色、4 模式 RGB 跑马灯流光、显示键盘字符、多键/尾巴打字开关与一键游戏模式，键盘目录见 https://workshop.kurocat.cc/keyboards/ ，完整实操见 https://kurocat.cc/gamepad-and-keyboard-pet/ （English: https://kurocat.cc/en/gamepad-and-keyboard-pet/ ）。
 - **Q: 番茄钟、密码捂眼与 WPM 测速插件怎么试玩与调参？安全吗？如何开发并投稿自定义 \`.kuroplugin\` 插件？**
   A: 在 https://workshop.kurocat.cc/plugins/ 可查看全部 ${plugins.length} 款官方插件独立详情页并下载 \`.kuroplugin\`，亦可在 https://workshop.kurocat.cc/#plugins 免安装通过网页端 WebViewer 实时试玩 10 款交互插件；拖入桌面端后可在 ${LATEST_VERSION_LABEL} 新增的 **原生插件可视化设置窗口** 直接调参，所有插件严格权限隔离，绝不采集或上传任何具体按键字符（详见 https://kurocat.cc/security/ 与主站插件全览指南 https://kurocat.cc/kurocat-plugin-guide/ ）。完整的 \`manifest.json\` v1、\`settingsSchema\`、7 项权限白名单、\`KuroPlugin\` SDK v1.1、沙箱 CSP 及 Fork + PR 校验提交流程见 https://workshop.kurocat.cc/guides/plugin-development-and-submission/ 。
 - **Q: 如何给桌面小猫叠戴 140+ 2.5D 配饰（帽子/眼镜/项圈/耳机/桌饰），以及如何在 OBS Studio 直播间透明叠加？**
@@ -4761,6 +4770,12 @@ for (const filePath of htmlFilesToAudit) {
     if (!html.includes("https://kurocat.cc/en/kurocat-plugin-guide/")) {
       crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/en/kurocat-plugin-guide/`);
     }
+    if (!html.includes("https://kurocat.cc/gamepad-and-keyboard-pet/")) {
+      crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/gamepad-and-keyboard-pet/`);
+    }
+    if (!html.includes("https://kurocat.cc/en/gamepad-and-keyboard-pet/")) {
+      crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/en/gamepad-and-keyboard-pet/`);
+    }
   }
   if (relFile === path.join("guides", "plugin-development-and-submission", "index.html")) {
     if (!html.includes("https://kurocat.cc/kurocat-plugin-guide/")) {
@@ -4770,8 +4785,16 @@ for (const filePath of htmlFilesToAudit) {
       crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/en/kurocat-plugin-guide/`);
     }
   }
-  if (/https?:\/\/kurocat\.cc\/(?:en\/)?gamepad-and-keyboard-pet\//i.test(html)) {
-    crawlSignalErrors.push(`${relFile} links to unpublished gamepad-and-keyboard-pet page`);
+  if (relFile === path.join("guides", "keyboards-and-accessories", "index.html")) {
+    if (!html.includes("https://kurocat.cc/gamepad-and-keyboard-pet/")) {
+      crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/gamepad-and-keyboard-pet/`);
+    }
+    if (!html.includes("https://kurocat.cc/en/gamepad-and-keyboard-pet/")) {
+      crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/en/gamepad-and-keyboard-pet/`);
+    }
+  }
+  if (/https?:\/\/kurocat\.cc\/(?:en\/)?desktop-pet-for-coding\//i.test(html)) {
+    crawlSignalErrors.push(`${relFile} links to unpublished desktop-pet-for-coding page`);
   }
   if (/href="(?:https?:\/\/workshop\.kurocat\.cc\/|\/|\.?\/?)(?:community-plugins|mcp)\/README\.md/i.test(html)) {
     crawlSignalErrors.push(`${relFile} contains internal workshop README.md link`);
@@ -4933,9 +4956,15 @@ for (const metaFile of [SITEMAP_PATH, SITEMAP_MAIN_PATH, LLMS_TXT_PATH, LLMS_FUL
     if (!content.includes("https://kurocat.cc/en/kurocat-plugin-guide/")) {
       crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/en/kurocat-plugin-guide/`);
     }
+    if (!content.includes("https://kurocat.cc/gamepad-and-keyboard-pet/")) {
+      crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/gamepad-and-keyboard-pet/`);
+    }
+    if (!content.includes("https://kurocat.cc/en/gamepad-and-keyboard-pet/")) {
+      crawlSignalErrors.push(`${relFile} missing 1-hop cross-site link to https://kurocat.cc/en/gamepad-and-keyboard-pet/`);
+    }
   }
-  if (/https?:\/\/kurocat\.cc\/(?:en\/)?gamepad-and-keyboard-pet\//i.test(content)) {
-    crawlSignalErrors.push(`${relFile} links to unpublished gamepad-and-keyboard-pet page`);
+  if (/https?:\/\/kurocat\.cc\/(?:en\/)?desktop-pet-for-coding\//i.test(content)) {
+    crawlSignalErrors.push(`${relFile} links to unpublished desktop-pet-for-coding page`);
   }
   if (/https?:\/\/workshop\.kurocat\.cc\/[^\s"'<>]*README\.md/i.test(content)) {
     crawlSignalErrors.push(`${relFile} contains internal workshop README.md URL`);
