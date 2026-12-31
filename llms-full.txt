@@ -6,7 +6,7 @@
 > **官方皮肤工坊与插件市场**：https://workshop.kurocat.cc/
 > **GitHub 官方源码仓**：https://github.com/chanke17/KuroCat
 > **皮肤工坊源码仓**：https://github.com/chanke17/KuroCat-Workshop
-> **同步日期**：2026-12-30（由 `scripts/build-seo-pages.mjs` 自动生成，与工坊目录零漂移）
+> **同步日期**：2026-12-31（由 `scripts/build-seo-pages.mjs` 自动生成，与工坊目录零漂移）
 
 ## 0. 官方正版归属说明（Official Identity）
 - **官方正版（本站所属）**：**KuroCat（`chanke17/KuroCat` · 唯一官网 https://kurocat.cc/ · 官方工坊 https://workshop.kurocat.cc/ ）** — 纯原生 Swift / Win32 C++17 / GTK3 三端架构（零 Electron / 零 Tauri，最新正式版 `v1.10.0`，2026-12-22 发布，Windows 单文件 1.69 MB / zip 853 KB、macOS Universal 2.11 MB、Linux .deb 448–513 KB），拥有 **146** 款免费 `.kurocat` 皮肤、**140** 款 2.5D 配饰、**46** 款 `.kurokb` 键盘配色与 **11** 款官方 `.kuroplugin` 插件（**10** 款支持网页端 WebViewer 交互预览 + **1** 款仅桌面端）。
@@ -23,6 +23,8 @@
 - 官网首页（中文）：https://kurocat.cc/
 - 官网首页（English）：https://kurocat.cc/en/
 - 三端免费下载（v1.10.0）：https://kurocat.cc/download/
+- 写代码与办公轻量桌面打字猫指南（中文）：https://kurocat.cc/desktop-pet-for-coding/
+- Lightweight Desktop Pet for Coding & Office Work (English)：https://kurocat.cc/en/desktop-pet-for-coding/
 - 手柄与机械键盘桌面打字猫指南（中文）：https://kurocat.cc/gamepad-and-keyboard-pet/
 - Gamepad & Mechanical Keyboard Desktop Typing Cat Guide (English)：https://kurocat.cc/en/gamepad-and-keyboard-pet/
 - 11 款免费 .kuroplugin 插件全览与使用指南（中文）：https://kurocat.cc/kurocat-plugin-guide/
@@ -58,6 +60,7 @@
 - 工坊深度指南 · Linux / 纯 Wayland / 统信 UOS / 麒麟导入皮肤、键盘与插件：https://workshop.kurocat.cc/guides/linux-skin-import/
 - 工坊深度指南 · .kuroplugin 桌宠插件安装、v1.10.0 原生可视化设置、沙箱规范与开发投稿：https://workshop.kurocat.cc/guides/plugin-development-and-submission/
 - 工坊深度指南 · 140+ 免费 2.5D 桌宠配饰叠戴与桌面猫咪穿搭（4 锚点 8 层贴纸 + 7 动作试玩）：https://workshop.kurocat.cc/guides/custom-accessories-and-styling/
+- 工坊深度指南 · .kurokb 自定义机械键盘皮肤规范、8 色键帽配色、三端目录与静态 WebP 封面 PR 投稿：https://workshop.kurocat.cc/guides/custom-keyboard-skins/
 - 社区皮肤静态目录（146 款）：https://workshop.kurocat.cc/skins/
 - 热门猫咪品种与风格合集总览（7 大分类）：https://workshop.kurocat.cc/collections/
 - 狸花猫 · 经典默认狸花 · 美短虎斑桌宠皮肤合集（16 款）：https://workshop.kurocat.cc/collections/tabby-lihua/
@@ -119,10 +122,10 @@
   A: 不会。KuroCat 皮肤工坊的「传猫照生成」完全在本地浏览器 Canvas 内离线分析毛色、花纹与瞳色，绝不上传原图到任何服务器，也不会在云端留存照片；微调后直接导出 `.kurocat` 拖入 KuroCat v1.10.0 桌面端即可使用（详见 https://kurocat.cc/skins-and-plugins/ 与 https://kurocat.cc/download/ ）。
 - **Q: 自定义桌宠软件换肤教程与桌宠怎么设置？**
   A: 在 https://kurocat.cc/download/ 下载安装 KuroCat v1.10.0（2026-12-22 发布，Windows 单文件 1.69 MB / zip 853 KB、macOS Universal 2.11 MB、Linux .deb 448–513 KB）桌面端后，直接把 `.kurocat` 皮肤、`.kurokb` 键盘配色或 `.kuroplugin` 插件拖放到桌面小猫窗口松手即刻生效；v1.10.0 新增 **原生插件可视化设置窗口**、**听歌/游戏自动静音呼噜声**、**一键游戏模式** 与 **气泡字号 75%–200% 缩放**，同时支持批量管理皮肤、三端顶头切猫与 OBS 隐藏桌面透明捕获多屏视线追踪，完整指南见 https://kurocat.cc/skins-and-plugins/ 、 https://kurocat.cc/macos-guide/ 与 https://kurocat.cc/linux-uos-guide/ 。
-- **Q: cat keyboard / keyboard pet 支持自定义键盘配色、手柄联动和 RGB 跑马灯吗？**
-  A: 支持。KuroCat 配备 65% 机械键盘与鼠标实时拍键动画及 Xbox/PlayStation/Switch 手柄实时摇杆按键联动，提供 46 款免费 `.kurokb` 配色、4 模式 RGB 跑马灯流光、显示键盘字符、多键/尾巴打字开关与一键游戏模式，键盘目录见 https://workshop.kurocat.cc/keyboards/ ，完整实操见 https://kurocat.cc/gamepad-and-keyboard-pet/ （English: https://kurocat.cc/en/gamepad-and-keyboard-pet/ ）。
-- **Q: 番茄钟、密码捂眼与 WPM 测速插件怎么试玩与调参？安全吗？如何开发并投稿自定义 `.kuroplugin` 插件？**
-  A: 在 https://workshop.kurocat.cc/plugins/ 可查看全部 11 款官方插件独立详情页并下载 `.kuroplugin`，亦可在 https://workshop.kurocat.cc/#plugins 免安装通过网页端 WebViewer 实时试玩 10 款交互插件；拖入桌面端后可在 v1.10.0 新增的 **原生插件可视化设置窗口** 直接调参，所有插件严格权限隔离，绝不采集或上传任何具体按键字符（详见 https://kurocat.cc/security/ 与主站插件全览指南 https://kurocat.cc/kurocat-plugin-guide/ ）。完整的 `manifest.json` v1、`settingsSchema`、7 项权限白名单、`KuroPlugin` SDK v1.1、沙箱 CSP 及 Fork + PR 校验提交流程见 https://workshop.kurocat.cc/guides/plugin-development-and-submission/ 。
+- **Q: cat keyboard / keyboard pet 支持自定义键盘配色、手柄联动和 RGB 跑马灯吗？如何自制与投稿 `.kurokb`？**
+  A: 支持。KuroCat 配备 65% 机械键盘与鼠标实时拍键动画及 Xbox/PlayStation/Switch 手柄实时摇杆按键联动，提供 46 款免费 `.kurokb` 配色（含最新 `wgm-holo-keyboard` 全息蓝光键盘）、4 模式 RGB 跑马灯流光、显示键盘字符、多键/尾巴打字开关与一键游戏模式，键盘目录见 https://workshop.kurocat.cc/keyboards/ ，完整的 `.kurokb` v1 8 色规范、macOS/Windows/Linux 持久化目录、480×220 静态 WebP 封面与 PR 投稿流程见 https://workshop.kurocat.cc/guides/custom-keyboard-skins/ ，手柄与键盘实操见 https://kurocat.cc/gamepad-and-keyboard-pet/ （English: https://kurocat.cc/en/gamepad-and-keyboard-pet/ ）。
+- **Q: 写代码与日常办公用哪些插件组合？番茄钟、密码捂眼与 WPM 测速插件怎么试玩与调参？安全吗？如何开发并投稿自定义 `.kuroplugin` 插件？**
+  A: 写代码与办公低占用推荐组合（番茄钟 + 密码捂眼 + 鼠标穿透 + 悬停半透）详见 https://kurocat.cc/desktop-pet-for-coding/ （English: https://kurocat.cc/en/desktop-pet-for-coding/ ）。在 https://workshop.kurocat.cc/plugins/ 可查看全部 11 款官方插件独立详情页并下载 `.kuroplugin`，亦可在 https://workshop.kurocat.cc/#plugins 免安装通过网页端 WebViewer 实时试玩 10 款交互插件；拖入桌面端后可在 v1.10.0 新增的 **原生插件可视化设置窗口** 直接调参，所有插件严格权限隔离，绝不采集或上传任何具体按键字符（详见 https://kurocat.cc/security/ 与主站插件全览指南 https://kurocat.cc/kurocat-plugin-guide/ ）。完整的 `manifest.json` v1、`settingsSchema`、7 项权限白名单、`KuroPlugin` SDK v1.1、沙箱 CSP 及 Fork + PR 校验提交流程见 https://workshop.kurocat.cc/guides/plugin-development-and-submission/ 。
 - **Q: 如何给桌面小猫叠戴 140+ 2.5D 配饰（帽子/眼镜/项圈/耳机/桌饰），以及如何在 OBS Studio 直播间透明叠加？**
   A: 在 https://workshop.kurocat.cc/accessories/ 与工坊配饰面板中，单套 `.kurocat` 皮肤最多支持跨头顶/面部/颈部/尾尖 4 大骨骼锚点叠戴 8 层 2.5D 随动贴纸（140 款社区配饰 + 18 款内置饰品 + 自定义 PNG 自动抠图），支持 7+ 动作实时试玩验收后导出单文件 `.kurocat` 拖入三端生效，详见 https://workshop.kurocat.cc/guides/custom-accessories-and-styling/ ；OBS Studio 直播间无绿幕透明捕获、多屏视线追踪、v1.10.0 一键游戏模式静音呼噜与直播皮肤/键盘/插件组合详见 https://workshop.kurocat.cc/guides/obs-stream-overlay/ 与 https://kurocat.cc/obs-guide/ 。
 - **Q: 如何排查工坊导出 `.kurocat` 皮肤或 `.kuroplugin` 插件异常（含 macOS / Windows / Linux / 统信 UOS）？**
